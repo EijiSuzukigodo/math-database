@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
 <html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>平面の方程式｜数学C</title>
 <style>
@@ -71,17 +70,9 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <link rel="stylesheet" href="high_school_lesson_reading.css">
 </head>
 <body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_c.html">数学Cの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学C</div><h1>平面の方程式</h1><p class="lesson-standard-bottom">数学C</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平面の方程式</h2><p>法線ベクトル、3点を通る平面、直線と平面の交点、点と平面の距離を動く立体図で学びます。 平面は、1つの点と平面に垂直な 法線ベクトル によって決まります。基本公式から、3点を通る平面、直線との交点、距離の求め方まで学習しましょう。</p><p class="hs-outcome"><strong>この授業でできるようになること</strong><br>平面上の点と法線ベクトルから、平面の方程式を作る。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
-
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_c.html">数学Cの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学C</div><h1>平面の方程式</h1><p class="lesson-standard-bottom">数学C／空間のベクトル</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平面の方程式</h2><p>平面上の1点と法線ベクトルから平面の方程式を求めます。さらに、3点を通る平面、直線と平面の交点、点と平面の距離を立体図や例題を通して学びます。</p></section>
 <section class="chapter"><h2 id="hs-explanation">1．法線ベクトルと平面の方程式</h2>
-<p>平面上の点を \(P(x,y,z)\)、平面上の定点を \(P_0(x_0,y_0,z_0)\)、0でない法線ベクトルを \(\vec n=(a,b,c)\) とします。平面上では \(\overrightarrow{P_0P}\perp\vec n\) です。</p>
-<div class="formula">\[\vec n\cdot\overrightarrow{P_0P}=0\]</div><div class="formula">\[\boxed{a(x-x_0)+b(y-y_0)+c(z-z_0)=0}\]</div><p>展開すると、平面の一般形 \(\boxed{ax+by+cz+d=0}\) が得られます。ただし \((a,b,c)\ne(0,0,0)\) です。</p>
-<h3 id="hs-examples">例題1</h3><p>点 \(P_0(1,2,-1)\) を通り、法線ベクトルが \(\vec n=(2,-1,3)\) の平面を求めなさい。</p>
+<div class="grid" style="align-items:center"><div><p>平面に垂直な零ベクトルでないベクトルを、その平面の<strong>法線ベクトル</strong>といいます。</p><p>点 \(A(x_1,y_1,z_1)\) を通り、法線ベクトルが \(\vec n=(a,b,c)\) である平面を考えます。</p><p>平面上の任意の点を \(P(x,y,z)\) とすると、\(P\) が \(A\) と異なるとき、ベクトル \(\overrightarrow{AP}\) は平面内にあり、法線ベクトル \(\vec n\) と垂直です。</p>\[\overrightarrow{AP}=(x-x_1,y-y_1,z-z_1)\]<p>したがって、内積は</p>\[\vec n\cdot\overrightarrow{AP}=0\]<p>成分で表すと、</p>\[a(x-x_1)+b(y-y_1)+c(z-z_1)=0\]<p>この式は \(P=A\) のときも成り立ちます。逆に、この式を満たす点 \(P\) は、点 \(A\) を通り \(\vec n\) に垂直な平面上にあります。</p></div><svg viewBox="0 0 340 260" style="display:block;width:100%;max-width:360px;margin:auto" role="img" aria-label="平面上の点AとP、ベクトルAPと法線ベクトル"><defs><marker id="introPlaneArrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#b34c3c"/></marker><marker id="introAPArrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#245c9a"/></marker></defs><polygon points="35,187 237,187 306,119 104,119" fill="#d8eaf6" stroke="#5488b0" stroke-width="1.5"/><line x1="130" y1="160" x2="235" y2="160" stroke="#245c9a" stroke-width="2" marker-end="url(#introAPArrow)"/><line x1="130" y1="160" x2="130" y2="44" stroke="#b34c3c" stroke-width="2" marker-end="url(#introPlaneArrow)"/><path d="M130 148H142V160" fill="none" stroke="#526a80"/><circle cx="130" cy="160" r="3" fill="#19334e"/><circle cx="235" cy="160" r="3" fill="#19334e"/><g font-family="STIX Two Text,Cambria Math,Georgia,serif" font-size="15" font-style="italic" fill="#19334e"><text x="69" y="180">A(x₁, y₁, z₁)</text><text x="241" y="155">P(x, y, z)</text><text x="145" y="65" fill="#b34c3c">n</text><path d="M145 51h12l-4 -3" fill="none" stroke="#b34c3c"/><text x="175" y="150" fill="#245c9a">AP</text><path d="M175 136h22l-4 -3" fill="none" stroke="#245c9a"/></g><text x="255" y="181" font-size="14" fill="#19334e">平面</text></svg></div><div class="formula">\[a(x-x_1)+b(y-y_1)+c(z-z_1)=0\]</div><p>展開して \(d=-ax_1-by_1-cz_1\) とおくと、平面の一般形が得られます。</p><div class="formula">\[ax+by+cz+d=0\]</div><p>ただし \((a,b,c)\ne(0,0,0)\) です。</p><h3 id="hs-examples">例題1</h3><p>点 \(A(1,2,-1)\) を通り、法線ベクトルが \(\vec n=(2,-1,3)\) の平面を求めなさい。</p>
 <details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[2(x-1)-(y-2)+3(z+1)=0\]</div><div class="formula">\[\boxed{2x-y+3z+3=0}\]</div><p>法線ベクトルの成分が、そのまま \(x,y,z\) の係数になります。</p></details>
 <div class="grid"><svg aria-label="法線ベクトルと平面の傾き、位置を変えられる立体図" class="diagram" id="planeSvg" role="img" viewbox="0 0 480 355"></svg>
 <div class="panel"><h3>動く立体図</h3><p>平面 \(ax+by+2z=d\) の \(a,b,d\) を変えます。青い面が平面、赤い矢印が法線ベクトルです。</p>
