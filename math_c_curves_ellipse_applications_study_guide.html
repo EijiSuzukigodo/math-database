@@ -167,22 +167,22 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <p>長さ \(5\) の線分 \(AB\) の端点 \(A\) は \(x\) 軸上、端点 \(B\) は \(y\) 軸上を動く。線分 \(AB\) を \(AP:PB=2:3\) に<strong>外分</strong>する点 \(P(x,y)\) の軌跡を求めよ。</p>
 <h3>解答</h3>
 <p>\(A(s,0),\ B(0,t)\) とおく。\(AB=5\) より、</p>
-<div class="formula eq">\[s^2+t^2=25\qquad\cdots\text{①}\]</div>
+<div class="locus-calculation">\[s^2+t^2=25\qquad\cdots\text{①}\]</div>
 <p>外分点の公式より、</p>
-<div class="formula eq">\[x=\dfrac{3s-2\cdot0}{3-2}=3s,\qquad y=\dfrac{3\cdot0-2t}{3-2}=-2t\]</div>
+<div class="locus-calculation">\[\begin{aligned}x&=\dfrac{3s-2\cdot0}{3-2}=3s\\[6pt]y&=\dfrac{3\cdot0-2t}{3-2}=-2t\end{aligned}\]</div>
 <p>ゆえに、</p>
-<div class="formula eq">\[s=\dfrac{x}{3},\qquad t=-\dfrac{y}{2}\]</div>
+<div class="locus-calculation">\[s=\dfrac{x}{3},\qquad t=-\dfrac{y}{2}\]</div>
 <p>これを①に代入すると、</p>
-<div class="formula eq">\[\left(\dfrac{x}{3}\right)^2+\left(-\dfrac{y}{2}\right)^2=25\]</div>
-<div class="formula eq">\[\boxed{\dfrac{x^2}{225}+\dfrac{y^2}{100}=1}\]</div>
-<p>したがって、点 \(P\) の軌跡は、原点を中心とし、横半径 \(15\)、縦半径 \(10\) の<strong>楕円</strong>である。</p>
+<div class="locus-calculation">\[\left(\dfrac{x}{3}\right)^2+\left(-\dfrac{y}{2}\right)^2=25\]</div>
+<div class="locus-calculation">\[\dfrac{x^2}{225}+\dfrac{y^2}{100}=1\]</div>
+<p>逆に、この方程式を満たす点 \(P(x,y)\) に対し、\(A(\dfrac{x}{3},0)\)、\(B(0,-\dfrac{y}{2})\) とおけば、\(AB=5\) であり、\(P\) は \(AB\) を \(2:3\) に外分する。</p><p>したがって、点 \(P\) の軌跡は、原点を中心とし、長軸の長さ \(30\)、短軸の長さ \(20\) の楕円である。</p>
 <p class="hint">内分点は線分 \(AB\) の内側、外分点は線分 \(AB\) の延長上にあります。外分点の公式では、分母と分子の<strong>引き算</strong>に注意しましょう。</p>
 </div>
 <div class="ellipse-example-visual">
 <p><strong>動くグラフ　外分点 \(P\) の軌跡</strong></p>
 <p class="small">\(A\)、\(B\) が動くと、その外分点 \(P\) が連動します。青い曲線は \(P\) が通った部分だけを描き、最初は楕円を表示しません。</p>
 <canvas id="externalLocusGraph" class="graph" width="560" height="560" role="img" aria-label="軸上を動く線分ABの外分点Pが軌跡を描き楕円を完成させるグラフ"></canvas>
-<div class="control"><label for="externalLocusT">線分 \(AB\) の位置：<output id="externalLocusOut">0</output>°</label><input id="externalLocusT" type="range" min="0" max="360" step="1" value="0"></div>
+<div class="control"><label for="externalLocusT">線分 \(AB\) の位置</label><input id="externalLocusT" type="range" min="0" max="360" step="1" value="0"></div>
 <div class="btns"><button id="externalLocusPlay" type="button">▶ 再生</button><button id="externalLocusReset" type="button">最初に戻す</button></div>
 <p id="externalLocusInfo" class="small" aria-live="polite"></p>
 <p class="small">※ 外分点は遠くまで動くため、第2節より目盛りを広くしています。</p>
@@ -284,13 +284,13 @@ ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
 ctx.strokeStyle='#e7edf3';ctx.lineWidth=1;for(let n=-18;n<=18;n+=2){ctx.beginPath();ctx.moveTo(cx+n*S,0);ctx.lineTo(cx+n*S,H);ctx.moveTo(0,cy+n*S);ctx.lineTo(W,cy+n*S);ctx.stroke();}
 ctx.strokeStyle='#637b8e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(W,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,H);ctx.stroke();
 ctx.fillStyle='#40586c';ctx.font='20px Cambria Math, Times New Roman, serif';ctx.font='22px Cambria Math, Times New Roman, serif';ctx.fillText('O',cx+7,cy+17);ctx.font='italic 26px Cambria Math, Times New Roman, serif';ctx.fillText('x',W-20,cy-10);ctx.font='italic 26px Cambria Math, Times New Roman, serif';ctx.fillText('y',cx+10,18);
-for(const n of [-15,-10,-5,5,10,15]){ctx.fillText(String(n).replace('-','−'),cx+n*S-10,cy+17);ctx.fillText(String(n).replace('-','−'),cx+7,cy-n*S+5);}
+ctx.font='21px Cambria Math, Times New Roman, serif';for(const n of [-15,-10,-5,5,10,15]){ctx.fillText(String(n).replace('-','−'),cx+n*S-10,cy+17);ctx.fillText(String(n).replace('-','−'),cx+7,cy-n*S+5);}
 if(progress>0){ctx.beginPath();for(let d=0;d<=progress;d++){const v=d*Math.PI/180,x=cx+15*S*Math.cos(v),y=cy+10*S*Math.sin(v);if(d===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle='#176cae';ctx.lineWidth=4;ctx.lineJoin='round';ctx.stroke();}
 const A=[cx+s*S,cy],B=[cx,cy-t*S],P=[cx+px*S,cy-py*S];
 ctx.strokeStyle='#de8a43';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...B);ctx.stroke();
-ctx.strokeStyle='#de8a43';ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...B);ctx.lineTo(...P);ctx.stroke();ctx.setLineDash([]);
-for(const [v,c,label] of [[A,'#ed8139','A'],[B,'#ed8139','B'],[P,'#0b918a','P']]){ctx.beginPath();ctx.arc(v[0],v[1],6,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.font='24px Cambria Math, Times New Roman, serif';ctx.fillText(label,v[0]+9,v[1]-10);}
-$('externalLocusOut').textContent=String(deg);const fmt=n=>Math.abs(n)<.005?'0':String(Number(n.toFixed(2)));const coord=(name,x,y)=>name+(Math.abs(x-Number(fmt(x)))>1e-9||Math.abs(y-Number(fmt(y)))>1e-9?' ≒ ':'')+'('+fmt(x).replace('-','−')+', '+fmt(y).replace('-','−')+')';$('externalLocusInfo').textContent=coord('A',s,0)+'　'+coord('B',0,t)+'　'+coord('P',px,py);}
+ctx.strokeStyle='#de8a43';ctx.setLineDash([6,5]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(...A);ctx.lineTo(...P);ctx.stroke();ctx.setLineDash([]);
+for(const [v,c,label] of [[A,'#ed8139','A'],[B,'#ed8139','B'],[P,'#0b918a','P']]){ctx.beginPath();ctx.arc(v[0],v[1],6,0,Math.PI*2);ctx.fillStyle=c;ctx.fill();ctx.font='italic 26px Cambria Math, Times New Roman, serif';ctx.fillText(label,v[0]+9,v[1]-10);}
+const fmt=n=>Math.abs(n)<.005?'0':String(Number(n.toFixed(2)));const coord=(name,x,y)=>name+(Math.abs(x-Number(fmt(x)))>1e-9||Math.abs(y-Number(fmt(y)))>1e-9?' ≒ ':'')+'('+fmt(x).replace('-','−')+', '+fmt(y).replace('-','−')+')';$('externalLocusInfo').textContent=coord('A',s,0)+'　'+coord('B',0,t)+'\n'+coord('P',px,py);}
 function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}play.textContent='▶ 再生';}
 slider.addEventListener('input',()=>{stop();progress=+slider.value;draw();});
 play.addEventListener('click',()=>{if(raf){stop();return;}if(+slider.value>=360){slider.value=0;progress=0;draw();}last=0;const tick=now=>{if(!raf)return;if(now-last>35){const d=Math.min(360,+slider.value+2);slider.value=d;progress=Math.max(progress,d);draw();last=now;if(d>=360){stop();play.textContent='▶ 再生';return;}}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);play.textContent='■ 停止';});
@@ -310,4 +310,4 @@ reset.addEventListener('click',()=>{stop();slider.value=0;progress=0;draw();});w
 #md-standard-main #scaling .formula.eq::before,#md-standard-main #scaling .formula.eq::after{border:0!important;box-shadow:none!important}
 #circlePointAngleOut[hidden]{display:none!important}
 #circlePointInfo{min-height:3.4em;font-variant-numeric:tabular-nums}
-</style><style>#scaleDescription{white-space:pre-line}</style><style>#md-standard-main #locus .formula.eq{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 1em!important;margin:4px 0!important;text-align:left!important}#md-standard-main #locus .formula.eq mjx-container[display="true"]{text-align:left!important;margin:3px 0!important;padding:0!important;border:0!important;box-shadow:none!important}#md-standard-main #locus .formula.eq::before,#md-standard-main #locus .formula.eq::after{border:0!important;box-shadow:none!important}#locusOut[hidden]{display:none!important}#locusInfo{white-space:pre-line;min-height:3.4em;font-variant-numeric:tabular-nums}.ellipse-scale-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:550px){.ellipse-scale-summary{grid-template-columns:1fr}}</style><style id="locus-calculation-final">html body #md-standard-main #locus .locus-calculation{display:block!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important;border-radius:0!important;text-align:left!important;margin:4px 0!important;padding:0 0 0 1em!important;overflow-x:auto}html body #md-standard-main #locus .locus-calculation mjx-container[display="true"]{display:block!important;text-align:left!important;margin:3px 0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important}html body #md-standard-main #locus .locus-calculation::before,html body #md-standard-main #locus .locus-calculation::after{content:none!important}</style></body></html>
+</style><style>#scaleDescription{white-space:pre-line}</style><style>#md-standard-main #locus .formula.eq{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 1em!important;margin:4px 0!important;text-align:left!important}#md-standard-main #locus .formula.eq mjx-container[display="true"]{text-align:left!important;margin:3px 0!important;padding:0!important;border:0!important;box-shadow:none!important}#md-standard-main #locus .formula.eq::before,#md-standard-main #locus .formula.eq::after{border:0!important;box-shadow:none!important}#locusOut[hidden]{display:none!important}#locusInfo{white-space:pre-line;min-height:3.4em;font-variant-numeric:tabular-nums}.ellipse-scale-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:550px){.ellipse-scale-summary{grid-template-columns:1fr}}</style><style id="locus-calculation-final">html body #md-standard-main #locus .locus-calculation{display:block!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important;border-radius:0!important;text-align:left!important;margin:4px 0!important;padding:0 0 0 1em!important;overflow-x:auto}html body #md-standard-main #locus .locus-calculation mjx-container[display="true"]{display:block!important;text-align:left!important;margin:3px 0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important}html body #md-standard-main #locus .locus-calculation::before,html body #md-standard-main #locus .locus-calculation::after{content:none!important}</style><style id="external-locus-calculation-final">html body #md-standard-main #external-locus .locus-calculation{display:block!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important;border-radius:0!important;text-align:left!important;margin:4px 0!important;padding:0 0 0 1em!important;overflow-x:auto}html body #md-standard-main #external-locus .locus-calculation mjx-container[display="true"]{display:block!important;text-align:left!important;margin:3px 0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important}html body #md-standard-main #external-locus .locus-calculation::before,html body #md-standard-main #external-locus .locus-calculation::after{content:none!important}#externalLocusInfo{white-space:pre-line;min-height:3.4em;font-variant-numeric:tabular-nums}</style></body></html>
