@@ -100,31 +100,23 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <p>距離の公式より、</p>
 <div class="formula eq ellipse-calculation">\[\sqrt{(x-4)^2+y^2}+\sqrt{(x+4)^2+y^2}=10\]</div>
 <p>左側の平方根を残して移項すると、</p>
-<div class="formula eq ellipse-calculation">\[\begin{aligned}
-\sqrt{(x-4)^2+y^2}
-=10-\sqrt{(x+4)^2+y^2}
-\end{aligned}\]</div>
+<div class="formula eq ellipse-calculation">\[\begin{aligned}&\sqrt{(x-4)^2+y^2}
+=10-\sqrt{(x+4)^2+y^2}\end{aligned}\]</div>
 <p>両辺を2乗する。</p>
-<div class="formula eq ellipse-calculation">\[\begin{aligned}
-(x-4)^2+y^2
-={}&100-20\sqrt{(x+4)^2+y^2}\\
-&+(x+4)^2+y^2
-\end{aligned}\]</div>
+<div class="formula eq ellipse-calculation">\[\begin{aligned}&(x-4)^2+y^2
+=100-20\sqrt{(x+4)^2+y^2}\\
+&+(x+4)^2+y^2\end{aligned}\]</div>
 <p>両辺を整理すると、</p>
-<div class="formula eq ellipse-calculation">\[\begin{aligned}
--16x&=100-20\sqrt{(x+4)^2+y^2}\\
-\sqrt{(x+4)^2+y^2}&=5+\frac{4x}{5}
-\end{aligned}\]</div>
+<div class="formula eq ellipse-calculation">\[\begin{aligned}&-16x=100-20\sqrt{(x+4)^2+y^2}\\
+&\sqrt{(x+4)^2+y^2}=5+\frac{4x}{5}\end{aligned}\]</div>
 <p>もう一度両辺を2乗して整理する。</p>
-<div class="formula eq ellipse-calculation">\[\begin{aligned}
-(x+4)^2+y^2&=\left(5+\frac{4x}{5}\right)^2\\
-x^2+8x+16+y^2&=25+8x+\frac{16x^2}{25}\\
-\frac{9x^2}{25}+y^2&=9
-\end{aligned}\]</div>
+<div class="formula eq ellipse-calculation">\[\begin{aligned}&(x+4)^2+y^2=\left(5+\frac{4x}{5}\right)^2\\
+&x^2+8x+16+y^2=25+8x+\frac{16x^2}{25}\\
+&\frac{9x^2}{25}+y^2=9\end{aligned}\]</div>
 <p>したがって、求める方程式は</p>
-<div class="formula eq">\[\frac{x^2}{25}+\frac{y^2}{9}=1\]</div>
+<div class="formula eq ellipse-calculation">\[\frac{x^2}{25}+\frac{y^2}{9}=1\]</div>
 <p>逆に、この式を満たす点では \(|x|\leqq5\) なので \(5\pm\frac{4x}{5}>0\) である。距離の式を逆にたどると \(PA=5-\frac{4x}{5}\)、\(PB=5+\frac{4x}{5}\) となり、確かに \(PA+PB=10\) である。</p>
-<p>この方程式が表す曲線を<strong>楕円</strong>といいます。2点からの距離の和が一定となる点の軌跡です。次に、この2点を「焦点」と呼んで一般化します。</p></div><div class="ellipse-intro-visual"><h3>2点からの距離の和を確かめる</h3><canvas id="ellipse-intro-canvas" width="600" height="460" role="img" aria-label="2点A、Bからの距離の和が10となる点Pの▶ 再生図"></canvas><label for="ellipse-intro-t">媒介変数 <span class="ellipse-live-math">θ</span> = <output id="ellipse-intro-angle" class="ellipse-live-math">0</output></label><input id="ellipse-intro-t" type="range" min="0" max="360" value="0" step="1"><div class="ellipse-intro-actions"><button type="button" id="ellipse-intro-play">▶ 再生</button><button type="button" id="ellipse-intro-reset">最初に戻す</button></div><p id="ellipse-intro-value" class="ellipse-live-math">PA + PB = 10</p></div></div></section>
+<p>この方程式が表す曲線を<strong>楕円</strong>といいます。2点からの距離の和が一定となる点の軌跡です。次に、この2点を「焦点」と呼んで一般化します。</p></div><div class="ellipse-intro-visual"><h3>2点からの距離の和を確かめる</h3><canvas id="ellipse-intro-canvas" width="600" height="460" role="img" aria-label="2点A、Bからの距離の和が10となる点Pの▶ 再生図"></canvas><label for="ellipse-intro-t">点Pの位置<output id="ellipse-intro-angle" hidden>0</output></label><input id="ellipse-intro-t" type="range" min="0" max="360" value="0" step="1"><div class="ellipse-intro-actions"><button type="button" id="ellipse-intro-play">▶ 再生</button><button type="button" id="ellipse-intro-reset">最初に戻す</button></div><p id="ellipse-intro-value" class="ellipse-live-math">PA + PB = 10</p></div></div></section>
 <section class="card" id="definition"><h2 id="hs-explanation">2．楕円の定義と動く図</h2><div class="ellipse-definition-grid"><div class="ellipse-definition-text"><h3>楕円の定義</h3><p>異なる2点 \(F_1, F_2\) からの距離の和が一定 \(2a\) となる点 \(P\) の軌跡を、<strong>楕円</strong>といいます。焦点を \(F_1(-c,0)\)、\(F_2(c,0)\) として考えます。</p>
 <div class="formula eq">\[PF_1+PF_2=2a\qquad(a&gt;c&gt;0)\]</div>
 <h3 id="proof">楕円の方程式を導く</h3><p>焦点を \(F_1(-c,0)\)、\(F_2(c,0)\)、点を \(P(x,y)\) とします。\(a>c>0\) として、例題1と同様に距離の公式を直接計算します。</p>
@@ -248,4 +240,4 @@ axis.addEventListener('change',draw);focus.addEventListener('input',draw);sum.ad
 #md-standard-main section button{font-size:13px!important}
 #md-standard-main section .ellipse-calculation{padding-left:1em!important;text-align:left!important}
 #md-standard-main section .ellipse-calculation mjx-container[display="true"]{text-align:left!important}
-</style><style id="ellipse-intro-label-font">#md-standard-main #ellipse-intro-value,#md-standard-main .ellipse-live-math{font-family:Cambria Math,"Times New Roman",serif!important;font-weight:400!important}#md-standard-main #ellipse-intro-value{font-size:16px!important}</style></body></html>
+</style><style id="ellipse-intro-label-font">#md-standard-main #ellipse-intro-value,#md-standard-main .ellipse-live-math{font-family:Cambria Math,"Times New Roman",serif!important;font-weight:400!important}#md-standard-main #ellipse-intro-value{font-size:16px!important}</style><style id="ellipse-intro-left-align">#md-standard-main #ellipse-introduction .ellipse-intro-text .formula{padding-left:1em!important;text-align:left!important}#md-standard-main #ellipse-introduction .ellipse-intro-text .formula mjx-container[display="true"]{text-align:left!important;margin-left:0!important}#ellipse-intro-angle[hidden]{display:none!important}</style></body></html>
