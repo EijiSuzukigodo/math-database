@@ -93,13 +93,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_c.html">数学Cの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学C</div><h1>楕円</h1><p class="lesson-standard-bottom">数学C ／ 式と曲線</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>2つの焦点と距離の和から楕円の方程式へ</h2><p>2つの定点からの距離の和が一定となる点の軌跡を考え、楕円の方程式を導きます。また、楕円の標準形と焦点、長軸・短軸の関係を理解します。</p></section>
 
 <section class="card" id="ellipse-introduction"><h2>1．2点からの距離の和が一定となる点の軌跡</h2>
-<p>まず、曲線の名前や特別な用語を使わずに、点の軌跡を求めてみましょう。</p>
+<p>まず、2つの定点からの距離の和が一定となる点の軌跡を求めてみましょう。</p>
 <div class="ellipse-intro-grid"><div class="mini ellipse-intro-text"><h3>例題1　2点からの距離の和が10となる点</h3>
 <p>座標平面上に2点 \(A(4,0)\)、\(B(−4,0)\) がある。点 \(P(x,y)\) が \(PA+PB=10\) を満たしながら動くとき、点 \(P\) の軌跡を表す方程式を求めよ。</p>
 <p><strong>解答</strong></p>
 <p>距離の公式より、</p>
 <div class="formula eq ellipse-calculation">\[\sqrt{(x-4)^2+y^2}+\sqrt{(x+4)^2+y^2}=10\]</div>
-<p>左側の平方根を残して移項すると、</p>
+<p>一方の平方根を移項すると、</p>
 <div class="formula eq ellipse-calculation">\[\begin{aligned}&\sqrt{(x-4)^2+y^2}
 =10-\sqrt{(x+4)^2+y^2}\end{aligned}\]</div>
 <p>両辺を2乗する。</p>
@@ -112,11 +112,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <p>もう一度両辺を2乗して整理する。</p>
 <div class="formula eq ellipse-calculation">\[\begin{aligned}&(x+4)^2+y^2=\left(5+\frac{4x}{5}\right)^2\\
 &x^2+8x+16+y^2=25+8x+\frac{16x^2}{25}\\
-&\frac{9x^2}{25}+y^2=9\end{aligned}\]</div>
-<p>したがって、求める方程式は</p>
-<div class="formula eq ellipse-calculation">\[\frac{x^2}{25}+\frac{y^2}{9}=1\]</div>
+&\frac{9x^2}{25}+y^2=9\\
+&\frac{x^2}{25}+\frac{y^2}{9}=1\end{aligned}\]</div>
 <p>逆に、この方程式を満たす点は、もとの条件を満たす。</p>
-<p>この方程式が表す曲線を<strong>楕円</strong>といいます。2点からの距離の和が一定となる点の軌跡です。次に、この2点を「焦点」と呼んで一般化します。</p></div><div class="ellipse-intro-visual"><h3>2点からの距離の和を確かめる</h3><canvas id="ellipse-intro-canvas" width="600" height="460" role="img" aria-label="2点A、Bからの距離の和が10となる点Pの▶ 再生図"></canvas><label for="ellipse-intro-t">点Pの位置<output id="ellipse-intro-angle" hidden>0</output></label><input id="ellipse-intro-t" type="range" min="0" max="360" value="0" step="1"><div class="ellipse-intro-actions"><button type="button" id="ellipse-intro-play">▶ 再生</button><button type="button" id="ellipse-intro-reset">最初に戻す</button></div><p id="ellipse-intro-value" class="ellipse-live-math">PA + PB = 10</p></div></div></section>
+<p>よって、求める軌跡の方程式は</p>
+<div class="formula eq ellipse-calculation">\[\frac{x^2}{25}+\frac{y^2}{9}=1\]</div>
+<p>である。</p>
+<p>このように、2つの定点からの距離の和が一定となる点の軌跡を<strong>楕円</strong>といいます。次に、楕円の定義と方程式について考えます。</p></div><div class="ellipse-intro-visual"><h3>2点からの距離の和を確かめる</h3><canvas id="ellipse-intro-canvas" width="600" height="460" role="img" aria-label="2点A、Bからの距離の和が10となる点Pの▶ 再生図"></canvas><label for="ellipse-intro-t">点Pの位置<output id="ellipse-intro-angle" hidden>0</output></label><input id="ellipse-intro-t" type="range" min="0" max="360" value="0" step="1"><div class="ellipse-intro-actions"><button type="button" id="ellipse-intro-play">▶ 再生</button><button type="button" id="ellipse-intro-reset">最初に戻す</button></div><p id="ellipse-intro-value" class="ellipse-live-math">PA + PB = 10</p></div></div></section>
 <section class="card" id="definition"><h2 id="hs-explanation">2．楕円の定義と動く図</h2><div class="ellipse-definition-grid"><div class="ellipse-definition-text"><h3>楕円の定義</h3><p>異なる2点 \(F_1, F_2\) からの距離の和が一定 \(2a\) となる点 \(P\) の軌跡を、<strong>楕円</strong>といいます。焦点を \(F_1(-c,0)\)、\(F_2(c,0)\) として考えます。</p>
 <div class="formula eq">\[PF_1+PF_2=2a\qquad(a&gt;c&gt;0)\]</div>
 <h3 id="proof">楕円の方程式を導く</h3><p>焦点を \(F_1(-c,0)\)、\(F_2(c,0)\)、点を \(P(x,y)\) とします。\(a>c>0\) として、例題1と同様に距離の公式を直接計算します。</p>
