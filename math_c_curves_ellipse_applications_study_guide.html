@@ -115,13 +115,13 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <div class="ellipse-example-layout ellipse-scale-layout">
 <div class="ellipse-example-explain">
 <div class="mini"><p><strong>① \(y\) 軸方向に拡大</strong>　横幅はそのまま、縦幅だけ大きくなります。</p>
-<p><strong>具体例：\(y\) 軸方向に \(2\) 倍</strong>　横半径 \(3\)、縦半径 \(6\)</p>
+<p>具体例：\(y\) 軸方向に \(2\) 倍　横半径 \(3\)、縦半径 \(6\)</p>
 <div class="formula eq">\[\dfrac{x^2}{9}+\dfrac{y^2}{36}=1\]</div></div>
 <div class="mini" style="margin-top:12px"><p><strong>② \(x\) 軸方向に縮小</strong>　縦幅はそのまま、横幅だけ小さくなります。</p>
-<p><strong>具体例：\(x\) 軸方向に \(\dfrac{1}{2}\) 倍</strong>　横半径 \(\dfrac{3}{2}\)、縦半径 \(3\)</p>
-<div class="formula eq">\[\dfrac{x^2}{\frac{9}{4}}+\dfrac{y^2}{9}=1\]</div></div>
+<p>具体例：\(x\) 軸方向に \(\dfrac{1}{2}\) 倍　横半径 \(\dfrac{3}{2}\)、縦半径 \(3\)</p>
+<div class="formula eq">\[\dfrac{x^2}{\dfrac{9}{4}}+\dfrac{y^2}{9}=1\]</div></div>
 <div class="mini" style="margin-top:12px"><p><strong>③ \(x\) 軸方向に拡大</strong>　縦幅はそのまま、横幅だけ大きくなります。</p>
-<p><strong>具体例：\(x\) 軸方向に \(2\) 倍</strong>　横半径 \(6\)、縦半径 \(3\)</p>
+<p>具体例：\(x\) 軸方向に \(2\) 倍　横半径 \(6\)、縦半径 \(3\)</p>
 <div class="formula eq">\[\dfrac{x^2}{36}+\dfrac{y^2}{9}=1\]</div></div>
 </div>
 <div class="ellipse-example-visual">
@@ -238,7 +238,7 @@ function dot(ctx,x,y,color,label,dx=10,dy=-10){ctx.beginPath();ctx.fillStyle=col
 function base(ctx,W,H,S,extent=7){ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);const cx=W/2,cy=H/2;ctx.strokeStyle='#e5edf3';ctx.lineWidth=1;for(let i=-Math.ceil(extent);i<=extent;i++){let x=cx+i*S,y=cy+i*S;line(ctx,x,0,x,H,'#e5edf3',1);line(ctx,0,y,W,y,'#e5edf3',1);}line(ctx,0,cy,W,cy,'#657789',2);line(ctx,cx,0,cx,H,'#657789',2);ctx.fillStyle='#51687b';ctx.font='24px Cambria Math, Times New Roman, serif';ctx.font='italic 24px Cambria Math, Times New Roman, serif';ctx.fillText('x',W-27,cy-12);ctx.font='italic 24px Cambria Math, Times New Roman, serif';ctx.fillText('y',cx+10,22);ctx.font='22px Cambria Math, Times New Roman, serif';ctx.fillText('O',cx+8,cy+21);ctx.save();ctx.font='20px Cambria Math, Times New Roman, serif';for(let k=-7;k<=7;k++){if(!k)continue;let x=cx+k*S,y=cy-k*S,lab=String(k).replace('-','−');if(x>18&&x<W-18){ctx.textAlign='center';ctx.fillText(lab,x,cy+18)}if(y>18&&y<H-18){ctx.textAlign='right';ctx.fillText(lab,cx-9,y+5)}}ctx.restore();return{cx,cy};}
 function ellipsePath(ctx,S,rx,ry,cx,cy,color='#176cae',w=4,dash=[]){ctx.beginPath();ctx.ellipse(cx,cy,rx*S,ry*S,0,0,PI*2);ctx.strokeStyle=color;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);}
 function drawEllipse(){let {ctx,W,H}=setup('ellipse'),a=+$('a').value,r=+$('ratio').value,c=a*r,b=Math.sqrt(a*a-c*c),t=+$('t').value*PI/180,S=Math.min((W-110)/(2*a+1.0),(H-95)/(2*a+1));let {cx,cy}=base(ctx,W,H,S,a+1);let X=a*Math.cos(t),Y=b*Math.sin(t),p=xray(ctx,W,H,S,X,Y),f1=xray(ctx,W,H,S,-c,0),f2=xray(ctx,W,H,S,c,0);ellipsePath(ctx,S,a,b,cx,cy);line(ctx,f1[0],f1[1],p[0],p[1],'#ed8139',3);line(ctx,f2[0],f2[1],p[0],p[1],'#17a08a',3);dot(ctx,f1[0],f1[1],'#ed8139','F₁',-29,-12);dot(ctx,f2[0],f2[1],'#17a08a','F₂',8,-12);dot(ctx,p[0],p[1],'#b34ec0','P');let r1=Math.hypot(X+c,Y),r2=Math.hypot(X-c,Y);$('aOut').textContent=a.toFixed(1);$('ratioOut').textContent=r.toFixed(2);$('tOut').textContent=$('t').value;$('values').textContent=`b = ${fmt(b)}　c = ${fmt(c)}　｜　PF₁ = ${fmt(r1)}　PF₂ = ${fmt(r2)}　和 = ${fmt(r1+r2)} （2a = ${fmt(2*a)}）`;}
-function drawScale(){let {ctx,W,H}=setup('scale'),sx=+$('scaleX').value,sy=+$('scaleY').value,S=39;let {cx,cy}=base(ctx,W,H,S,7);ellipsePath(ctx,S,3,3,cx,cy,'#9daaba',3,[9,7]);ellipsePath(ctx,S,3*sx,3*sy,cx,cy,'#176cae',4);$('scaleXOut').textContent=sx.toFixed(2);$('scaleYOut').textContent=sy.toFixed(2);const label=v=>Math.abs(v-1)<.001?'そのまま':v<1?'縮小':'拡大';$('scaleDescription').textContent='左右：'+label(sx)+'（'+sx.toFixed(2)+'倍）／上下：'+label(sy)+'（'+sy.toFixed(2)+'倍）。灰色の点線の円と比べましょう。';}
+function drawScale(){let {ctx,W,H}=setup('scale'),sx=+$('scaleX').value,sy=+$('scaleY').value,S=39;let {cx,cy}=base(ctx,W,H,S,7);ellipsePath(ctx,S,3,3,cx,cy,'#9daaba',3,[9,7]);ellipsePath(ctx,S,3*sx,3*sy,cx,cy,'#176cae',4);$('scaleXOut').textContent=sx.toFixed(2);$('scaleYOut').textContent=sy.toFixed(2);const label=v=>Math.abs(v-1)<.001?'そのまま':v<1?'縮小':'拡大';$('scaleDescription').textContent='左右：'+label(sx)+'（'+sx.toFixed(2)+'倍）／上下：'+label(sy)+'（'+sy.toFixed(2)+'倍）。\n灰色の点線の円と比べましょう。';}
 let locusProgress=0,locusRaf=0,locusLast=0;
 function drawLocus(){let {ctx,W,H}=setup('locusGraph'),S=39,L=5,deg=+$('locusT').value,ang=deg*PI/180;let {cx,cy}=base(ctx,W,H,S,7);let sv=L*Math.cos(ang),tv=L*Math.sin(ang),PX=3*sv/5,PY=2*tv/5;let A=xray(ctx,W,H,S,sv,0),B=xray(ctx,W,H,S,0,tv),P=xray(ctx,W,H,S,PX,PY);
 if(locusProgress>0){ctx.beginPath();for(let d=0;d<=locusProgress;d++){let u=d*PI/180,x=cx+3*S*Math.cos(u),y=cy-2*S*Math.sin(u);if(d===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle='#176cae';ctx.lineWidth=4;ctx.lineJoin='round';ctx.stroke();}
@@ -310,4 +310,4 @@ reset.addEventListener('click',()=>{stop();slider.value=0;progress=0;draw();});w
 #md-standard-main #scaling .formula.eq::before,#md-standard-main #scaling .formula.eq::after{border:0!important;box-shadow:none!important}
 #circlePointAngleOut[hidden]{display:none!important}
 #circlePointInfo{min-height:3.4em;font-variant-numeric:tabular-nums}
-</style></body></html>
+</style><style>#scaleDescription{white-space:pre-line}</style></body></html>
