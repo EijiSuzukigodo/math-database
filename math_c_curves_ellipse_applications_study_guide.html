@@ -141,21 +141,21 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <h3>例題</h3><p>長さ \(5\) の線分 \(AB\) の端点 \(A\) は \(x\) 軸上、端点 \(B\) は \(y\) 軸上を動く。線分 \(AB\) を \(AP:PB=2:3\) に内分する点 \(P(x,y)\) の軌跡を求めよ。</p>
 <h3>解答</h3>
 <p>\(A(s,0),\ B(0,t)\) とおく。\(AB=5\) より、</p>
-<div class="formula eq">\[s^2+t^2=25\qquad\cdots\text{①}\]</div>
+<div class="locus-calculation">\[s^2+t^2=25\qquad\cdots\text{①}\]</div>
 <p>\(P\) は \(AB\) を \(2:3\) に内分するので、内分点の公式より、</p>
-<div class="formula eq">\[\begin{aligned}x&=\dfrac{3s+2\cdot0}{5}=\dfrac{3}{5}s\\[6pt]y&=\dfrac{3\cdot0+2t}{5}=\dfrac{2}{5}t\end{aligned}\]</div>
+<div class="locus-calculation">\[\begin{aligned}x&=\dfrac{3s+2\cdot0}{5}=\dfrac{3}{5}s\\[6pt]y&=\dfrac{3\cdot0+2t}{5}=\dfrac{2}{5}t\end{aligned}\]</div>
 <p>ゆえに、</p>
-<div class="formula eq">\[s=\dfrac{5}{3}x,\qquad t=\dfrac{5}{2}y\]</div>
+<div class="locus-calculation">\[s=\dfrac{5}{3}x,\qquad t=\dfrac{5}{2}y\]</div>
 <p>これを①に代入すると、</p>
-<div class="formula eq">\[\left(\dfrac{5}{3}x\right)^2+\left(\dfrac{5}{2}y\right)^2=25\]</div>
-<div class="formula eq">\[\dfrac{x^2}{9}+\dfrac{y^2}{4}=1\]</div>
+<div class="locus-calculation">\[\left(\dfrac{5}{3}x\right)^2+\left(\dfrac{5}{2}y\right)^2=25\]</div>
+<div class="locus-calculation">\[\dfrac{x^2}{9}+\dfrac{y^2}{4}=1\]</div>
 <p>逆に、この方程式を満たす点 \(P(x,y)\) に対し、\(A(\frac53x,0)\)、\(B(0,\frac52y)\) とおけば、\(AB=5\) であり、\(P\) は \(AB\) を \(2:3\) に内分する。</p><p>したがって、点 \(P\) の軌跡は、原点を中心とし、長軸の長さ \(6\)、短軸の長さ \(4\) の楕円である。</p>
 </div>
 <div class="ellipse-example-visual">
 <p><strong>動くグラフ　内分点 \(P\) の軌跡</strong></p>
 <p class="small">線分 \(AB\) の両端が座標軸上を動くと、点 \(P\) が通ったところに青い曲線が描かれます。最初は楕円を表示しません。</p>
 <canvas id="locusGraph" class="graph" width="560" height="560" role="img" aria-label="座標軸上を動くAとBを結ぶ長さ5の線分と、内分点Pが移動するにつれ描かれる楕円の軌跡"></canvas>
-<div class="control"><label for="locusT">線分 \(AB\) の位置：<output id="locusOut" hidden>0</output></label><input id="locusT" type="range" min="0" max="360" step="1" value="0"></div>
+<div class="control"><label for="locusT">線分 \(AB\) の位置</label><input id="locusT" type="range" min="0" max="360" step="1" value="0"></div>
 <div class="btns"><button id="locusPlay" type="button">▶ 再生</button><button id="locusReset" type="button">最初に戻す</button></div>
 <p id="locusInfo" class="small" aria-live="polite"></p>
 </div></div>
@@ -242,7 +242,7 @@ function drawScale(){let {ctx,W,H}=setup('scale'),sx=+$('scaleX').value,sy=+$('s
 let locusProgress=0,locusRaf=0,locusLast=0;
 function drawLocus(){let {ctx,W,H}=setup('locusGraph'),S=39,L=5,deg=+$('locusT').value,ang=deg*PI/180;let {cx,cy}=base(ctx,W,H,S,7);let sv=L*Math.cos(ang),tv=L*Math.sin(ang),PX=3*sv/5,PY=2*tv/5;let A=xray(ctx,W,H,S,sv,0),B=xray(ctx,W,H,S,0,tv),P=xray(ctx,W,H,S,PX,PY);
 if(locusProgress>0){ctx.beginPath();for(let d=0;d<=locusProgress;d++){let u=d*PI/180,x=cx+3*S*Math.cos(u),y=cy-2*S*Math.sin(u);if(d===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle='#176cae';ctx.lineWidth=4;ctx.lineJoin='round';ctx.stroke();}
-line(ctx,...A,...B,'#de8a43',3);dot(ctx,...A,'#ed8139','A');dot(ctx,...B,'#ed8139','B');dot(ctx,...P,'#0b918a','P');$('locusOut').textContent=deg;const fmt=v=>Math.abs(v)<.005?'0':String(Number(v.toFixed(2)));const coord=(name,x,y)=>name+(Math.abs(x-Number(fmt(x)))>1e-9||Math.abs(y-Number(fmt(y)))>1e-9?' ≒ ':'')+'('+fmt(x).replace('-','−')+', '+fmt(y).replace('-','−')+')';$('locusInfo').textContent=coord('A',sv,0)+'　'+coord('B',0,tv)+'\n'+coord('P',PX,PY);}
+line(ctx,...A,...B,'#de8a43',3);dot(ctx,...A,'#ed8139','A');dot(ctx,...B,'#ed8139','B');dot(ctx,...P,'#0b918a','P');const fmt=v=>Math.abs(v)<.005?'0':String(Number(v.toFixed(2)));const coord=(name,x,y)=>name+(Math.abs(x-Number(fmt(x)))>1e-9||Math.abs(y-Number(fmt(y)))>1e-9?' ≒ ':'')+'('+fmt(x).replace('-','−')+', '+fmt(y).replace('-','−')+')';$('locusInfo').textContent=coord('A',sv,0)+'　'+coord('B',0,tv)+'\n'+coord('P',PX,PY);}
 function stopLocus(){if(locusRaf){cancelAnimationFrame(locusRaf);locusRaf=0;}$('locusPlay').textContent='▶ 再生';}
 $('locusT').addEventListener('input',()=>{stopLocus();locusProgress=+$('locusT').value;drawLocus();});
 $('locusPlay').addEventListener('click',()=>{if(locusRaf){stopLocus();return;}if(+$('locusT').value>=360){$('locusT').value=0;locusProgress=0;drawLocus();}locusLast=0;const tick=now=>{if(!locusRaf)return;if(now-locusLast>35){const d=Math.min(360,+$('locusT').value+2);$('locusT').value=d;locusProgress=Math.max(locusProgress,d);drawLocus();locusLast=now;if(d>=360){stopLocus();$('locusPlay').textContent='▶ 再生';return;}}locusRaf=requestAnimationFrame(tick);};locusRaf=requestAnimationFrame(tick);$('locusPlay').textContent='■ 停止';});
@@ -310,4 +310,4 @@ reset.addEventListener('click',()=>{stop();slider.value=0;progress=0;draw();});w
 #md-standard-main #scaling .formula.eq::before,#md-standard-main #scaling .formula.eq::after{border:0!important;box-shadow:none!important}
 #circlePointAngleOut[hidden]{display:none!important}
 #circlePointInfo{min-height:3.4em;font-variant-numeric:tabular-nums}
-</style><style>#scaleDescription{white-space:pre-line}</style><style>#md-standard-main #locus .formula.eq{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 1em!important;margin:4px 0!important;text-align:left!important}#md-standard-main #locus .formula.eq mjx-container[display="true"]{text-align:left!important;margin:3px 0!important;padding:0!important;border:0!important;box-shadow:none!important}#md-standard-main #locus .formula.eq::before,#md-standard-main #locus .formula.eq::after{border:0!important;box-shadow:none!important}#locusOut[hidden]{display:none!important}#locusInfo{white-space:pre-line;min-height:3.4em;font-variant-numeric:tabular-nums}.ellipse-scale-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:550px){.ellipse-scale-summary{grid-template-columns:1fr}}</style></body></html>
+</style><style>#scaleDescription{white-space:pre-line}</style><style>#md-standard-main #locus .formula.eq{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;padding:0 0 0 1em!important;margin:4px 0!important;text-align:left!important}#md-standard-main #locus .formula.eq mjx-container[display="true"]{text-align:left!important;margin:3px 0!important;padding:0!important;border:0!important;box-shadow:none!important}#md-standard-main #locus .formula.eq::before,#md-standard-main #locus .formula.eq::after{border:0!important;box-shadow:none!important}#locusOut[hidden]{display:none!important}#locusInfo{white-space:pre-line;min-height:3.4em;font-variant-numeric:tabular-nums}.ellipse-scale-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media(max-width:550px){.ellipse-scale-summary{grid-template-columns:1fr}}</style><style id="locus-calculation-final">html body #md-standard-main #locus .locus-calculation{display:block!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important;border-radius:0!important;text-align:left!important;margin:4px 0!important;padding:0 0 0 1em!important;overflow-x:auto}html body #md-standard-main #locus .locus-calculation mjx-container[display="true"]{display:block!important;text-align:left!important;margin:3px 0!important;padding:0!important;border:none!important;outline:none!important;box-shadow:none!important;background:none!important}html body #md-standard-main #locus .locus-calculation::before,html body #md-standard-main #locus .locus-calculation::after{content:none!important}</style></body></html>
