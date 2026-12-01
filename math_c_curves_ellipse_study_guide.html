@@ -105,7 +105,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <p>両辺を2乗する。</p>
 <div class="formula eq ellipse-calculation">\[\begin{aligned}&(x-4)^2+y^2
 =100-20\sqrt{(x+4)^2+y^2}\\
-&\qquad\qquad\quad +(x+4)^2+y^2\end{aligned}\]</div>
+&\qquad\qquad\qquad\qquad\qquad +(x+4)^2+y^2\end{aligned}\]</div>
 <p>両辺を整理すると、</p>
 <div class="formula eq ellipse-calculation">\[\begin{aligned}&-16x=100-20\sqrt{(x+4)^2+y^2}\\
 &\sqrt{(x+4)^2+y^2}=5+\frac{4x}{5}\end{aligned}\]</div>
@@ -129,7 +129,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 =2a-\sqrt{(x-c)^2+y^2}\\
 &(x+c)^2+y^2
 =4a^2-4a\sqrt{(x-c)^2+y^2}\\
-&\qquad\qquad\quad +(x-c)^2+y^2\end{aligned}\]</div>
+&\qquad\qquad\qquad\qquad\qquad +(x-c)^2+y^2\end{aligned}\]</div>
 <p>整理すると、</p>
 <div class="formula eq ellipse-calculation">\[\sqrt{(x-c)^2+y^2}=a-\frac{cx}{a}\]</div>
 <p>もう一度両辺を2乗して、</p>
@@ -143,7 +143,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 <p>これが<strong>横長の楕円の標準形</strong>です。焦点は \((\pm c,0)\)、\(c^2=a^2-b^2\) です。</p>
 <p>逆に、この方程式を満たす点は、もとの条件を満たします。</p>
 
-</div><div class="ellipse-definition-visual"><h3>焦点と点Pを動かして確かめる</h3><div class="controls"><div class="control"><label for="a">長軸の長さ \(2a\) = <output id="aOut">8</output></label><input id="a" type="range" min="2.5" max="6" step="0.1" value="4"></div><div class="control"><label for="ratio">焦点の座標 <output id="ratioOut" class="ellipse-live-math">(−2.6, 0), (2.6, 0)</output></label><input id="ratio" type="range" min="0.10" max="0.92" step="0.01" value="0.65"></div><div class="control"><label for="t">楕円上の点Pの位置<output id="tOut" hidden>50</output></label><input id="t" type="range" min="0" max="360" step="1" value="50"></div></div>
+</div><div class="ellipse-definition-visual"><h3>焦点と点Pを動かして確かめる</h3><div class="controls"><div class="control"><label for="a">距離の和 \(2a\) = <output id="aOut">8</output></label><input id="a" type="range" min="2.5" max="6" step="0.1" value="4"></div><div class="control"><label for="ratio">焦点の座標 <output id="ratioOut" class="ellipse-live-math">(−2.6, 0), (2.6, 0)</output></label><input id="ratio" type="range" min="0.10" max="0.92" step="0.01" value="0.65"></div><div class="control"><label for="t">楕円上の点Pの位置<output id="tOut" hidden>50</output></label><input id="t" type="range" min="0" max="360" step="1" value="50"></div></div>
 <div class="btns"><button id="play" class="primary" type="button">▶ 再生</button><button id="reset" type="button">最初に戻す</button></div>
 <canvas id="ellipse" class="graph" width="860" height="640" role="img" aria-label="横長の楕円、二つの焦点と点P、焦点からPまでの線分を表す動く座標平面"></canvas>
 <p class="status" id="values" aria-live="polite">計算中…</p><p class="hint ellipse-graph-note">青い曲線が楕円です。オレンジ色と緑色の線分の長さの和は、点 \(P\) を動かしても \(2a\) のままです。<span class="ellipse-note-line">焦点間の距離が大きいほど、楕円は細長くなります。</span></p>
