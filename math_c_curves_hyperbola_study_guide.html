@@ -127,7 +127,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="formula">\[\begin{aligned}&(x-c)^2+y^2=\left(\frac{cx}{a}-a\right)^2\\[.7em]&x^2-2cx+c^2+y^2=\frac{c^2x^2}{a^2}-2cx+a^2\\[.7em]&(c^2-a^2)x^2-a^2y^2=a^2(c^2-a^2)\end{aligned}\]</div>
 <p>ここで \(b^2=c^2-a^2\) とおくと、</p>
 <div class="formula">\[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad c^2=a^2+b^2\]</div>
-<p>逆に、この方程式を満たす点は、もとの条件を満たす。</p></div><div class="hyperbola-definition-visual"><h3>焦点と点 P を動かして確かめる</h3><p class="small">焦点 F₁(−c,0),F₂(c,0) と距離の差 2a を指定すると、横開きの双曲線が描かれます。</p><div class="controls"><div class="control"><label for="focusC">焦点 F₁(−c,0)、F₂(c,0) の c：<output id="focusCv">5.0</output></label><input type="range" id="focusC" min="1" max="10" step="0.1" value="5"></div><div class="control"><label for="distanceD">2点からの距離の差 2a：<output id="distanceDv">8.0</output></label><input type="range" id="distanceD" min="0.2" max="9.8" step="0.1" value="8"></div><p id="hyperbolaParameterNote" class="small">距離の差は焦点間の距離より小さくします。</p><div class="control"><label for="t">点Pの位置：<output id="tv">0.70</output></label><input type="range" id="t" min="-2.1" max="2.1" step="0.05" value="0.7"></div></div>
+<p>逆に、この方程式を満たす点は、もとの条件を満たす。</p></div><div class="hyperbola-definition-visual"><h3>焦点と点 P を動かして確かめる</h3><p class="small">焦点 F₁(−c,0),F₂(c,0) と距離の差 2a を指定すると、横開きの双曲線が描かれます。</p><div class="controls"><div class="control"><label for="focusC">焦点 F₁(−c,0)、F₂(c,0) の c：<output id="focusCv">5.0</output></label><input type="range" id="focusC" min="1" max="8" step="0.1" value="5"></div><div class="control"><label for="distanceD">2点からの距離の差 2a：<output id="distanceDv">8.0</output></label><input type="range" id="distanceD" min="0.2" max="9.8" step="0.1" value="8"></div><p id="hyperbolaParameterNote" class="small">距離の差は焦点間の距離より小さくします。</p><div class="control"><label for="t">点Pの位置：<output id="tv">0.70</output></label><input type="range" id="t" min="-2.1" max="2.1" step="0.05" value="0.7"></div></div>
 <canvas id="graph" class="graph" width="960" height="780" role="img" aria-label="x軸上の二つの焦点と距離の差で定まる横開きの双曲線"></canvas><p id="status" aria-live="polite"></p>
 <div class="note">青い曲線が双曲線、赤い点が焦点、紫の破線が漸近線です。橙色の線分は PF₁、緑色の線分は PF₂ を表します。<strong>長さは変わりますが、差の絶対値は常に 2a です。</strong></div><div class="btns"><button id="reset" type="button">最初に戻す</button><button id="demo" type="button" class="primary">▶ 再生</button><button id="stopdemo" type="button">■ 停止</button></div></div></div></section>
 <section class="card" id="hyperbola-asymptote"><h2>3．頂点・焦点・漸近線</h2><div class="hyperbola-asymptote-grid"><div class="hyperbola-asymptote-text">
@@ -256,20 +256,21 @@ for(const id of ['rectA','rectB'])el(id).addEventListener('input',draw);el('rect
 (()=>{'use strict';
 const c=document.getElementById('graph'),ctx=c.getContext('2d'),el=id=>document.getElementById(id);let raf=0,phase=0,last=0;
 function draw(){
-const f=+el('focusC').value,dInput=el('distanceD'),d=Math.min(+dInput.value,2*f-0.1),a=d/2,b=Math.sqrt(f*f-a*a),t=+el('t').value,unit=[1,2,5,10].find(u=>Math.max(f,a*Math.cosh(t))<=9*u&&Math.abs(b*Math.sinh(t))<=6*u)||10,W=c.width,H=c.height,S=Math.min(W/20,H/14)/unit,cx=W/2,cy=H/2;
+const f=+el('focusC').value,dInput=el('distanceD'),d=Math.min(+dInput.value,2*f-0.1),a=d/2,b=Math.sqrt(f*f-a*a),limit=Math.floor(20*Math.min(2.1,Math.acosh(9/a),Math.asinh(7.7/b)))/20,tInput=el('t'),t=Math.max(-limit,Math.min(limit,+tInput.value)),unit=1,W=c.width,H=c.height,S=Math.min(W/20,H/18),cx=W/2,cy=H/2;
+tInput.min=-limit;tInput.max=limit;tInput.value=t;
 dInput.max=(2*f-.1).toFixed(1);dInput.value=d.toFixed(1);
 el('focusCv').textContent=f.toFixed(1);el('distanceDv').textContent=d.toFixed(1);el('tv').textContent=t.toFixed(2);
 el('hyperbolaParameterNote').textContent='焦点間の距離 2c = '+(2*f).toFixed(1)+'、距離の差 2a = '+d.toFixed(1)+'（0 < 2a < 2c）';
 ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
 const xy=(x,y)=>[cx+x*S,cy-y*S],line=(p,q,color,width=2,dash=[])=>{ctx.beginPath();ctx.setLineDash(dash);ctx.moveTo(...xy(...p));ctx.lineTo(...xy(...q));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();ctx.setLineDash([])},dot=(p,color)=>{ctx.beginPath();ctx.arc(...xy(...p),6,0,Math.PI*2);ctx.fillStyle=color;ctx.fill()},label=(str,p)=>{let [x,y]=xy(...p);ctx.fillStyle='#344e65';ctx.font=(ctx.canvas.width*(/^[−\d.]/.test(str)?23:/^[xyO]$/.test(str)?26:20)/600)+'px Arial, sans-serif';ctx.fillText(str,x+5,y-8)};
-for(let k=-10;k<=10;k++)line([k*unit,-7*unit],[k*unit,7*unit],'#edf2f7',1);
-for(let k=-7;k<=7;k++)line([-10*unit,k*unit],[10*unit,k*unit],'#edf2f7',1);
-line([-10*unit,0],[10*unit,0],'#8297a8',2);line([0,-7*unit],[0,7*unit],'#8297a8',2);
-label('x',[9.5*unit,0]);label('y',[0,6.5*unit]);label('O',[0,0]);
-ctx.font=(W*23/600)+'px Arial, sans-serif';ctx.fillStyle='#344e65';ctx.textAlign='center';for(let k=-8;k<=8;k+=2){if(k){let [px,py]=xy(k*unit,0);ctx.fillText(String(k*unit).replace('-','−'),px,py+W*23/600)}}ctx.textAlign='right';for(let k=-6;k<=6;k+=2){if(k){let [px,py]=xy(0,k*unit);ctx.fillText(String(k*unit).replace('-','−'),px-10,py+W*8/600)}}ctx.textAlign='left';
+for(let k=-10;k<=10;k++)line([k*unit,-9*unit],[k*unit,9*unit],'#edf2f7',1);
+for(let k=-9;k<=9;k++)line([-10*unit,k*unit],[10*unit,k*unit],'#edf2f7',1);
+line([-10*unit,0],[10*unit,0],'#8297a8',2);line([0,-9*unit],[0,9*unit],'#8297a8',2);
+label('x',[9.5*unit,0]);label('y',[0,8.5*unit]);label('O',[0,0]);
+ctx.font=(W*23/600)+'px Arial, sans-serif';ctx.fillStyle='#344e65';ctx.textAlign='center';for(let k=-8;k<=8;k+=4){if(k){let [px,py]=xy(k*unit,0);ctx.fillText(String(k*unit).replace('-','−'),px,py+W*23/600)}}ctx.textAlign='right';for(let k=-8;k<=8;k+=2){if(k){let [px,py]=xy(0,k*unit);ctx.fillText(String(k*unit).replace('-','−'),px-10,py+W*8/600)}}ctx.textAlign='left';
 for(let sign of [-1,1])line([-10*unit,-sign*10*unit*b/a],[10*unit,sign*10*unit*b/a],'#8f75ad',2,[10,6]);
 const rect=[[-a,-b],[a,-b],[a,b],[-a,b]];for(let i=0;i<4;i++)line(rect[i],rect[(i+1)%4],'#b8c8d8',1,[4,5]);
-for(let branch of [-1,1])for(let sign of [-1,1]){ctx.beginPath();let first=true;for(let u=0;u<=3;u+=.01){let x=branch*a*Math.cosh(u),y=sign*b*Math.sinh(u);if(Math.abs(x)>10.2*unit||Math.abs(y)>7.2*unit)break;let p=xy(x,y);if(first){ctx.moveTo(...p);first=false}else ctx.lineTo(...p)}ctx.strokeStyle='#147fba';ctx.lineWidth=4;ctx.stroke()}
+for(let branch of [-1,1])for(let sign of [-1,1]){ctx.beginPath();let first=true;for(let u=0;u<=3;u+=.01){let x=branch*a*Math.cosh(u),y=sign*b*Math.sinh(u);if(Math.abs(x)>10.2*unit||Math.abs(y)>9*unit)break;let p=xy(x,y);if(first){ctx.moveTo(...p);first=false}else ctx.lineTo(...p)}ctx.strokeStyle='#147fba';ctx.lineWidth=4;ctx.stroke()}
 const F1=[-f,0],F2=[f,0],P=[a*Math.cosh(t),b*Math.sinh(t)];
 line(P,F1,'#eb8d2b',3);line(P,F2,'#239c78',3);dot(F1,'#cf4942');dot(F2,'#cf4942');dot(P,'#174c7b');label('F₁',F1);label('F₂',F2);label('P',P);
 const r1=Math.hypot(P[0]+f,P[1]),r2=Math.hypot(P[0]-f,P[1]);
@@ -278,7 +279,7 @@ el('status').textContent='焦点 (±'+f.toFixed(1)+', 0) ｜ 距離の差 '+d.to
 for(const id of ['focusC','distanceD','t'])el(id).addEventListener('input',draw);
 
 el('reset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el('focusC').value=5;el('distanceD').max=9.9;el('distanceD').value=8;el('t').value=.7;draw()});
-const animate=ts=>{if(!raf)return;if(ts-last>28){phase+=.032;el('t').value=(1.95*Math.sin(phase)).toFixed(2);draw();last=ts}raf=requestAnimationFrame(animate)};
+const animate=ts=>{if(!raf)return;if(ts-last>28){phase+=.032;el('t').value=(+el('t').max*Math.sin(phase)).toFixed(2);draw();last=ts}raf=requestAnimationFrame(animate)};
 el('demo').addEventListener('click',()=>{if(!raf){phase=0;raf=requestAnimationFrame(animate)}});
 el('stopdemo').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});
