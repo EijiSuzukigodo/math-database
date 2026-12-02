@@ -102,8 +102,8 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="hyperbola-intro-visual"><h3>2点からの距離の差を確かめる</h3>
 <p class="small">点 P を動かすと、PA と PB は変わりますが、その差の絶対値は常に 8 です。青い軌跡は、右側の枝を描いた後、続けて左側の枝を描きます。</p>
 <canvas id="hyperbolaIntroCanvas" width="600" height="470" role="img" aria-label="2点AとBからの距離の差が8となる点Pの軌跡を動的に描くグラフ"></canvas>
-<label for="hyperbolaIntroBranch">点 P が動く枝</label><select id="hyperbolaIntroBranch"><option value="right">右側の枝</option><option value="left">左側の枝</option></select>
-<label for="hyperbolaIntroT">点 P の位置　<output id="hyperbolaIntroOut">0</output>％</label><input id="hyperbolaIntroT" type="range" min="0" max="100" value="0" step="1">
+<label for="hyperbolaIntroBranch">点Pが動く範囲</label><select id="hyperbolaIntroBranch"><option value="right">双曲線の右側</option><option value="left">双曲線の左側</option></select>
+<label for="hyperbolaIntroT">点Pの位置</label><input id="hyperbolaIntroT" type="range" min="0" max="100" value="0" step="1"><div style="display:flex;justify-content:space-between;font-size:14px;color:#536b81"><span>下方</span><span>上方</span></div>
 <div class="btns"><button id="hyperbolaIntroPlay" type="button">▶ 再生</button><button id="hyperbolaIntroReset" type="button">最初に戻す</button></div>
 <p id="hyperbolaIntroStatus" class="small" aria-live="polite"></p>
 </div></div></section>
@@ -297,7 +297,7 @@ for(const name of ['right','left']){let pr=progress[name];if(pr<=0)continue;ctx.
 const drawLine=(p1,p2,color)=>{ctx.beginPath();ctx.moveTo(...xy(p1));ctx.lineTo(...xy(p2));ctx.strokeStyle=color;ctx.lineWidth=2.5;ctx.stroke();};
 drawLine(p,A,'#d47c2f');drawLine(p,B,'#239977');
 for(const [pt,label,color] of [[A,'A','#cf4942'],[B,'B','#cf4942'],[p,'P','#087b8e']]){const [x,y]=xy(pt);ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();ctx.font=(ctx.canvas.width*20/600)+'px Arial, sans-serif';ctx.fillText(label,x+9,y-10);}
-const pa=Math.hypot(p[0]-5,p[1]),pb=Math.hypot(p[0]+5,p[1]);get('hyperbolaIntroOut').textContent=slider.value;get('hyperbolaIntroStatus').textContent='PA'+(Math.abs(pa-Number((pa).toFixed(2)))>1e-9?' ≒ ':' = ')+pa.toFixed(2)+'、PB'+(Math.abs(pb-Number((pb).toFixed(2)))>1e-9?' ≒ ':' = ')+pb.toFixed(2)+'、|PA − PB| = 8';}
+const pa=Math.hypot(p[0]-5,p[1]),pb=Math.hypot(p[0]+5,p[1]);get('hyperbolaIntroStatus').textContent='PA'+(Math.abs(pa-Number((pa).toFixed(2)))>1e-9?' ≒ ':' = ')+pa.toFixed(2)+'、PB'+(Math.abs(pb-Number((pb).toFixed(2)))>1e-9?' ≒ ':' = ')+pb.toFixed(2)+'、|PA − PB| = 8';}
 function stop(){if(raf)cancelAnimationFrame(raf);raf=0;play.textContent='▶ 再生';}
 slider.addEventListener('input',()=>{stop();progress[branch.value]=+slider.value;draw();});branch.addEventListener('change',()=>{stop();slider.value=progress[branch.value];draw();});
 play.addEventListener('click',()=>{if(raf){stop();return;}if(progress.right>=100&&progress.left>=100){progress={right:0,left:0};branch.value='right';slider.value=0;}else if(progress.right<100){branch.value='right';slider.value=progress.right;}else{branch.value='left';slider.value=progress.left;}last=0;const tick=now=>{if(!raf)return;if(now-last>40){let side=branch.value,v=Math.min(100,+slider.value+1);slider.value=v;progress[side]=Math.max(progress[side],v);draw();last=now;if(v>=100){if(side==='right'){branch.value='left';slider.value=progress.left;draw();}else{stop();play.textContent='▶ 再生';return;}}}raf=requestAnimationFrame(tick);};raf=requestAnimationFrame(tick);play.textContent='■ 停止';});
