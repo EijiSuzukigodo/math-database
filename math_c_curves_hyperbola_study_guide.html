@@ -127,7 +127,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="formula">\[\begin{aligned}&(x-c)^2+y^2=\left(\frac{cx}{a}-a\right)^2\\[.7em]&x^2-2cx+c^2+y^2=\frac{c^2x^2}{a^2}-2cx+a^2\\[.7em]&(c^2-a^2)x^2-a^2y^2=a^2(c^2-a^2)\end{aligned}\]</div>
 <p>ここで \(b^2=c^2-a^2\) とおくと、</p>
 <div class="formula">\[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad c^2=a^2+b^2\]</div>
-<p>逆に、この方程式を満たす点は、もとの条件を満たす。</p></div><div class="hyperbola-definition-visual"><h3>焦点と点 P を動かして確かめる</h3><p class="small">焦点 F₁(−c,0),F₂(c,0) と距離の差 2a を指定すると、横開きの双曲線が描かれます。再生すると点 P は右側、左側の順に移動します。</p><div class="controls"><div class="control"><label for="focusC">焦点 F₁(−c,0)、F₂(c,0) の c：<output id="focusCv">5.0</output></label><input type="range" id="focusC" min="1" max="8" step="0.1" value="5"></div><div class="control"><label for="distanceD">2点からの距離の差 2a：<output id="distanceDv">8.0</output></label><input type="range" id="distanceD" min="0.2" max="9.8" step="0.1" value="8"></div><p id="hyperbolaParameterNote" class="small">距離の差は焦点間の距離より小さくします。</p><div class="control"><label for="t">点Pの位置</label><input type="range" id="t" min="-2.1" max="2.1" step="0.05" value="0.7"></div></div>
+<p>逆に、この方程式を満たす点は、もとの条件を満たす。</p></div><div class="hyperbola-definition-visual"><h3>焦点と点 P を動かして確かめる</h3><p class="small">焦点 F₁(−c,0),F₂(c,0) と距離の差 2a を指定すると、横開きの双曲線が描かれます。再生すると点 P は右側、左側の順に移動します。</p><div class="controls"><div class="control"><label for="focusC">焦点 F₁(−c,0)、F₂(c,0) の c：<output id="focusCv">5.0</output></label><input type="range" id="focusC" min="1" max="8" step="0.1" value="5"></div><div class="control"><label for="distanceD">2点からの距離の差 2a：<output id="distanceDv">8.0</output></label><input type="range" id="distanceD" min="0.2" max="9.8" step="0.1" value="8"></div><p id="hyperbolaParameterNote" class="small">距離の差は焦点間の距離より小さくします。</p><div class="control"><label for="definitionBranch">点Pが動く範囲</label><select id="definitionBranch"><option value="right">双曲線の右側</option><option value="left">双曲線の左側</option></select></div><div class="control"><label for="t">点Pの位置</label><input type="range" id="t" min="-2.1" max="2.1" step="0.05" value="0.7"><div style="display:flex;justify-content:space-between;font-size:14px;color:#536b81"><span>下方</span><span>上方</span></div></div></div>
 <canvas id="graph" class="graph" width="960" height="780" role="img" aria-label="x軸上の二つの焦点と距離の差で定まる横開きの双曲線"></canvas><p id="status" aria-live="polite"></p>
 <div class="note">薄い青の点線は双曲線の形を示し、点 P が動いた部分は青い実線になります。赤い点が焦点、紫の破線が漸近線です。橙色の線分は PF₁、緑色の線分は PF₂ を表します。<strong>長さは変わりますが、差の絶対値は常に 2a です。</strong></div><div class="btns"><button id="demo" type="button" class="primary">▶ 再生</button><button id="reset" type="button">最初に戻す</button></div></div></div></section>
 <section class="card" id="hyperbola-asymptote"><h2>3．頂点・焦点・漸近線</h2><div class="hyperbola-asymptote-grid"><div class="hyperbola-asymptote-text">
@@ -257,7 +257,7 @@ for(const id of ['rectA','rectB'])el(id).addEventListener('input',draw);el('rect
 const c=document.getElementById('graph'),ctx=c.getContext('2d'),el=id=>document.getElementById(id);let raf=0,phase=0,last=0,side=1,paused=false,progress={1:0,'-1':0};
 function draw(){
 const f=+el('focusC').value,dInput=el('distanceD'),d=Math.min(+dInput.value,2*f-0.1),a=d/2,b=Math.sqrt(f*f-a*a),limit=Math.floor(20*Math.min(2.1,Math.acosh(9/a),Math.asinh(7.7/b)))/20,tInput=el('t'),t=Math.max(-limit,Math.min(limit,+tInput.value)),unit=1,W=c.width,H=c.height,S=Math.min(W/20,H/18),cx=W/2,cy=H/2;
-tInput.min=-limit;tInput.max=limit;tInput.value=t;
+el('definitionBranch').value=side===1?'right':'left';tInput.min=-limit;tInput.max=limit;tInput.value=t;
 dInput.max=(2*f-.1).toFixed(1);dInput.value=d.toFixed(1);
 el('focusCv').textContent=f.toFixed(1);el('distanceDv').textContent=d.toFixed(1);
 el('hyperbolaParameterNote').textContent='焦点間の距離 2c = '+(2*f).toFixed(1)+'、距離の差 2a = '+d.toFixed(1)+'（0 < 2a < 2c）';
@@ -279,6 +279,7 @@ const r1=Math.hypot(P[0]+f,P[1]),r2=Math.hypot(P[0]-f,P[1]);
 el('status').textContent='焦点 (±'+f.toFixed(1)+', 0) ｜ 距離の差 '+d.toFixed(1)+' ｜ a='+a.toFixed(2)+'、b'+(Math.abs(b-Number((b).toFixed(2)))>1e-9?' ≒ ':' = ')+b.toFixed(2)+' ｜ |PF₁−PF₂| = '+d.toFixed(1);
 }
 for(const id of ['focusC','distanceD'])el(id).addEventListener('input',()=>{stopMotion();progress={1:0,'-1':0};side=1;phase=0;paused=false;draw();});
+el('definitionBranch').addEventListener('change',()=>{stopMotion();side=el('definitionBranch').value==='right'?1:-1;progress={1:0,'-1':0};phase=0;paused=true;el('t').value=el('t').min;draw();});
 el('t').addEventListener('input',()=>{stopMotion();const max=+el('t').max;phase=max?Math.max(0,Math.min(1,(+el('t').value+max)/(2*max))):0;progress[side]=phase;paused=true;draw();});
 
 function stopMotion(){if(raf)cancelAnimationFrame(raf);raf=0;el('demo').textContent='▶ 再生';}
