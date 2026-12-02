@@ -266,8 +266,8 @@ const xy=(x,y)=>[cx+x*S,cy-y*S],line=(p,q,color,width=2,dash=[])=>{ctx.beginPath
 for(let k=-10;k<=10;k++)line([k*unit,-9*unit],[k*unit,9*unit],'#edf2f7',1);
 for(let k=-9;k<=9;k++)line([-10*unit,k*unit],[10*unit,k*unit],'#edf2f7',1);
 line([-10*unit,0],[10*unit,0],'#8297a8',2);line([0,-9*unit],[0,9*unit],'#8297a8',2);
-label('x',[9.5*unit,0]);label('y',[0,8.5*unit]);label('O',[0,0]);
-ctx.font=(W*23/600)+'px Arial, sans-serif';ctx.fillStyle='#344e65';ctx.textAlign='center';for(let k=-8;k<=8;k+=4){if(k){let [px,py]=xy(k*unit,0);ctx.fillText(String(k*unit).replace('-','−'),px,py+W*23/600)}}ctx.textAlign='right';for(let k=-8;k<=8;k+=2){if(k){let [px,py]=xy(0,k*unit);ctx.fillText(String(k*unit).replace('-','−'),px-10,py+W*8/600)}}ctx.textAlign='left';
+label('x',[10.1*unit,0]);label('y',[0,8.5*unit]);label('O',[0,0]);
+ctx.font=(W*23/600)+'px Arial, sans-serif';ctx.fillStyle='#344e65';ctx.textAlign='center';for(let k=-8;k<=8;k+=4){if(k){let [px,py]=xy(k*unit,0);ctx.fillText(String(k*unit).replace('-','−'),px,py+W*23/600)}}ctx.textAlign='right';for(let k=-8;k<=8;k+=4){if(k){let [px,py]=xy(0,k*unit);ctx.fillText(String(k*unit).replace('-','−'),px-10,py+W*8/600)}}ctx.textAlign='left';
 for(let sign of [-1,1])line([-10*unit,-sign*10*unit*b/a],[10*unit,sign*10*unit*b/a],'#8f75ad',2,[10,6]);
 const rect=[[-a,-b],[a,-b],[a,b],[-a,b]];for(let i=0;i<4;i++)line(rect[i],rect[(i+1)%4],'#b8c8d8',1,[4,5]);
 for(let branch of [-1,1])for(let sign of [-1,1]){ctx.beginPath();let first=true;for(let u=0;u<=3;u+=.01){let x=branch*a*Math.cosh(u),y=sign*b*Math.sinh(u);if(Math.abs(x)>10.2*unit||Math.abs(y)>9*unit)break;let p=xy(x,y);if(first){ctx.moveTo(...p);first=false}else ctx.lineTo(...p)}ctx.strokeStyle='#147fba';ctx.lineWidth=4;ctx.stroke()}
