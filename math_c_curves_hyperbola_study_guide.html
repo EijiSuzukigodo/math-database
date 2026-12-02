@@ -104,7 +104,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <canvas id="hyperbolaIntroCanvas" width="600" height="470" role="img" aria-label="2点AとBからの距離の差が8となる点Pの軌跡を動的に描くグラフ"></canvas>
 <label for="hyperbolaIntroBranch">点Pが動く範囲</label><select id="hyperbolaIntroBranch"><option value="right">双曲線の右側</option><option value="left">双曲線の左側</option></select>
 <label for="hyperbolaIntroT">点Pの位置</label><input id="hyperbolaIntroT" type="range" min="0" max="100" value="0" step="1"><div style="display:flex;justify-content:space-between;font-size:14px;color:#536b81"><span>下方</span><span>上方</span></div>
-<div class="btns"><button id="hyperbolaIntroPlay" type="button">▶ 再生</button><button id="hyperbolaIntroReset" type="button">最初に戻す</button></div>
+<div class="btns"><button id="hyperbolaIntroPlay" type="button" class="primary">▶ 再生</button><button id="hyperbolaIntroReset" type="button">最初に戻す</button></div>
 <p id="hyperbolaIntroStatus" class="small" aria-live="polite"></p>
 </div></div></section>
 <section class="card" id="definition"><h2>2．双曲線の定義と動くグラフ</h2>
@@ -129,7 +129,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="formula">\[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad c^2=a^2+b^2\]</div>
 <p>逆に、この方程式を満たす点は、もとの条件を満たす。</p></div><div class="hyperbola-definition-visual"><h3>焦点と点 P を動かして確かめる</h3><p class="small">焦点 F₁(−c,0),F₂(c,0) と距離の差 2a を指定すると、横開きの双曲線が描かれます。</p><div class="controls"><div class="control"><label for="focusC">焦点 F₁(−c,0)、F₂(c,0) の c：<output id="focusCv">5.0</output></label><input type="range" id="focusC" min="1" max="8" step="0.1" value="5"></div><div class="control"><label for="distanceD">2点からの距離の差 2a：<output id="distanceDv">8.0</output></label><input type="range" id="distanceD" min="0.2" max="9.8" step="0.1" value="8"></div><p id="hyperbolaParameterNote" class="small">距離の差は焦点間の距離より小さくします。</p><div class="control"><label for="t">点Pの位置：<output id="tv">0.70</output></label><input type="range" id="t" min="-2.1" max="2.1" step="0.05" value="0.7"></div></div>
 <canvas id="graph" class="graph" width="960" height="780" role="img" aria-label="x軸上の二つの焦点と距離の差で定まる横開きの双曲線"></canvas><p id="status" aria-live="polite"></p>
-<div class="note">青い曲線が双曲線、赤い点が焦点、紫の破線が漸近線です。橙色の線分は PF₁、緑色の線分は PF₂ を表します。<strong>長さは変わりますが、差の絶対値は常に 2a です。</strong></div><div class="btns"><button id="reset" type="button">最初に戻す</button><button id="demo" type="button" class="primary">▶ 再生</button><button id="stopdemo" type="button">■ 停止</button></div></div></div></section>
+<div class="note">青い曲線が双曲線、赤い点が焦点、紫の破線が漸近線です。橙色の線分は PF₁、緑色の線分は PF₂ を表します。<strong>長さは変わりますが、差の絶対値は常に 2a です。</strong></div><div class="btns"><button id="demo" type="button" class="primary">▶ 再生</button><button id="reset" type="button">最初に戻す</button></div></div></div></section>
 <section class="card" id="hyperbola-asymptote"><h2>3．頂点・焦点・漸近線</h2><div class="hyperbola-asymptote-grid"><div class="hyperbola-asymptote-text">
 <h3>頂点と焦点</h3><div class="formula">\[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad(a>0,\ b>0)\]</div>
 <p>中心は原点、頂点は \((\pm a,0)\)、焦点は \((\pm c,0)\) であり、\(c^2=a^2+b^2\) が成り立つ。双曲線は \(x\) 軸、\(y\) 軸、原点に関して対称である。</p>
@@ -148,7 +148,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="hyperbola-scale-control"><label for="asymScale">グラフのスケール（1目盛）</label><select id="asymScale"><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option><option value="5">5</option></select></div>
 <p id="asymEquation" class="asym-equation" aria-live="polite">漸近線：y=±<span class="graph−frac"><span>2</span><span>3</span></span>x</p>
 <canvas id="asymCanvas" class="graph" width="900" height="600" role="img" aria-label="横開きの双曲線と2本の漸近線、動く点P"></canvas>
-<p id="asymStatus" aria-live="polite"></p><p class="small">青：双曲線　紫の破線：漸近線　橙：点Pと漸近線の縦方向の差</p><div class="btns"><button id="asymPlay" type="button" class="primary">▶ 再生</button><button id="asymStop" type="button">■ 停止</button><button id="asymReset" type="button">最初に戻す</button></div></div></div></section>
+<p id="asymStatus" aria-live="polite"></p><p class="small">青：双曲線　紫の破線：漸近線　橙：点Pと漸近線の縦方向の差</p><div class="btns"><button id="asymPlay" type="button" class="primary">▶ 再生</button><button id="asymReset" type="button">最初に戻す</button></div></div></div></section>
 <style id="hyperbola-asymptote-layout">.hyperbola-asymptote-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.hyperbola-asymptote-text,.hyperbola-asymptote-visual{min-width:0}.hyperbola-asymptote-text .formula{font-size:14px!important;padding:5px 4px!important;margin:6px 0!important;overflow-x:auto}.hyperbola-asymptote-text .formula mjx-container{font-size:88%!important}.hyperbola-asymptote-text p mjx-container:not([display="true"]){font-size:82%!important}.hyperbola-asymptote-visual{background:#f6faff;border:1px solid #d6e5f2;border-radius:12px;padding:14px}.hyperbola-asymptote-visual .controls{grid-template-columns:1fr!important}.hyperbola-asymptote-visual canvas{display:block;width:100%;height:auto}.asym-equation{font-weight:700;text-align:center;background:#fff;border:1px solid #d6e5f2;border-radius:8px;padding:8px 4px;margin:10px 0 6px}.asym-equation mjx-container{font-size:100%!important}@media(max-width:760px){.hyperbola-asymptote-grid{grid-template-columns:1fr}}</style>
 <script id="hyperbola-asymptote-motion">(function(){'use strict';const g=id=>document.getElementById(id),cv=g('asymCanvas'),ctx=cv.getContext('2d');let raf=0,last=0;
 function draw(){const a=+g('asymA').value,b=+g('asymB').value,slider=g('asymX'),x=Math.max(a,+slider.value),u=+g('asymScale').value,W=cv.width,H=cv.height,S=Math.min(W/20,H/14)/u,cx=W/2,cy=H/2,y=b/a*Math.sqrt(x*x-a*a),yl=b/a*x,diff=yl-y;
@@ -163,9 +163,9 @@ const [px,py]=xy(x,y),[qx,qy]=xy(x,yl);if(px>=0&&px<=W&&py>=0&&py<=H){line(x,y,x
 g('asymStatus').textContent='Pのx座標 = '+x.toFixed(1)+' ｜ 漸近線の値'+(Math.abs(yl-Number((yl).toFixed(3)))>1e-9?' ≒ ':' = ')+yl.toFixed(3)+' ｜ 双曲線のy座標'+(Math.abs(y-Number((y).toFixed(3)))>1e-9?' ≒ ':' = ')+y.toFixed(3)+' ｜ 差'+(Math.abs(diff-Number((diff).toFixed(4)))>1e-9?' ≒ ':' = ')+diff.toFixed(4)+(px<0||px>W||py<0||py>H?'（点Pは表示範囲外です。スケールを大きくしてください）':'');
 }
 for(const id of ['asymA','asymB','asymX'])g(id).addEventListener('input',draw);g('asymScale').addEventListener('change',draw);
-g('asymReset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;g('asymA').value=3;g('asymB').value=2;g('asymX').value=5;g('asymScale').value=1;draw()});
-function tick(ts){if(!raf)return;if(ts-last>45){let x=+g('asymX').value+.1;if(x>30){cancelAnimationFrame(raf);raf=0;return}g('asymX').value=x;draw();last=ts}raf=requestAnimationFrame(tick)}
-g('asymPlay').addEventListener('click',()=>{if(!raf){if(+g('asymX').value>=30)g('asymX').value=+g('asymA').value;raf=requestAnimationFrame(tick)}});g('asymStop').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});draw()})();</script>
+g('asymReset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;g('asymPlay').textContent='▶ 再生';g('asymA').value=3;g('asymB').value=2;g('asymX').value=5;g('asymScale').value=1;draw()});
+function tick(ts){if(!raf)return;if(ts-last>45){let x=+g('asymX').value+.1;if(x>30){cancelAnimationFrame(raf);raf=0;g('asymPlay').textContent='▶ 再生';return}g('asymX').value=x;draw();last=ts}raf=requestAnimationFrame(tick)}
+g('asymPlay').addEventListener('click',()=>{if(raf){cancelAnimationFrame(raf);raf=0;g('asymPlay').textContent='▶ 再生';return;}g('asymPlay').textContent='■ 停止';if(!raf){if(+g('asymX').value>=30)g('asymX').value=+g('asymA').value;raf=requestAnimationFrame(tick)}});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});draw()})();</script>
 <section class="card" id="hyperbola-vertical"><h2>4．焦点が \(y\) 軸上にある双曲線</h2><div class="hyperbola-vertical-grid"><div class="hyperbola-vertical-text">
 <h3>上下に開く双曲線</h3><p>横開きの双曲線では焦点が \(x\) 軸上にあった。今度は焦点が \(y\) 軸上にある場合を考える。\(x\) と \(y\) の役割を入れ替えると、上下に開く双曲線が得られる。</p>
 <div class="formula">\[\boxed{\frac{y^2}{a^2}-\frac{x^2}{b^2}=1}\qquad(a>0,\ b>0)\]</div>
@@ -182,7 +182,7 @@ g('asymPlay').addEventListener('click',()=>{if(!raf){if(+g('asymX').value>=30)g(
 <p class="vertical-equation" id="vertEquation">漸近線：y=±<span class="graph−frac"><span>4</span><span>3</span></span> x</p>
 <canvas id="vertCanvas" class="graph" width="900" height="600" role="img" aria-label="y軸上の焦点をもつ上下に開く双曲線と漸近線"></canvas>
 <p id="vertStatus" aria-live="polite"></p><p class="small">青：双曲線　赤：焦点　紫の破線：漸近線　橙・緑：点Pと焦点を結ぶ線分</p>
-<div class="btns"><button id="vertPlay" type="button" class="primary">▶ 再生</button><button id="vertStop" type="button">■ 停止</button><button id="vertReset" type="button">最初に戻す</button></div>
+<div class="btns"><button id="vertPlay" type="button" class="primary">▶ 再生</button><button id="vertReset" type="button">最初に戻す</button></div>
 </div></div></section>
 <style id="hyperbola-vertical-layout">.hyperbola-vertical-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}.hyperbola-vertical-text,.hyperbola-vertical-visual{min-width:0}.hyperbola-vertical-text .formula{font-size:14px!important;padding:5px 4px!important;margin:6px 0!important;overflow-x:auto}.hyperbola-vertical-text .formula mjx-container{font-size:88%!important}.hyperbola-vertical-text p mjx-container:not([display="true"]){font-size:82%!important}.hyperbola-vertical-visual{background:#f6faff;border:1px solid #d6e5f2;border-radius:12px;padding:14px}.hyperbola-vertical-visual .controls{grid-template-columns:1fr!important}.hyperbola-vertical-visual canvas{width:100%;height:auto;display:block}.vertical-equation{text-align:center;background:#fff;border:1px solid #d6e5f2;border-radius:8px;padding:8px 4px;margin:10px 0 6px;font-weight:700}@media(max-width:760px){.hyperbola-vertical-grid{grid-template-columns:1fr}}</style>
 <script id="hyperbola-vertical-motion">(function(){'use strict';const el=id=>document.getElementById(id),cv=el('vertCanvas'),ctx=cv.getContext('2d');let raf=0,last=0,phase=.7;
@@ -200,9 +200,9 @@ const F1=[0,-c],F2=[0,c],P=[b*Math.sinh(t),a*Math.cosh(t)];line(P,F1,'#eb8d2b',3
 el('vertStatus').textContent='頂点 (0, ±'+a.toFixed(1)+') ｜ 焦点 (0, ±'+c.toFixed(2)+') ｜ 距離の差 2a = '+(2*a).toFixed(1);
 }
 for(const id of ['vertA','vertB','vertT'])el(id).addEventListener('input',draw);el('vertScale').addEventListener('change',draw);
-el('vertReset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el('vertA').value=4;el('vertB').value=3;el('vertT').value=.7;el('vertScale').value=1;draw()});
+el('vertReset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el('vertPlay').textContent='▶ 再生';el('vertA').value=4;el('vertB').value=3;el('vertT').value=.7;el('vertScale').value=1;draw()});
 function tick(ts){if(!raf)return;if(ts-last>30){phase+=.025;el('vertT').value=(1.8*Math.sin(phase)).toFixed(2);draw();last=ts}raf=requestAnimationFrame(tick)}
-el('vertPlay').addEventListener('click',()=>{if(!raf)raf=requestAnimationFrame(tick)});el('vertStop').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});draw()})();</script>
+el('vertPlay').addEventListener('click',()=>{if(raf){cancelAnimationFrame(raf);raf=0;el('vertPlay').textContent='▶ 再生';return;}el('vertPlay').textContent='■ 停止';if(!raf)raf=requestAnimationFrame(tick)});document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});draw()})();</script>
 <section class="card" id="hyperbola-rectangular"><h2>5．直角双曲線</h2><div class="hyperbola-rect-grid"><div class="hyperbola-rect-text">
 <h3>直角双曲線とは</h3><p>双曲線の2本の漸近線が<strong>直交する</strong>とき、その双曲線を<strong>直角双曲線</strong>という。</p>
 <div class="formula">\[\frac{x^2}{a^2}-\frac{y^2}{b^2}=1\qquad(a>0,\ b>0)\]</div>
@@ -278,10 +278,10 @@ el('status').textContent='焦点 (±'+f.toFixed(1)+', 0) ｜ 距離の差 '+d.to
 }
 for(const id of ['focusC','distanceD','t'])el(id).addEventListener('input',draw);
 
-el('reset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el('focusC').value=5;el('distanceD').max=9.9;el('distanceD').value=8;el('t').value=.7;draw()});
+el('reset').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0;el('demo').textContent='▶ 再生';el('focusC').value=5;el('distanceD').max=9.9;el('distanceD').value=8;el('t').value=.7;draw()});
 const animate=ts=>{if(!raf)return;if(ts-last>28){phase+=.032;el('t').value=(+el('t').max*Math.sin(phase)).toFixed(2);draw();last=ts}raf=requestAnimationFrame(animate)};
-el('demo').addEventListener('click',()=>{if(!raf){phase=0;raf=requestAnimationFrame(animate)}});
-el('stopdemo').addEventListener('click',()=>{if(raf)cancelAnimationFrame(raf);raf=0});
+el('demo').addEventListener('click',()=>{if(raf){cancelAnimationFrame(raf);raf=0;el('demo').textContent='▶ 再生';return;}el('demo').textContent='■ 停止';if(!raf){phase=0;raf=requestAnimationFrame(animate)}});
+
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}});
 window.addEventListener('pagehide',()=>{if(raf)cancelAnimationFrame(raf);raf=0});draw();
 })();
