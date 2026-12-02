@@ -114,7 +114,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 &x^2+8x+16+y^2=25+8x+\frac{16x^2}{25}\\
 &\frac{9x^2}{25}+y^2=9\\
 &\frac{x^2}{25}+\frac{y^2}{9}=1\end{aligned}\]</div>
-<p>逆に、この方程式を満たす点では \(|x|\leq5\) であり、距離の公式から \(PA=5-\frac{4x}{5}\)、\(PB=5+\frac{4x}{5}\) となる。したがって \(PA+PB=10\) である。</p>
+<p>逆に、この方程式を満たす点は、もとの条件を満たす。</p>
 <p>よって、求める軌跡の方程式は</p>
 <div class="formula eq ellipse-calculation">\[\frac{x^2}{25}+\frac{y^2}{9}=1\]</div>
 <p>である。</p>
@@ -139,7 +139,7 @@ window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},opt
 =a^2(a^2-c^2)\end{aligned}\]</div>
 <p>ここで \(b=\sqrt{a^2-c^2}\) とおきます。\(a>c>0\) なので \(a>b>0\) です。</p>
 <div class="formula eq ellipse-calculation">\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\]</div>
-<p>逆に、この方程式を満たす点では \(|x|\leq a\) です。\(a>c>0\) なので \(a\pm\frac{cx}{a}>0\) となり、距離の公式から \(PF_1=a+\frac{cx}{a}\)、\(PF_2=a-\frac{cx}{a}\) が得られます。したがって \(PF_1+PF_2=2a\) です。</p><p>したがって、横長の楕円の標準形は次のようになります。</p><div class="mini ellipse-standard-box"><h3>楕円の標準形（焦点が \(x\) 軸上にある場合）</h3><div class="formula eq">\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\qquad(a>b>0)\]</div><p>焦点</p><div class="formula eq">\[(-c,0),\ (c,0)\]</div><p>ただし、</p><div class="formula eq">\[c=\sqrt{a^2-b^2}\]</div></div>
+<p>逆に、この方程式を満たす点は、もとの条件を満たします。</p><p>したがって、横長の楕円の標準形は次のようになります。</p><div class="mini ellipse-standard-box"><h3>楕円の標準形（焦点が \(x\) 軸上にある場合）</h3><div class="formula eq">\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\qquad(a>b>0)\]</div><p>焦点</p><div class="formula eq">\[(-c,0),\ (c,0)\]</div><p>ただし、</p><div class="formula eq">\[c=\sqrt{a^2-b^2}\]</div></div>
 
 </div><div class="ellipse-definition-visual"><h3>焦点と点Pを動かして確かめる</h3><div class="controls"><div class="control"><label for="a">距離の和 \(2a=\) <output id="aOut" class="ellipse-live-math">8</output></label><input id="a" type="range" min="2.5" max="6" step="0.1" value="4"></div><div class="control"><label for="ratio">焦点の座標 <output id="ratioOut" class="ellipse-live-math">(−2.6, 0), (2.6, 0)</output></label><input id="ratio" type="range" min="0.10" max="0.92" step="0.01" value="0.65"></div><div class="control"><label for="t">楕円上の点Pの位置<output id="tOut" hidden>50</output></label><input id="t" type="range" min="0" max="360" step="1" value="50"></div></div>
 <div class="btns"><button id="play" class="primary" type="button">▶ 再生</button><button id="reset" type="button">最初に戻す</button></div>
