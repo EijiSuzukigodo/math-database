@@ -150,7 +150,7 @@ function draw(id){
  for(let y=-6;y<=6;y++){ctx.beginPath();ctx.moveTo(0,Y(y));ctx.lineTo(W,Y(y));ctx.stroke()}
  ctx.strokeStyle='#8597a8';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
  ctx.save();ctx.font='15px Georgia,serif';ctx.fillStyle='#546779';ctx.fillText('O',X(0)+7,Y(0)+19);for(let n=-10;n<=10;n+=2){if(!n)continue;let lab=String(n).replace('-','−');if(X(n)>18&&X(n)<W-18){ctx.textAlign='center';ctx.fillText(lab,X(n),Y(0)+19)}if(Y(n)>18&&Y(n)<H-18){ctx.textAlign='right';ctx.fillText(lab,X(0)-8,Y(n)+5)}}ctx.restore();ctx.strokeStyle='#13996c';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.beginPath();ctx.moveTo(X(dx),0);ctx.lineTo(X(dx),H);ctx.stroke();ctx.setLineDash([]);
- ctx.font='italic 19px Georgia,serif';ctx.fillStyle='#506579';ctx.fillText('x',W-18,Y(0)-10);ctx.fillText('y',X(0)+9,20);
+ ctx.font='19px sans-serif';ctx.fillStyle='#506579';ctx.fillText('x',W-18,Y(0)-10);ctx.fillText('y',X(0)+9,20);
  ctx.fillStyle='#087c59';ctx.fillText('x = '+dx,X(dx)+9,35);
  ctx.fillStyle='#d14c61';ctx.beginPath();ctx.arc(X(fx),Y(0),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a52c42';ctx.fillText('F('+fx+', 0)',X(fx)+10,Y(0)+25);
  if(a.progress<=0)return;
@@ -196,7 +196,7 @@ function draw(){
  for(let y=Math.ceil(ymin);y<=ymax;y++){ctx.beginPath();ctx.moveTo(0,Y(y));ctx.lineTo(W,Y(y));ctx.stroke()}
  ctx.strokeStyle='#8b9dac';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
  ctx.save();ctx.font='15px Georgia,serif';ctx.fillStyle='#546779';ctx.fillText('O',X(0)+7,Y(0)+19);for(let n=-10;n<=10;n+=2){if(!n)continue;let lab=String(n).replace('-','−');if(X(n)>18&&X(n)<W-18){ctx.textAlign='center';ctx.fillText(lab,X(n),Y(0)+19)}if(Y(n)>18&&Y(n)<H-18){ctx.textAlign='right';ctx.fillText(lab,X(0)-8,Y(n)+5)}}ctx.restore();ctx.strokeStyle='#15936a';ctx.lineWidth=3;ctx.setLineDash([8,5]);ctx.beginPath();ctx.moveTo(X(-1),0);ctx.lineTo(X(-1),H);ctx.stroke();ctx.setLineDash([]);
- ctx.font='18px Georgia,serif';ctx.fillStyle='#546779';ctx.fillText('x',W-18,Y(0)-10);ctx.fillText('y',X(0)+9,19);
+ ctx.font='18px sans-serif';ctx.fillStyle='#546779';ctx.fillText('x',W-18,Y(0)-10);ctx.fillText('y',X(0)+9,19);
  ctx.fillStyle='#087b57';ctx.fillText('x = −1',X(-1)+9,28);
  ctx.fillStyle='#d14c61';ctx.beginPath();ctx.arc(X(1),Y(0),6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#a52c42';ctx.fillText('F(1, 0)',X(1)+10,Y(0)+25);
  // Marching squares on the signed focus/directrix distance equation.
