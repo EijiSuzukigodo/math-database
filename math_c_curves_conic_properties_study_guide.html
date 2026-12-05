@@ -102,7 +102,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <div class="ecc-explain"><h3>離心率の意味</h3><p>定点 \(F\) を<strong>焦点</strong>、焦点を通らない直線 \(\ell\) を<strong>準線</strong>とします。点 \(P\) から準線に下ろした垂線の足を \(H\) とすると、距離の比</p><div class="math">\[e=\frac{PF}{PH}\qquad(e>0)\]</div><p>が一定のとき、この \(e\) を<strong>離心率</strong>といいます。</p>
 <p>離心率の大きさによって、軌跡の種類が決まります。</p>
 <table class="ecc-classification"><thead><tr><th scope="col">離心率</th><th scope="col">図形</th></tr></thead><tbody><tr><td>\(0\lt e\lt 1\)</td><td>楕円</td></tr><tr><td>\(e=1\)</td><td>放物線</td></tr><tr><td>\(e>1\)</td><td>双曲線</td></tr></tbody></table>
-<p>右のグラフでは焦点 \(F(1,0)\) と準線 \(x=-1\) を固定し、離心率だけを変えます。曲線がどのように変わるか確かめましょう。</p><p class="ecc-note">※ \(e=1\) に近づくと曲線が大きく広がるため、表示範囲の外にも曲線が続きます。</p></div>
+<p>右のグラフでは焦点 \(F(1,0)\) と準線 \(x=-1\) を固定し、離心率だけを変えます。曲線がどのように変わるか確かめましょう。</p><p>放物線・楕円・双曲線は、それぞれ異なる定義で学習してきました。しかし、焦点と準線からの距離の比に着目すると、離心率を用いて一つの条件で統一的に定義することができます。これが2次曲線の重要な性質です。</p><p class="ecc-note">※ \(e=1\) に近づくと曲線が大きく広がるため、表示範囲の外にも曲線が続きます。</p></div>
 <div class="ecc-visual"><h3>離心率を変えてみよう</h3><canvas id="ecc-plot" width="700" height="480" role="img" aria-label="離心率をスライダーで変えると楕円・放物線・双曲線が切り替わるグラフ"></canvas>
 <div class="ecc-controls"><label for="ecc-slider">離心率 \(e\)：<strong id="ecc-value">0.5</strong></label><input id="ecc-slider" type="range" min="0.2" max="2.5" step="0.1" value="0.5"><p id="ecc-kind" class="ecc-kind" aria-live="polite">現在の図形：楕円</p><div class="ecc-buttons"><button type="button" id="ecc-one">\(e=1\)（放物線）</button><button type="button" id="ecc-reset">最初に戻す</button></div></div>
 <p class="conic-legend">赤：焦点 \(F\)　緑：準線 \(\ell\)　青：軌跡</p></div></div></section>
