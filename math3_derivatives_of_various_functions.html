@@ -75,22 +75,22 @@ html body #md3-main section mjx-container[display="true"]{text-align:left!import
 <div class="example basic-example-pair"><strong>基本例題3</strong><p>次の関数を微分しなさい。</p><div class="basic-example-grid"><div><div class="formula">\[(1)\quad y=\sin^2x\]</div><p><strong>解答</strong></p><p>\(y=(\sin x)^2\) と考え、合成関数の微分公式を利用すると、</p><div class="formula">\[\begin{aligned}y'&amp;=2\sin x\cdot\cos x\\&amp;=2\sin x\cos x\end{aligned}\]</div></div><div><div class="formula">\[(2)\quad y=\tan 2x\quad(\cos 2x\ne0)\]</div><p><strong>解答</strong></p><p>合成関数の微分公式より、</p><div class="formula">\[y'=\dfrac{2}{\cos^2 2x}\]</div></div></div></div>
 <div class="example basic-example-pair"><strong>基本例題4</strong><p>次の関数を微分しなさい。</p><div class="basic-example-grid"><div><div class="formula">\[(1)\quad y=x^2\cos x\]</div><p><strong>解答</strong></p><p>積の微分公式より、</p><div class="formula">\[\begin{aligned}y'&amp;=2x\cos x+x^2(-\sin x)\\&amp;=2x\cos x-x^2\sin x\end{aligned}\]</div></div><div><div class="formula">\[(2)\quad y=\dfrac{\sin x}{x}\quad(x\ne0)\]</div><p><strong>解答</strong></p><p>商の微分公式より、</p><div class="formula">\[y'=\dfrac{x\cos x-\sin x}{x^2}\]</div></div></div></div>
 </section>
-<section><span class="pill">動くグラフ</span><h2>2. 関数と導関数をグラフで比べる</h2><p>元の関数（青）と、その導関数（オレンジ）を同時に表示します。選択を変えて、増減と導関数の符号の関係を観察しましょう。</p>
-<div class="tool"><div class="controls"><label for="mode">関数を選択<br/><select id="mode"><option value="sin">y = sin x</option><option value="cos">y = cos x</option><option value="exp">y = eˣ</option><option value="log">y = log x</option></select></label><label for="cursor">観察する x の位置：<output id="cursorValue">0.00</output><br/><input id="cursor" max="3" min="-3" step="0.05" type="range" value="0"/></label></div>
-<svg aria-label="元の関数と導関数のグラフ。関数と観察位置を変更できます" id="derivative-plot" role="img" viewbox="0 0 720 370"><rect fill="#fff" height="370" width="720"></rect></svg>
-<p aria-live="polite" class="legend" id="graphText">青：元の関数、オレンジ：導関数</p><p class="small">横軸 x、縦軸 y。指数関数・対数関数を見やすくするため縦軸は −3～5、横軸は −3～3 に固定しています。対数関数は x ＞ 0 の範囲に描きます。</p></div>
-</section>
-<section><span class="pill">基本事項</span><h2>3. 指数関数の導関数</h2>
+<section><h2>2．対数関数の導関数</h2><p>ここでは、\(\log x\) は自然対数（底 \(e\)）を表します。</p>
+<h3>① 自然対数関数</h3><div class="basic-rule-layout"><div class="basic-rule-card"><strong>公式</strong><div class="formula">\[(\log x)'=\dfrac1x\]</div><p>ただし、\(x&gt;0\) とします。</p></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>導関数の定義より、</p><div class="formula">\[\begin{aligned}(\log x)'&amp;=\lim_{h\to0}\dfrac{\log(x+h)-\log x}{h}\\&amp;=\lim_{h\to0}\dfrac1h\log\left(1+\dfrac hx\right)\end{aligned}\]</div><p>\(t=\dfrac hx\) とおくと、\(h\to0\) のとき \(t\to0\) です。</p><div class="formula">\[\begin{aligned}(\log x)'&amp;=\dfrac1x\lim_{t\to0}\dfrac{\log(1+t)}t\\&amp;=\dfrac1x\lim_{t\to0}\log(1+t)^{\frac1t}\\&amp;=\dfrac1x\log e=\dfrac1x\end{aligned}\]</div><p>ただし、\(\displaystyle\lim_{t\to0}(1+t)^{\frac1t}=e\) を利用しました。</p></div></div>
+<h3>② 一般の底をもつ対数関数</h3><div class="basic-rule-layout"><div class="basic-rule-card"><strong>公式</strong><div class="formula">\[(\log_a x)'=\dfrac1{x\log a}\]</div><p>ただし、\(a&gt;0,\ a\ne1,\ x&gt;0\) とします。</p></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>底の変換公式より、</p><div class="formula">\[\log_a x=\dfrac{\log x}{\log a}\]</div><p>両辺を微分すると、</p><div class="formula">\[(\log_a x)'=\dfrac1{\log a}\cdot\dfrac1x=\dfrac1{x\log a}\]</div></div></div>
+<h3>③ 絶対値を含む対数関数</h3><div class="basic-rule-layout"><div class="basic-rule-card"><strong>公式</strong><div class="formula">\[(\log|x|)'=\dfrac1x\]</div><p>ただし、\(x\ne0\) とします。</p></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>\(x&gt;0\) のとき、</p><div class="formula">\[(\log|x|)'=(\log x)'=\dfrac1x\]</div><p>\(x&lt;0\) のとき、合成関数の微分公式より、</p><div class="formula">\[(\log|x|)'=(\log(-x))'=\dfrac{-1}{-x}=\dfrac1x\]</div><p>したがって、\(x\ne0\) のとき公式が成り立ちます。</p></div></div></section>
+<section><h2>3. 指数関数の導関数</h2>
 <div class="formula">\[{(e^x)'=e^x}\qquad{(a^x)'=a^x\log a}\quad(a&gt;0,\ a\ne1)\]</div>
 <p>一般の底 \(a\) に対して \(a^x=e^{x\log a}\) と表せるので、合成関数の微分法により</p>
 <div class="formula">\[(a^x)'=e^{x\log a}\log a=a^x\log a\]</div>
 <div class="note">\(\log\) は自然対数（底 \(e\)）を表します。\((e^{u(x)})'=u'(x)e^{u(x)}\) です。</div>
-<h2>4. 対数関数の導関数</h2>
-<div class="formula">\[{(\log x)'=\frac1x}\ (x&gt;0),\qquad{(\log|x|)'=\frac1x}\ (x\ne0)\]</div>
-<p>例えば \(y=\log x\) は \(x=e^y\) の逆関数です。両辺を \(x\) で微分すると</p>
-<div class="formula">\[1=e^y\frac{dy}{dx}=x\frac{dy}{dx}\quad\Longrightarrow\quad\frac{dy}{dx}=\frac1x\]</div>
-<p>合成関数の場合は、\(u(x)&gt;0\) で \((\log u)'=\dfrac{u'}u\) が成り立ちます。\(u\ne0\) なら \((\log|u|)'=\dfrac{u'}u\) です。</p>
 </section>
+<section><span class="pill">動くグラフ</span><h2>4. 関数と導関数をグラフで比べる</h2><p>元の関数（青）と、その導関数（オレンジ）を同時に表示します。選択を変えて、増減と導関数の符号の関係を観察しましょう。</p>
+<div class="tool"><div class="controls"><label for="mode">関数を選択<br/><select id="mode"><option value="sin">y = sin x</option><option value="cos">y = cos x</option><option value="exp">y = eˣ</option><option value="log">y = log x</option></select></label><label for="cursor">観察する x の位置：<output id="cursorValue">0.00</output><br/><input id="cursor" max="3" min="-3" step="0.05" type="range" value="0"/></label></div>
+<svg aria-label="元の関数と導関数のグラフ。関数と観察位置を変更できます" id="derivative-plot" role="img" viewbox="0 0 720 370"><rect fill="#fff" height="370" width="720"></rect></svg>
+<p aria-live="polite" class="legend" id="graphText">青：元の関数、オレンジ：導関数</p><p class="small">横軸 x、縦軸 y。指数関数・対数関数を見やすくするため縦軸は −3～5、横軸は −3～3 に固定しています。対数関数は x ＞ 0 の範囲に描きます。</p></div>
+</section>
+
 <section><span class="pill">例題</span><h2 id="hs-examples">5. 例題と詳しい解答</h2>
 <div class="example"><strong>例題1　三角関数と合成関数</strong><p>\(y=\sin(3x^2)\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><p>内側を \(u=3x^2\) とおくと、\(u'=6x\) です。</p><div class="formula">\[\begin{aligned}y'&amp;=\cos u\cdot u'\\&amp;=6x\cos(3x^2)\end{aligned}\]</div></details></div>
 <div class="example"><strong>例題2　積の微分と三角関数</strong><p>\(y=x^2\cos x\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[\begin{aligned}y'&amp;=(x^2)'\cos x+x^2(\cos x)'\\&amp;=2x\cos x-x^2\sin x\end{aligned}\]</div></details></div>
