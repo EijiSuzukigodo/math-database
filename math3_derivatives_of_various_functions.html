@@ -52,24 +52,27 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:640px){#md3-goal{padding:17px 15px!important}#md3-goal .md3-goal-title{font-size:20px!important}}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
-</head><body>
-<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>いろいろな関数の導関数</h1><p class="md3-common-bottom">数学Ⅲ ／ </p></div></header>
-<main id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">三角関数・指数関数・対数関数を微分できるようになる</h2><p>基本的な導関数の公式が成り立つ理由を理解し、合成関数の微分法と組み合わせて計算できるようになる。さらに、対数微分法を用いて複雑な関数も扱えるようになる。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
+<style id="md3-various-font-match">
+#md3-main section:not(#md3-goal){font-size:16px}
+#md3-main section:not(#md3-goal) h2{font-size:clamp(21px,3vw,25px)}
+#md3-main section:not(#md3-goal) h3{font-size:1.06rem}
+#md3-main section .formula{font-size:1rem!important;font-weight:400!important}
+#md3-main section mjx-container[display="true"],#md3-main section mjx-container:not([display="true"]){font-size:100%!important}
+#md3-goal .md3-goal-title{font-size:20px!important}
+#md3-goal p{font-size:15px!important}
+#md3-goal .md3-goal-tag{font-size:12px!important}
+html body #md3-main section .formula{background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important}
+html body #md3-main section mjx-container[display="true"]{text-align:left!important;padding-left:1em!important}
+.basic-rule-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;align-items:start}.basic-rule-layout>div{min-width:0}.basic-rule-proof>p:first-child{margin-top:0}.basic-rule-layout .formula{max-width:100%;overflow-x:auto}@media(max-width:650px){.basic-rule-layout{grid-template-columns:1fr}}
+</style></head><body>
+<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>いろいろな関数の導関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 微分法</p></div></header>
+<main id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">三角関数・指数関数・対数関数の微分法</h2><p>基本的な導関数の公式が成り立つ理由を理解し、合成関数の微分法と組み合わせて計算できるようにします。さらに、対数微分法を用いて複雑な関数も微分できるようにします。</p></section>
 
-<section><span class="pill">基本事項</span><h2 id="hs-explanation">1. 三角関数の導関数</h2>
-<p>三角関数の微分では、角の大きさを<strong>ラジアン</strong>で表します。</p>
-<div class="formula">\[\boxed{(\sin x)'=\cos x}\qquad\boxed{(\cos x)'=-\sin x}\]</div>
-<div class="formula">\[\boxed{(\tan x)'=\frac{1}{\cos^2x}}\quad(\cos x\ne0)\]</div>
-<h3>正弦関数の公式の導き方</h3><p>導関数の定義と加法定理より</p>
-<div class="formula">\[\begin{aligned}(\sin x)'&amp;=\lim_{h\to0}\frac{\sin(x+h)-\sin x}{h}\\&amp;=\lim_{h\to0}\left(\sin x\frac{\cos h-1}{h}+\cos x\frac{\sin h}{h}\right)\\&amp;=\cos x\end{aligned}\]</div>
-<p>ここでは、\(\displaystyle\lim_{h\to0}\frac{\sin h}{h}=1\) と \(\displaystyle\lim_{h\to0}\frac{\cos h-1}{h}=0\) を利用しました。</p>
-<h3>正接関数の公式の導き方</h3><p>\(\tan x=\dfrac{\sin x}{\cos x}\) に商の微分法を適用すると、</p>
-<div class="formula">\[(\tan x)'=\frac{\cos^2x+\sin^2x}{\cos^2x}=\frac1{\cos^2x}\]</div>
+
+<section><h2 id="hs-explanation">1．三角関数の導関数</h2><p>三角関数の微分では、角の大きさをラジアンで表します。</p>
+<h3>① 正弦関数</h3><div class="basic-rule-layout"><div><strong>公式</strong><div class="formula">\[(\sin x)'=\cos x\]</div></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>導関数の定義と加法定理より、</p><div class="formula">\[\begin{aligned}(\sin x)'&amp;=\lim_{h\to0}\dfrac{\sin(x+h)-\sin x}{h}\\&amp;=\lim_{h\to0}\left(\sin x\dfrac{\cos h-1}{h}+\cos x\dfrac{\sin h}{h}\right)\\&amp;=\cos x\end{aligned}\]</div><p>ただし、\(\displaystyle\lim_{h\to0}\dfrac{\sin h}{h}=1\)、\(\displaystyle\lim_{h\to0}\dfrac{\cos h-1}{h}=0\) を利用しました。</p></div></div>
+<h3>② 余弦関数</h3><div class="basic-rule-layout"><div><strong>公式</strong><div class="formula">\[(\cos x)'=-\sin x\]</div></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>\(\cos x=\sin\left(x+\dfrac{\pi}{2}\right)\) より、合成関数の微分公式を利用すると、</p><div class="formula">\[\begin{aligned}(\cos x)'&amp;=\cos\left(x+\dfrac{\pi}{2}\right)\\&amp;=-\sin x\end{aligned}\]</div></div></div>
+<h3>③ 正接関数</h3><div class="basic-rule-layout"><div><strong>公式</strong><div class="formula">\[(\tan x)'=\dfrac{1}{\cos^2x}\]</div><p>ただし、\(\cos x\ne0\) とします。</p></div><div class="basic-rule-proof"><p><strong>証明</strong></p><p>\(\tan x=\dfrac{\sin x}{\cos x}\) より、商の微分公式を利用すると、</p><div class="formula">\[\begin{aligned}(\tan x)'&amp;=\dfrac{\cos^2x+\sin^2x}{\cos^2x}\\&amp;=\dfrac{1}{\cos^2x}\end{aligned}\]</div></div></div>
 <div class="note">合成関数 \(u=u(x)\) の場合：\( (\sin u)'=u'\cos u\)、\((\cos u)'=-u'\sin u\)。</div>
 </section>
 <section><span class="pill">動くグラフ</span><h2>2. 関数と導関数をグラフで比べる</h2><p>元の関数（青）と、その導関数（オレンジ）を同時に表示します。選択を変えて、増減と導関数の符号の関係を観察しましょう。</p>
@@ -78,12 +81,12 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p aria-live="polite" class="legend" id="graphText">青：元の関数、オレンジ：導関数</p><p class="small">横軸 x、縦軸 y。指数関数・対数関数を見やすくするため縦軸は −3～5、横軸は −3～3 に固定しています。対数関数は x ＞ 0 の範囲に描きます。</p></div>
 </section>
 <section><span class="pill">基本事項</span><h2>3. 指数関数の導関数</h2>
-<div class="formula">\[\boxed{(e^x)'=e^x}\qquad\boxed{(a^x)'=a^x\log a}\quad(a&gt;0,\ a\ne1)\]</div>
+<div class="formula">\[{(e^x)'=e^x}\qquad{(a^x)'=a^x\log a}\quad(a&gt;0,\ a\ne1)\]</div>
 <p>一般の底 \(a\) に対して \(a^x=e^{x\log a}\) と表せるので、合成関数の微分法により</p>
 <div class="formula">\[(a^x)'=e^{x\log a}\log a=a^x\log a\]</div>
 <div class="note">\(\log\) は自然対数（底 \(e\)）を表します。\((e^{u(x)})'=u'(x)e^{u(x)}\) です。</div>
 <h2>4. 対数関数の導関数</h2>
-<div class="formula">\[\boxed{(\log x)'=\frac1x}\ (x&gt;0),\qquad\boxed{(\log|x|)'=\frac1x}\ (x\ne0)\]</div>
+<div class="formula">\[{(\log x)'=\frac1x}\ (x&gt;0),\qquad{(\log|x|)'=\frac1x}\ (x\ne0)\]</div>
 <p>例えば \(y=\log x\) は \(x=e^y\) の逆関数です。両辺を \(x\) で微分すると</p>
 <div class="formula">\[1=e^y\frac{dy}{dx}=x\frac{dy}{dx}\quad\Longrightarrow\quad\frac{dy}{dx}=\frac1x\]</div>
 <p>合成関数の場合は、\(u(x)&gt;0\) で \((\log u)'=\dfrac{u'}u\) が成り立ちます。\(u\ne0\) なら \((\log|u|)'=\dfrac{u'}u\) です。</p>
@@ -93,7 +96,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="example"><strong>例題2　積の微分と三角関数</strong><p>\(y=x^2\cos x\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[\begin{aligned}y'&amp;=(x^2)'\cos x+x^2(\cos x)'\\&amp;=2x\cos x-x^2\sin x\end{aligned}\]</div></details></div>
 <div class="example"><strong>例題3　指数関数と合成関数</strong><p>\(y=e^{2x^2-x}\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><p>指数の部分 \(u=2x^2-x\) を先に微分します。</p><div class="formula">\[y'=(4x-1)e^{2x^2-x}\]</div></details></div>
 <div class="example"><strong>例題4　対数関数の合成</strong><p>\(y=\log(x^2+4)\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(x^2+4&gt;0\) なので、すべての実数で定義されます。</p><div class="formula">\[y'=\frac{(x^2+4)'}{x^2+4}=\frac{2x}{x^2+4}\]</div></details></div>
-<div class="example"><strong>例題5　対数微分法</strong><p>\(y=x^x\ (x&gt;0)\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><p>まず両辺の自然対数をとります。</p><div class="formula">\[\log y=x\log x\]</div><p>両辺を微分します。</p><div class="formula">\[\frac{y'}{y}=\log x+1\quad\Longrightarrow\quad\boxed{y'=x^x(\log x+1)}\]</div></details></div>
+<div class="example"><strong>例題5　対数微分法</strong><p>\(y=x^x\ (x&gt;0)\) を微分しなさい。</p><details open=""><summary class="hs-answer-toggle">解答・解説を表示</summary><p>まず両辺の自然対数をとります。</p><div class="formula">\[\log y=x\log x\]</div><p>両辺を微分します。</p><div class="formula">\[\frac{y'}{y}=\log x+1\quad\Longrightarrow\quad{y'=x^x(\log x+1)}\]</div></details></div>
 </section>
 <section><span class="pill">練習問題</span><h2 id="hs-practice">6. 自分で解いてみよう</h2><p>解答を考えてから各項目を開いてください。</p>
 <div class="exercise"><strong>練習1</strong>　\(y=\cos(5x)\) を微分しなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y'=-5\sin(5x)\]</div><p>内側の \(5x\) の微分である5を掛けます。</p></details></div>
@@ -104,7 +107,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="exercise"><strong>練習6</strong>　\(y=\log|\sin x|\) を微分しなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y'=\frac{\cos x}{\sin x}\]</div><p>\(\sin x\ne0\) で定義されます。</p></details></div>
 </section>
 <section><span class="pill">発展問題</span><h2>7. 少し難しい問題に挑戦</h2>
-<p>\(y=(x^2+1)^x\) を微分しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>底 \(x^2+1\) は常に正なので、対数微分法が使えます。</p><div class="formula">\[\log y=x\log(x^2+1)\]</div><div class="formula">\[\frac{y'}y=\log(x^2+1)+\frac{2x^2}{x^2+1}\]</div><div class="formula">\[\boxed{y'=(x^2+1)^x\left(\log(x^2+1)+\frac{2x^2}{x^2+1}\right)}\]</div></details>
+<p>\(y=(x^2+1)^x\) を微分しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>底 \(x^2+1\) は常に正なので、対数微分法が使えます。</p><div class="formula">\[\log y=x\log(x^2+1)\]</div><div class="formula">\[\frac{y'}y=\log(x^2+1)+\frac{2x^2}{x^2+1}\]</div><div class="formula">\[{y'=(x^2+1)^x\left(\log(x^2+1)+\frac{2x^2}{x^2+1}\right)}\]</div></details>
 </section>
 <section><span class="pill">まとめ</span><h2 id="hs-summary">8. この授業のまとめ</h2>
 <p>三角関数、指数関数、対数関数の基本公式を覚えるだけでなく、どの部分が「内側の関数」かを見つけることが重要です。積・商・合成関数の微分法と組み合わせ、必要に応じて対数微分法を使いましょう。</p>
