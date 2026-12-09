@@ -58,7 +58,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <section>
 <h2>2. 導関数の符号と関数の増減</h2><div style="margin-bottom:24px"><h3>接線の傾きと関数の増減</h3><p>まず、接線の傾きと関数の増減の関係をグラフで観察してみましょう。</p><p>\(f(x)=x^4-2x^2\) 上の点を動かしましょう。青がグラフ、赤が接線です。接線の傾きが正・負・0のどれになるかを確認してください。</p>
 <div class="controls"><label for="pos">点の位置 \(x=\) <output id="pos-value">-1.8</output></label><input id="pos" max="1.8" min="-1.8" step="0.05" type="range" value="-1.8"/></div>
-<svg aria-label="関数 y=xの4乗-2xの2乗 と、移動する点における接線のグラフ" class="plot" id="change-plot" role="img" viewbox="0 0 720 410"><rect fill="#fff" height="410" width="720" x="0" y="0"></rect><text fill="#24577d" font-size="17" x="20" y="32">グラフを準備しています…</text></svg>
+<style>.change-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:18px;align-items:center}.change-state-panel{min-width:0}.change-state-panel table{width:100%;min-width:0!important;border-collapse:collapse;font-size:14px}.change-state-panel th,.change-state-panel td{padding:8px 4px;text-align:center;border:1px solid #cbd5df;white-space:nowrap}.change-state-panel tr.current td{background:#fff0a0;font-weight:bold}.change-state-panel tr.current.playing td{animation:change-glow 1s ease-in-out infinite alternate}@keyframes change-glow{from{background:#fff8d9}to{background:#ffd65b}}@media(prefers-reduced-motion:reduce){.change-state-panel tr.current.playing td{animation:none}}@media(max-width:600px){.change-layout{grid-template-columns:1fr}}</style><div class="change-layout"><svg aria-label="関数 y=xの4乗-2xの2乗 と、移動する点における接線のグラフ" class="plot" id="change-plot" role="img" viewbox="0 0 720 410"><rect fill="#fff" height="410" width="720" x="0" y="0"></rect><text fill="#24577d" font-size="17" x="20" y="32">グラフを準備しています…</text></svg><div class="change-state-panel"><table id="change-state-table"><thead><tr><th>位置</th><th>接線の傾き</th><th>関数の状態</th></tr></thead><tbody><tr data-stage="0"><td>x &lt; −1</td><td>−</td><td>減少中</td></tr><tr data-stage="1"><td>x = −1</td><td>0</td><td>極小</td></tr><tr data-stage="2"><td>−1 &lt; x &lt; 0</td><td>＋</td><td>増加中</td></tr><tr data-stage="3"><td>x = 0</td><td>0</td><td>極大</td></tr><tr data-stage="4"><td>0 &lt; x &lt; 1</td><td>−</td><td>減少中</td></tr><tr data-stage="5"><td>x = 1</td><td>0</td><td>極小</td></tr><tr data-stage="6"><td>1 &lt; x</td><td>＋</td><td>増加中</td></tr></tbody></table></div></div><div class="controls" style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="change-play">再生</button><button type="button" id="change-stop">停止</button><button type="button" id="change-reset">最初に戻す</button></div>
 <div aria-live="polite" class="readout" id="change-status">点の位置を動かすと、接線の傾きと増減が表示されます。</div><p style="font-size:14px;color:#536a80">※図はブラウザ標準のSVGで描画しています。グラフと数式のサイズ指定は分離しています。</p><p>このように、接線の傾きの符号と関数の増減には関係がありそうです。この関係を次の定理で確かめます。</p></div>
 
 <div style="border:1.5px solid #377bb5;border-radius:9px;padding:16px 20px;margin:12px 0 18px;background:#f7fbff">
@@ -133,16 +133,24 @@ function curve(fn,a,b,color,width){let s='';const N=300;for(let i=0;i<=N;i++){co
 function render(){const a=Number(slider.value),b=f(a),m=fp(a);out.textContent=fmt(a);let s='';
 for(let k=-2;k<=2;k++)s+=line(k,-1.8,k,4.5,'#e4ebf2')+`<text x="${X(k)+4}" y="${Y(0)+18}" font-size="13" fill="#637589">${k}</text>`;
 for(let k=-1;k<=4;k++)s+=line(-2.25,k,2.25,k,'#e4ebf2');
-s+=line(-2.25,0,2.25,0,'#60778b',1.7)+line(0,-1.8,0,4.5,'#60778b',1.7);s+=curve(f,-1.8,1.8,'#246da5',3.3);
+s+=line(-2.25,0,2.25,0,'#60778b',1.7)+line(0,-1.8,0,4.5,'#60778b',1.7);s+=curve(f,-1.8,1.8,'#246da5',1.8);
 for(let [x,y,t] of [[-1,-1,'極小'],[0,0,'極大'],[1,-1,'極小']])s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="6" fill="#22966c" stroke="white" stroke-width="2"/><text x="${X(x)+10}" y="${Y(y)-12}" fill="#147450" font-size="15">${t}</text>`;
-const left=Math.max(-2.25,a-1.1),right=Math.min(2.25,a+1.1);s+=line(left,b+m*(left-a),right,b+m*(right-a),'#dc6149',3);
+const left=Math.max(-2.25,a-1.1),right=Math.min(2.25,a+1.1);s+=line(left,b+m*(left-a),right,b+m*(right-a),'#dc6149',2.4);
 s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="7" fill="#dc6149" stroke="white" stroke-width="2"/>`;
 s+=`<text x="${X(2.15)}" y="${Y(0)-10}" font-size="16" fill="#596b7a">x</text><text x="${X(0)+9}" y="${Y(4.3)}" font-size="16" fill="#596b7a">y</text>`;
 svg.innerHTML=s;
+const stage=a<-1?0:a===-1?1:a<0?2:a===0?3:a<1?4:a===1?5:6;
+document.querySelectorAll('#change-state-table tbody tr').forEach((row,n)=>{row.classList.toggle('current',n===stage);row.classList.toggle('playing',n===stage&&timer!==null);if(n===stage)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current')});
 let change=m>0.001?'増加（傾きが正）':m< -0.001?'減少（傾きが負）':'接線が水平（傾きが0）';
 status.textContent=`x = ${fmt(a)}、f(x) = ${fmt(b)}、f'(x) = ${fmt(m)}：${change}。極大は (0, 0)、極小は (-1, -1)、(1, -1)。`;
 }
-slider.addEventListener('input',render);render();
+let timer=null;
+function stop(){if(timer!==null)clearTimeout(timer);timer=null;render()}
+function tick(){let n=Math.round(Number(slider.value)*20);if(n>=36){stop();return}n++;slider.value=n/20;render();timer=setTimeout(tick,n===-20||n===0||n===20?1500:140)}
+document.getElementById('change-play').addEventListener('click',()=>{if(timer!==null)return;if(Number(slider.value)>=1.8)slider.value=-1.8;timer=setTimeout(tick,140);render()});
+document.getElementById('change-stop').addEventListener('click',stop);
+document.getElementById('change-reset').addEventListener('click',()=>{stop();slider.value=-1.8;render()});
+slider.addEventListener('input',stop);render();
 })();
 </script><nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
