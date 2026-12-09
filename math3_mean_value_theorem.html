@@ -45,14 +45,8 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
 </head><body>
-<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>平均値の定理</h1><p class="md3-common-bottom">数学Ⅲ ／ </p></div></header><main id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">平均変化率と接線の傾きを結びつける</h2><p>ロルの定理から平均値の定理を理解し、区間の両端を結ぶ割線と平行な接線が存在することを、動く図・証明・例題を通して学びます。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
-
-<section><span class="pill">基本事項</span><h2 id="hs-explanation">1. 平均変化率と接線の傾き</h2><p>関数 \(f(x)\) の区間 \([a,b]\) での平均変化率は、両端の点 \((a,f(a))\)、\((b,f(b))\) を結ぶ<strong>割線の傾き</strong>です。</p><div class="formula">\[\frac{f(b)-f(a)}{b-a}\]</div><p>一方、点 \((c,f(c))\) での接線の傾きは \(f'(c)\) です。</p></section>
+<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>平均値の定理</h1><p class="md3-common-bottom">数学Ⅲ ／ 微分法の応用</p></div></header><main id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">平均変化率と接線の傾きの関係を理解する。</h2><p>ロルの定理をもとに平均値の定理を理解します。区間の両端を結ぶ割線と平行な接線が存在することを、動く図・証明・例題を通して学びます。</p></section>
+<section><h2 id="hs-explanation">1. 平均変化率と接線の傾き</h2><p>関数 \(f(x)\) の区間 \([a,b]\) での平均変化率は、両端の点 \((a,f(a))\)、\((b,f(b))\) を結ぶ<strong>割線の傾き</strong>です。</p><div class="formula">\[\frac{f(b)-f(a)}{b-a}\]</div><p>一方、点 \((c,f(c))\) での接線の傾きは \(f'(c)\) です。</p></section>
 <section><span class="pill">定理</span><h2>2. ロルの定理</h2><p>\(f(x)\) が \([a,b]\) で連続、\((a,b)\) で微分可能で、\(f(a)=f(b)\) を満たすならば、ある \(a&lt;c&lt;b\) を満たす \(c\) が存在して、\(f'(c)=0\) となります。</p><div class="note">両端の高さが等しい曲線には、区間の内部に水平な接線をもつ点が少なくとも1つあります。</div><div class="example"><strong id="hs-examples">例題1</strong><p>\(f(x)=x^2-2x\)、区間 \([0,2]\) にロルの定理を適用する。</p><p>多項式なので連続・微分可能で \(f(0)=f(2)=0\)。\(f'(x)=2x-2\) より \(\boxed{c=1}\)。</p></div></section>
 <section><span class="pill">定理</span><h2>3. 平均値の定理</h2><p>\(f(x)\) が \([a,b]\) で<strong>連続</strong>かつ \((a,b)\) で<strong>微分可能</strong>ならば、ある \(a&lt;c&lt;b\) を満たす \(c\) が存在して、次が成り立ちます。</p><div class="formula">\[\boxed{f'(c)=\frac{f(b)-f(a)}{b-a}}\]</div><p>これは、曲線上の2点を結ぶ割線と<strong>平行な接線</strong>が、区間内に少なくとも1本存在するという意味です。</p><h3>証明の考え方</h3><p>割線の傾きを \(m=\frac{f(b)-f(a)}{b-a}\) とおき、\(g(x)=f(x)-m(x-a)\) と定めます。このとき \(g(a)=f(a)\)、\(g(b)=f(b)-m(b-a)=f(a)\) なので、\(g(a)=g(b)\)。ロルの定理より \(g'(c)=0\) となる点が存在します。</p><div class="formula">\[g'(c)=f'(c)-m=0\quad\therefore\quad f'(c)=\frac{f(b)-f(a)}{b-a}\]</div><div class="note">平均値の定理は「連続」と「開区間内で微分可能」という2つの条件が重要です。</div></section>
 <section><span class="pill">動く図</span><h2>4. 割線と平行な接線を確かめる</h2><p>関数 \(f(x)=x^2\) の区間 \([a,b]\) を変えると、割線（赤）と同じ傾きの接線（緑）が現れます。</p><div class="controls"><label for="left">左端 a</label><input id="left" max="0" min="-2.5" step="0.1" type="range" value="-1"/><output id="leftv">-1.0</output><label for="right">右端 b</label><input id="right" max="3" min="0.5" step="0.1" type="range" value="2"/><output id="rightv">2.0</output></div><svg aria-label="平均値の定理。割線と平行な接線のグラフ" class="plot" id="mvt-plot" role="img" viewbox="0 0 650 430"></svg><p class="readout" id="mvt-status">割線と接線の傾きが一致します。</p><p style="font-size:14px;color:#586d82">青：\(y=x^2\)、赤：割線、緑：平行な接線。数式は教科書表記で表示しています。</p></section>
@@ -84,4 +78,4 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h2>まとめ</h2>
 <p>閉区間で連続、開区間で微分可能なら、区間全体の平均変化率に等しい接線の傾きが区間の内部に存在します。</p>
 </section>
-</main><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース｜高校生のための授業</div></footer></body></html>
+</main><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
