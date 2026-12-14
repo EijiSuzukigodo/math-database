@@ -56,7 +56,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h3>（1）具体例から考える</h3><div class="sub-pair"><div><strong>微分</strong><p>\(y=(2x+3)^3\) を合成関数の微分法により微分すると、</p>\[\begin{aligned}y'&amp;=3(2x+3)^2\cdot2\\&amp;=6(2x+3)^2\end{aligned}\]</div><div><strong>不定積分</strong><p>微分の逆操作を考えると、</p>\[\int6(2x+3)^2\,dx=(2x+3)^3+C\]<p>定数倍の性質を利用すると、</p>\[\int(2x+3)^2\,dx=\frac16(2x+3)^3+C\]</div></div>
 <h3>（2）一般の場合</h3><div class="sub-pair"><div class="sub-theorem"><strong>一次式を含む関数の積分公式</strong><p>\(F'(x)=f(x)\) のとき、</p>\[\int f(ax+b)\,dx=\frac1a F(ax+b)+C\]<p>ただし、\(a\ne0\) とします。</p></div><div><strong>証明</strong><p>合成関数の微分法より、</p>\[\begin{aligned}\frac{d}{dx}\left\{\frac1a F(ax+b)\right\}&amp;=\frac1a f(ax+b)\cdot a\\&amp;=f(ax+b)\end{aligned}\]<p>したがって、左の公式が成り立ちます。</p></div></div>
 <p>一次式を含む関数では、基本公式を利用して積分し、\(x\) の係数の逆数を掛けます。</p>
-<h3>（3）例題</h3><div class="sub-pair sub-examples">
+<div class="sub-pair sub-examples">
 <div><strong>例題1　べき関数</strong><p>次の不定積分を求めよ。</p>\[\int(3x+2)^4\,dx\]<strong>解答</strong>\[\begin{aligned}\int(3x+2)^4\,dx&amp;=\frac13\cdot\frac{(3x+2)^5}{5}+C\\&amp;=\frac1{15}(3x+2)^5+C\end{aligned}\]</div>
 <div><strong>例題2　三角関数</strong><p>次の不定積分を求めよ。</p>\[\int\sin(2x+3)\,dx\]<strong>解答</strong>\[\int\sin(2x+3)\,dx=-\frac12\cos(2x+3)+C\]</div>
 <div><strong>例題3　指数関数</strong><p>次の不定積分を求めよ。</p>\[\int e^{4x-1}\,dx\]<strong>解答</strong>\[\int e^{4x-1}\,dx=\frac14e^{4x-1}+C\]</div>
