@@ -63,13 +63,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
 </head><body>
-<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>定積分とその基本性質</h1><p class="md3-common-bottom">数学Ⅲ ／ </p></div></header>
-<main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分の意味と基本性質を理解し、正確に計算できるようになる</h2><p>微分積分学の基本定理を使った計算を学び、積分区間の分割・線形性・区間の向き・対称性を理解します。動くグラフで面積と定積分の違いを確かめ、詳しい例題と練習問題で学習を定着させます。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
+<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>定積分とその基本性質</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法</p></div></header>
+<main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分の意味と基本性質の理解と活用</h2><p>微分積分学の基本定理を使った計算を学び、積分区間の分割・線形性・区間の向き・対称性を理解します。<br/>動くグラフで面積と定積分の違いを確かめ、例題と練習問題を通して定積分を正確に計算できるようにします。</p></section>
+
 
 <section class="panel"><h2 id="hs-explanation">1．定積分の定義と計算</h2><p>閉区間 \([a,b]\) 上で連続な関数 \(f(x)\) の原始関数を \(F(x)\) とすると、定積分は次の式で求められます。</p><div class="formula">\[\boxed{\int_a^b f(x)\,dx=F(b)-F(a)=\bigl[F(x)\bigr]_a^b}\]</div><p>これを<strong>微分積分学の基本定理</strong>に基づく計算公式といいます。定積分の答えは、積分変数を消去した数値です。不定積分と異なり積分定数 \(+C\) は付けません。</p><h3>最初の計算</h3><div class="formula">\[\begin{aligned}\int_1^3 2x\,dx&amp;=\bigl[x^2\bigr]_1^3\\&amp;=3^2-1^2=\boxed{8}\end{aligned}\]</div></section>
 <section class="panel"><h2>2．定積分の基本性質</h2><h3>定数倍と和・差</h3><div class="formula">\[\begin{aligned}\int_a^b\{f(x)+g(x)\}\,dx&amp;=\int_a^b f(x)\,dx+\int_a^b g(x)\,dx\\\int_a^b kf(x)\,dx&amp;=k\int_a^b f(x)\,dx\end{aligned}\]</div>
@@ -111,4 +107,4 @@ const neg=2, pos=b>0?b*b/2:0, signed=b*b/2-2;
 read.textContent='積分区間：−2 から '+b.toFixed(1)+'　｜　定積分 = '+signed.toFixed(2)+'　｜　負の面積の大きさ = '+(b<0?2-b*b/2:neg).toFixed(2)+'　｜　正の面積 = '+pos.toFixed(2);
 }
 slider.addEventListener('input',render);render();
-})();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース｜高校生のための授業</div></footer></body></html>
+})();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
