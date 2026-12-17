@@ -57,7 +57,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="integral-review" style="border:1px solid #d5e0eb;margin:16px 0"><h4>不等号について</h4><p>連続な関数について、区間 \([a,b]\) 全体で \(f(x)\geqq g(x)\) が成り立ち、その区間内で \(f(x)&gt;g(x)\) となる点が少なくとも1つあれば、定積分の大小関係も狭義の不等号（\( &gt; \)）になります。これは、2つのグラフの間に正の面積があるためです。</p></div>
 <h3>（2）定積分の上からの評価・下からの評価</h3>
 <div class="integral-pair" style="margin:16px 0">
-<div class="integral-theorem"><h3>定積分の評価</h3><p>区間 \([a,b]\) において</p>\[m\leqq f(x)\leqq M\]<p>ならば、</p>\[m(b-a)\leqq\int_a^b f(x)\,dx\leqq M(b-a)\]<p>ただし、\(m,M\) は定数とします。</p></div>
+<div style="min-width:0"><div class="integral-theorem"><h3>定積分の評価</h3><p>区間 \([a,b]\) において</p>\[m\leqq f(x)\leqq M\]<p>ならば、</p>\[m(b-a)\leqq\int_a^b f(x)\,dx\leqq M(b-a)\]<p>ただし、\(m,M\) は定数とします。</p></div><div class="integral-proof"><h3 style="margin-top:14px">証明</h3><p>定積分の大小関係②より、</p>\[\int_a^b m\,dx\leqq\int_a^b f(x)\,dx\leqq\int_a^b M\,dx\]<p>したがって、</p>\[m(b-a)\leqq\int_a^b f(x)\,dx\leqq M(b-a)\]<p>となります。</p></div></div>
 <div class="integral-proof"><div class="graph-wrap" id="integralBoundsDemo">
 <svg viewBox="0 0 350 247" style="width:100%;max-width:350px;height:auto;display:block;margin:0 auto;background:#fff;border-radius:5px" role="img" aria-label="mとMを動かして定積分の上限と下限を確認するグラフ">
 <rect id="boundsUpperArea" x="86" y="85" width="188" height="105" fill="#fff4d7"/>
@@ -106,7 +106,7 @@ const msg=byId('boundsMessage');if(msg.textContent!==message)msg.textContent=mes
 lower.addEventListener('input',draw);upper.addEventListener('input',draw);
 reset.addEventListener('click',()=>{lower.value='1';upper.value='3';draw()});
 draw();
-})();</script><h3 style="margin-top:14px">証明</h3><p>定積分の大小関係②より、</p>\[\int_a^b m\,dx\leqq\int_a^b f(x)\,dx\leqq\int_a^b M\,dx\]<p>したがって、</p>\[m(b-a)\leqq\int_a^b f(x)\,dx\leqq M(b-a)\]<p>となります。</p></div></div>
+})();</script></div></div>
 <p>定積分の正確な値を求めなくても、被積分関数の大小関係から値の範囲を求めることができます。これを<strong>定積分の評価</strong>といいます。</p>
 <h3>（3）定積分を利用した不等式の証明</h3>
 <div class="integral-pair integral-example-row">
