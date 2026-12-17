@@ -121,15 +121,18 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="proof-equations">\[ \lim_{\Delta x\to+0}\frac{V(x+\Delta x)-V(x)}{\Delta x}=S(x) \]</div>
 <p>\(\Delta x&lt;0\) の場合も、区間 \([x+\Delta x,x]\) を考えると同様の結果が得られます。したがって、</p>
 <div class="proof-equations">\[ V'(x)=S(x) \qquad(a&lt;x&lt;b) \]</div>
-<p>定積分と微分の関係から、\(V(a)=0\) であることを用いて、</p>
+<p>両辺を不定積分すると、</p>
+<div class="proof-equations">\[ V(x)=\int S(x)\,dx=T(x)+C \]</div>
+<p>ただし、\(T(x)\) は \(S(x)\) の原始関数、\(C\) は積分定数です。</p>
+<p>初期条件 \(V(a)=0\) より、</p>
 <div class="proof-equations">\[\begin{aligned}
-\int_a^b S(x)\,dx
-&amp;=\int_a^b V'(x)\,dx\\
-&amp;=V(b)-V(a)\\
-&amp;=V(b)
+T(a)+C&amp;=0\\
+C&amp;=-T(a)
 \end{aligned}\]</div>
 <p>よって、</p>
-<div class="formula">\[ V(b)=\int_a^b S(x)\,dx \]</div>
+<div class="proof-equations">\[ V(x)=T(x)-T(a) \]</div>
+<p>求める体積は \(V(b)\) なので、</p>
+<div class="proof-equations">\[ V(b)=T(b)-T(a)=\left[T(x)\right]_a^b=\int_a^b S(x)\,dx \]</div>
 </div>
 <h3 class="vol-second">（2）区分求積法を利用した証明</h3>
 <div class="volume-proof">
