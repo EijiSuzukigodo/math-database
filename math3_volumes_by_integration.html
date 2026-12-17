@@ -85,6 +85,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-proof-flow .vol-figure button{padding:6px 9px}
 .vol-proof-flow .vol-figure p.vol-hint{margin:4px 0 0}
 @media(max-width:730px){.vol-proof-flow{grid-template-rows:auto;row-gap:8px}.vol-proof-flow>.vol-figure,.vol-proof-flow>.vol-proof-next{grid-column:auto;grid-row:auto}}
+
+.vol-proof-flow>.vol-figure-stack{grid-column:2;grid-row:1 / span 2;min-width:0}
+.vol-figure-stack{display:flex;flex-direction:column;gap:6px}
+.vol-extract{color:#a26318;text-align:center;font-weight:600;font-size:14px;margin:2px 0!important;line-height:1.6}
+@media(max-width:730px){.vol-proof-flow>.vol-figure-stack{grid-column:auto;grid-row:auto}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -117,19 +122,30 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="vol-columns vol-proof-flow">
 <div>
 
-<p>\(x\) から \(x+\Delta x\) までの立体の体積は \(V(x+\Delta x)-V(x)\) です。この体積は、底面積が \(m\)、\(M\) で高さが \(\Delta x\) の柱体の体積ではさまれます。</p>
+<p>\(x\) から \(x+\Delta x\) までの立体の体積は \(V(x+\Delta x)-V(x)\) です。右の中央の図ではその部分をオレンジ色で示し、最も下の図ではその部分を取り出して拡大しています。</p><p>この体積は、底面積が \(m\)、\(M\) で高さが \(\Delta x\) の柱体の体積ではさまれます。</p>
 <div class="proof-equations">\[ m\Delta x\leqq V(x+\Delta x)-V(x)\leqq M\Delta x \]</div>
 </div>
+<div class="vol-figure-stack">
+<div class="vol-figure" id="proof-increment" data-kind="increment">
+<h4>全体の立体における体積の増分</h4>
+<canvas aria-label="全体の立体のうちxからxプラスデルタxまでの体積の増分をオレンジ色で示す回転可能な立体図" tabindex="0"></canvas>
+<div class="vol-legend"><span><i style="--sw:#3279ba"></i>体積 \(V(x)\)</span><span><i style="--sw:#e89b35"></i>体積の増分 \(V(x+\Delta x)-V(x)\)</span><span><i style="--sw:#b9cad8"></i>残りの立体</span></div>
+<label class="vol-control">厚さ \(\Delta x\)<input data-input="dx" type="range" min="0.1" max="1.6" step="0.05" value="1.2"></label>
+<div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
+<p class="vol-hint">上の図と位置 \(x\) が連動します。</p>
+</div>
+<p class="vol-extract">↓ オレンジ色の部分を取り出して拡大</p>
 <div class="vol-figure" id="proof-slice" data-kind="slice">
-<h4>体積の増分を2つの円柱ではさむ</h4>
+<h4>取り出した体積の増分を2つの円柱ではさむ</h4>
 <canvas aria-label="最小断面の円柱と最大断面の円柱に挟まれた微小な立体の回転可能な図" tabindex="0"></canvas>
-<div class="vol-legend"><span><i class="vol-dash" style="--sw:#2a9a67"></i>最小の円柱（底面積 \(m\)）</span><span><i style="--sw:#3279ba"></i>体積の増分</span><span><i class="vol-dash" style="--sw:#c34242"></i>最大の円柱（底面積 \(M\)）</span></div>
+<div class="vol-legend"><span><i class="vol-dash" style="--sw:#2a9a67"></i>最小の円柱（底面積 \(m\)）</span><span><i style="--sw:#e89b35"></i>体積の増分</span><span><i class="vol-dash" style="--sw:#c34242"></i>最大の円柱（底面積 \(M\)）</span></div>
 <div class="vol-modes" role="group" aria-label="表示する立体">
 <button type="button" data-mode="all" aria-pressed="true">重ねて表示</button><button type="button" data-mode="min" aria-pressed="false">最小</button><button type="button" data-mode="actual" aria-pressed="false">増分</button><button type="button" data-mode="max" aria-pressed="false">最大</button>
 </div>
 <label class="vol-control">厚さ \(\Delta x\)<input data-input="dx" type="range" min="0.1" max="1.6" step="0.05" value="1.2"></label>
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
 <p class="vol-hint">図は断面が円で、断面積が増加する立体の例です。緑の破線は内側の円柱、赤の破線は外側の円柱を表します。</p>
+</div>
 </div>
 <div class="vol-proof-next">
 <p>各辺を \(\Delta x\) で割ると、</p>
@@ -138,9 +154,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="proof-equations">\[ \lim_{\Delta x\to+0}\frac{V(x+\Delta x)-V(x)}{\Delta x}=S(x) \]</div>
 <p>\(\Delta x&lt;0\) の場合も、区間 \([x+\Delta x,x]\) を考えると同様の結果が得られます。したがって、</p>
 <div class="proof-equations">\[ V'(x)=S(x) \qquad(a&lt;x&lt;b) \]</div>
-</div>
-</div>
-
 <p>両辺を不定積分すると、</p>
 <div class="proof-equations">\[ V(x)=\int S(x)\,dx=T(x)+C \]</div>
 <p>ただし、\(T(x)\) は \(S(x)\) の原始関数、\(C\) は積分定数です。</p>
@@ -151,6 +164,10 @@ C&amp;=-T(a)
 \end{aligned}\]</div>
 <p>よって、</p>
 <div class="proof-equations">\[ V(x)=T(x)-T(a) \]</div>
+</div>
+</div>
+
+
 <p>求める体積は \(V(b)\) なので、</p>
 <div class="proof-equations">\[ V(b)=T(b)-T(a)=\left[T(x)\right]_a^b=\int_a^b S(x)\,dx \]</div>
 <p>よって、求める立体の体積 \(V\) は、</p>
@@ -224,6 +241,15 @@ s.addEventListener('input',draw);draw();})();</script><footer id="md3-footer"><d
 "use strict";
 const defaults={yaw:.53,pitch:.20,x:2.1,dx:1.2,n:4,mode:"all"};
 const radius=t=>Math.sqrt((1+t)/4);
+const linked={x:defaults.x,dx:defaults.dx},connected=[];
+function dxLimit(x){return Math.min(1.6,Math.round((4-x)*20)/20)}
+function changeLinked(key,value){
+ if(key==="x")linked.x=value;
+ if(key==="dx")linked.dx=value;
+ if(key==="reset"){linked.x=defaults.x;linked.dx=defaults.dx}
+ linked.dx=Math.max(.1,Math.min(linked.dx,dxLimit(linked.x)));
+ connected.forEach(update=>update());
+}
 const tau=2*Math.PI;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const $=(d,s)=>d.querySelector(s);
@@ -239,8 +265,8 @@ const dpr=Math.min(window.devicePixelRatio||1,2.5),pw=Math.round(w*dpr),ph=Math.
 if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
 ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
 const yaw=state.yaw,pitch=state.pitch,c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
-const a=kind==="slice"?1.35:0,b=kind==="slice"?a+state.dx:4,center=(a+b)/2;
-const yr=kind==="slice"?1.03:1.16;
+const a=kind==="slice"?state.x:0,b=kind==="slice"?Math.min(4,a+state.dx):4,center=(a+b)/2;
+const yr=kind==="slice"?radius(b)+.08:1.16;
 const raw=(p)=>{const x=p[0]-center,y=p[1],z=p[2],d=s*x+c*z;return [c*x-s*z,-cp*y+sp*d,cp*d+sp*y]};
 const bounds=[];
 for(const x of [a-.16,b+.16])for(const y of [-yr,yr])for(const z of [-yr,yr])bounds.push(raw([x,y,z]));
@@ -282,11 +308,11 @@ for(const f of faces){ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let 
 }
 function labels(items,extent=yr){
 const nodes=items.map(([x,label])=>({p:project([x,-extent,0]),label})).sort((u,v)=>u.p[0]-v.p[0]);
-const minGap=kind==="slice"?66:34;let lastX=-Infinity;
-nodes.forEach(n=>{n.tx=Math.max(n.p[0],lastX+minGap);lastX=n.tx});
-const over=Math.max(0,nodes[nodes.length-1].tx-(w-20));nodes.forEach(n=>n.tx-=over);
-const under=Math.max(0,20-nodes[0].tx);nodes.forEach(n=>n.tx+=under);
 ctx.font='italic 16px "Times New Roman",serif';ctx.textAlign="center";ctx.textBaseline="middle";
+let lastX=-Infinity;
+nodes.forEach(n=>{n.half=ctx.measureText(n.label).width/2;n.tx=Math.max(n.p[0],lastX+n.half+11);lastX=n.tx+n.half});
+const endNode=nodes[nodes.length-1],over=Math.max(0,endNode.tx+endNode.half-(w-10));nodes.forEach(n=>n.tx-=over);
+const under=Math.max(0,10-(nodes[0].tx-nodes[0].half));nodes.forEach(n=>n.tx+=under);
 for(const n of nodes){ctx.beginPath();ctx.moveTo(n.p[0],n.p[1]);ctx.lineTo(n.tx,h-23);ctx.setLineDash([3,3]);ctx.strokeStyle="#8899a9";ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#213b55";ctx.fillText(n.label,n.tx,h-13);}
 }
 if(kind==="volume"){
@@ -295,18 +321,27 @@ mesh(0,state.x,radius,colors.blue,22,colors.orange);
 flush();
 stroke(ring(state.x,radius(state.x)),"#be791c",1.7,[],true);
 labels([[0,"a"],[state.x,"x"],[4,"b"]]);
+}else if(kind==="increment"){
+const x2=Math.min(4,state.x+state.dx);
+if(x2<4-.0001)wire(x2,4,radius,"#b0c4d3",[],4);
+mesh(0,state.x,radius,colors.blue,22,colors.orange);
+mesh(state.x,x2,radius,colors.orange,12,colors.orange,colors.orange);
+flush();
+stroke(ring(state.x,radius(state.x)),"#be791c",1.75,[],true);
+stroke(ring(x2,radius(x2)),"#be791c",1.75,[],true);
+labels([[0,"a"],[state.x,"x"],[x2,"x + Δx"],[4,"b"]]);
 }else if(kind==="slice"){
 const min=radius(a),max=radius(b),mode=state.mode;
-if(mode==="all"||mode==="actual")mesh(a,b,radius,colors.blue,18);
+if(mode==="all"||mode==="actual")mesh(a,b,radius,colors.orange,18);
 else if(mode==="min")mesh(a,b,()=>min,colors.green,1);
 else if(mode==="max")mesh(a,b,()=>max,colors.red,1);
 flush();
 if(mode==="all"){
 wire(a,b,()=>min,"#168551",[4,3],4);
 wire(a,b,()=>max,"#bd3838",[7,4],4);
-}else if(mode==="actual")wire(a,b,radius,"#20578c",[],2);
+}else if(mode==="actual")wire(a,b,radius,"#be791c",[],2);
 else wire(a,b,()=>mode==="min"?min:max,mode==="min"?"#168551":"#a83939",[],2);
-labels([[a,"x"],[b,"x + Δx"]],1.05);
+labels([[a,"x"],[b,"x + Δx"]],yr);
 }else{
 const n=state.n,step=4/n;
 for(let k=0;k<n;k++){
@@ -328,17 +363,26 @@ $(root,'[data-value="err"]').textContent=diff.toFixed(4)+"π";
 function updateModes(){root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)))}
 function stop(){if(anim)cancelAnimationFrame(anim);anim=0;last=0;const b=$(root,'[data-action="rotate"]');b.textContent="自動回転";b.setAttribute("aria-pressed","false")}
 function tick(t){if(last)state.yaw+=(t-last)*.00055;last=t;draw();anim=requestAnimationFrame(tick)}
-root.querySelectorAll("[data-input]").forEach(input=>input.addEventListener("input",()=>{state[input.dataset.input]=Number(input.value);readout();draw()}));
+if(kind!=="sum")connected.push(()=>{
+ state.x=linked.x;state.dx=linked.dx;
+ root.querySelectorAll("[data-input]").forEach(i=>{if(i.dataset.input==="dx")i.max=String(dxLimit(linked.x));i.value=String(state[i.dataset.input])});
+ draw();
+});
+root.querySelectorAll("[data-input]").forEach(input=>input.addEventListener("input",()=>{
+ const key=input.dataset.input,value=Number(input.value);
+ if(kind!=="sum"&&(key==="x"||key==="dx")){changeLinked(key,value);return}
+ state[key]=value;readout();draw();
+}));
 root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;updateModes();readout();draw()}));
 $(root,'[data-action="rotate"]').addEventListener("click",function(){if(anim)stop();else{this.textContent="回転を停止";this.setAttribute("aria-pressed","true");last=0;anim=requestAnimationFrame(tick)}});
-$(root,'[data-action="reset"]').addEventListener("click",()=>{stop();Object.assign(state,defaults,{mode:kind==="sum"?"right":"all"});root.querySelectorAll("[data-input]").forEach(i=>i.value=state[i.dataset.input]);updateModes();readout();draw()});
+$(root,'[data-action="reset"]').addEventListener("click",()=>{stop();Object.assign(state,defaults,{mode:kind==="sum"?"right":"all"});root.querySelectorAll("[data-input]").forEach(i=>i.value=state[i.dataset.input]);updateModes();readout();if(kind==="sum")draw();else changeLinked("reset")});
 canvas.addEventListener("pointerdown",e=>{if(pointer!==null||e.button!==0)return;stop();pointer=e.pointerId;canvas.setPointerCapture(pointer);canvas._x=e.clientX;canvas._y=e.clientY;});
 canvas.addEventListener("pointermove",e=>{if(pointer!==e.pointerId)return;state.yaw+=(e.clientX-canvas._x)*.009;state.pitch=clamp(state.pitch+(e.clientY-canvas._y)*.008,-1.25,1.25);canvas._x=e.clientX;canvas._y=e.clientY;draw()});
 function release(e){if(pointer===e.pointerId)pointer=null}
 canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);
 canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();stop();if(e.key==="ArrowLeft")state.yaw-=.12;if(e.key==="ArrowRight")state.yaw+=.12;if(e.key==="ArrowUp")state.pitch=clamp(state.pitch-.12,-1.25,1.25);if(e.key==="ArrowDown")state.pitch=clamp(state.pitch+.12,-1.25,1.25);draw()});
 if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
-updateModes();readout();draw();
+updateModes();readout();if(kind==="sum")draw();else connected[connected.length-1]();
 }
 document.querySelectorAll(".vol-figure[data-kind]").forEach(start);
 })();
