@@ -116,6 +116,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-example-figure .vol-example-subtitle{border-top:1px solid #dce8f2;padding-top:12px;margin:12px 0 7px}
 @media(max-width:730px){.vol-example-grid{grid-template-columns:1fr;gap:12px}.vol-example-figure canvas{height:250px}}
 @media(max-width:400px){.vol-example-figure canvas:not(#wedgeSideExample){height:225px}}
+
+.vol-example-figure canvas#pyramidExample,.vol-example-figure canvas#wedgeExample{touch-action:none;cursor:grab}
+.vol-example-figure canvas#pyramidExample:active,.vol-example-figure canvas#wedgeExample:active{cursor:grabbing}
+.vol-example-figure canvas#wedgeExample{height:290px}
+@media(max-width:400px){.vol-example-figure canvas#wedgeExample{height:265px}}
+.vol-example-controls{gap:5px;margin:7px 0 4px}
+.vol-example-controls button{padding:6px 9px}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -266,7 +273,7 @@ V&amp;=\int_0^h\left(\frac{a}{h}x\right)^2\,dx\\
 </div>
 <div class="vol-figure vol-example-figure">
 <h4>高さ \(x\) の位置で切った断面</h4>
-<canvas id="pyramidExample" role="img" aria-label="四角錐を高さ方向に垂直に切った正方形の断面と、底面および頂点からの距離を表す立体図" width="420" height="250"></canvas>
+<canvas id="pyramidExample" role="img" aria-label="四角錐を高さ方向に垂直に切った正方形の断面と、底面および頂点からの距離を表す立体図" width="420" height="250" tabindex="0"></canvas><div class="vol-buttons vol-example-controls"><button type="button" id="pyramidExampleRotate" aria-pressed="false">自動回転</button><button type="button" id="pyramidExampleReset">初期状態に戻す</button></div><p class="vol-hint">図を指やマウスでドラッグすると回転します。</p>
 <div class="vol-legend"><span><i style="--sw:#e89b35"></i>正方形の断面</span></div>
 <div class="vol-example-dim">一辺：\(\displaystyle\frac{a}{h}x\)　　底面の一辺：\(a\)</div>
 </div>
@@ -293,8 +300,8 @@ V&amp;=\int_0^r 2x\sqrt{r^2-x^2}\,dx\\
 </div>
 <div class="vol-figure vol-example-figure">
 <h4>円柱を斜めに切った立体</h4>
-<canvas id="wedgeExample" role="img" aria-label="底面の直径を通る45度の平面で円柱を切り取った立体と、x軸に垂直な長方形の断面" width="420" height="250"></canvas>
-<div class="vol-legend"><span><i style="--sw:#e89b35"></i>長方形の断面</span><span><i style="--sw:#9dbdd6"></i>斜めの切断面</span></div>
+<canvas id="wedgeExample" role="img" aria-label="底面の直径を通る45度の平面で円柱を切り取った立体と、x軸に垂直な長方形の断面" width="420" height="250" tabindex="0"></canvas><div class="vol-buttons vol-example-controls"><button type="button" id="wedgeExampleRotate" aria-pressed="false">自動回転</button><button type="button" id="wedgeExampleReset">初期状態に戻す</button><button type="button" id="wedgeExampleOutline" aria-pressed="true">元の円柱を隠す</button></div><p class="vol-hint">図を指やマウスでドラッグすると回転します。</p>
+<div class="vol-legend"><span><i style="--sw:#e89b35"></i>長方形の断面</span><span><i style="--sw:#9dbdd6"></i>斜めの切断面</span><span><i class="vol-dash" style="--sw:#819aaf"></i>元の円柱の輪郭</span></div>
 <div class="vol-example-dim">横：\(2\sqrt{r^2-x^2}\)　　縦：\(x\)</div>
 <h4 class="vol-example-subtitle">直径に垂直な方向から見た図</h4>
 <canvas id="wedgeSideExample" role="img" aria-label="底面の水平線と45度の切断面を示し、位置xでの高さもxになることを示す側面図" width="420" height="138"></canvas>
@@ -571,16 +578,34 @@ document.querySelectorAll(".vol-figure[data-kind]").forEach(start);
 (function(){
 "use strict";
 const byId=id=>document.getElementById(id);
-function start(id,draw){
+function start(id,draw,options){
  const canvas=byId(id);if(!canvas)return;
  const ctx=canvas.getContext("2d");if(!ctx)return;
+ const state=options?{...options,showOutline:true}:null;
  const render=()=>{
   const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<15||h<15)return;
   const dpr=Math.min(window.devicePixelRatio||1,2.5);
   const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
   if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
-  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h,state)
  };
+ if(options){
+  const rotate=byId(id+"Rotate"),reset=byId(id+"Reset"),outline=byId(id+"Outline");
+  let anim=0,last=null,pointer=null,px=0,py=0;
+  function stop(){if(anim)cancelAnimationFrame(anim);anim=0;last=null;rotate.textContent="自動回転";rotate.setAttribute("aria-pressed","false")}
+  function tick(t){if(!anim)return;if(last===null)last=t;const dt=t-last;if(dt>=30){state.yaw+=Math.min(dt,100)*.00055;last=t;render()}anim=requestAnimationFrame(tick)}
+  function change(dyaw,dpitch){state.yaw+=dyaw;state.pitch=Math.max(-1.15,Math.min(1.35,state.pitch+dpitch));render()}
+  function showOutlineButton(){if(!outline)return;outline.textContent=state.showOutline?"元の円柱を隠す":"元の円柱を表示";outline.setAttribute("aria-pressed",String(state.showOutline))}
+  rotate.addEventListener("click",()=>{if(anim)stop();else{last=null;rotate.textContent="回転を停止";rotate.setAttribute("aria-pressed","true");anim=requestAnimationFrame(tick)}});
+  reset.addEventListener("click",()=>{stop();Object.assign(state,options,{showOutline:true});showOutlineButton();render()});
+  if(outline)outline.addEventListener("click",()=>{state.showOutline=!state.showOutline;showOutlineButton();render()});
+  canvas.addEventListener("pointerdown",e=>{if(pointer!==null||e.button!==0)return;stop();pointer=e.pointerId;px=e.clientX;py=e.clientY;canvas.setPointerCapture(pointer)});
+  canvas.addEventListener("pointermove",e=>{if(pointer!==e.pointerId)return;change((e.clientX-px)*.009,(e.clientY-py)*.008);px=e.clientX;py=e.clientY});
+  const release=e=>{if(pointer===e.pointerId)pointer=null};
+  canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);
+  canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();stop();change(e.key==="ArrowLeft"?-.12:e.key==="ArrowRight"?.12:0,e.key==="ArrowUp"?-.12:e.key==="ArrowDown"?.12:0)});
+  showOutlineButton();
+ }
  if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);else window.addEventListener("resize",render);
  render();
 }
@@ -608,9 +633,9 @@ function paintFaces(c,faces,P){
  const sorted=faces.map(f=>({points:f.points.map(P),fill:f.fill,edge:f.edge})).map(f=>({...f,depth:f.points.reduce((t,p)=>t+p[2],0)/f.points.length})).sort((a,b)=>a.depth-b.depth);
  for(const f of sorted)path(c,f.points,f.fill,f.edge||null,f.edge?1.3:.5)
 }
-start("pyramidExample",(c,w,h)=>{
+start("pyramidExample",(c,w,h,state)=>{
  const L=3.4,x=L*.58,A=[0,0,0],square=t=>[[t,-t/L,-t/L],[t,t/L,-t/L],[t,t/L,t/L],[t,-t/L,t/L]];
- const B=square(L),Q=square(x),P=projection([A,...B],w,h,.60,.20,30,42);
+ const B=square(L),Q=square(x),P=projection([A,...B],w,h,state.yaw,state.pitch,30,42);
  const edge="#547b99",faces=[{points:B,fill:"#c5dceb",edge}];
  for(let i=0;i<4;i++)faces.push({points:[A,B[i],B[(i+1)%4]],fill:["#dcebf5","#a7c9e1","#c3dceb","#d8e9f3"][i],edge});
  paintFaces(c,faces,P);
@@ -624,13 +649,34 @@ start("pyramidExample",(c,w,h)=>{
  const b0=P(B[1]),b1=P(B[2]);const mid=[(b0[0]+b1[0])/2,(b0[1]+b1[1])/2];
  label(c,"a",Math.min(w-12,mid[0]+12),mid[1],"#30566f",17);
  const axisY=h-29,pts=[[A,"0"],[[x,0,-x/L],"x"],[[L,0,-1],"h"]];
- for(const [p,t] of pts){const pp=P(p);line(c,pp,[pp[0],axisY],"#91a0ab",.95,[3,4]);line(c,[pp[0],axisY-3],[pp[0],axisY+4],"#37566d",1);label(c,t,pp[0],axisY+14)}
- const left=P(A)[0],right=P([L,0,0])[0],end=Math.min(w-9,right+21);
- line(c,[left-10,axisY],[end,axisY],"#37566d",1.3);path(c,[[end,axisY],[end-7,axisY-4],[end-7,axisY+4]],"#37566d");label(c,"x",end,axisY+14)
-});
-start("wedgeExample",(c,w,h)=>{
+ const marks=pts.map(([pt,t])=>({p:P(pt),t})).sort((a,b)=>a.p[0]-b.p[0]);let last=-Infinity;
+ marks.forEach(m=>{m.tx=Math.max(m.p[0],last+28);last=m.tx});
+ const shift=Math.max(0,marks[2].tx-(w-24));marks.forEach(m=>m.tx-=shift);const under=Math.max(0,24-marks[0].tx);marks.forEach(m=>m.tx+=under);
+ const forward=P([L,0,0])[0]>=P(A)[0],left=Math.max(8,marks[0].tx-(forward?12:22)),right=Math.min(w-8,marks[2].tx+(forward?22:12)),end=forward?right:left,dir=forward?1:-1;
+ line(c,[left,axisY],[right,axisY],"#37566d",1.3);path(c,[[end,axisY],[end-dir*7,axisY-4],[end-dir*7,axisY+4]],"#37566d");
+ for(const m of marks){line(c,m.p,[m.tx,axisY],"#91a0ab",.95,[3,4]);line(c,[m.tx,axisY-3],[m.tx,axisY+4],"#37566d",1);label(c,m.t,m.tx,axisY+14)}
+ label(c,"x",end,axisY+14)
+},{yaw:.60,pitch:.20});
+start("wedgeExample",(c,w,h,state)=>{
  const q=.52,half=Math.sqrt(1-q*q),n=60,arc=Array.from({length:n+1},(_,i)=>{let t=-Math.PI/2+i*Math.PI/n;return [Math.cos(t),Math.sin(t)]});
- const bottom=arc.map(([x,y])=>[x,y,0]),top=arc.map(([x,y])=>[x,y,x]),P=projection([...bottom,...top,[1.1,0,0]],w,h,.59,.76,28,29);
+ const bottom=arc.map(([x,y])=>[x,y,0]),top=arc.map(([x,y])=>[x,y,x]);
+ const circle=Array.from({length:81},(_,i)=>{const t=i*Math.PI/40;return [Math.cos(t),Math.sin(t)]});
+ const cylinderBounds=[...circle.map(([x,y])=>[x,y,0]),...circle.map(([x,y])=>[x,y,1])];
+ const P=projection(state.showOutline?[...cylinderBounds,[1.1,0,0]]:[...bottom,...top,[1.1,0,0]],w,h,state.yaw,state.pitch,28,29);
+ const tangent=-state.yaw,near=Math.PI/2-state.yaw;
+ const cArc=(height,center)=>Array.from({length:61},(_,i)=>{const t=center-Math.PI/2+i*Math.PI/60;return P([Math.cos(t),Math.sin(t),height])});
+ function outlineBack(){
+  curve(c,cArc(0,near+Math.PI),"#8ba2b3",1.1,[4,3]);
+  curve(c,cArc(1,near+Math.PI),"#8ba2b3",1.1,[4,3]);
+  curve(c,cArc(1,near),"#8ba2b3",1.15);
+  for(const ang of [tangent,tangent+Math.PI])line(c,P([Math.cos(ang),Math.sin(ang),0]),P([Math.cos(ang),Math.sin(ang),1]),"#8ba2b3",1.15,[4,3]);
+ }
+ function outlineFront(){
+  curve(c,cArc(0,near),"#6f8a9e",1.1);
+  curve(c,cArc(1,near),"#6f8a9e",1.1);
+  for(const ang of [tangent,tangent+Math.PI])line(c,P([Math.cos(ang),Math.sin(ang),0]),P([Math.cos(ang),Math.sin(ang),1]),"#819aaf",1.05,[4,3]);
+ }
+ if(state.showOutline)outlineBack();
  // Base of the cut piece, vertical curved surface, and inclined planar cut.
  const faces=[{points:bottom,fill:"#dae9f3",edge:"#567c98"},{points:top,fill:"#adcde2",edge:"#547b99"}];
  for(let i=0;i<n;i++){
@@ -643,14 +689,18 @@ start("wedgeExample",(c,w,h)=>{
  // The section at the fixed x coordinate, a rectangle in the plane x=q.
  const Q=[[q,-half,0],[q,half,0],[q,half,q],[q,-half,q]];
  path(c,Q.map(P),"rgba(239,171,80,.79)","#ad7020",1.65);
+ if(state.showOutline)outlineFront();
+ const pointA=P([0,-1,0]),pointB=P([0,1,0]);
+ label(c,"A",Math.max(10,Math.min(w-10,pointA[0]-8)),pointA[1]+12);
+ label(c,"B",Math.max(10,Math.min(w-10,pointB[0]+8)),pointB[1]+12);
  const O=P([0,0,0]),end=P([1.1,0,0]),x=P([q,0,0]),r=P([1,0,0]);
  line(c,O,end,"#526c7d",1,[4,4]);
  const dx=end[0]-O[0],dy=end[1]-O[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
  path(c,[end,[end[0]-7*ux-3*uy,end[1]-7*uy+3*ux],[end[0]-7*ux+3*uy,end[1]-7*uy-3*ux]],"#526c7d");
  label(c,"O",O[0]-9,O[1]+13);label(c,"x",x[0]-2,x[1]+15);label(c,"r",r[0]+7,r[1]+14);label(c,"x",end[0]+12,end[1]-2);
- const S=P([q,0,q]);const tx=Math.min(w-25,S[0]-15),ty=Math.max(13,S[1]-24);
+ const S=P([q,0,q]);const tx=Math.max(23,Math.min(w-25,S[0]-36)),ty=Math.max(13,S[1]-25);
  line(c,[tx+4,ty+9],S,"#ad7020",1);label(c,"S(x)",tx,ty,"#9a611b");
-});
+},{yaw:.59,pitch:.76});
 start("wedgeSideExample",(c,w,h)=>{
  // Equal horizontal and vertical scales guarantee that the slope is drawn at 45 degrees.
  const size=Math.min(h-51,w*.45),x0=w/2-size/2,y0=h-25,r=x0+size,x=x0+size*.57,top=y0-size;
