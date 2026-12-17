@@ -71,6 +71,20 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-readout{background:#eaf4fc;border-radius:7px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:5px 22px;font-size:14px}
 @media(max-width:730px){.vol-columns{grid-template-columns:1fr;gap:8px}.vol-figure canvas{height:255px}.vol-riemann canvas{height:280px}}
 @media(max-width:400px){.vol-figure{padding:9px}.vol-figure canvas{height:220px}.vol-riemann canvas{height:240px}}
+
+/* 証明を途切れさせず、図の高さに合わせて左側を活用 */
+.vol-proof-flow{grid-template-rows:min-content 1fr;row-gap:5px;margin:12px 0 15px}
+.vol-proof-flow>.vol-figure{grid-column:2;grid-row:1 / span 2}
+.vol-proof-flow>.vol-proof-next{grid-column:1;grid-row:2}
+.vol-proof-flow>div:first-child>p:first-child,.vol-proof-next>p:first-child{margin-top:0}
+.vol-proof-flow>div:first-child>p:last-child,.vol-proof-next>.proof-equations:last-child{margin-bottom:0}
+.vol-proof-flow .vol-legend{margin:6px 0 6px;gap:4px 10px}
+.vol-proof-flow .vol-control{display:flex;align-items:center;gap:5px;margin:5px 0 4px;white-space:nowrap}
+.vol-proof-flow .vol-control input{flex:1;width:auto;min-width:60px;margin:0;min-height:28px}
+.vol-proof-flow .vol-buttons,.vol-proof-flow .vol-modes{margin:5px 0;gap:5px}
+.vol-proof-flow .vol-figure button{padding:6px 9px}
+.vol-proof-flow .vol-figure p.vol-hint{margin:4px 0 0}
+@media(max-width:730px){.vol-proof-flow{grid-template-rows:auto;row-gap:8px}.vol-proof-flow>.vol-figure,.vol-proof-flow>.vol-proof-next{grid-column:auto;grid-row:auto}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -81,7 +95,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 <h3>（1）微分を利用した証明</h3>
 <div class="volume-proof">
-<div class="vol-columns">
+<div class="vol-columns vol-proof-flow">
 <div><p>\(a\) から \(x\) までの立体の体積を \(V(x)\) とおきます。</p>
 <div class="proof-equations">\[ V(a)=0 \]</div>
 <p>これが初期条件であり、求める体積は \(V(b)\) です。</p>
@@ -95,11 +109,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
 <p class="vol-hint">図を指やマウスでドラッグすると回転します。</p>
 </div>
-</div>
-<div class="vol-columns">
-<div>
+<div class="vol-proof-next">
 <p>\(\Delta x>0\) とし、\(a&lt;x&lt;x+\Delta x\leqq b\) とします。区間 \([x,x+\Delta x]\) における断面積 \(S(t)\) の最小値を \(m\)、最大値を \(M\) とすると、</p>
 <div class="proof-equations">\[ m\leqq S(t)\leqq M\qquad(x\leqq t\leqq x+\Delta x) \]</div>
+</div>
+</div>
+<div class="vol-columns vol-proof-flow">
+<div>
+
 <p>\(x\) から \(x+\Delta x\) までの立体の体積は \(V(x+\Delta x)-V(x)\) です。この体積は、底面積が \(m\)、\(M\) で高さが \(\Delta x\) の柱体の体積ではさまれます。</p>
 <div class="proof-equations">\[ m\Delta x\leqq V(x+\Delta x)-V(x)\leqq M\Delta x \]</div>
 </div>
@@ -114,13 +131,16 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
 <p class="vol-hint">図は断面が円で、断面積が増加する立体の例です。緑の破線は内側の円柱、赤の破線は外側の円柱を表します。</p>
 </div>
-</div>
+<div class="vol-proof-next">
 <p>各辺を \(\Delta x\) で割ると、</p>
 <div class="proof-equations">\[ m\leqq \frac{V(x+\Delta x)-V(x)}{\Delta x}\leqq M \]</div>
 <p>\(S(x)\) は連続なので、\(\Delta x\to+0\) のとき、\(m\) も \(M\) も \(S(x)\) に近づきます。はさみうちの原理より、</p>
 <div class="proof-equations">\[ \lim_{\Delta x\to+0}\frac{V(x+\Delta x)-V(x)}{\Delta x}=S(x) \]</div>
 <p>\(\Delta x&lt;0\) の場合も、区間 \([x+\Delta x,x]\) を考えると同様の結果が得られます。したがって、</p>
 <div class="proof-equations">\[ V'(x)=S(x) \qquad(a&lt;x&lt;b) \]</div>
+</div>
+</div>
+
 <p>両辺を不定積分すると、</p>
 <div class="proof-equations">\[ V(x)=\int S(x)\,dx=T(x)+C \]</div>
 <p>ただし、\(T(x)\) は \(S(x)\) の原始関数、\(C\) は積分定数です。</p>
