@@ -94,6 +94,16 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-conclusion{background:#eaf4fc;border-left:4px solid #3488c4;border-radius:8px;padding:10px 13px;margin:12px 0 0;color:#183c5c}
 .vol-conclusion>p:first-child{margin:0}
 .vol-conclusion>.proof-equations:last-child{margin:0}
+
+.vol-partition-layout{grid-template-rows:auto;row-gap:8px;margin:12px 0 15px}
+.vol-partition-layout>.vol-figure{grid-row:1;grid-column:2;margin:0;max-width:none;width:100%;box-sizing:border-box}
+.vol-partition-layout .vol-riemann canvas{height:245px}
+#partitionScheme{touch-action:auto;cursor:default}
+.vol-legend .vol-hatch{background:repeating-linear-gradient(135deg,#a66b23 0 1px,#fff2d8 1px 4px);border:1px solid #be791c}
+.vol-partition-layout .vol-riemann .vol-readout{gap:4px 14px;padding:6px 10px}
+.vol-partition-layout .vol-riemann>p{margin:4px 0 8px}
+@media(max-width:730px){.vol-partition-layout>.vol-figure{grid-row:auto;grid-column:auto}.vol-partition-layout .vol-riemann canvas{height:255px}}
+@media(max-width:400px){.vol-partition-layout .vol-riemann canvas{height:220px}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -177,14 +187,33 @@ C&amp;=-T(a)
 </div>
 <h3 class="vol-second">（2）区分求積法を利用した証明</h3>
 <div class="volume-proof">
+<div class="vol-columns vol-proof-flow vol-partition-layout">
+<div>
 <p>区間 \([a,b]\) を \(n\) 等分します。1区間の幅を \(\Delta x\)、分点を \(x_k\) とすると、</p>
 <div class="proof-equations">\[ \Delta x=\frac{b-a}{n},\qquad x_k=a+k\Delta x\quad(k=0,1,\ldots,n) \]</div>
 <p>第 \(k\) 番目の区間 \([x_{k-1},x_k]\) における断面積の最小値を \(m_k\)、最大値を \(M_k\) とします。その区間に対応する立体の体積 \(V(x_k)-V(x_{k-1})\) は、</p>
 <div class="proof-equations">\[ m_k\Delta x\leqq V(x_k)-V(x_{k-1})\leqq M_k\Delta x \]</div>
+</div>
+<div class="vol-figure vol-partition-figure">
+<h4>立体を \(n\) 等分したときの断面</h4>
+<canvas id="partitionScheme" role="img" aria-label="立体を等しい幅に区分し、第k区間の立体と右端の断面積S(x_k)を強調した図" width="420" height="245"></canvas>
+<div class="vol-legend"><span><i style="--sw:#e89b35"></i>第 \(k\) 番目の区間</span><span><i class="vol-hatch"></i>断面積 \(S(x_k)\)</span></div>
+</div>
+</div>
+<div class="vol-columns vol-proof-flow vol-partition-layout">
+<div>
 <p>\(k=1\) から \(n\) まで足し合わせると、\(V(a)=0\) より、</p>
 <div class="proof-equations">\[ \sum_{k=1}^n m_k\Delta x\leqq V(b)\leqq\sum_{k=1}^n M_k\Delta x \]</div>
 <p>また \(m_k\leqq S(x_k)\leqq M_k\) なので、</p>
 <div class="proof-equations">\[ \sum_{k=1}^n m_k\Delta x\leqq\sum_{k=1}^n S(x_k)\Delta x\leqq\sum_{k=1}^n M_k\Delta x \]</div>
+
+<p>\(S(x)\) が \([a,b]\) で連続であることから、分割数 \(n\) を限りなく大きくすると、最小値を用いた和と最大値を用いた和は同じ定積分に近づきます。したがって、はさみうちの原理と区分求積法の公式より、</p>
+<div class="proof-equations">\[\begin{aligned}
+V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
+&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S\left(a+\frac{b-a}{n}k\right)\frac{b-a}{n}\\
+&amp;=\int_a^b S(x)\,dx
+\end{aligned}\]</div>
+</div>
 <div class="vol-figure vol-riemann" id="proof-sum" data-kind="sum">
 <h4>区分求積法で体積に近づける</h4>
 <p>例：\(S(x)=\dfrac{\pi(1+x)}4\quad(0\leqq x\leqq4)\)</p>
@@ -196,12 +225,7 @@ C&amp;=-T(a)
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
 <p class="vol-hint">この例では断面積が増加するため、右端の値と最大値は一致します。</p>
 </div>
-<p>\(S(x)\) が \([a,b]\) で連続であることから、分割数 \(n\) を限りなく大きくすると、最小値を用いた和と最大値を用いた和は同じ定積分に近づきます。したがって、はさみうちの原理と区分求積法の公式より、</p>
-<div class="proof-equations">\[\begin{aligned}
-V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
-&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S\left(a+\frac{b-a}{n}k\right)\frac{b-a}{n}\\
-&amp;=\int_a^b S(x)\,dx
-\end{aligned}\]</div>
+</div>
 </div>
 <p class="proof-note">2つの証明では、対応する位置での断面積が他の立体の断面積以下ならば、体積もその立体の体積以下になるという断面積による体積の比較の原理を用いています。図のように同じ軸を中心とする円形の断面の場合は、実際に内側と外側の円柱で立体をはさむことができます。</p>
 </section>
@@ -415,4 +439,91 @@ updateModes();readout();if(kind==="sum")draw();else connected[connected.length-1
 }
 document.querySelectorAll(".vol-figure[data-kind]").forEach(start);
 })();
-</script></body></html>
+</script><script id="volume-partition-scheme">
+(function(){
+"use strict";
+const canvas=document.getElementById("partitionScheme");
+if(!canvas)return;
+const c=canvas.getContext("2d");if(!c)return;
+function draw(){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<10||h<10)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2.5),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+ c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
+ const x0=Math.max(26,w*.075),xn=w-Math.max(34,w*.085),n=8,k=4,step=(xn-x0)/n;
+ const xx=t=>x0+(xn-x0)*t,cy=h*.393,r0=Math.min(57,h*.254,w*.15);
+ const radius=t=>r0*(.75+.25*Math.sin(Math.PI*t)+.025*t);
+ const rx=t=>radius(t)*.27;
+ const edge="#45637a",inner="#738b9c",accent="#b77924",selected="#edbb77",light="#edf4fa",axisY=h-48;
+ function ellipse(t,from=0,to=2*Math.PI){c.ellipse(xx(t),cy,rx(t),radius(t),0,from,to)}
+ function stroke(col,width=1.25,dash=[]){c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])}
+ function topPath(l,r,reverse=false){
+  for(let i=0;i<=48;i++){const t=reverse?r+(l-r)*i/48:l+(r-l)*i/48;c.lineTo(xx(t),cy-radius(t))}
+ }
+ function bottomPath(l,r,reverse=false){
+  for(let i=0;i<=48;i++){const t=reverse?r+(l-r)*i/48:l+(r-l)*i/48;c.lineTo(xx(t),cy+radius(t))}
+ }
+ function mathText(parts,x,y,color="#233c54",size=16){
+  const textParts=parts.map(p=>typeof p==="string"?{t:p,s:false}:p);
+  const getFont=p=>'italic '+(p.s?size*.72:size)+'px "Times New Roman",serif';
+  const widths=textParts.map(p=>{c.font=getFont(p);return c.measureText(p.t).width});
+  let pos=x-widths.reduce((a,b)=>a+b,0)/2;
+  c.textAlign="left";c.textBaseline="alphabetic";c.fillStyle=color;
+  textParts.forEach((p,i)=>{c.font=getFont(p);c.fillText(p.t,pos,y+(p.s?size*.24:0));pos+=widths[i]});
+ }
+ const st={t:"k",s:true},sk1={t:"k−1",s:true},sn={t:"n",s:true},sn1={t:"n−1",s:true};
+ const l=(k-1)/n,r=k/n,px=xx(l),qx=xx(r);
+ // Dashed projection lines mark all division points on the separate x axis.
+ for(let j=0;j<=n;j++){
+  const t=j/n,x=xx(t);c.beginPath();c.moveTo(x,cy+radius(t)+1);c.lineTo(x,axisY);stroke("#91a1af",.9,[3,4]);
+ }
+ // Original solid: a smoothly varying radius, drawn as an orthographic schematic.
+ c.beginPath();c.moveTo(xx(0),cy-radius(0));topPath(0,1);
+ ellipse(1,-Math.PI/2,Math.PI/2);
+ bottomPath(0,1,true);
+ ellipse(0,Math.PI/2,3*Math.PI/2);
+ c.closePath();c.fillStyle=light;c.fill();stroke(edge,1.7);
+ // Visible curved lateral surface of the kth slab.
+ c.beginPath();c.moveTo(px,cy-radius(l));topPath(l,r);
+ ellipse(r,-Math.PI/2,Math.PI/2);bottomPath(l,r,true);
+ ellipse(l,Math.PI/2,3*Math.PI/2);
+ c.closePath();c.fillStyle=selected;c.fill();
+ // Section rings: rear halves are dashed, visible halves are solid.
+ for(let j=0;j<=n;j++){
+  const t=j/n;
+  if(j!==0&&j!==n){c.beginPath();ellipse(t,-Math.PI/2,Math.PI/2);stroke(inner,.85,[3,4]);}
+  c.beginPath();ellipse(t,Math.PI/2,3*Math.PI/2);stroke(j===k-1?accent:edge,j===k-1?1.7:1.2);
+ }
+ // Visible right cap of the whole solid.
+ c.beginPath();ellipse(1);c.fillStyle="#f7fbfe";c.fill();stroke(edge,1.6);
+ // Hatched right-hand section of the selected slab.
+ c.save();c.beginPath();ellipse(r);c.fillStyle="#fff2d8";c.fill();c.clip();
+ c.strokeStyle="#ba812f";c.lineWidth=.8;const rr=radius(r);
+ for(let i=-2*rr;i<=2*rr;i+=5){c.beginPath();c.moveTo(qx+i-rr,cy+rr+2);c.lineTo(qx+i+rr,cy-rr-2);c.stroke()}
+ c.restore();c.beginPath();ellipse(r);stroke(accent,1.65);
+ // Label and leader for S(x_k).
+ const labelY=Math.max(18,cy-radius(r)-18);
+ mathText(["S(x",st,")"],qx+8,labelY,"#8a591d",17);
+ c.beginPath();c.moveTo(qx+7,labelY+5);c.lineTo(qx+2,cy-radius(r)+9);stroke(accent,1);
+ // Delta x dimension line.
+ const deltaY=cy+Math.max(radius(l),radius(r))+12;
+ c.beginPath();c.moveTo(px,deltaY-4);c.lineTo(px,deltaY+4);c.moveTo(px,deltaY);c.lineTo(qx,deltaY);c.moveTo(qx,deltaY-4);c.lineTo(qx,deltaY+4);stroke(accent,1.2);
+ mathText(["Δx"],(px+qx)/2,deltaY+17,"#8a591d",15);
+ // Horizontal x axis, tick marks, and partition notation.
+ c.beginPath();c.moveTo(x0-15,axisY);c.lineTo(w-10,axisY);stroke("#233c54",1.35);
+ c.beginPath();c.moveTo(w-10,axisY);c.lineTo(w-17,axisY-4);c.lineTo(w-17,axisY+4);c.closePath();c.fillStyle="#233c54";c.fill();
+ mathText(["x"],w-14,axisY+16,"#233c54",16);
+ for(let j=0;j<=n;j++){const x=xx(j/n);c.beginPath();c.moveTo(x,axisY-3);c.lineTo(x,axisY+4);stroke("#233c54",1)}
+ const label=axisY+19;
+ mathText(["a"],x0,label);mathText(["=x",{t:"0",s:true}],x0,label+17,"#466982",14);
+ mathText(["x",{t:"1",s:true}],xx(1/n),label);
+ mathText(["x",sk1],px,label);
+ mathText(["x",st],qx,label);
+ mathText(["x",sn1],xx((n-1)/n),label);
+ mathText(["b"],xn,label);mathText(["=x",sn],xn,label+17,"#466982",14);
+}
+if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
+draw();
+})();
+</script>
+</body></html>
