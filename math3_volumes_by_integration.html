@@ -660,9 +660,11 @@ start("pyramidExample",(c,w,h,state)=>{
 start("wedgeExample",(c,w,h,state)=>{
  const q=.52,half=Math.sqrt(1-q*q),n=60,arc=Array.from({length:n+1},(_,i)=>{let t=-Math.PI/2+i*Math.PI/n;return [Math.cos(t),Math.sin(t)]});
  const bottom=arc.map(([x,y])=>[x,y,0]),top=arc.map(([x,y])=>[x,y,x]);
- const circle=Array.from({length:81},(_,i)=>{const t=i*Math.PI/40;return [Math.cos(t),Math.sin(t)]});
- const cylinderBounds=[...circle.map(([x,y])=>[x,y,0]),...circle.map(([x,y])=>[x,y,1])];
- const P=projection(state.showOutline?[...cylinderBounds,[1.1,0,0]]:[...bottom,...top,[1.1,0,0]],w,h,state.yaw,state.pitch,28,29);
+ // Fixed orthographic scale and rotation center: hiding the original cylinder
+ // changes only its outline, not the size or position of the cut piece.
+ const scale=Math.min((w-56)/2.2,(h-29-56)/Math.sqrt(5));
+ const cs=Math.cos(state.yaw),sn=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);
+ const P=([x,y,z])=>{const d=sn*x+cs*y,zc=z-.5;return [w/2+(cs*x-sn*y)*scale,(h-29)/2+(-cp*zc+sp*d)*scale,cp*d+sp*zc]};
  const tangent=-state.yaw,near=Math.PI/2-state.yaw;
  const cArc=(height,center)=>Array.from({length:61},(_,i)=>{const t=center-Math.PI/2+i*Math.PI/60;return P([Math.cos(t),Math.sin(t),height])});
  function outlineBack(){
