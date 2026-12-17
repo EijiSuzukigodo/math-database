@@ -112,7 +112,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="vol-legend"><span><i style="--sw:#3279ba"></i>体積 \(V(x)\)</span><span><i style="--sw:#e89b35"></i>断面 \(S(x)\)</span><span><i style="--sw:#b9cad8"></i>残りの立体</span></div>
 <label class="vol-control">断面の位置 \(x\)<input data-input="x" type="range" min="0.15" max="3.85" step="0.05" value="2.1"></label>
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
-<p class="vol-hint">図を指やマウスでドラッグすると回転します。</p>
+<p class="vol-hint">図を指やマウスでドラッグすると回転します。3つの立体図の回転は連動します。</p>
 </div>
 <div class="vol-proof-next">
 <p>\(\Delta x>0\) とし、\(a&lt;x&lt;x+\Delta x\leqq b\) とします。区間 \([x,x+\Delta x]\) における断面積 \(S(t)\) の最小値を \(m\)、最大値を \(M\) とすると、</p>
@@ -132,7 +132,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="vol-legend"><span><i style="--sw:#3279ba"></i>体積 \(V(x)\)</span><span><i style="--sw:#e89b35"></i>体積の増分 \(V(x+\Delta x)-V(x)\)</span><span><i style="--sw:#b9cad8"></i>残りの立体</span></div>
 <label class="vol-control">厚さ \(\Delta x\)<input data-input="dx" type="range" min="0.1" max="1.6" step="0.05" value="1.2"></label>
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
-<p class="vol-hint">上の図と位置 \(x\) が連動します。</p>
+<p class="vol-hint">上の図と位置 \(x\)、下の図と厚さ \(\Delta x\) が連動します。回転も3つの図で連動します。</p>
 </div>
 <p class="vol-extract">↓ オレンジ色の部分を取り出して拡大</p>
 <div class="vol-figure" id="proof-slice" data-kind="slice">
@@ -242,6 +242,28 @@ s.addEventListener('input',draw);draw();})();</script><footer id="md3-footer"><d
 const defaults={yaw:.53,pitch:.20,x:2.1,dx:1.2,n:4,mode:"all"};
 const radius=t=>Math.sqrt((1+t)/4);
 const linked={x:defaults.x,dx:defaults.dx},connected=[];
+const linkedAngle={yaw:defaults.yaw,pitch:defaults.pitch},rotationViews=[];
+let linkedAnim=0,linkedLast=null;
+function paintLinkedRotation(){rotationViews.forEach(view=>view.paint())}
+function linkedRotationButtons(active){rotationViews.forEach(view=>{view.button.textContent=active?"回転を停止":"自動回転";view.button.setAttribute("aria-pressed",String(active))})}
+function stopLinkedRotation(){if(linkedAnim)cancelAnimationFrame(linkedAnim);linkedAnim=0;linkedLast=null;linkedRotationButtons(false)}
+function linkedTick(t){
+ if(!linkedAnim)return;
+ if(linkedLast===null)linkedLast=t;
+ const elapsed=t-linkedLast;
+ if(elapsed>=30){
+  linkedAngle.yaw+=Math.min(elapsed,100)*.00055;
+  linkedLast=t;
+  paintLinkedRotation();
+ }
+ linkedAnim=requestAnimationFrame(linkedTick);
+}
+function toggleLinkedRotation(){
+ if(linkedAnim){stopLinkedRotation();return}
+ linkedLast=null;linkedRotationButtons(true);linkedAnim=requestAnimationFrame(linkedTick);
+}
+function resetLinkedRotation(){linkedAngle.yaw=defaults.yaw;linkedAngle.pitch=defaults.pitch;rotationViews.forEach(view=>view.resetMode())}
+function moveLinkedRotation(dyaw,dpitch){linkedAngle.yaw+=dyaw;linkedAngle.pitch=Math.max(-1.25,Math.min(1.25,linkedAngle.pitch+dpitch));paintLinkedRotation()}
 function dxLimit(x){return Math.min(1.6,Math.round((4-x)*20)/20)}
 function changeLinked(key,value){
  if(key==="x")linked.x=value;
@@ -361,10 +383,15 @@ $(root,'[data-value="sum"]').textContent=coefficient.toFixed(4)+"π";
 $(root,'[data-value="err"]').textContent=diff.toFixed(4)+"π";
 }
 function updateModes(){root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)))}
-function stop(){if(anim)cancelAnimationFrame(anim);anim=0;last=0;const b=$(root,'[data-action="rotate"]');b.textContent="自動回転";b.setAttribute("aria-pressed","false")}
+function stop(){if(kind!=="sum"){stopLinkedRotation();return}if(anim)cancelAnimationFrame(anim);anim=0;last=0;const b=$(root,'[data-action="rotate"]');b.textContent="自動回転";b.setAttribute("aria-pressed","false")}
 function tick(t){if(last)state.yaw+=(t-last)*.00055;last=t;draw();anim=requestAnimationFrame(tick)}
+function changeAngle(dyaw,dpitch){
+ if(kind!=="sum"){moveLinkedRotation(dyaw,dpitch);return}
+ state.yaw+=dyaw;state.pitch=clamp(state.pitch+dpitch,-1.25,1.25);draw();
+}
+if(kind!=="sum")rotationViews.push({button:$(root,'[data-action="rotate"]'),paint:()=>{state.yaw=linkedAngle.yaw;state.pitch=linkedAngle.pitch;draw()},resetMode:()=>{state.mode="all";updateModes()}});
 if(kind!=="sum")connected.push(()=>{
- state.x=linked.x;state.dx=linked.dx;
+ state.x=linked.x;state.dx=linked.dx;state.yaw=linkedAngle.yaw;state.pitch=linkedAngle.pitch;
  root.querySelectorAll("[data-input]").forEach(i=>{if(i.dataset.input==="dx")i.max=String(dxLimit(linked.x));i.value=String(state[i.dataset.input])});
  draw();
 });
@@ -374,13 +401,13 @@ root.querySelectorAll("[data-input]").forEach(input=>input.addEventListener("inp
  state[key]=value;readout();draw();
 }));
 root.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.mode;updateModes();readout();draw()}));
-$(root,'[data-action="rotate"]').addEventListener("click",function(){if(anim)stop();else{this.textContent="回転を停止";this.setAttribute("aria-pressed","true");last=0;anim=requestAnimationFrame(tick)}});
-$(root,'[data-action="reset"]').addEventListener("click",()=>{stop();Object.assign(state,defaults,{mode:kind==="sum"?"right":"all"});root.querySelectorAll("[data-input]").forEach(i=>i.value=state[i.dataset.input]);updateModes();readout();if(kind==="sum")draw();else changeLinked("reset")});
+$(root,'[data-action="rotate"]').addEventListener("click",function(){if(kind!=="sum"){toggleLinkedRotation();return}if(anim)stop();else{this.textContent="回転を停止";this.setAttribute("aria-pressed","true");last=0;anim=requestAnimationFrame(tick)}});
+$(root,'[data-action="reset"]').addEventListener("click",()=>{stop();Object.assign(state,defaults,{mode:kind==="sum"?"right":"all"});root.querySelectorAll("[data-input]").forEach(i=>i.value=state[i.dataset.input]);updateModes();readout();if(kind==="sum")draw();else{resetLinkedRotation();changeLinked("reset")}});
 canvas.addEventListener("pointerdown",e=>{if(pointer!==null||e.button!==0)return;stop();pointer=e.pointerId;canvas.setPointerCapture(pointer);canvas._x=e.clientX;canvas._y=e.clientY;});
-canvas.addEventListener("pointermove",e=>{if(pointer!==e.pointerId)return;state.yaw+=(e.clientX-canvas._x)*.009;state.pitch=clamp(state.pitch+(e.clientY-canvas._y)*.008,-1.25,1.25);canvas._x=e.clientX;canvas._y=e.clientY;draw()});
+canvas.addEventListener("pointermove",e=>{if(pointer!==e.pointerId)return;changeAngle((e.clientX-canvas._x)*.009,(e.clientY-canvas._y)*.008);canvas._x=e.clientX;canvas._y=e.clientY;});
 function release(e){if(pointer===e.pointerId)pointer=null}
 canvas.addEventListener("pointerup",release);canvas.addEventListener("pointercancel",release);canvas.addEventListener("lostpointercapture",release);
-canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();stop();if(e.key==="ArrowLeft")state.yaw-=.12;if(e.key==="ArrowRight")state.yaw+=.12;if(e.key==="ArrowUp")state.pitch=clamp(state.pitch-.12,-1.25,1.25);if(e.key==="ArrowDown")state.pitch=clamp(state.pitch+.12,-1.25,1.25);draw()});
+canvas.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();stop();changeAngle(e.key==="ArrowLeft"?-.12:e.key==="ArrowRight"?.12:0,e.key==="ArrowUp"?-.12:e.key==="ArrowDown"?.12:0)});
 if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
 updateModes();readout();if(kind==="sum")draw();else connected[connected.length-1]();
 }
