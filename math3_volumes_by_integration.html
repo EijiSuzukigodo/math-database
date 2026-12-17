@@ -105,6 +105,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:730px){.vol-partition-layout>.vol-figure{grid-row:auto;grid-column:auto}.vol-partition-layout .vol-riemann canvas{height:255px}}
 @media(max-width:400px){.vol-partition-layout .vol-riemann canvas{height:220px}}
 .vol-readout [hidden]{display:none!important}
+
+.vol-intro-example{margin-top:20px}
+.vol-example-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+.vol-example-grid>.solution{margin:0;min-width:0}
+.vol-example-grid .vol-example-figure{min-width:0}
+.vol-example-figure canvas{height:250px;touch-action:auto;cursor:default}
+.vol-example-figure canvas#wedgeSideExample{height:138px}
+.vol-example-dim{font-size:15px;color:#20527b;line-height:1.75}
+.vol-example-figure .vol-example-subtitle{border-top:1px solid #dce8f2;padding-top:12px;margin:12px 0 7px}
+@media(max-width:730px){.vol-example-grid{grid-template-columns:1fr;gap:12px}.vol-example-figure canvas{height:250px}}
+@media(max-width:400px){.vol-example-figure canvas:not(#wedgeSideExample){height:225px}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -235,6 +246,61 @@ V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
 </div>
 </div>
 <p class="proof-note">2つの証明では、対応する位置での断面積が他の立体の断面積以下ならば、体積もその立体の体積以下になるという断面積による体積の比較の原理を用いています。図のように同じ軸を中心とする円形の断面の場合は、実際に内側と外側の円柱で立体をはさむことができます。</p>
+
+<div class="example vol-intro-example">
+<h3>例題1　四角錐の体積</h3>
+<p>底面が一辺 \(a\) の正方形で、高さが \(h\) の四角錐の体積を、定積分を用いて求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>頂点を \(x=0\)、底面を \(x=h\) とし、高さの方向に \(x\) 軸をとります。</p>
+<p>頂点から距離 \(x\) の位置で \(x\) 軸に垂直に切った断面は正方形です。</p>
+<p>相似比が \(x:h\) なので、断面の一辺の長さは \(\dfrac{a}{h}x\) です。したがって、断面積は</p>
+<div class="proof-equations">\[ S(x)=\left(\frac{a}{h}x\right)^2 \]</div>
+<p>よって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\int_0^h\left(\frac{a}{h}x\right)^2\,dx\\
+&amp;=\frac{a^2}{h^2}\left[\frac{x^3}{3}\right]_0^h\\
+&amp;=\frac{1}{3}a^2h
+\end{aligned}\]</div>
+<p>四角錐の体積の公式が得られます。</p>
+</div>
+<div class="vol-figure vol-example-figure">
+<h4>高さ \(x\) の位置で切った断面</h4>
+<canvas id="pyramidExample" role="img" aria-label="四角錐を高さ方向に垂直に切った正方形の断面と、底面および頂点からの距離を表す立体図" width="420" height="250"></canvas>
+<div class="vol-legend"><span><i style="--sw:#e89b35"></i>正方形の断面</span></div>
+<div class="vol-example-dim">一辺：\(\displaystyle\frac{a}{h}x\)　　底面の一辺：\(a\)</div>
+</div>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題2　円柱を \(45^\circ\) の平面で切った立体の体積</h3>
+<p>底面の半径が \(r\)、高さが \(r\) 以上の円柱を、底面の直径を通り、底面と \(45^\circ\) の角をなす平面で切ります。切断面と底面との間にできる立体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>底面の直径に垂直な \(x\) 軸を底面上にとり、円の中心を原点 \(O\) とします。切断面が上昇する向きを正の向きとします。</p>
+<p>\(x\) 軸に垂直な平面で切った断面は長方形です。\(0\leqq x\leqq r\) において、底面の弦の長さは</p>
+<div class="proof-equations">\[ 2\sqrt{r^2-x^2} \]</div>
+<p>また、切断面が底面となす角は \(45^\circ\) なので、断面の高さは</p>
+<div class="proof-equations">\[ x\tan 45^\circ=x \]</div>
+<p>したがって、断面積は</p>
+<div class="proof-equations">\[ S(x)=2x\sqrt{r^2-x^2} \]</div>
+<p>よって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\int_0^r 2x\sqrt{r^2-x^2}\,dx\\
+&amp;=\left[-\frac{2}{3}(r^2-x^2)^{\frac{3}{2}}\right]_0^r\\
+&amp;=\frac{2}{3}r^3
+\end{aligned}\]</div>
+</div>
+<div class="vol-figure vol-example-figure">
+<h4>円柱を斜めに切った立体</h4>
+<canvas id="wedgeExample" role="img" aria-label="底面の直径を通る45度の平面で円柱を切り取った立体と、x軸に垂直な長方形の断面" width="420" height="250"></canvas>
+<div class="vol-legend"><span><i style="--sw:#e89b35"></i>長方形の断面</span><span><i style="--sw:#9dbdd6"></i>斜めの切断面</span></div>
+<div class="vol-example-dim">横：\(2\sqrt{r^2-x^2}\)　　縦：\(x\)</div>
+<h4 class="vol-example-subtitle">直径に垂直な方向から見た図</h4>
+<canvas id="wedgeSideExample" role="img" aria-label="底面の水平線と45度の切断面を示し、位置xでの高さもxになることを示す側面図" width="420" height="138"></canvas>
+</div>
+</div>
+</div>
 </section>
 <section class="panel"><h2>2．回転体の体積（円板法）</h2><p>\(y=f(x)\geqq0\) と \(x\) 軸で囲まれた部分を、\(x\) 軸のまわりに1回転させます。断面は半径 \(f(x)\) の円なので、断面積は \(\pi\{f(x)\}^2\) です。</p>
 <div class="formula">\[V=\pi\int_a^b \{f(x)\}^2\,dx\]</div>
@@ -244,11 +310,11 @@ V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
 <section class="panel"><h2>3．穴のある回転体（ワッシャー法）</h2><p>外側の半径を \(R(x)\)、内側の半径を \(r(x)\) とすると、断面はドーナツ状になります。断面積は「外側の円の面積 − 内側の円の面積」です。</p><div class="formula">\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,dx\]</div><div class="tip">積分する前に、回転軸から測った<strong>外側と内側の半径</strong>を図で確かめましょう。回転軸が \(y=k\) の場合には、軸からの距離で半径を表します。</div></section>
 <section class="panel"><h2>4．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
 <section class="panel"><h2 id="hs-examples">5．例題と詳しい解説</h2>
-<div class="example"><h3>例題1　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
-<div class="example"><h3>例題2　2曲線の間を回転する</h3><p>\(y=\sqrt{x}\) と \(y=x\) で囲まれた部分を \(x\) 軸のまわりに回転させた体積を求めなさい。</p><div class="solution"><p>交点は \(x=0,1\)。\(0\leqq x\leqq1\) では \(\sqrt{x}\geqq x\) なので、外半径は \(\sqrt{x}\)、内半径は \(x\)。</p><div class="formula">\[V=\pi\int_0^1(x-x^2)\,dx=\pi\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac\pi6\]</div></div></div>
-<div class="example"><h3>例題3　\(y\) 軸まわりの回転</h3><p>\(x=y^2\)、\(y=0\)、\(y=2\)、\(y\) 軸で囲まれた部分を \(y\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>\(y\) に垂直に切ると、半径が \(y^2\) の円です。</p><div class="formula">\[V=\pi\int_0^2 y^4\,dy=\pi\left[\frac{y^5}5\right]_0^2=\frac{32\pi}{5}\]</div></div></div>
-<div class="example"><h3>例題4　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
-<div class="example"><h3>例題5　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
+<div class="example"><h3>例題3　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
+<div class="example"><h3>例題4　2曲線の間を回転する</h3><p>\(y=\sqrt{x}\) と \(y=x\) で囲まれた部分を \(x\) 軸のまわりに回転させた体積を求めなさい。</p><div class="solution"><p>交点は \(x=0,1\)。\(0\leqq x\leqq1\) では \(\sqrt{x}\geqq x\) なので、外半径は \(\sqrt{x}\)、内半径は \(x\)。</p><div class="formula">\[V=\pi\int_0^1(x-x^2)\,dx=\pi\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac\pi6\]</div></div></div>
+<div class="example"><h3>例題5　\(y\) 軸まわりの回転</h3><p>\(x=y^2\)、\(y=0\)、\(y=2\)、\(y\) 軸で囲まれた部分を \(y\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>\(y\) に垂直に切ると、半径が \(y^2\) の円です。</p><div class="formula">\[V=\pi\int_0^2 y^4\,dy=\pi\left[\frac{y^5}5\right]_0^2=\frac{32\pi}{5}\]</div></div></div>
+<div class="example"><h3>例題6　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
+<div class="example"><h3>例題7　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
 <section class="panel"><h2 id="hs-practice">6．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
 <div class="quiz"><strong>問1</strong>　\(y=x^2\)（\(0\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^1x^4\,dx=\frac\pi5\]</div></details></div>
 <div class="quiz"><strong>問2</strong>　\(y=\sqrt{x}\)（\(0\leqq x\leqq4\)）を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^4x\,dx=8\pi\]</div></details></div>
@@ -501,4 +567,102 @@ updateModes();readout();if(kind==="sum")draw();else connected[connected.length-1
 }
 document.querySelectorAll(".vol-figure[data-kind]").forEach(start);
 })();
-</script></body></html>
+</script><script id="volume-introduction-example-figures">
+(function(){
+"use strict";
+const byId=id=>document.getElementById(id);
+function start(id,draw){
+ const canvas=byId(id);if(!canvas)return;
+ const ctx=canvas.getContext("2d");if(!ctx)return;
+ const render=()=>{
+  const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<15||h<15)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2.5);
+  const pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+  if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);draw(ctx,w,h)
+ };
+ if("ResizeObserver" in window)new ResizeObserver(render).observe(canvas);else window.addEventListener("resize",render);
+ render();
+}
+function line(c,p,q,col="#48677e",width=1.3,dash=[]){
+ c.beginPath();c.moveTo(p[0],p[1]);c.lineTo(q[0],q[1]);c.setLineDash(dash);c.lineWidth=width;c.strokeStyle=col;c.stroke();c.setLineDash([])
+}
+function path(c,points,fill,edge=null,width=1.15){
+ if(!points.length)return;c.beginPath();c.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)c.lineTo(points[i][0],points[i][1]);c.closePath();
+ if(fill){c.fillStyle=fill;c.fill()}if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}
+}
+function curve(c,points,color="#7892a6",width=1.2,dash=[]){
+ c.beginPath();c.moveTo(points[0][0],points[0][1]);for(let i=1;i<points.length;i++)c.lineTo(points[i][0],points[i][1]);c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])
+}
+function label(c,t,x,y,color="#25445d",size=16){
+ c.font='italic '+size+'px "Times New Roman",serif';c.textAlign="center";c.textBaseline="middle";c.fillStyle=color;c.fillText(t,x,y)
+}
+function projection(points,w,h,yaw,pitch,margin,footer){
+ const cs=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const raw=([x,y,z])=>{const d=sn*x+cs*y;return [cs*x-sn*y,-cp*z+sp*d,cp*d+sp*z]};
+ const projected=points.map(raw),minX=Math.min(...projected.map(v=>v[0])),maxX=Math.max(...projected.map(v=>v[0])),minY=Math.min(...projected.map(v=>v[1])),maxY=Math.max(...projected.map(v=>v[1]));
+ const scale=Math.min((w-2*margin)/(maxX-minX),(h-footer-2*margin)/(maxY-minY));
+ return p=>{const a=raw(p);return [w/2+(a[0]-(minX+maxX)/2)*scale,(h-footer)/2+(a[1]-(minY+maxY)/2)*scale,a[2]]};
+}
+function paintFaces(c,faces,P){
+ const sorted=faces.map(f=>({points:f.points.map(P),fill:f.fill,edge:f.edge})).map(f=>({...f,depth:f.points.reduce((t,p)=>t+p[2],0)/f.points.length})).sort((a,b)=>a.depth-b.depth);
+ for(const f of sorted)path(c,f.points,f.fill,f.edge||null,f.edge?1.3:.5)
+}
+start("pyramidExample",(c,w,h)=>{
+ const L=3.4,x=L*.58,A=[0,0,0],square=t=>[[t,-t/L,-t/L],[t,t/L,-t/L],[t,t/L,t/L],[t,-t/L,t/L]];
+ const B=square(L),Q=square(x),P=projection([A,...B],w,h,.60,.20,30,42);
+ const edge="#547b99",faces=[{points:B,fill:"#c5dceb",edge}];
+ for(let i=0;i<4;i++)faces.push({points:[A,B[i],B[(i+1)%4]],fill:["#dcebf5","#a7c9e1","#c3dceb","#d8e9f3"][i],edge});
+ paintFaces(c,faces,P);
+ path(c,Q.map(P),"rgba(237,171,83,.80)","#b47724",1.7);
+ // The axis through the centers of all cross sections.
+ line(c,P(A),P([L,0,0]),"#597185",1.05,[4,4]);
+ const selected=P([x,0,x/L]),base=P([L,0,1]);
+ label(c,"S(x)",selected[0]-15,Math.max(12,selected[1]-20),"#9a611b");
+ line(c,[selected[0]-9,Math.max(20,selected[1]-12)],selected,"#b47724",1);
+ // Square side a: the visible base edge, and the corresponding cross-section edge.
+ const b0=P(B[1]),b1=P(B[2]);const mid=[(b0[0]+b1[0])/2,(b0[1]+b1[1])/2];
+ label(c,"a",Math.min(w-12,mid[0]+12),mid[1],"#30566f",17);
+ const axisY=h-29,pts=[[A,"0"],[[x,0,-x/L],"x"],[[L,0,-1],"h"]];
+ for(const [p,t] of pts){const pp=P(p);line(c,pp,[pp[0],axisY],"#91a0ab",.95,[3,4]);line(c,[pp[0],axisY-3],[pp[0],axisY+4],"#37566d",1);label(c,t,pp[0],axisY+14)}
+ const left=P(A)[0],right=P([L,0,0])[0],end=Math.min(w-9,right+21);
+ line(c,[left-10,axisY],[end,axisY],"#37566d",1.3);path(c,[[end,axisY],[end-7,axisY-4],[end-7,axisY+4]],"#37566d");label(c,"x",end,axisY+14)
+});
+start("wedgeExample",(c,w,h)=>{
+ const q=.52,half=Math.sqrt(1-q*q),n=60,arc=Array.from({length:n+1},(_,i)=>{let t=-Math.PI/2+i*Math.PI/n;return [Math.cos(t),Math.sin(t)]});
+ const bottom=arc.map(([x,y])=>[x,y,0]),top=arc.map(([x,y])=>[x,y,x]),P=projection([...bottom,...top,[1.1,0,0]],w,h,.59,.76,28,29);
+ // Base of the cut piece, vertical curved surface, and inclined planar cut.
+ const faces=[{points:bottom,fill:"#dae9f3",edge:"#567c98"},{points:top,fill:"#adcde2",edge:"#547b99"}];
+ for(let i=0;i<n;i++){
+  const shade=.94+.08*Math.cos(i*Math.PI/n),col=[139,183,214].map(v=>Math.min(255,Math.round(v*shade)));
+  faces.push({points:[bottom[i],bottom[i+1],top[i+1],top[i]],fill:"rgb("+col.join(",")+")"});
+ }
+ paintFaces(c,faces,P);
+ curve(c,bottom.map(P),"#6486a0",1.5);curve(c,top.map(P),"#547b99",1.5);
+ line(c,P(bottom[0]),P(bottom[n]),"#547b99",1.6);
+ // The section at the fixed x coordinate, a rectangle in the plane x=q.
+ const Q=[[q,-half,0],[q,half,0],[q,half,q],[q,-half,q]];
+ path(c,Q.map(P),"rgba(239,171,80,.79)","#ad7020",1.65);
+ const O=P([0,0,0]),end=P([1.1,0,0]),x=P([q,0,0]),r=P([1,0,0]);
+ line(c,O,end,"#526c7d",1,[4,4]);
+ const dx=end[0]-O[0],dy=end[1]-O[1],len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+ path(c,[end,[end[0]-7*ux-3*uy,end[1]-7*uy+3*ux],[end[0]-7*ux+3*uy,end[1]-7*uy-3*ux]],"#526c7d");
+ label(c,"O",O[0]-9,O[1]+13);label(c,"x",x[0]-2,x[1]+15);label(c,"r",r[0]+7,r[1]+14);label(c,"x",end[0]+12,end[1]-2);
+ const S=P([q,0,q]);const tx=Math.min(w-25,S[0]-15),ty=Math.max(13,S[1]-24);
+ line(c,[tx+4,ty+9],S,"#ad7020",1);label(c,"S(x)",tx,ty,"#9a611b");
+});
+start("wedgeSideExample",(c,w,h)=>{
+ // Equal horizontal and vertical scales guarantee that the slope is drawn at 45 degrees.
+ const size=Math.min(h-51,w*.45),x0=w/2-size/2,y0=h-25,r=x0+size,x=x0+size*.57,top=y0-size;
+ path(c,[[x0,y0],[r,y0],[r,top]],"#e7f1fa","#567c98",1.4);
+ line(c,[x0-12,y0],[r+34,y0],"#37566d",1.3);path(c,[[r+34,y0],[r+27,y0-4],[r+27,y0+4]],"#37566d");
+ line(c,[x,y0],[x,y0-(x-x0)],"#bd791f",3);
+ c.strokeStyle="#a96b17";c.lineWidth=1.25;c.beginPath();c.arc(x0,y0,23,-Math.PI/4,0);c.stroke();
+ c.font='14px -apple-system,BlinkMacSystemFont,Meiryo,sans-serif';c.textAlign="left";c.textBaseline="middle";c.fillStyle="#946017";c.fillText("45°",x0+24,y0-15);
+ label(c,"O",x0-5,y0+13);label(c,"x",x,y0+13);label(c,"r",r,y0+13);
+ label(c,"x",x+10,y0-(x-x0)/2,"#985d16");label(c,"r",r+11,(y0+top)/2);
+ label(c,"x",r+34,y0+13);
+});
+})();
+</script>
+</body></html>
