@@ -104,6 +104,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-partition-layout .vol-riemann>p{margin:4px 0 8px}
 @media(max-width:730px){.vol-partition-layout>.vol-figure{grid-row:auto;grid-column:auto}.vol-partition-layout .vol-riemann canvas{height:255px}}
 @media(max-width:400px){.vol-partition-layout .vol-riemann canvas{height:220px}}
+.vol-readout [hidden]{display:none!important}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -194,7 +195,7 @@ C&amp;=-T(a)
 <p>第 \(k\) 番目の区間 \([x_{k-1},x_k]\) における断面積の最小値を \(m_k\)、最大値を \(M_k\) とします。その区間に対応する立体の体積 \(V(x_k)-V(x_{k-1})\) は、</p>
 <div class="proof-equations">\[ m_k\Delta x\leqq V(x_k)-V(x_{k-1})\leqq M_k\Delta x \]</div>
 </div>
-<div class="vol-figure vol-partition-figure">
+<div class="vol-figure vol-partition-figure" data-kind="partition">
 <h4>立体を \(n\) 等分したときの断面</h4>
 <canvas id="partitionScheme" role="img" aria-label="立体を等しい幅に区分し、第k区間の立体と右端の断面積S(x_k)を強調した図" width="420" height="245"></canvas>
 <div class="vol-legend"><span><i style="--sw:#e89b35"></i>第 \(k\) 番目の区間</span><span><i class="vol-hatch"></i>断面積 \(S(x_k)\)</span></div>
@@ -216,14 +217,20 @@ V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
 </div>
 <div class="vol-figure vol-riemann" id="proof-sum" data-kind="sum">
 <h4>区分求積法で体積に近づける</h4>
-<p>例：\(S(x)=\dfrac{\pi(1+x)}4\quad(0\leqq x\leqq4)\)</p>
+
 <canvas aria-label="分割数に応じて円柱の体積の和が立体の体積に近づく回転可能な図" tabindex="0"></canvas>
 <div class="vol-legend"><span><i style="--sw:#3279ba"></i>円柱の体積の和</span><span><i class="vol-dash" style="--sw:#c34242"></i>もとの立体の輪郭</span></div>
 <div class="vol-modes" role="group" aria-label="円柱に使う断面積"><button type="button" data-mode="min" aria-pressed="false">最小値</button><button type="button" data-mode="right" aria-pressed="true">右端の値</button><button type="button" data-mode="max" aria-pressed="false">最大値</button></div>
 <label class="vol-control">分割数 \(n\)：<output data-value="n">4</output><input data-input="n" type="range" min="1" max="32" step="1" value="4"></label>
-<div class="vol-readout" aria-live="polite"><span>円柱の体積の和：<strong data-value="sum">3.5000π</strong></span><span>真の体積：\(3\pi\)</span><span>差：<strong data-value="err">0.5000π</strong></span></div>
+<div class="vol-readout" aria-live="polite">
+<span>円柱の体積の和：
+<span data-sum-mode="min" hidden>\(\displaystyle\sum_{k=1}^n m_k\Delta x\)</span>
+<span data-sum-mode="right">\(\displaystyle\sum_{k=1}^n S(x_k)\Delta x\)</span>
+<span data-sum-mode="max" hidden>\(\displaystyle\sum_{k=1}^n M_k\Delta x\)</span>
+</span>
+</div>
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
-<p class="vol-hint">この例では断面積が増加するため、右端の値と最大値は一致します。</p>
+<p class="vol-hint">上の図と同じ立体です。この立体では断面積が増加するため、右端の値と最大値は一致します。</p>
 </div>
 </div>
 </div>
@@ -363,7 +370,63 @@ const endNode=nodes[nodes.length-1],over=Math.max(0,endNode.tx+endNode.half-(w-1
 const under=Math.max(0,10-(nodes[0].tx-nodes[0].half));nodes.forEach(n=>n.tx+=under);
 for(const n of nodes){ctx.beginPath();ctx.moveTo(n.p[0],n.p[1]);ctx.lineTo(n.tx,h-23);ctx.setLineDash([3,3]);ctx.strokeStyle="#8899a9";ctx.lineWidth=1;ctx.stroke();ctx.setLineDash([]);ctx.fillStyle="#213b55";ctx.fillText(n.label,n.tx,h-13);}
 }
-if(kind==="volume"){
+if(kind==="partition"){
+ const n=8,k=4,step=4/n,l=(k-1)*step,r=k*step,pale=[211,226,237];
+ // Use the same radius and 3D projection as all the other diagrams.
+ mesh(0,l,radius,pale,12,pale,pale);
+ mesh(l,r,radius,colors.orange,5,colors.orange,colors.orange);
+ mesh(r,4,radius,pale,12,pale,pale);
+ flush();
+ function sectionRing(t,color){
+  const rr=radius(t),angle=Math.atan2(cp*c,sp);
+  stroke(ring(t,rr),color,.85,[3,3],true);
+  const front=Array.from({length:33},(_,i)=>{const th=angle-Math.PI/2+i*Math.PI/32;return [t,rr*Math.cos(th),rr*Math.sin(th)]});
+  stroke(front,color,1.35);
+ }
+ for(let i=1;i<n;i++)if(i!==k)sectionRing(i*step,i===k-1?"#be791c":"#6a8ca1");
+ stroke(ring(0,radius(0)),"#6a8ca1",1.2,[],true);
+ stroke(ring(4,radius(4)),"#6a8ca1",1.5,[],true);
+ // A hatching overlay makes the right-end cross section identifiable.
+ const disc=ring(r,radius(r)).map(project);
+ function discPath(){ctx.beginPath();ctx.moveTo(disc[0][0],disc[0][1]);for(let i=1;i<disc.length;i++)ctx.lineTo(disc[i][0],disc[i][1]);ctx.closePath()}
+ ctx.save();discPath();ctx.fillStyle="#fff0d5";ctx.fill();ctx.clip();
+ ctx.strokeStyle="#be791c";ctx.lineWidth=.85;
+ const minPX=Math.min(...disc.map(p=>p[0]))-h,maxPX=Math.max(...disc.map(p=>p[0]))+h;
+ for(let i=minPX;i<maxPX;i+=5){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-h,h);ctx.stroke()}
+ ctx.restore();discPath();ctx.strokeStyle="#be791c";ctx.lineWidth=1.45;ctx.stroke();
+ // Alternating vertical leaders locate the eight equal intervals on the x axis.
+ const axisY=h-43,loc=t=>project([t,-radius(t),0]),p0=loc(0),p4=loc(4);
+ const axisLeft=Math.max(9,p0[0]-15),axisRight=Math.min(w-10,p4[0]+28);
+ ctx.strokeStyle="#344f66";ctx.lineWidth=1.25;ctx.beginPath();ctx.moveTo(axisLeft,axisY);ctx.lineTo(axisRight,axisY);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(axisRight,axisY);ctx.lineTo(axisRight-7,axisY-4);ctx.lineTo(axisRight-7,axisY+4);ctx.closePath();ctx.fillStyle="#344f66";ctx.fill();
+ for(let i=0;i<=n;i++){
+  const p=loc(i*step);ctx.strokeStyle="#8196a7";ctx.lineWidth=.9;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],axisY);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(p[0],axisY-3);ctx.lineTo(p[0],axisY+4);ctx.strokeStyle="#344f66";ctx.stroke();
+ }
+ function mathRun(parts,x,y,color="#213b55",size=16,measureOnly=false){
+  const runs=parts.map(p=>typeof p==="string"?{t:p,s:false}:p);
+  const font=p=>'italic '+(p.s?size*.73:size)+'px "Times New Roman",serif';
+  const widths=runs.map(p=>{ctx.font=font(p);return ctx.measureText(p.t).width});
+  const total=widths.reduce((a,b)=>a+b,0);
+  if(measureOnly)return total;
+  let pos=x-total/2;ctx.textAlign="left";ctx.textBaseline="middle";ctx.fillStyle=color;
+  runs.forEach((p,i)=>{ctx.font=font(p);ctx.fillText(p.t,pos,y+(p.s?size*.23:0));pos+=widths[i]});
+ }
+ const sub=t=>({t,s:true});
+ const axisLabels=[[0,["a"]],[step,["x",sub("1")]],[l,["x",sub("k−1")]],[r,["x",sub("k")]],[4-step,["x",sub("n−1")]],[4,["b"]]];
+ const nodes=axisLabels.map(([t,parts])=>({p:loc(t),parts,half:mathRun(parts,0,0,"#213b55",16,true)/2,t}));
+ let edge=-Infinity;nodes.forEach(v=>{v.tx=Math.max(v.p[0],edge+v.half+7);edge=v.tx+v.half});
+ let over=Math.max(0,nodes[nodes.length-1].tx+nodes[nodes.length-1].half-(w-26));nodes.forEach(v=>v.tx-=over);
+ let under=Math.max(0,12-(nodes[0].tx-nodes[0].half));nodes.forEach(v=>v.tx+=under);
+ for(const v of nodes){mathRun(v.parts,v.tx,axisY+13);
+ if(v.t===0||v.t===4)mathRun(["= x",sub(v.t===0?"0":"n")],v.tx,axisY+29,"#466982",14)}
+ mathRun(["x"],axisRight,axisY+13);
+ const top=project([r,radius(r),0]);mathRun(["S(x",sub("k"),")"],top[0]+14,Math.max(11,top[1]-16),"#946017",16);
+ ctx.strokeStyle="#be791c";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(top[0]+10,Math.max(19,top[1]-9));ctx.lineTo(top[0]+1,top[1]+5);ctx.stroke();
+ const left=loc(l),right=loc(r),dimensionY=Math.min(axisY-23,Math.max(left[1],right[1])+7);
+ ctx.beginPath();ctx.moveTo(left[0],dimensionY-4);ctx.lineTo(left[0],dimensionY+4);ctx.moveTo(left[0],dimensionY);ctx.lineTo(right[0],dimensionY);ctx.moveTo(right[0],dimensionY-4);ctx.lineTo(right[0],dimensionY+4);ctx.strokeStyle="#be791c";ctx.stroke();
+ mathRun(["Δx"],(left[0]+right[0])/2,dimensionY+12,"#946017",15);
+}else if(kind==="volume"){
 wire(state.x,4,radius,"#b0c4d3",[],4);
 mesh(0,state.x,radius,colors.blue,22,colors.orange);
 flush();
@@ -398,16 +461,15 @@ mesh(l,r,()=>rr,col,1,col,col);
 }
 flush();
 wire(0,4,radius,"#bd3838",[5,4],4);
-labels([[0,"0"],[4,"4"]]);
+labels([[0,"a"],[4,"b"]]);
 }
 }
 function readout(){
 if(kind!=="sum")return;
-const diff=2/state.n,coefficient=3+(state.mode==="min"?-diff:diff);
 $(root,'[data-value="n"]').textContent=state.n;
-$(root,'[data-value="sum"]').textContent=coefficient.toFixed(4)+"π";
-$(root,'[data-value="err"]').textContent=diff.toFixed(4)+"π";
+root.querySelectorAll("[data-sum-mode]").forEach(el=>el.hidden=el.dataset.sumMode!==state.mode);
 }
+if(kind==="partition"){if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);draw();return}
 function updateModes(){root.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.mode===state.mode)))}
 function stop(){if(kind!=="sum"){stopLinkedRotation();return}if(anim)cancelAnimationFrame(anim);anim=0;last=0;const b=$(root,'[data-action="rotate"]');b.textContent="自動回転";b.setAttribute("aria-pressed","false")}
 function tick(t){if(last)state.yaw+=(t-last)*.00055;last=t;draw();anim=requestAnimationFrame(tick)}
@@ -439,91 +501,4 @@ updateModes();readout();if(kind==="sum")draw();else connected[connected.length-1
 }
 document.querySelectorAll(".vol-figure[data-kind]").forEach(start);
 })();
-</script><script id="volume-partition-scheme">
-(function(){
-"use strict";
-const canvas=document.getElementById("partitionScheme");
-if(!canvas)return;
-const c=canvas.getContext("2d");if(!c)return;
-function draw(){
- const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(w<10||h<10)return;
- const dpr=Math.min(window.devicePixelRatio||1,2.5),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
- if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
- c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);
- const x0=Math.max(26,w*.075),xn=w-Math.max(34,w*.085),n=8,k=4,step=(xn-x0)/n;
- const xx=t=>x0+(xn-x0)*t,cy=h*.393,r0=Math.min(57,h*.254,w*.15);
- const radius=t=>r0*(.75+.25*Math.sin(Math.PI*t)+.025*t);
- const rx=t=>radius(t)*.27;
- const edge="#45637a",inner="#738b9c",accent="#b77924",selected="#edbb77",light="#edf4fa",axisY=h-48;
- function ellipse(t,from=0,to=2*Math.PI){c.ellipse(xx(t),cy,rx(t),radius(t),0,from,to)}
- function stroke(col,width=1.25,dash=[]){c.strokeStyle=col;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([])}
- function topPath(l,r,reverse=false){
-  for(let i=0;i<=48;i++){const t=reverse?r+(l-r)*i/48:l+(r-l)*i/48;c.lineTo(xx(t),cy-radius(t))}
- }
- function bottomPath(l,r,reverse=false){
-  for(let i=0;i<=48;i++){const t=reverse?r+(l-r)*i/48:l+(r-l)*i/48;c.lineTo(xx(t),cy+radius(t))}
- }
- function mathText(parts,x,y,color="#233c54",size=16){
-  const textParts=parts.map(p=>typeof p==="string"?{t:p,s:false}:p);
-  const getFont=p=>'italic '+(p.s?size*.72:size)+'px "Times New Roman",serif';
-  const widths=textParts.map(p=>{c.font=getFont(p);return c.measureText(p.t).width});
-  let pos=x-widths.reduce((a,b)=>a+b,0)/2;
-  c.textAlign="left";c.textBaseline="alphabetic";c.fillStyle=color;
-  textParts.forEach((p,i)=>{c.font=getFont(p);c.fillText(p.t,pos,y+(p.s?size*.24:0));pos+=widths[i]});
- }
- const st={t:"k",s:true},sk1={t:"k−1",s:true},sn={t:"n",s:true},sn1={t:"n−1",s:true};
- const l=(k-1)/n,r=k/n,px=xx(l),qx=xx(r);
- // Dashed projection lines mark all division points on the separate x axis.
- for(let j=0;j<=n;j++){
-  const t=j/n,x=xx(t);c.beginPath();c.moveTo(x,cy+radius(t)+1);c.lineTo(x,axisY);stroke("#91a1af",.9,[3,4]);
- }
- // Original solid: a smoothly varying radius, drawn as an orthographic schematic.
- c.beginPath();c.moveTo(xx(0),cy-radius(0));topPath(0,1);
- ellipse(1,-Math.PI/2,Math.PI/2);
- bottomPath(0,1,true);
- ellipse(0,Math.PI/2,3*Math.PI/2);
- c.closePath();c.fillStyle=light;c.fill();stroke(edge,1.7);
- // Visible curved lateral surface of the kth slab.
- c.beginPath();c.moveTo(px,cy-radius(l));topPath(l,r);
- ellipse(r,-Math.PI/2,Math.PI/2);bottomPath(l,r,true);
- ellipse(l,Math.PI/2,3*Math.PI/2);
- c.closePath();c.fillStyle=selected;c.fill();
- // Section rings: rear halves are dashed, visible halves are solid.
- for(let j=0;j<=n;j++){
-  const t=j/n;
-  if(j!==0&&j!==n){c.beginPath();ellipse(t,-Math.PI/2,Math.PI/2);stroke(inner,.85,[3,4]);}
-  c.beginPath();ellipse(t,Math.PI/2,3*Math.PI/2);stroke(j===k-1?accent:edge,j===k-1?1.7:1.2);
- }
- // Visible right cap of the whole solid.
- c.beginPath();ellipse(1);c.fillStyle="#f7fbfe";c.fill();stroke(edge,1.6);
- // Hatched right-hand section of the selected slab.
- c.save();c.beginPath();ellipse(r);c.fillStyle="#fff2d8";c.fill();c.clip();
- c.strokeStyle="#ba812f";c.lineWidth=.8;const rr=radius(r);
- for(let i=-2*rr;i<=2*rr;i+=5){c.beginPath();c.moveTo(qx+i-rr,cy+rr+2);c.lineTo(qx+i+rr,cy-rr-2);c.stroke()}
- c.restore();c.beginPath();ellipse(r);stroke(accent,1.65);
- // Label and leader for S(x_k).
- const labelY=Math.max(18,cy-radius(r)-18);
- mathText(["S(x",st,")"],qx+8,labelY,"#8a591d",17);
- c.beginPath();c.moveTo(qx+7,labelY+5);c.lineTo(qx+2,cy-radius(r)+9);stroke(accent,1);
- // Delta x dimension line.
- const deltaY=cy+Math.max(radius(l),radius(r))+12;
- c.beginPath();c.moveTo(px,deltaY-4);c.lineTo(px,deltaY+4);c.moveTo(px,deltaY);c.lineTo(qx,deltaY);c.moveTo(qx,deltaY-4);c.lineTo(qx,deltaY+4);stroke(accent,1.2);
- mathText(["Δx"],(px+qx)/2,deltaY+17,"#8a591d",15);
- // Horizontal x axis, tick marks, and partition notation.
- c.beginPath();c.moveTo(x0-15,axisY);c.lineTo(w-10,axisY);stroke("#233c54",1.35);
- c.beginPath();c.moveTo(w-10,axisY);c.lineTo(w-17,axisY-4);c.lineTo(w-17,axisY+4);c.closePath();c.fillStyle="#233c54";c.fill();
- mathText(["x"],w-14,axisY+16,"#233c54",16);
- for(let j=0;j<=n;j++){const x=xx(j/n);c.beginPath();c.moveTo(x,axisY-3);c.lineTo(x,axisY+4);stroke("#233c54",1)}
- const label=axisY+19;
- mathText(["a"],x0,label);mathText(["=x",{t:"0",s:true}],x0,label+17,"#466982",14);
- mathText(["x",{t:"1",s:true}],xx(1/n),label);
- mathText(["x",sk1],px,label);
- mathText(["x",st],qx,label);
- mathText(["x",sn1],xx((n-1)/n),label);
- mathText(["b"],xn,label);mathText(["=x",sn],xn,label+17,"#466982",14);
-}
-if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
-draw();
-})();
-</script>
-</body></html>
+</script></body></html>
