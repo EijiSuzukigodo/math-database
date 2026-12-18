@@ -72,7 +72,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
 .rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}@media(max-width:520px){.rf-division-layout>.rf-division-block{top:0}.rf-general-division>.rf-division-block{margin-top:8px}}
 </style><style>.rf-green{border-top-color:#247f59}.rf-yellow{border-top:7px solid #f3d77d}.rf-intersection .answer{margin:0;padding:5px 0}.rf-intersection .rf-split{align-items:start}.rf-intersection .rf-figure{margin-top:8px}.rf-intersection .formula{margin:4px 0}.rf-intersection .note{margin:12px 0 0}</style><style>.rf-intersection .rf-example-flat{border:0!important;background:#eaf4fe!important}.rf-intersection .rf-example-flat>*{background:transparent!important}</style><style>.rf-shared-example{background:#eaf4fe;border:0;border-radius:9px;padding:14px 16px;margin:14px 0}.rf-shared-example .rf-example-flat{padding:0!important;margin:0 0 9px!important}.rf-shared-example .answer{background:transparent!important;border:0!important}.rf-shared-example .rf-figure{margin-top:0}.rf-shared-example .rf-legend{margin-top:19px}.rf-shared-example .rf-figure figcaption{margin-top:9px}</style><style>.rf-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 22px}.rf-cases .rf-plot{max-width:260px}.rf-cases .rf-legend{margin-top:10px;gap:4px 10px}.rf-cases .rf-figure{min-width:0;margin:0}.rf-cases h4{color:#19334e}.rf-cases .rf-figure figcaption{color:#19334e}@media(max-width:620px){.rf-cases{grid-template-columns:1fr;gap:22px}}</style><style>
-.rf-method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:stretch;margin:14px 0}
+.rf-method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:12px;align-items:stretch;margin:14px 0}
 .rf-method{min-width:0;background:#f2f8ff;border:1px solid #c5d9eb;border-radius:9px;padding:12px 10px;overflow-x:auto}
 .rf-method h4{color:#174c7b;margin:0 0 12px;line-height:1.5;font-size:16px;min-height:48px}
 .rf-method p{margin:8px 0}.rf-method .formula{padding:2px 0;margin:4px 0}
@@ -81,7 +81,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-method-sign th,.rf-method-sign thead td{background:#e4f0fe;font-weight:400}
 .rf-method-sign-result td,.rf-method-sign-result th{background:#e4f0fe;font-weight:400!important}.rf-method-sign td.rf-sign-undefined{background:#e4f0fe;position:relative}.rf-sign-undefined::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - .5px),#526b85 50%,transparent calc(50% + .5px));pointer-events:none}
 @media(max-width:850px){.rf-method-grid{grid-template-columns:1fr;gap:13px}.rf-method h4{min-height:0}.rf-method{padding:14px 16px}.rf-method-sign{max-width:540px}}
-</style></head><body>
+</style><style>.rf-cubic-figure{margin:15px auto 0;text-align:center;max-width:250px}.rf-cubic-plot{position:relative;width:100%}.rf-cubic-plot canvas{display:block;width:100%;height:auto;aspect-ratio:10/7;background:#fff;border-radius:4px}.rf-cubic-figure figcaption{margin-top:5px;font-size:15px}.rf-cubic-x{left:97.6%;top:49.95%}.rf-cubic-y{left:24.55%;top:4.3%}.rf-cubic-o{left:17.9%;top:60%}.rf-cubic-one{left:41.07%;top:60%}.rf-cubic-three{left:80.77%;top:60%}</style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。また、直線との共有点を求め、グラフを利用して不等式を解きます。</p></section>
 <article class="paper">
@@ -189,14 +189,7 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>例題6の不等式を、グラフを用いずに解く方法を考えます。</p>
 <div class="formula">\[\frac{x+1}{x-1}\geqq x-1\quad\Longleftrightarrow\quad\frac{x(x-3)}{x-1}\leqq0\qquad(x\ne1)\]</div>
 <div class="rf-method-grid">
-<div class="rf-method"><h4>① 分母の平方をかける方法</h4>
-<p>\(x\ne1\) だから \((x-1)^2&gt;0\) です。<br>両辺に \((x-1)^2\) をかけても不等号の向きは変わりません。</p>
-<div class="formula">\[x(x-3)(x-1)\leqq0\]</div>
-<p>左辺の積が負になるのは、<br>\(x&lt;0\)、\(1&lt;x&lt;3\) のときです。<br>積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
-<p>\(x=1\) を除いて、</p>
-<div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
-</div>
-<div class="rf-method"><h4>② 分母の正負で場合分けする方法</h4>
+<div class="rf-method"><h4>① 分母の正負で場合分けする方法</h4>
 <p>（i） \(x&gt;1\) のとき</p>
 <p>両辺に正の数 \(x-1\) をかけると、</p>
 <div class="formula">\[\begin{aligned}&amp;x(x-3)\leqq0\\&amp;0\leqq x\leqq3\end{aligned}\]</div>
@@ -208,7 +201,7 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>（i）、（ii）より、</p>
 <div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
 </div>
-<div class="rf-method"><h4>③ 因数分解して符号表を作る方法</h4>
+<div class="rf-method"><h4>② 因数分解して符号表を作る方法</h4>
 <p>分子・分母の因数の符号が変化する値 \(0,\ 1,\ 3\) で区間を分けます。</p>
 <table class="rf-method-sign" aria-label="分数式の符号表"><thead><tr><th>\(x\)</th><td>\(\cdots\)</td><td>\(0\)</td><td>\(\cdots\)</td><td>\(1\)</td><td>\(\cdots\)</td><td>\(3\)</td><td>\(\cdots\)</td></tr></thead><tbody>
 <tr><th>\(x\)</th><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td></tr>
@@ -218,6 +211,13 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>分数式は \(x&lt;0\)、\(1&lt;x&lt;3\) で負、\(x=0,\ 3\) で \(0\) になります。\(x=1\) は分母が \(0\) になるので除きます。</p>
 <p>したがって、</p><div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
 </div>
+<div class="rf-method"><h4>③ 分母の平方をかける方法</h4>
+<p>\(x\ne1\) だから \((x-1)^2&gt;0\) です。<br>両辺に \((x-1)^2\) をかけても不等号の向きは変わりません。</p>
+<div class="formula">\[x(x-3)(x-1)\leqq0\]</div>
+<p>左辺の積が負になるのは、<br>\(x&lt;0\)、\(1&lt;x&lt;3\) のときです。<br>積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
+<p>\(x=1\) を除いて、</p>
+<div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
+<figure class="rf-cubic-figure"><div class="rf-cubic-plot"><canvas id="rf-cubic-method" width="600" height="420" role="img" aria-label="三次関数のグラフ。xが0、1、3でx軸と交わる"></canvas><span class="rf-axis rf-cubic-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-cubic-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-cubic-o" aria-hidden="true">\(O\)</span><span class="rf-axis rf-cubic-one" aria-hidden="true">\(1\)</span><span class="rf-axis rf-cubic-three" aria-hidden="true">\(3\)</span></div><figcaption>\(y=x(x-3)(x-1)\)</figcaption></figure></div>
 </div>
 <div class="note"><strong>解法の比較</strong><p>分母の符号が分からないまま両辺に分母をかけることはできません。分母の平方は常に正（分母が \(0\) でない場合）なので、不等号の向きを変えずに計算できます。また、符号表は分子や分母が高次の式の場合にも利用できます。</p></div>
 </article><article class="paper"><h2 id="hs-examples">5．例題と解説</h2><div class="example"><strong>例題7</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
@@ -311,6 +311,18 @@ function mount(id,shift){
  [k,p,q].filter(Boolean).forEach(e=>e.addEventListener('input',draw));
  get(id+'-reset').addEventListener('click',()=>{k.value=2;if(p)p.value=3;if(q)q.value=1;draw();});draw();
 }
+function drawCubic(){
+ const el=get('rf-cubic-method'),ctx=el.getContext('2d'),W=300,H=210,M=16,lo=-.8,hi=3.7,ylo=-4,yhi=5;
+ const X=x=>M+(x-lo)/(hi-lo)*(W-2*M),Y=y=>M+(yhi-y)/(yhi-ylo)*(H-2*M),f=x=>x*(x-3)*(x-1);
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ ctx.save();ctx.beginPath();ctx.rect(M,M,W-2*M,H-2*M);ctx.clip();
+ ctx.fillStyle='#f9e8ad';for(const [l,r] of [[lo,0],[1,3]]){ctx.beginPath();ctx.moveTo(X(l),Y(0));for(let x=l;x<=r;x+=.009)ctx.lineTo(X(x),Y(f(x)));ctx.lineTo(X(r),Y(0));ctx.closePath();ctx.fill();}
+ ctx.strokeStyle='#526274';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(M,Y(0));ctx.lineTo(W-M,Y(0));ctx.moveTo(X(0),M);ctx.lineTo(X(0),H-M);ctx.stroke();
+ ctx.strokeStyle='#1765ad';ctx.lineWidth=2.4;ctx.beginPath();for(let x=lo;x<=hi;x+=.006){if(x===lo)ctx.moveTo(X(x),Y(f(x)));else ctx.lineTo(X(x),Y(f(x)));}ctx.stroke();
+ ctx.fillStyle='#28394d';for(const x of [0,1,3]){ctx.beginPath();ctx.arc(X(x),Y(0),3.1,0,Math.PI*2);ctx.fill();}
+ ctx.restore();
+}
+drawCubic();
 plot('basic-pos',2,0,0,false,5);plot('basic-neg',-2,0,0,false,5);plot('shift-example',2,3,1,true);plot('linear-example',7,3,2);
 plot('rf-intersections',2,0,0,false,5);plot('rf-shift-intersections',2,1,1,false,5);plot('rf-inequality',2,1,1,false,5);plot('rf-ineq-basic',2,0,0,false,5);
 plot('rf-disc-two',2,0,0,false,4);plot('rf-disc-one',2,0,0,false,4);plot('rf-disc-zero',2,0,0,false,4);
