@@ -55,19 +55,35 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 #md3-main .motion-proof .mathbox mjx-container[display="true"]{margin:.3em 0!important;padding:2px 0}
 .motion-formula{background:#eaf4fe;padding:10px 14px;margin:10px 0 6px;border:0;border-radius:8px;overflow-x:auto}
 .motion-formula strong{color:#175988}
+.motion-figure-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
+.motion-figure-layout>div{min-width:0}
+.motion-number-line{min-width:0;margin:0;text-align:center}
+.motion-number-line svg{width:100%;height:auto;max-width:420px;display:block;margin:auto}
+.motion-number-line figcaption{font-size:14px;color:#526a80;line-height:1.6;margin-top:2px}
+@media(max-width:720px){.motion-figure-layout{grid-template-columns:1fr;gap:8px}.motion-number-line{max-width:420px;margin:auto;width:100%}}
 </style>
 </head>
 <body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>速度と道のり</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">速度を利用した変位と道のりの求め方</h2><p>直線上や平面上を運動する点の速度から速さを求め、速さを定積分すると道のりが求められる理由を学びます。直線上の運動では速度の符号に注意し、変位と道のりを区別します。</p></section>
 <section class="panel motion-proof"><h2 id="hs-explanation">1．直線上を運動する点の道のり</h2>
-<p>直線上を運動する点 \(P\) の時刻 \(t\) における位置を \(x(t)\) とします。</p>
+<div class="motion-figure-layout"><div><p>直線上を運動する点 \(P\) の時刻 \(t\) における位置を \(x(t)\) とします。</p>
 <p>すでに学習したように、速度 \(v(t)\) は位置の導関数です。</p>
 <div class="mathbox">\[v(t)=\frac{dx}{dt}=x'(t)\]</div>
 <p>速度は運動の向きを表す符号をもちます。速さは速度の絶対値 \(|v(t)|\) です。</p>
 <h3>変位</h3>
 <p>時刻 \(a\) から \(b\) までの位置の変化 \(x(b)-x(a)\) を変位といいます。</p>
 <div class="mathbox">\[x(b)-x(a)=\int_a^b v(t)\,dt\]</div>
+</div><figure class="motion-number-line">
+<svg viewBox="0 0 420 126" role="img" aria-label="直線上を正の向きに運動する点P。時刻aの位置x(a)と時刻bの位置x(b)">
+<defs><marker id="motion-axis-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker><marker id="motion-direction-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#c47a32"/></marker></defs>
+<path d="M19 67 H397" fill="none" stroke="#455969" stroke-width="1.5" marker-end="url(#motion-axis-arrow)"/>
+<g stroke="#455969" stroke-width="1.3"><path d="M55 61 V73 M133 61 V73 M320 61 V73"/></g>
+<circle cx="216" cy="67" r="3.8" fill="#18314c"/>
+<path d="M230 53 H271" fill="none" stroke="#c47a32" stroke-width="2.4" marker-end="url(#motion-direction-arrow)"/>
+<g font-family="Times New Roman,Cambria Math,serif" font-size="16" font-style="italic" fill="#18314c" text-anchor="middle">
+<text x="55" y="91">O</text><text x="133" y="48">t = a</text><text x="133" y="91">x(a)</text><text x="216" y="48">P</text><text x="320" y="48">t = b</text><text x="320" y="91">x(b)</text><text x="398" y="88">x</text>
+</g></svg><figcaption>正の向きに運動する場合の例</figcaption></figure></div>
 <h3>道のり</h3>
 <p>時刻 \(a\) から \(t\) までに点 \(P\) が進んだ道のりを \(s(t)\) とします。</p>
 <p>時間の増分を \(\Delta t\)（\(\Delta t&gt;0\)）、位置の増分を \(\Delta x\)、道のりの増分を \(\Delta s=s(t+\Delta t)-s(t)\) とします。</p>
