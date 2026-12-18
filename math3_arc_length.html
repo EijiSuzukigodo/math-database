@@ -56,10 +56,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .arc-formula-proof .mathbox{background:#fff;padding:0;margin:2px 0 4px}
 #md3-main .arc-formula-proof .mathbox mjx-container[display="true"]{margin:.25em 0!important;padding:2px 0}
 .arc-final-formula{box-sizing:border-box;width:max-content;max-width:100%;margin:10px 0 6px auto;padding:10px 15px;border:1.5px solid #3686bf;border-radius:8px;background:#eaf4fe;overflow-x:auto}
+.arc-proof-result-row{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:start}
+.arc-proof-result-row>div{min-width:0}
+.arc-proof-result-row .arc-final-formula{margin:0 0 6px auto}
+.arc-function-summary{margin:12px 0 0;width:max-content;max-width:100%}
 .arc-final-formula strong{color:#175988}
 .arc-final-formula p{margin:3px 0 0}
 #md3-main .arc-final-formula mjx-container[display="true"]{margin:.4em 0 .2em!important}
-@media(max-width:720px){.arc-proof-layout{grid-template-columns:1fr;gap:12px}.arc-proof-figure{max-width:440px;margin:auto;width:100%}}
+@media(max-width:720px){.arc-proof-layout,.arc-proof-result-row{grid-template-columns:1fr;gap:12px}.arc-proof-figure{max-width:440px;margin:auto;width:100%}}
 </style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>曲線の長さ</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
@@ -95,14 +99,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
 <p>\(\Delta t\to0\) のとき、導関数の連続性により、弧と弦の長さの差を \(\Delta t\) で割った値は0に近づきます。したがって、</p>
 <div class="mathbox">\[\frac{ds}{dt}=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}=\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\]</div>
-<p>そこで、\(\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\) の原始関数の1つを \(F(t)\) とすると、</p>
+<div class="arc-proof-result-row"><div><p>そこで、\(\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\) の原始関数の1つを \(F(t)\) とすると、</p>
 <div class="mathbox">\[s(t)=F(t)+C\]</div>
 <p>初期条件 \(s(\alpha)=0\) より、</p>
 <div class="mathbox">\[F(\alpha)+C=0\quad\Longrightarrow\quad C=-F(\alpha)\]</div>
-<p>よって、\(s(t)=F(t)-F(\alpha)\)</p>
+<p>よって、\(s(t)=F(t)-F(\alpha)\)</p></div><div class="arc-final-formula"><strong>曲線の長さの公式</strong><p>\(x=f(t),\;y=g(t)\quad(\alpha\leqq t\leqq\beta)\)</p>\[\begin{aligned}L&amp;=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\\[4pt]&amp;=\int_\alpha^\beta\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\,dt\end{aligned}\]</div></div>
 <p>求める曲線の長さは \(L=s(\beta)\) なので、</p>
 <div class="mathbox">\[L=s(\beta)=\left[F(t)\right]_\alpha^\beta=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt=\int_\alpha^\beta\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\,dt\]</div>
-<div class="arc-final-formula"><strong>曲線の長さの公式</strong><p>\(x=f(t),\;y=g(t)\quad(\alpha\leqq t\leqq\beta)\)</p>\[L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div>
+
 </section>
 <section class="panel arc-formula-proof"><h2>2．\(y=f(x)\) で表された曲線の長さ</h2>
 <div class="arc-proof-layout"><div>
@@ -110,8 +114,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>曲線上の2点 \(P(x,f(x))\)、\(Q(x+\Delta x,f(x+\Delta x))\) をとります。<br>（\(\Delta x&gt;0\)）</p>
 <p>この曲線を \(x=t\)、\(y=f(t)\)（\(a\leqq t\leqq b\)）と媒介変数で表すと、</p>
 <div class="mathbox">\[\frac{dx}{dt}=1,\qquad\frac{dy}{dt}=f'(t)\]</div>
-<p>1の公式に代入して、積分変数を \(x\) に戻すと、</p>
-<div class="mathbox">\[\begin{aligned}L&amp;=\int_a^b\sqrt{1+\{f'(t)\}^2}\,dt\\[4pt]&amp;=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\end{aligned}\]</div>
+<p>これらを公式</p>
+<div class="mathbox">\[L=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div>
+<p>に代入して、積分変数を \(x\) に戻すと、</p>
+<div class="mathbox">\[L=\int_a^b\sqrt{1+\{f'(t)\}^2}\,dt=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\]</div>
+<p>\(\dfrac{dy}{dx}=f'(x)\) より、</p>
+<div class="mathbox">\[L=\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx\]</div>
+<div class="arc-final-formula arc-function-summary"><strong>曲線の長さの公式</strong><p>\(y=f(x)\quad(a\leqq x\leqq b)\)</p>\[L=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx=\int_a^b\sqrt{1+\left(\frac{dy}{dx}\right)^2}\,dx\]</div>
 </div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="関数のグラフで表された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
 <defs><marker id="function-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
 <g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#function-arc-axis)"/><path d="M78 322 V15" marker-end="url(#function-arc-axis)"/></g>
@@ -130,7 +139,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <text x="226" y="130" class="arc-blue-label">Δs</text>
 </g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
 </svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
-<div class="arc-final-formula"><strong>曲線の長さの公式</strong><p>\(y=f(x)\quad(a\leqq x\leqq b)\)</p>\[L=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\]</div>
+
 <div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
 <section class="panel"><h2>3．動く図：折れ線で曲線を近似する</h2><p>曲線 \(y=\frac23 x^{3/2}\)（\(0\leqq x\leqq3\)）を、等間隔の線分で近似します。分割数を増やすと折れ線が曲線に近づきます。</p><div class="graph"><svg aria-label="曲線と折れ線近似のグラフ。分割数で折れ線が変化します" id="curveSvg" role="img" viewbox="0 0 720 360"><rect fill="white" height="360" rx="10" width="720"></rect><g id="axes"></g><path fill="none" id="smooth" stroke="#1e71b5" stroke-width="4"></path><path fill="none" id="polyline" stroke="#ed8b38" stroke-width="2.6"></path><g id="points"></g></svg><label for="segments">分割数 \(n\)：<output id="segNum">6</output></label><input id="segments" max="80" min="2" step="1" type="range" value="6"/><div aria-live="polite" class="result" id="result">折れ線の長さを計算しています</div></div><p>この曲線について \(f'(x)=\sqrt{x}\) なので、正確な長さは</p><div class="mathbox">\[\begin{aligned}L&amp;=\int_0^3\sqrt{1+x}\,dx\\&amp;=\left[\frac23(1+x)^{3/2}\right]_0^3\\&amp;=\frac{14}{3}\end{aligned}\]</div></section>
 <section class="panel"><h2 id="hs-examples">4．例題と解説</h2>
