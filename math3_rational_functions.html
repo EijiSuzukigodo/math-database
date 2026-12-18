@@ -71,7 +71,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-division td.rf-dividend{border-top:1px solid #24374a!important;position:relative}.rf-division td.rf-divisor+.rf-dividend::before{content:'';position:absolute;top:-1px;right:100%;width:10px;border-top:1px solid #24374a;pointer-events:none}
 .rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
 .rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}@media(max-width:520px){.rf-division-layout>.rf-division-block{top:0}.rf-general-division>.rf-division-block{margin-top:8px}}
-</style><style>.rf-green{border-top-color:#247f59}.rf-yellow{border-top:7px solid #f3d77d}.rf-intersection .answer{margin:0;padding:5px 0}.rf-intersection .rf-split{align-items:start}.rf-intersection .rf-figure{margin-top:8px}.rf-intersection .formula{margin:4px 0}.rf-intersection .note{margin:12px 0 0}</style><style>.rf-intersection .rf-example-flat{border:0!important;background:#eaf4fe!important}.rf-intersection .rf-example-flat>*{background:transparent!important}</style><style>.rf-shared-example{background:#eaf4fe;border:0;border-radius:9px;padding:14px 16px;margin:14px 0}.rf-shared-example .rf-example-flat{padding:0!important;margin:0 0 9px!important}.rf-shared-example .answer{background:transparent!important;border:0!important}.rf-shared-example .rf-figure{margin-top:0}.rf-shared-example .rf-legend{margin-top:19px}.rf-shared-example .rf-figure figcaption{margin-top:9px}</style><style>.rf-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 22px}.rf-cases .rf-plot{max-width:260px}.rf-cases .rf-legend{margin-top:10px;gap:4px 10px}.rf-cases .rf-figure{min-width:0;margin:0}.rf-cases h4{color:#19334e}.rf-cases .rf-figure figcaption{color:#19334e}@media(max-width:620px){.rf-cases{grid-template-columns:1fr;gap:22px}}</style></head><body>
+</style><style>.rf-green{border-top-color:#247f59}.rf-yellow{border-top:7px solid #f3d77d}.rf-intersection .answer{margin:0;padding:5px 0}.rf-intersection .rf-split{align-items:start}.rf-intersection .rf-figure{margin-top:8px}.rf-intersection .formula{margin:4px 0}.rf-intersection .note{margin:12px 0 0}</style><style>.rf-intersection .rf-example-flat{border:0!important;background:#eaf4fe!important}.rf-intersection .rf-example-flat>*{background:transparent!important}</style><style>.rf-shared-example{background:#eaf4fe;border:0;border-radius:9px;padding:14px 16px;margin:14px 0}.rf-shared-example .rf-example-flat{padding:0!important;margin:0 0 9px!important}.rf-shared-example .answer{background:transparent!important;border:0!important}.rf-shared-example .rf-figure{margin-top:0}.rf-shared-example .rf-legend{margin-top:19px}.rf-shared-example .rf-figure figcaption{margin-top:9px}</style><style>.rf-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 22px}.rf-cases .rf-plot{max-width:260px}.rf-cases .rf-legend{margin-top:10px;gap:4px 10px}.rf-cases .rf-figure{min-width:0;margin:0}.rf-cases h4{color:#19334e}.rf-cases .rf-figure figcaption{color:#19334e}@media(max-width:620px){.rf-cases{grid-template-columns:1fr;gap:22px}}</style><style>
+.rf-method-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:stretch;margin:14px 0}
+.rf-method{min-width:0;background:#f2f8ff;border:1px solid #c5d9eb;border-radius:9px;padding:12px 10px;overflow-x:auto}
+.rf-method h4{color:#174c7b;margin:0 0 12px;line-height:1.5;font-size:16px;min-height:48px}
+.rf-method p{margin:8px 0}.rf-method .formula{padding:2px 0;margin:4px 0}
+.rf-method-sign{border-collapse:collapse;width:100%;table-layout:auto;text-align:center;margin:10px 0}
+.rf-method-sign td,.rf-method-sign th{white-space:nowrap;padding:5px 2px!important;border:1px solid #c5d9eb!important;text-align:center!important}
+.rf-method-sign th,.rf-method-sign thead td{background:#e4f0fe;font-weight:400}
+.rf-method-sign-result td,.rf-method-sign-result th{background:#e4f0fe;font-weight:700}
+@media(max-width:850px){.rf-method-grid{grid-template-columns:1fr;gap:13px}.rf-method h4{min-height:0}.rf-method{padding:14px 16px}.rf-method-sign{max-width:540px}}
+</style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。また、直線との共有点を求め、グラフを利用して不等式を解きます。</p></section>
 <article class="paper">
@@ -175,6 +185,45 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>例題4より、共有点の \(x\) 座標は \(0,\ 3\) です。なお、\(x=1\) は定義域に含まれません。</p>
 <p>グラフより、青い曲線が緑の直線と重なるか、その上にある部分の \(x\) の範囲は、</p>
 <div class="formula">\[x\leqq0,\qquad 1&lt;x\leqq3\]</div></div><figure class="rf-figure"><div class="rf-plot"><canvas id="rf-inequality" width="720" height="720" role="img" aria-label="分数関数が直線以上になる範囲"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{x+1}{x-1}\)</span><span><i class="rf-line rf-green"></i>\(y=x-1\)</span><span><i class="rf-line rf-yellow"></i>分数関数が直線以上となる範囲</span></div></figure></div></div>
+<h3>分数不等式のいろいろな解法</h3>
+<p>例題6の不等式を、グラフを用いずに解く方法を考えます。</p>
+<div class="formula">\[\frac{x+1}{x-1}\geqq x-1\qquad(x\ne1)\]</div>
+<div class="rf-method-grid">
+<div class="rf-method"><h4>① 分母の平方をかける方法</h4>
+<p>右辺を移項して通分すると、</p>
+<div class="formula">\[\frac{x(3-x)}{x-1}\geqq0\]</div>
+<p>\(x\ne1\) だから \((x-1)^2&gt;0\) です。両辺に \((x-1)^2\) をかけても不等号の向きは変わりません。</p>
+<div class="formula">\[x(3-x)(x-1)\geqq0\]</div>
+<p>左辺の積が正になるのは \(x&lt;0\)、\(1&lt;x&lt;3\) のときです。積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
+<p>\(x=1\) を除いて、</p>
+<div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
+</div>
+<div class="rf-method"><h4>② 分母の正負で場合分けする方法</h4>
+<p><strong>（i）</strong> \(x&gt;1\) のとき</p>
+<p>両辺に正の数 \(x-1\) をかけると、</p>
+<div class="formula">\[\begin{aligned}&amp;x+1\geqq(x-1)^2\\&amp;x(x-3)\leqq0\\&amp;0\leqq x\leqq3\end{aligned}\]</div>
+<p>\(x&gt;1\) より、 \(1&lt;x\leqq3\) です。</p>
+<p><strong>（ii）</strong> \(x&lt;1\) のとき</p>
+<p>両辺に負の数 \(x-1\) をかけると、不等号の向きが逆になります。</p>
+<div class="formula">\[\begin{aligned}&amp;x+1\leqq(x-1)^2\\&amp;x(x-3)\geqq0\\&amp;x\leqq0,\quad 3\leqq x\end{aligned}\]</div>
+<p>\(x&lt;1\) より、\(x\leqq0\) です。</p>
+<p>（i）、（ii）より、</p>
+<div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
+</div>
+<div class="rf-method"><h4>③ 因数分解して符号表を作る方法</h4>
+<p>右辺を移項して通分すると、</p>
+<div class="formula">\[\frac{x(3-x)}{x-1}\geqq0\]</div>
+<p>分子・分母の因数の符号が変化する値 \(0,\ 1,\ 3\) で区間を分けます。</p>
+<table class="rf-method-sign" aria-label="分数式の符号表"><thead><tr><th>\(x\)</th><td>\(x&lt;0\)</td><td>\(0&lt;x&lt;1\)</td><td>\(1&lt;x&lt;3\)</td><td>\(3&lt;x\)</td></tr></thead><tbody>
+<tr><th>\(x\)</th><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><th>\(3-x\)</th><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(-\)</td></tr>
+<tr><th>\(x-1\)</th><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr class="rf-method-sign-result"><th>分数式</th><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td><td>\(-\)</td></tr></tbody></table>
+<p>分数式は \(x=0,\ 3\) で \(0\) になります。\(x=1\) は分母が \(0\) になるので除きます。</p>
+<p>したがって、</p><div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
+</div>
+</div>
+<div class="note"><strong>解法の比較</strong><p>分母の符号が分からないまま両辺に分母をかけることはできません。分母の平方は常に正（分母が \(0\) でない場合）なので、不等号の向きを変えずに計算できます。また、符号表は分子や分母が高次の式の場合にも利用できます。</p></div>
 </article><article class="paper"><h2 id="hs-examples">5．例題と解説</h2><div class="example"><strong>例題7</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
 <div class="example"><strong>例題8</strong><p>\(y=\dfrac{2x+1}{x-1}\) を \(y=\dfrac{k}{x-p}+q\) の形に変形し、漸近線を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>分子を分母 \(x-1\) を利用して書き換えます。</p><div class="formula">\[\begin{aligned}2x+1&amp;=2(x-1)+3\\[3pt]\frac{2x+1}{x-1}&amp;=2+\frac{3}{x-1}\end{aligned}\]</div><p>したがって \(k=3,\ p=1,\ q=2\) であり、漸近線は \(x=1,\ y=2\) です。</p></div>
 <div class="example"><strong>例題9</strong><p>\(y=\dfrac{2}{x+1}-1\) の \(x\) 切片と \(y\) 切片を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>\(x\) 切片は \(y=0\) とおいて、\(\dfrac2{x+1}=1\) から \(x=1\)。\(y\) 切片は \(x=0\) を代入すると \(y=2-1=1\)。したがって、座標軸との交点は</p><div class="formula">\[(1,0),\qquad(0,1)\]</div></div></article>
