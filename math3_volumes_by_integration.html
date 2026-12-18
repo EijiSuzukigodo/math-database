@@ -134,6 +134,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-annulus-controls button{font:inherit;font-size:14px;line-height:1.4;color:#1a5784;background:#e9f3fc;border:1px solid #c8ddec;border-radius:7px;padding:6px 9px;cursor:pointer}
 .vol-annulus-controls button:disabled{opacity:.48;cursor:default}
 .vol-annulus-hint{font-size:13px;color:#50697f;line-height:1.6;margin:4px 0 9px}
+.vol-annulus-position{display:block;color:#20527b;font-size:15px;font-weight:600;margin:9px 5px 0}
+.vol-annulus-position input{display:block;width:100%;margin:6px 0 0;min-height:28px;accent-color:#236da2;cursor:pointer}
+.vol-annulus-endpoints{display:flex;justify-content:space-between;font:14px "Times New Roman",serif;color:#435262;margin:-2px 5px 0}
+.vol-annulus-area{font-size:15px;color:#20527b;text-align:center;margin:4px 0!important;font-variant-numeric:tabular-nums}
+
 
 .vol-shell-figure canvas{height:265px;touch-action:none;cursor:grab}
 .vol-shell-figure canvas:active{cursor:grabbing}
@@ -693,37 +698,38 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
 <p>できる立体は、外側が放物面で、内側に円錐状のくぼみがあります。</p>
 </div>
 <div>
-<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 245" role="img" aria-labelledby="washer-curves-title">
-<title id="washer-curves-title">y=√xとy=xの間の領域。位置xの青い線分を回転させると、円環の断面ができます。</title>
-<g fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M55 216V16M20 190H245" stroke="#344353" stroke-width="1.4"/>
-  <path d="M51 24L55 16L59 24M237 186L245 190L237 194" fill="#344353" stroke="#344353"/>
-  <path d="M55 190 Q55 109 217 28 L55 190Z" fill="#c3e1f3" fill-opacity=".9"/>
-  <path d="M55 190Q55 109 217 28" stroke="#236da2" stroke-width="2.2"/>
-  <path d="M55 190L217 28" stroke="#b35c35" stroke-width="2"/>
-  <path d="M217 28V190M55 28H217" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 4"/>
-  <!-- At the chosen x position the vertical segment spans the annular washer. -->
-  <path d="M112 190V94" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 3"/>
-  <path d="M112 94V133" stroke="#2676a9" stroke-width="3"/>
-  <path d="M111 92L126 81" stroke="#285e86" stroke-width="1.1"/>
-  <!-- The fixed x-section is viewed face-on. The moving segment, not the radius from the origin, sweeps the washer. -->
-  <circle cx="337" cy="125" r="74" fill="none" stroke="#80a3bb" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <circle cx="337" cy="125" r="43.895" fill="none" stroke="#80a3bb" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <path d="M337 125V51" stroke="#9aaebd" stroke-width="1.15" stroke-dasharray="4 3"/>
-  <path id="washerSweepFill" d="" fill="#add7ef" fill-opacity=".96" fill-rule="evenodd" stroke="#2676a9" stroke-width="1.2"/>
-  <line id="washerSweepSegment" x1="337" y1="81.105" x2="337" y2="51" stroke="#176aa4" stroke-width="3.6"/>
-  <circle id="washerSweepInner" cx="337" cy="81.105" r="2.65" fill="#176aa4"/>
-  <circle id="washerSweepOuter" cx="337" cy="51" r="2.65" fill="#176aa4"/>
-  <path d="M349 51l4-2 3 7 4-13h15M135 56l4-2 3 7 4-13h15" stroke="#285e86" stroke-width="1.15"/>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 334" role="img" aria-labelledby="washer-curves-title">
+<title id="washer-curves-title">2曲線の間の線分をx軸のまわりに回転させると、同じ位置に円環状の断面ができます。</title>
+<g stroke-linejoin="round" stroke-linecap="round">
+  <!-- Horizontal rotation axis and the upper original graphs. The reflected profiles show the lower half of the revolution. -->
+  <path d="M59 164Q59 95.5 319 27L59 164Z" fill="#e2f1fa" stroke="none"/>
+  <path d="M59 164Q59 232.5 319 301" fill="none" stroke="#8caec5" stroke-width="1.6"/>
+  <path d="M59 164L319 301" fill="none" stroke="#c3a08f" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <path d="M59 319V14M22 164H414" fill="none" stroke="#435262" stroke-width="1.3"/>
+  <path d="M55 22L59 14L63 22M406 160L414 164L406 168" fill="none" stroke="#435262" stroke-width="1.3"/>
+  <path d="M319 27V301M59 27H319" fill="none" stroke="#a6b5c1" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- The same plane is perpendicular to the axis, drawn as ellipses in an oblique projection. -->
+  <ellipse id="washerGuideOuter" cx="150" cy="164" rx="52.683" ry="81.05" fill="none" stroke="#79a2bd" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <ellipse id="washerGuideInner" cx="150" cy="164" rx="31.1675" ry="47.95" fill="none" stroke="#79a2bd" stroke-width="1.25" stroke-dasharray="4 4"/>
+  <path id="washerSweepFill" d="" fill="#9bcee9" fill-opacity=".82" fill-rule="evenodd" stroke="#377fae" stroke-width="1.5"/>
+  <!-- Draw the profiles over the translucent swept surface, so the endpoints of the generating segment remain identifiable. -->
+  <path d="M59 164Q59 95.5 319 27" fill="none" stroke="#236da2" stroke-width="2.1"/>
+  <path d="M59 164L319 27" fill="none" stroke="#b35c35" stroke-width="2"/>
+  <line id="washerRadiusGuide" x1="150" y1="164" x2="150" y2="116.05" stroke="#71899c" stroke-width="1" stroke-dasharray="4 3"/>
+  <line id="washerSourceSegment" x1="150" y1="116.05" x2="150" y2="82.95" stroke="#779db8" stroke-width="1.8" stroke-dasharray="3 3"/>
+  <line id="washerSweepSegment" x1="150" y1="116.05" x2="150" y2="82.95" stroke="#14649e" stroke-width="3.6"/>
+  <circle id="washerSweepInner" cx="150" cy="116.05" r="2.6" fill="#14649e"/>
+  <circle id="washerSweepOuter" cx="150" cy="82.95" r="2.6" fill="#14649e"/>
+  <circle id="washerSweepCenter" cx="150" cy="164" r="2.5" fill="#435262"/>
+  <circle cx="59" cy="164" r="2.5" fill="#435262"/><circle cx="319" cy="27" r="2.5" fill="#435262"/>
+  <path d="M183 43l4-2 3 7 4-13h16" stroke="#236da2" stroke-width="1.2" fill="none"/>
 </g>
-<g fill="#344353"><circle cx="55" cy="190" r="2.5"/><circle cx="217" cy="28" r="2.5"/><circle cx="337" cy="125" r="2.5"/></g>
-<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-style="italic" font-size="16">
-  <text x="43" y="16">y</text><text x="247" y="204">x</text><text x="42" y="207">O</text>
-  <text x="217" y="207" text-anchor="middle">1</text><text x="46" y="33" text-anchor="end">1</text><text x="112" y="207" text-anchor="middle">x</text>
-  <text x="105" y="61" fill="#236da2">y =</text><text x="149" y="61" fill="#236da2">x</text>
-  <text x="161" y="133" fill="#b35c35">y = x</text>
-  <text x="363" y="56" fill="#285e86">x</text><text x="346" y="86" fill="#285e86">x</text>
-  <text x="337" y="224" text-anchor="middle" fill="#285e86">S(x)</text>
+<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-size="16" font-style="italic" paint-order="stroke" stroke="white" stroke-width="3" stroke-linejoin="round">
+  <text x="47" y="15">y</text><text x="416" y="181">x</text><text x="44" y="182">O</text>
+  <text x="319" y="182" text-anchor="middle" font-style="normal">1</text><text x="48" y="32" text-anchor="end" font-style="normal">1</text>
+  <text x="154" y="48" fill="#236da2">y =</text><text x="198" y="48" fill="#236da2">x</text>
+  <text x="284" y="79" fill="#b35c35">y = x</text>
+  <text id="washerAxisPosition" x="150" y="182" text-anchor="middle" fill="#285e86">x</text>
 </g>
 </svg>
 <div class="vol-buttons vol-annulus-controls" id="washerSweepControls">
@@ -731,7 +737,11 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
 <button type="button" data-sweep="stop" disabled>停止</button>
 <button type="button" data-sweep="reset">初期状態に戻す</button>
 </div>
-<p class="vol-hint vol-annulus-hint">青い線分を1回転させると、線分が通った部分が水色になり、中心の円は塗られずに残ります。</p>
+<label class="vol-annulus-position" for="washerSweepPosition"><span>断面の位置　 <i>x</i> = <output id="washerPositionValue" for="washerSweepPosition">0.35</output></span>
+<input id="washerSweepPosition" type="range" min="0" max="1" step="0.01" value="0.35" aria-label="断面の位置 x"></label>
+<div class="vol-annulus-endpoints" aria-hidden="true"><span>0</span><span>1</span></div>
+<p class="vol-annulus-area">断面積　<i>S</i>(<i>x</i>) ≈ <output id="washerAreaValue" for="washerSweepPosition">0.715</output></p>
+<p class="vol-hint vol-annulus-hint">青い線分が回転すると円環になります。スライダーで断面の位置を変えられます。</p>
 <div class="vol-figure vol-example-figure vol-shell-figure" id="shellExample">
 <h4>回転後の立体</h4>
 <canvas role="img" aria-label="外側が放物面、内側が円錐面である立体。全体表示と半分に切った表示を切り替えて回転できます。" width="420" height="265" tabindex="0"></canvas>
@@ -813,39 +823,60 @@ V&amp;=4\pi R\int_{-r}^{r}\sqrt{r^2-x^2}\,dx\\
 <script id="annulus-sweep-script">
 (function(){
 "use strict";
-const root=document.getElementById("washerSweepControls");
-const fill=document.getElementById("washerSweepFill"),segment=document.getElementById("washerSweepSegment");
-const outerDot=document.getElementById("washerSweepOuter"),innerDot=document.getElementById("washerSweepInner");
-if(!root||!fill||!segment||!outerDot||!innerDot)return;
+const root=document.getElementById("washerSweepControls"),slider=document.getElementById("washerSweepPosition");
+const byId=id=>document.getElementById(id);
+const fill=byId("washerSweepFill"),segment=byId("washerSweepSegment");
+const outerDot=byId("washerSweepOuter"),innerDot=byId("washerSweepInner");
+const guideOuter=byId("washerGuideOuter"),guideInner=byId("washerGuideInner");
+const source=byId("washerSourceSegment"),radiusGuide=byId("washerRadiusGuide"),center=byId("washerSweepCenter");
+const xpos=byId("washerPositionValue"),area=byId("washerAreaValue"),axisLabel=byId("washerAxisPosition");
+if(!root||!slider||!fill||!segment||!outerDot||!innerDot||!guideOuter||!guideInner||!source||!radiusGuide||!center||!xpos||!area||!axisLabel)return;
 const start=root.querySelector('[data-sweep="start"]'),stop=root.querySelector('[data-sweep="stop"]'),reset=root.querySelector('[data-sweep="reset"]');
-const cx=337,cy=125,R=74,r=R*Math.sqrt(57/162),tau=2*Math.PI,duration=4800;
-let progress=0,anim=0,last=null;
-function at(radius,angle){return [cx+radius*Math.cos(angle),cy+radius*Math.sin(angle)]}
+const x0=59,scaleX=260,cy=164,scaleR=137,aspect=.65,tau=2*Math.PI,duration=4000;
+let turns=0,anim=0,last=null;
+function put(el,attrs){for(const [key,value] of Object.entries(attrs))el.setAttribute(key,value)}
 function pt(p){return p.map(v=>v.toFixed(3)).join(" ")}
-function ring(radius){return "M"+pt([cx,cy-radius])+"A"+radius+" "+radius+" 0 1 1 "+pt([cx,cy+radius])+"A"+radius+" "+radius+" 0 1 1 "+pt([cx,cy-radius])+"Z"}
 function paint(){
- const base=-Math.PI/2,angle=base+tau*progress,os=at(R,base),is=at(r,base),oe=at(R,angle),ie=at(r,angle);
+ const x=Math.max(0,Math.min(1,Number(slider.value))),cx=x0+scaleX*x,R=scaleR*Math.sqrt(x),r=scaleR*x;
+ const at=(radius,angle)=>[cx+aspect*radius*Math.sin(angle),cy-radius*Math.cos(angle)];
+ const ring=radius=>{
+  if(radius<.0001)return "";
+  const rx=aspect*radius,top=pt(at(radius,0)),bottom=pt(at(radius,Math.PI));
+  return "M"+top+" A"+rx+" "+radius+" 0 1 1 "+bottom+" A"+rx+" "+radius+" 0 1 1 "+top+" Z";
+ };
+ const phase=turns%1,angle=tau*phase,os=at(R,0),is=at(r,0),oe=at(R,angle),ie=at(r,angle);
  let d="";
- if(progress>=1)d=ring(R)+ring(r);
- else if(progress>0){
-  const big=progress>.5?1:0;
-  d="M"+pt(os)+" A"+R+" "+R+" 0 "+big+" 1 "+pt(oe)+" L"+pt(ie)+" A"+r+" "+r+" 0 "+big+" 0 "+pt(is)+" Z";
+ if(R-r>.0001){
+  if(turns>=1)d=ring(R)+ring(r);
+  else if(turns>0){
+   const big=phase>.5?1:0;
+   d="M"+pt(os)+" A"+(aspect*R)+" "+R+" 0 "+big+" 1 "+pt(oe)+" L"+pt(ie)+" A"+(aspect*r)+" "+r+" 0 "+big+" 0 "+pt(is)+" Z";
+  }
  }
- fill.setAttribute("d",d);
- segment.setAttribute("x1",ie[0]);segment.setAttribute("y1",ie[1]);segment.setAttribute("x2",oe[0]);segment.setAttribute("y2",oe[1]);
- innerDot.setAttribute("cx",ie[0]);innerDot.setAttribute("cy",ie[1]);outerDot.setAttribute("cx",oe[0]);outerDot.setAttribute("cy",oe[1]);
+ put(guideOuter,{cx,cy,rx:aspect*R,ry:R});
+ put(guideInner,{cx,cy,rx:aspect*r,ry:r});
+ put(radiusGuide,{x1:cx,y1:cy,x2:cx,y2:cy-r});
+ put(source,{x1:cx,y1:cy-r,x2:cx,y2:cy-R});
+ put(center,{cx,cy});
+ put(fill,{d});
+ put(segment,{x1:ie[0],y1:ie[1],x2:oe[0],y2:oe[1]});
+ put(innerDot,{cx:ie[0],cy:ie[1]});put(outerDot,{cx:oe[0],cy:oe[1]});
+ put(axisLabel,{x:cx,y:cy+18,visibility:x<.055||x>.945?"hidden":"visible"});
+ xpos.textContent=x.toFixed(2);
+ area.textContent=(Math.PI*(x-x*x)).toFixed(3);
 }
-function buttons(){start.disabled=!!anim;stop.disabled=!anim;start.textContent=progress>=1?"もう一度回転":"回転開始"}
+function buttons(){start.disabled=!!anim;stop.disabled=!anim}
 function pause(){if(anim)cancelAnimationFrame(anim);anim=0;last=null;buttons()}
 function tick(t){
- if(last!==null)progress=Math.min(1,progress+Math.min(100,t-last)/duration);
- last=t;paint();
- if(progress>=1){anim=0;last=null;buttons();return}
- anim=requestAnimationFrame(tick);
+ if(last!==null)turns+=Math.min(100,Math.max(0,t-last))/duration;
+ // Keep phase numerically stable, preserving the completed annulus.
+ if(turns>=2)turns=1+(turns%1);
+ last=t;paint();anim=requestAnimationFrame(tick);
 }
-start.addEventListener("click",()=>{if(anim)return;if(progress>=1)progress=0;paint();last=null;anim=requestAnimationFrame(tick);buttons()});
+start.addEventListener("click",()=>{if(anim)return;last=null;anim=requestAnimationFrame(tick);buttons()});
 stop.addEventListener("click",pause);
-reset.addEventListener("click",()=>{pause();progress=0;paint();buttons()});
+slider.addEventListener("input",paint);
+reset.addEventListener("click",()=>{pause();turns=0;slider.value="0.35";slider.dispatchEvent(new Event("input",{bubbles:true}));buttons()});
 paint();buttons();
 })();
 </script>
@@ -912,7 +943,7 @@ function draw(){
    stroke(Array.from({length:81},(_,i)=>position(i/80,theta,true)),"#347f79",1.55);
   }
   // Show the position of the same annular section as the planar diagram.
-  const t=Math.sqrt(57/162);
+  const t=Math.sqrt(Number(document.getElementById("washerSweepPosition").value));
   for(const theta of [Math.PI,tau])stroke([position(t,theta,true),position(t,theta,false)],"#245a82",1.65);
   let visible=[];
   for(let i=0;i<=96;i++){
@@ -956,6 +987,7 @@ function end(e){if(pointer&&pointer.id===e.pointerId)pointer=null}
 canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
 canvas.addEventListener("keydown",e=>{const moves={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]};if(!moves[e.key])return;e.preventDefault();stop();state.yaw+=moves[e.key][0];state.pitch=clamp(state.pitch+moves[e.key][1],-1.3,1.3);draw()});
 if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
+document.getElementById("washerSweepPosition").addEventListener("input",draw);
 sync();draw();
 })();
 </script>
