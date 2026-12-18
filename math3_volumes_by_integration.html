@@ -130,6 +130,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:730px){.vol-rotation-layout{gap:12px}.vol-rotation-diagram{max-width:420px;margin:0 auto}}
 .vol-ellipse-shift{margin-top:1cm}
 .vol-shell-figure{margin-top:12px}
+.vol-annulus-controls{gap:6px;justify-content:center;margin:3px 0 4px}
+.vol-annulus-controls button{font:inherit;font-size:14px;line-height:1.4;color:#1a5784;background:#e9f3fc;border:1px solid #c8ddec;border-radius:7px;padding:6px 9px;cursor:pointer}
+.vol-annulus-controls button:disabled{opacity:.48;cursor:default}
+.vol-annulus-hint{font-size:13px;color:#50697f;line-height:1.6;margin:4px 0 9px}
+
 .vol-shell-figure canvas{height:265px;touch-action:none;cursor:grab}
 .vol-shell-figure canvas:active{cursor:grabbing}
 @media(max-width:400px){.vol-example-figure.vol-shell-figure canvas{height:245px}}
@@ -677,7 +682,7 @@ V_y&amp;=\pi a^2\int_{-b}^{b}\left(1-\frac{y^2}{b^2}\right)\,dy\\
 <div class="vol-example-grid">
 <div class="solution">
 <p>2曲線の交点の \(x\) 座標は、\(\sqrt{x}=x\) より、\(x=0,1\) です。</p>
-<p>\(0\leqq x\leqq1\) において、\(\sqrt{x}\geqq x\) なので、外側の半径は \(\sqrt{x}\)、内側の半径は \(x\) です。</p>
+<p>\(0\leqq x\leqq1\) において、\(\sqrt{x}\geqq x\) なので、外側の半径は \(\sqrt{x}\)、内側の半径は \(x\) です。 位置 \(x\) を固定して、\(y=x\) から \(y=\sqrt{x}\) までの線分を \(x\) 軸のまわりに1回転させると、その位置に円環の断面ができます。</p>
 <p>したがって、求める体積は</p>
 <div class="proof-equations">\[\begin{aligned}
 V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
@@ -689,7 +694,7 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
 </div>
 <div>
 <svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 245" role="img" aria-labelledby="washer-curves-title">
-<title id="washer-curves-title">y=√xとy=xの間の領域、およびその回転で得られる円環の断面</title>
+<title id="washer-curves-title">y=√xとy=xの間の領域。位置xの青い線分を回転させると、円環の断面ができます。</title>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
   <path d="M55 216V16M20 190H245" stroke="#344353" stroke-width="1.4"/>
   <path d="M51 24L55 16L59 24M237 186L245 190L237 194" fill="#344353" stroke="#344353"/>
@@ -701,24 +706,32 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
   <path d="M112 190V94" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 3"/>
   <path d="M112 94V133" stroke="#2676a9" stroke-width="3"/>
   <path d="M111 92L126 81" stroke="#285e86" stroke-width="1.1"/>
-  <!-- Cross section perpendicular to x: outer and inner radii. -->
-  <circle cx="341" cy="131" r="59" fill="#add7ef" stroke="#2676a9" stroke-width="1.5"/>
-  <circle cx="341" cy="131" r="35" fill="white" stroke="#285e86" stroke-width="1.3"/>
-  <path d="M341 131V72M341 131H376" stroke="#285e86" stroke-width="1.35"/>
-  <path d="M338 72H344M376 128V134" stroke="#285e86" stroke-width="1.15"/>
-  
-  <path d="M348 91l4-2 3 7 4-13h15M135 56l4-2 3 7 4-13h15" stroke="#285e86" stroke-width="1.15"/>
+  <!-- The fixed x-section is viewed face-on. The moving segment, not the radius from the origin, sweeps the washer. -->
+  <circle cx="337" cy="125" r="74" fill="none" stroke="#80a3bb" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <circle cx="337" cy="125" r="43.895" fill="none" stroke="#80a3bb" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <path d="M337 125V51" stroke="#9aaebd" stroke-width="1.15" stroke-dasharray="4 3"/>
+  <path id="washerSweepFill" d="" fill="#add7ef" fill-opacity=".96" fill-rule="evenodd" stroke="#2676a9" stroke-width="1.2"/>
+  <line id="washerSweepSegment" x1="337" y1="81.105" x2="337" y2="51" stroke="#176aa4" stroke-width="3.6"/>
+  <circle id="washerSweepInner" cx="337" cy="81.105" r="2.65" fill="#176aa4"/>
+  <circle id="washerSweepOuter" cx="337" cy="51" r="2.65" fill="#176aa4"/>
+  <path d="M349 51l4-2 3 7 4-13h15M135 56l4-2 3 7 4-13h15" stroke="#285e86" stroke-width="1.15"/>
 </g>
-<g fill="#344353"><circle cx="55" cy="190" r="2.5"/><circle cx="217" cy="28" r="2.5"/><circle cx="341" cy="131" r="2.5"/></g>
+<g fill="#344353"><circle cx="55" cy="190" r="2.5"/><circle cx="217" cy="28" r="2.5"/><circle cx="337" cy="125" r="2.5"/></g>
 <g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-style="italic" font-size="16">
   <text x="43" y="16">y</text><text x="247" y="204">x</text><text x="42" y="207">O</text>
   <text x="217" y="207" text-anchor="middle">1</text><text x="46" y="33" text-anchor="end">1</text><text x="112" y="207" text-anchor="middle">x</text>
   <text x="105" y="61" fill="#236da2">y =</text><text x="149" y="61" fill="#236da2">x</text>
   <text x="161" y="133" fill="#b35c35">y = x</text>
-  <text x="362" y="96" fill="#285e86">x</text><text x="356" y="148" fill="#285e86">x</text>
-  <text x="341" y="215" text-anchor="middle" fill="#285e86">S(x)</text>
+  <text x="363" y="56" fill="#285e86">x</text><text x="346" y="86" fill="#285e86">x</text>
+  <text x="337" y="224" text-anchor="middle" fill="#285e86">S(x)</text>
 </g>
 </svg>
+<div class="vol-buttons vol-annulus-controls" id="washerSweepControls">
+<button type="button" data-sweep="start">回転開始</button>
+<button type="button" data-sweep="stop" disabled>停止</button>
+<button type="button" data-sweep="reset">初期状態に戻す</button>
+</div>
+<p class="vol-hint vol-annulus-hint">青い線分を1回転させると、線分が通った部分が水色になり、中心の円は塗られずに残ります。</p>
 <div class="vol-figure vol-example-figure vol-shell-figure" id="shellExample">
 <h4>回転後の立体</h4>
 <canvas role="img" aria-label="外側が放物面、内側が円錐面である立体。全体表示と半分に切った表示を切り替えて回転できます。" width="420" height="265" tabindex="0"></canvas>
@@ -797,6 +810,45 @@ V&amp;=4\pi R\int_{-r}^{r}\sqrt{r^2-x^2}\,dx\\
 </div>
 <p class="proof-note">回転軸が直線 \(y=k\) の場合も、回転軸から測った距離で半径を表します。</p>
 </section>
+<script id="annulus-sweep-script">
+(function(){
+"use strict";
+const root=document.getElementById("washerSweepControls");
+const fill=document.getElementById("washerSweepFill"),segment=document.getElementById("washerSweepSegment");
+const outerDot=document.getElementById("washerSweepOuter"),innerDot=document.getElementById("washerSweepInner");
+if(!root||!fill||!segment||!outerDot||!innerDot)return;
+const start=root.querySelector('[data-sweep="start"]'),stop=root.querySelector('[data-sweep="stop"]'),reset=root.querySelector('[data-sweep="reset"]');
+const cx=337,cy=125,R=74,r=R*Math.sqrt(57/162),tau=2*Math.PI,duration=4800;
+let progress=0,anim=0,last=null;
+function at(radius,angle){return [cx+radius*Math.cos(angle),cy+radius*Math.sin(angle)]}
+function pt(p){return p.map(v=>v.toFixed(3)).join(" ")}
+function ring(radius){return "M"+pt([cx,cy-radius])+"A"+radius+" "+radius+" 0 1 1 "+pt([cx,cy+radius])+"A"+radius+" "+radius+" 0 1 1 "+pt([cx,cy-radius])+"Z"}
+function paint(){
+ const base=-Math.PI/2,angle=base+tau*progress,os=at(R,base),is=at(r,base),oe=at(R,angle),ie=at(r,angle);
+ let d="";
+ if(progress>=1)d=ring(R)+ring(r);
+ else if(progress>0){
+  const big=progress>.5?1:0;
+  d="M"+pt(os)+" A"+R+" "+R+" 0 "+big+" 1 "+pt(oe)+" L"+pt(ie)+" A"+r+" "+r+" 0 "+big+" 0 "+pt(is)+" Z";
+ }
+ fill.setAttribute("d",d);
+ segment.setAttribute("x1",ie[0]);segment.setAttribute("y1",ie[1]);segment.setAttribute("x2",oe[0]);segment.setAttribute("y2",oe[1]);
+ innerDot.setAttribute("cx",ie[0]);innerDot.setAttribute("cy",ie[1]);outerDot.setAttribute("cx",oe[0]);outerDot.setAttribute("cy",oe[1]);
+}
+function buttons(){start.disabled=!!anim;stop.disabled=!anim;start.textContent=progress>=1?"もう一度回転":"回転開始"}
+function pause(){if(anim)cancelAnimationFrame(anim);anim=0;last=null;buttons()}
+function tick(t){
+ if(last!==null)progress=Math.min(1,progress+Math.min(100,t-last)/duration);
+ last=t;paint();
+ if(progress>=1){anim=0;last=null;buttons();return}
+ anim=requestAnimationFrame(tick);
+}
+start.addEventListener("click",()=>{if(anim)return;if(progress>=1)progress=0;paint();last=null;anim=requestAnimationFrame(tick);buttons()});
+stop.addEventListener("click",pause);
+reset.addEventListener("click",()=>{pause();progress=0;paint();buttons()});
+paint();buttons();
+})();
+</script>
 <script id="shell-render-script">
 (function(){
 "use strict";
