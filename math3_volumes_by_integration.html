@@ -130,6 +130,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:730px){.vol-rotation-layout{gap:12px}.vol-rotation-diagram{max-width:420px;margin:0 auto}}
 .vol-ellipse-shift{margin-top:1cm}
 .vol-shell-figure{margin-top:12px}
+.param-figure-title{font-size:16px;color:#20527b;margin:0 0 4px}
+.vol-cycloid-figure{margin-top:10px}
+.vol-cycloid-figure canvas{height:245px;cursor:default;touch-action:auto}
+.vol-cycloid-figure button:disabled{opacity:.48;cursor:default}
+.vol-cycloid-figure .vol-control{font-size:15px;margin:8px 0 4px}
+.vol-cycloid-figure .vol-control input{min-height:28px;margin:3px 0 0}
+#parametricVolume .vol-example-grid>div:not(.solution)>.vol-hint{font-size:14px;color:#50697f;line-height:1.65}
+
 .vol-annulus-controls{gap:6px;justify-content:center;margin:3px 0 4px}
 .vol-annulus-controls button{font:inherit;font-size:14px;line-height:1.4;color:#1a5784;background:#e9f3fc;border:1px solid #c8ddec;border-radius:7px;padding:6px 9px;cursor:pointer}
 .vol-annulus-controls button:disabled{opacity:.48;cursor:default}
@@ -1019,19 +1027,236 @@ faces.sort((a,b)=>a.depth-b.depth);
 mesh.innerHTML=faces.map(f=>'<path d="'+f.d+'" fill="'+f.color+'" stroke="'+f.color+'"/>').join("");
 })();
 </script>
-<section class="panel"><h2>5．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
-<section class="panel"><h2 id="hs-examples">6．例題と詳しい解説</h2>
-<div class="example"><h3>例題9　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
-<div class="example"><h3>例題10　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
-<div class="example"><h3>例題11　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
-<section class="panel"><h2 id="hs-practice">7．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
+<section class="panel" id="parametricVolume"><h2>5．媒介変数で表された曲線の回転体</h2>
+<p>媒介変数 \(t\) を用いて</p>
+<div class="proof-equations">\[x=f(t),\qquad y=g(t)\qquad (\alpha\leqq t\leqq\beta)\]</div>
+<p>と表された曲線と \(x\) 軸、および両端を通る \(x\) 軸に垂直な直線で囲まれた部分を、\(x\) 軸のまわりに1回転させます。\(x=f(t)\) が単調に増加するとき、</p>
+<div class="proof-equations">\[\frac{dx}{dt}=f'(t)\quad\text{より}\quad dx=f'(t)\,dt\]</div>
+<p>なので、回転体の体積は、置換積分法により次のように求められます。</p>
+<div class="formula">\[V=\pi\int_{f(\alpha)}^{f(\beta)}y^2\,dx=\pi\int_\alpha^\beta\{g(t)\}^2f'(t)\,dt\]</div>
+<p>\(x=f(t)\) が単調に減少する場合は、\(x\) の小さい方から大きい方へ積分するように、\(t\) の積分区間を逆にします。</p>
+<div class="example vol-intro-example">
+<h3>例題9　楕円の回転体（媒介変数を利用する方法）</h3>
+<p>\(a>0,\ b>0\) とします。媒介変数で表された楕円</p>
+<div class="proof-equations">\[x=a\cos t,\qquad y=b\sin t\qquad (0\leqq t\leqq2\pi)\]</div>
+<p>で囲まれた部分を \(x\) 軸のまわりに1回転させてできる立体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>楕円の上半分は \(0\leqq t\leqq\pi\) で表されます。</p>
+<div class="proof-equations">\[\frac{dx}{dt}=-a\sin t\]</div>
+<p>この区間では \(x\) は \(a\) から \(-a\) まで単調に減少するため、\(x\) が \(-a\) から \(a\) まで変化するとき、\(t\) は \(\pi\) から \(0\) まで変化します。</p>
+<p>よって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\pi\int_{-a}^{a}y^2\,dx\\
+&amp;=\pi\int_\pi^0 b^2\sin^2t\,(-a\sin t)\,dt\\
+&amp;=\pi ab^2\int_0^\pi\sin^3t\,dt\\
+&amp;=\pi ab^2\int_0^\pi(1-\cos^2t)\sin t\,dt\\
+&amp;=\pi ab^2\left[-\cos t+\frac{\cos^3t}{3}\right]_0^\pi\\
+&amp;=\frac{4}{3}\pi ab^2
+\end{aligned}\]</div>
+<p>例題6（1）と同じ結果が得られます。</p>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 234" role="img" aria-labelledby="parameter-ellipse-title">
+<title id="parameter-ellipse-title">楕円の上半分と、媒介変数tが0からπに増加するときの進み方</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M68 124A140 80 0 0 1 348 124Z" fill="#d7eaf6" stroke="none"/>
+<path d="M68 124A140 80 0 0 0 348 124" fill="none" stroke="#8da5b5" stroke-width="1.45" stroke-dasharray="5 4"/>
+<path d="M208 216V15M27 124H411" fill="none" stroke="#344353" stroke-width="1.4"/>
+<path d="M204 23L208 15L212 23M403 120L411 124L403 128" fill="none" stroke="#344353" stroke-width="1.4"/>
+<path d="M68 124A140 80 0 0 1 348 124" fill="none" stroke="#236da2" stroke-width="2.2"/>
+<path d="M230 45L217 44L224 39M217 44L223 51" fill="none" stroke="#236da2" stroke-width="1.6"/>
+<path d="M278 124V54.718" fill="none" stroke="#2676a9" stroke-width="2.8"/>
+<path d="M278 54.718H208" fill="none" stroke="#91a4b4" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M278 54.718L300 37" fill="none" stroke="#285e86" stroke-width="1.05"/>
+<g fill="#344353"><circle cx="68" cy="124" r="2.6"/><circle cx="348" cy="124" r="2.6"/><circle cx="208" cy="124" r="2.6"/><circle cx="278" cy="54.718" r="2.8"/></g>
+</g>
+<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-size="16" font-style="italic" paint-order="stroke" stroke="white" stroke-width="2.5" stroke-linejoin="round">
+<text x="196" y="15">y</text><text x="414" y="141">x</text><text x="192" y="141">O</text>
+<text x="68" y="143" text-anchor="middle">−a</text><text x="348" y="143" text-anchor="middle">a</text>
+<text x="198" y="40" text-anchor="end">b</text><text x="198" y="208" text-anchor="end">−b</text>
+<text x="301" y="32" fill="#285e86">P</text><text x="286" y="92" fill="#285e86">b sin t</text>
+<text x="278" y="142" text-anchor="middle">x</text>
+<text x="68" y="168" text-anchor="middle" fill="#236da2">t = π</text><text x="348" y="168" text-anchor="middle" fill="#236da2">t = 0</text>
+<text x="235" y="30" fill="#236da2">t</text>
+</g>
+</svg>
+<p class="vol-hint">上半分の曲線を使います。\(t\) が増加する向き（青い矢印）と、\(x\) が増加する向きは反対になります。</p>
+</div>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題10　サイクロイドの回転体</h3>
+<p>\(a>0\) とします。サイクロイド</p>
+<div class="proof-equations">\[\begin{cases}
+x=a(t-\sin t)\\
+y=a(1-\cos t)
+\end{cases}\qquad(0\leqq t\leqq2\pi)\]</div>
+<p>と \(x\) 軸で囲まれた部分を、\(x\) 軸のまわりに1回転させてできる立体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<div class="proof-equations">\[\frac{dx}{dt}=a(1-\cos t)\]</div>
+<p>\(0\lt t\lt2\pi\) で \(\dfrac{dx}{dt}>0\) なので、\(x\) は \(0\) から \(2\pi a\) まで単調に増加します。</p>
+<p>よって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\pi\int_0^{2\pi a}y^2\,dx\\
+&amp;=\pi\int_0^{2\pi} a^3(1-\cos t)^3\,dt\\
+&amp;=\pi a^3\int_0^{2\pi}(1-\cos t)^3\,dt
+\end{aligned}\]</div>
+<p>ここで、</p>
+<div class="proof-equations">\[\begin{aligned}
+(1-\cos t)^3&amp;=1-3\cos t\\
+&amp;\quad+3\cos^2t-\cos^3t
+\end{aligned}\]</div>
+<p>\(\cos t\)、\(\cos^3t\) は、\(t\) を \(\pi\) だけずらすと符号が逆になるので、1周期の積分はどちらも \(0\) です。</p>
+<p>また、半角の公式から</p>
+<div class="proof-equations">\[\begin{aligned}
+\int_0^{2\pi}\cos^2t\,dt
+&amp;=\frac{1}{2}\int_0^{2\pi}(1+\cos 2t)\,dt\\
+&amp;=\pi
+\end{aligned}\]</div>
+<p>したがって、</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\pi a^3(2\pi+3\pi)\\
+&amp;=5\pi^2a^3
+\end{aligned}\]</div>
+</div>
+<div>
+<h4 class="param-figure-title">回転前のサイクロイド</h4>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 191" role="img" aria-labelledby="cycloid-planar-title">
+<title id="cycloid-planar-title">サイクロイドの1周期とx軸で囲まれた領域</title>
+<g stroke-linecap="round" stroke-linejoin="round">
+<path d="M55.000 149.000 L55.000 148.962 L55.004 148.849 L55.013 148.660 L55.032 148.397 L55.062 148.058 L55.107 147.646 L55.169 147.160 L55.252 146.602 L55.358 145.971 L55.491 145.270 L55.652 144.499 L55.845 143.659 L56.072 142.752 L56.337 141.779 L56.640 140.742 L56.986 139.642 L57.376 138.481 L57.813 137.260 L58.299 135.982 L58.836 134.648 L59.427 133.261 L60.073 131.823 L60.777 130.336 L61.540 128.801 L62.364 127.223 L63.250 125.602 L64.202 123.942 L65.219 122.246 L66.304 120.514 L67.457 118.751 L68.680 116.960 L69.973 115.142 L71.339 113.301 L72.778 111.439 L74.289 109.559 L75.875 107.665 L77.536 105.759 L79.272 103.844 L81.083 101.924 L82.969 100.000 L84.931 98.076 L86.969 96.156 L89.081 94.241 L91.269 92.335 L93.532 90.441 L95.868 88.561 L98.278 86.699 L100.761 84.858 L103.316 83.040 L105.941 81.249 L108.636 79.486 L111.400 77.754 L114.232 76.058 L117.129 74.398 L120.090 72.777 L123.115 71.199 L126.200 69.664 L129.345 68.177 L132.548 66.739 L135.805 65.352 L139.117 64.018 L142.479 62.740 L145.891 61.519 L149.349 60.358 L152.852 59.258 L156.396 58.221 L159.981 57.248 L163.602 56.341 L167.257 55.501 L170.944 54.730 L174.660 54.029 L178.402 53.398 L182.168 52.840 L185.954 52.354 L189.757 51.942 L193.576 51.603 L197.406 51.340 L201.245 51.151 L205.090 51.038 L208.938 51.000 L212.786 51.038 L216.631 51.151 L220.470 51.340 L224.300 51.603 L228.119 51.942 L231.922 52.354 L235.708 52.840 L239.474 53.398 L243.216 54.029 L246.932 54.730 L250.619 55.501 L254.274 56.341 L257.895 57.248 L261.480 58.221 L265.024 59.258 L268.527 60.358 L271.985 61.519 L275.397 62.740 L278.760 64.018 L282.071 65.352 L285.329 66.739 L288.531 68.177 L291.676 69.664 L294.761 71.199 L297.786 72.777 L300.747 74.398 L303.644 76.058 L306.476 77.754 L309.240 79.486 L311.935 81.249 L314.560 83.040 L317.115 84.858 L319.598 86.699 L322.008 88.561 L324.344 90.441 L326.607 92.335 L328.795 94.241 L330.908 96.156 L332.945 98.076 L334.907 100.000 L336.794 101.924 L338.604 103.844 L340.340 105.759 L342.001 107.665 L343.587 109.559 L345.099 111.439 L346.537 113.301 L347.903 115.142 L349.196 116.960 L350.419 118.751 L351.573 120.514 L352.657 122.246 L353.674 123.942 L354.626 125.602 L355.512 127.223 L356.337 128.801 L357.099 130.336 L357.803 131.823 L358.449 133.261 L359.040 134.648 L359.577 135.982 L360.063 137.260 L360.500 138.481 L360.890 139.642 L361.236 140.742 L361.539 141.779 L361.804 142.752 L362.031 143.659 L362.224 144.499 L362.385 145.270 L362.518 145.971 L362.624 146.602 L362.707 147.160 L362.770 147.646 L362.814 148.058 L362.844 148.397 L362.863 148.660 L362.872 148.849 L362.876 148.962 L362.876 149.000 Z" fill="#d7eaf6" stroke="none"/>
+<path d="M55 174V18 M23 149H412" fill="none" stroke="#344353" stroke-width="1.4"/>
+<path d="M51 26L55 18L59 26M404 145L412 149L404 153" fill="none" stroke="#344353" stroke-width="1.4"/>
+<path d="M208.94 149V51H55" fill="none" stroke="#91a4b4" stroke-width="1" stroke-dasharray="4 4"/>
+<path d="M55.000 149.000 L55.000 148.962 L55.004 148.849 L55.013 148.660 L55.032 148.397 L55.062 148.058 L55.107 147.646 L55.169 147.160 L55.252 146.602 L55.358 145.971 L55.491 145.270 L55.652 144.499 L55.845 143.659 L56.072 142.752 L56.337 141.779 L56.640 140.742 L56.986 139.642 L57.376 138.481 L57.813 137.260 L58.299 135.982 L58.836 134.648 L59.427 133.261 L60.073 131.823 L60.777 130.336 L61.540 128.801 L62.364 127.223 L63.250 125.602 L64.202 123.942 L65.219 122.246 L66.304 120.514 L67.457 118.751 L68.680 116.960 L69.973 115.142 L71.339 113.301 L72.778 111.439 L74.289 109.559 L75.875 107.665 L77.536 105.759 L79.272 103.844 L81.083 101.924 L82.969 100.000 L84.931 98.076 L86.969 96.156 L89.081 94.241 L91.269 92.335 L93.532 90.441 L95.868 88.561 L98.278 86.699 L100.761 84.858 L103.316 83.040 L105.941 81.249 L108.636 79.486 L111.400 77.754 L114.232 76.058 L117.129 74.398 L120.090 72.777 L123.115 71.199 L126.200 69.664 L129.345 68.177 L132.548 66.739 L135.805 65.352 L139.117 64.018 L142.479 62.740 L145.891 61.519 L149.349 60.358 L152.852 59.258 L156.396 58.221 L159.981 57.248 L163.602 56.341 L167.257 55.501 L170.944 54.730 L174.660 54.029 L178.402 53.398 L182.168 52.840 L185.954 52.354 L189.757 51.942 L193.576 51.603 L197.406 51.340 L201.245 51.151 L205.090 51.038 L208.938 51.000 L212.786 51.038 L216.631 51.151 L220.470 51.340 L224.300 51.603 L228.119 51.942 L231.922 52.354 L235.708 52.840 L239.474 53.398 L243.216 54.029 L246.932 54.730 L250.619 55.501 L254.274 56.341 L257.895 57.248 L261.480 58.221 L265.024 59.258 L268.527 60.358 L271.985 61.519 L275.397 62.740 L278.760 64.018 L282.071 65.352 L285.329 66.739 L288.531 68.177 L291.676 69.664 L294.761 71.199 L297.786 72.777 L300.747 74.398 L303.644 76.058 L306.476 77.754 L309.240 79.486 L311.935 81.249 L314.560 83.040 L317.115 84.858 L319.598 86.699 L322.008 88.561 L324.344 90.441 L326.607 92.335 L328.795 94.241 L330.908 96.156 L332.945 98.076 L334.907 100.000 L336.794 101.924 L338.604 103.844 L340.340 105.759 L342.001 107.665 L343.587 109.559 L345.099 111.439 L346.537 113.301 L347.903 115.142 L349.196 116.960 L350.419 118.751 L351.573 120.514 L352.657 122.246 L353.674 123.942 L354.626 125.602 L355.512 127.223 L356.337 128.801 L357.099 130.336 L357.803 131.823 L358.449 133.261 L359.040 134.648 L359.577 135.982 L360.063 137.260 L360.500 138.481 L360.890 139.642 L361.236 140.742 L361.539 141.779 L361.804 142.752 L362.031 143.659 L362.224 144.499 L362.385 145.270 L362.518 145.971 L362.624 146.602 L362.707 147.160 L362.770 147.646 L362.814 148.058 L362.844 148.397 L362.863 148.660 L362.872 148.849 L362.876 148.962 L362.876 149.000" fill="none" stroke="#236da2" stroke-width="2.2"/>
+<path d="M115.19 149V75.50" fill="none" stroke="#236da2" stroke-width="2.7"/>
+<g fill="#344353"><circle cx="55" cy="149" r="2.5"/><circle cx="362.88" cy="149" r="2.5"/><circle cx="208.94" cy="51" r="2.5"/></g>
+</g>
+<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-size="16" font-style="italic">
+<text x="43" y="18">y</text><text x="414" y="165">x</text><text x="41" y="167">O</text>
+<text x="208.94" y="168" text-anchor="middle">πa</text><text x="362.88" y="168" text-anchor="middle">2πa</text>
+<text x="46" y="56" text-anchor="end">2a</text>
+<text x="124.19" y="112.25" fill="#285e86">y</text>
+</g>
+</svg>
+<div class="vol-figure vol-example-figure vol-cycloid-figure" id="cycloidRotation">
+<h4>サイクロイドを \(x\) 軸のまわりに回転</h4>
+<canvas role="img" aria-label="サイクロイドとx軸で囲まれた領域を回転させてできる立体" width="420" height="250"></canvas>
+<div class="vol-buttons vol-example-controls"><button type="button" data-cycloid="start">回転開始</button><button type="button" data-cycloid="stop" disabled>停止</button><button type="button" data-cycloid="reset">初期状態に戻す</button></div>
+<label class="vol-control">回転角　<output>0°</output><input type="range" min="0" max="360" step="1" value="0" aria-label="サイクロイドの回転角"></label>
+<p class="vol-hint">青い曲線と回転軸で囲まれた部分を回すと、中央がふくらみ、両端で断面積が0になる立体になります。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<script id="cycloid-rotation-script">
+(function(){
+"use strict";
+const root=document.getElementById("cycloidRotation");
+if(!root)return;
+const canvas=root.querySelector("canvas"),ctx=canvas.getContext("2d");
+if(!ctx)return;
+const slider=root.querySelector("input"),readout=root.querySelector("output");
+const start=root.querySelector('[data-cycloid="start"]'),stop=root.querySelector('[data-cycloid="stop"]'),reset=root.querySelector('[data-cycloid="reset"]');
+const tau=2*Math.PI,N=48,M=60,duration=5600;
+let angle=0,animation=0,last=null;
+const clamp=(x,lo,hi)=>Math.max(lo,Math.min(hi,x));
+const sections=Array.from({length:N+1},(_,i)=>{const t=tau*i/N;return {t,x:t-Math.sin(t),r:1-Math.cos(t)}});
+function draw(){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ if(w<12||h<12)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2.5),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const yaw=.41,pitch=.13,c=Math.cos(yaw),s=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+ const scale=Math.min((w-34)/7.35,(h-39)/4.5);
+ const project=([x,y,z])=>{const a=x-Math.PI,d=s*a+c*z;return [w/2+(c*a-s*z)*scale,h/2+(-cp*y+sp*d)*scale,cp*d+sp*y]};
+ const viewN=([x,y,z])=>{const d=s*x+c*z;return [c*x-s*z,cp*y-sp*d,cp*d+sp*y]};
+ const pos=(p,phi)=>[p.x,p.r*Math.cos(phi),p.r*Math.sin(phi)],ax=p=>[p.x,0,0];
+ const faces=[];
+ function push(points,normal,base){
+  const ps=points.map(project),depth=ps.reduce((a,p)=>a+p[2],0)/ps.length;
+  const length=Math.hypot(...normal)||1,n=viewN(normal.map(v=>v/length));
+  // Directional shading makes the round solid legible even while it is being constructed.
+  const light=clamp(.16*n[0]+.52*n[1]+.68*n[2],-.7,1);
+  const f=.90+.20*light;
+  const fill="rgb("+base.map(v=>Math.round(clamp(v*f,0,255))).join(",")+")";
+  faces.push({ps,depth,fill});
+ }
+ const whole=angle>=tau-1e-5,steps=Math.max(1,Math.ceil(M*angle/tau));
+ for(let j=0;j<N;j++){
+  const p=sections[j],q=sections[j+1],t=(p.t+q.t)/2;
+  if(angle>1e-6){
+   for(let k=0;k<steps;k++){
+    const a=-angle*k/steps,b=-angle*(k+1)/steps,u=(a+b)/2;
+    push([pos(p,a),pos(q,a),pos(q,b),pos(p,b)],[-Math.sin(t),(1-Math.cos(t))*Math.cos(u),(1-Math.cos(t))*Math.sin(u)],[128,185,221]);
+   }
+  }
+  if(!whole){
+   // Radial boundary surfaces of the swept sector, including the original generating region.
+   push([ax(p),pos(p,0),pos(q,0),ax(q)],[0,0,1],[206,231,245]);
+   if(angle>1e-6)push([ax(p),ax(q),pos(q,-angle),pos(p,-angle)],[0,-Math.sin(angle),-Math.cos(angle)],[191,224,243]);
+  }
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(const f of faces){
+  ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();
+  ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.lineWidth=.8;ctx.stroke();
+ }
+ function line(points,color,width=1.3,dash=[]){const ps=points.map(project);ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([])}
+ // Keep the generating cycloid visible, dashed where it lies on the hidden side.
+ const curve=whole?0:-angle;
+ const faceVisible=!whole&&viewN([0,-Math.sin(angle),-Math.cos(angle)])[2]>=0;
+ let run=[],previous=null;
+ function drawRun(){if(run.length>1)line(run,previous?"#236da2":"rgba(55,109,145,.60)",previous?2.0:1.2,previous?[]:[4,3])}
+ for(let j=0;j<N;j++){
+  const p=sections[j],q=sections[j+1],t=(p.t+q.t)/2;
+  const n=viewN([-Math.sin(t),(1-Math.cos(t))*Math.cos(curve),(1-Math.cos(t))*Math.sin(curve)]);
+  const visible=angle<1e-6||faceVisible||n[2]>=0;
+  if(visible!==previous){drawRun();run=[pos(p,curve)];previous=visible}
+  run.push(pos(q,curve));
+ }
+ drawRun();
+ line([[-.4,0,0],[tau+.40,0,0]],"#536779",1.15,[5,4]);
+ const left=project([0,0,0]),right=project([tau,0,0]),end=project([tau+.47,0,0]),from=project([tau+.1,0,0]);
+ const dx=end[0]-from[0],dy=end[1]-from[1],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d;
+ ctx.beginPath();ctx.moveTo(end[0],end[1]);ctx.lineTo(end[0]-7*ux-3*uy,end[1]-7*uy+3*ux);ctx.lineTo(end[0]-7*ux+3*uy,end[1]-7*uy-3*ux);ctx.closePath();ctx.fillStyle="#536779";ctx.fill();
+ ctx.font='italic 16px "Times New Roman","Cambria Math",serif';ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillStyle="#25384c";
+ ctx.fillText("O",left[0]-5,left[1]+14);ctx.fillText("2πa",right[0]-3,right[1]+15);ctx.fillText("x",Math.min(w-9,end[0]+10),end[1]-4);
+}
+function sync(){slider.value=String(Math.round(angle*180/Math.PI));readout.textContent=slider.value+"°";start.disabled=!!animation;stop.disabled=!animation}
+function pause(){if(animation)cancelAnimationFrame(animation);animation=0;last=null;sync()}
+function tick(t){
+ if(last!==null)angle=Math.min(tau,angle+tau*Math.min(100,Math.max(0,t-last))/duration);
+ last=t;draw();
+ if(angle>=tau){animation=0;last=null;sync();return}
+ animation=requestAnimationFrame(tick);sync();
+}
+start.addEventListener("click",()=>{if(animation)return;if(angle>=tau-1e-6)angle=0;last=null;draw();animation=requestAnimationFrame(tick);sync()});
+stop.addEventListener("click",pause);
+reset.addEventListener("click",()=>{pause();angle=0;draw();sync()});
+slider.addEventListener("input",()=>{const a=Number(slider.value);pause();angle=tau*clamp(a,0,360)/360;draw();sync()});
+if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
+draw();sync();
+})();
+</script>
+<section class="panel"><h2>6．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
+<section class="panel"><h2 id="hs-examples">7．例題と詳しい解説</h2>
+<div class="example"><h3>例題11　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
+<div class="example"><h3>例題12　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
+<div class="example"><h3>例題13　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
+<section class="panel"><h2 id="hs-practice">8．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
 <div class="quiz"><strong>問1</strong>　\(y=x^2\)（\(0\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^1x^4\,dx=\frac\pi5\]</div></details></div>
 <div class="quiz"><strong>問2</strong>　\(y=\sqrt{x}\)（\(0\leqq x\leqq4\)）を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^4x\,dx=8\pi\]</div></details></div>
 <div class="quiz"><strong>問3</strong>　\(y=2\) と \(y=x\)（\(0\leqq x\leqq2\)）の間を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^2(4-x^2)\,dx=\frac{16\pi}{3}\]</div></details></div>
 <div class="quiz"><strong>問4</strong>　\(x=y\)（\(0\leqq y\leqq3\)）を \(y\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^3y^2\,dy=9\pi\]</div></details></div>
 <div class="quiz"><strong>問5</strong>　断面が一辺 \(\sqrt{x}\) の正方形で、\(1\leqq x\leqq4\) の立体の体積を求める。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\int_1^4x\,dx=\frac{15}{2}\]</div></details></div>
 <div class="quiz"><strong>問6</strong>　\(y=1-x^2\)（\(-1\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_{-1}^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\]</div></details></div></section>
-<section class="panel"><h2 id="hs-summary">8．発展問題とまとめ</h2><h3>発展：体積を求める方向を選ぶ</h3><p>\(y=x^2\)、\(x=0\)、\(y=1\) で囲まれた部分を \(y\) 軸のまわりに回転させる。\(y\) に垂直な断面は半径 \(\sqrt y\) の円です。</p><div class="formula">\[V=\pi\int_0^1(\sqrt y)^2\,dy=\frac\pi2\]</div><div class="tip"><strong>まとめ：</strong>まず回転軸と断面の向きを決め、断面積を式にし、最後に積分します。穴のある回転体では「外側の半径の2乗 − 内側の半径の2乗」です。</div></section>
+<section class="panel"><h2 id="hs-summary">9．発展問題とまとめ</h2><h3>発展：体積を求める方向を選ぶ</h3><p>\(y=x^2\)、\(x=0\)、\(y=1\) で囲まれた部分を \(y\) 軸のまわりに回転させる。\(y\) に垂直な断面は半径 \(\sqrt y\) の円です。</p><div class="formula">\[V=\pi\int_0^1(\sqrt y)^2\,dy=\frac\pi2\]</div><div class="tip"><strong>まとめ：</strong>まず回転軸と断面の向きを決め、断面積を式にし、最後に積分します。穴のある回転体では「外側の半径の2乗 − 内側の半径の2乗」です。</div></section>
 <nav id="md3-bottom-return"></nav></main>
 <footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script id="volume-proof-3d-script">
 (function(){
