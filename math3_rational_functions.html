@@ -51,7 +51,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-figure{margin:0;text-align:center}.rf-plot{position:relative;width:100%;max-width:390px;margin:0 auto}.rf-figure canvas{width:100%;max-width:none;margin:0 auto;aspect-ratio:1/1;display:block}.rf-axis{position:absolute;transform:translate(-50%,-50%);line-height:1!important;font-size:15.5px!important;color:#26384b;pointer-events:none;white-space:nowrap}.rf-axis-x{left:97.78%;top:47.5%}.rf-axis-y{left:53.06%;top:2.5%}.rf-axis-o{left:47.22%;top:53.06%}#linear-plot .rf-axis-x{top:66.79%}#linear-plot .rf-axis-y{left:33.77%}#linear-plot .rf-axis-o{left:27.94%;top:72.35%}.rf-axis mjx-container{font-size:100%!important;margin:0!important}
 .rf-figure figcaption{font-size:15px;color:#526a80;margin:5px 0}
 .rf-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rf-pair .rf-plot{max-width:320px}
-.rf-formula{background:#eaf4fe;padding:10px 16px;border-radius:8px;margin:12px 0;overflow-x:auto}
+.rf-formula{background:#eaf4fe;border:1.5px solid #3686bf;padding:10px 16px;border-radius:8px;margin:12px 0;overflow-x:auto}
 .rf-controls label{margin:8px 0}.rf-controls input[type=range]{display:block;margin-top:3px}
 .rf-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 17px;font-size:14px;color:#374b61}.rf-line{display:inline-block;width:23px;vertical-align:middle;border-top:2px solid #1765ad;margin-right:5px}.rf-red{border-top:2px dashed #c94750}.rf-grey{border-top:2px dotted #888}
 .rf-table{border-collapse:collapse;margin:8px 0;width:100%;text-align:center;table-layout:fixed!important}.rf-table th,.rf-table td{width:14.285714%!important;text-align:center!important}.rf-table th,.rf-table td{border:1px solid #d6e3f0;padding:6px 4px}.rf-table th{background:#eaf4fe}
@@ -71,13 +71,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-division td.rf-dividend{border-top:1px solid #24374a!important;position:relative}.rf-division td.rf-divisor+.rf-dividend::before{content:'';position:absolute;top:-1px;right:100%;width:10px;border-top:1px solid #24374a;pointer-events:none}
 .rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
 .rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}@media(max-width:520px){.rf-division-layout>.rf-division-block{top:0}.rf-general-division>.rf-division-block{margin-top:8px}}
-</style><style>
-.rf-general-row{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
-.rf-general-row>*{min-width:0}
-.rf-compact-summary{padding:10px 13px;margin:0;max-width:390px;justify-self:end;width:100%;overflow-x:auto}
-.rf-compact-summary .formula{margin:2px 0 8px;padding:0}
-.rf-compact-summary p{margin:5px 0;line-height:1.65}
-@media(max-width:720px){.rf-general-row{grid-template-columns:1fr;gap:12px}.rf-compact-summary{justify-self:start}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。</p></section>
@@ -113,7 +106,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </tbody></table><p class="rf-division-note">商 \(2\)、余り \(7\)</p></div></div>
 <p>これより \(y=\dfrac7x\) のグラフを \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(2\) だけ平行移動したものです。</p><p>定義域は \(x\ne3\)、値域は \(y\ne2\)、漸近線は \(x=3,\ y=2\) です。</p></div><figure class="rf-figure"><div class="rf-plot" id="linear-plot"><canvas id="linear-example" width="720" height="720" role="img" aria-label="分子・分母が一次式の分数関数"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><figcaption>分子・分母が一次式の分数関数</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
 <h3>一般の場合</h3><p>\(c\ne0,\ ad-bc\ne0\) とします。分子を分母 \(cx+d\) を用いて書き換えると、</p>
-<div class="rf-general-row"><div class="rf-division-layout rf-general-division"><div class="formula">\[\begin{aligned}
+<div class="rf-division-layout rf-general-division"><div class="formula">\[\begin{aligned}
 y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 &amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
 &amp;=\frac{a}{c}+\frac{\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
@@ -124,14 +117,10 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <tr><td></td><td class="rf-subtract">\(ax\)</td><td class="rf-subtract">\(+\dfrac{ad}{c}\)</td></tr>
 <tr><td></td><td></td><td>\(b-\dfrac{ad}{c}\)</td></tr>
 </tbody></table><p class="rf-division-note">商 \(\dfrac{a}{c}\)、余り \(\dfrac{bc-ad}{c}\)</p></div></div>
-<div class="rf-formula rf-compact-summary">
-<div class="formula">\[y=\frac{ax+b}{cx+d}=\frac{\dfrac{bc-ad}{c^2}}{x+\dfrac{d}{c}}+\frac{a}{c}\]</div>
-<p>これは、\(y=\dfrac{\dfrac{bc-ad}{c^2}}{x}\) のグラフを<br>
-\(x\) 軸方向に \(-\dfrac{d}{c}\)、<br>
-\(y\) 軸方向に \(\dfrac{a}{c}\) だけ平行移動したグラフです。</p>
-<p>漸近線：\(\displaystyle x=-\frac{d}{c},\quad y=\frac{a}{c}\)</p>
-<p>定義域：\(\displaystyle x\ne-\frac{d}{c}\)</p>
-<p>値域：\(\displaystyle y\ne\frac{a}{c}\)</p></div></div>
+<div class="rf-formula">
+\[y=\frac{ax+b}{cx+d}=\frac{\dfrac{bc-ad}{c^2}}{x+\dfrac{d}{c}}+\frac{a}{c}\qquad(c\ne0,\ ad-bc\ne0)\]
+<p>\(y=\dfrac{\dfrac{bc-ad}{c^2}}{x}\) のグラフを \(x\) 軸方向に \(-\dfrac{d}{c}\)、\(y\) 軸方向に \(\dfrac{a}{c}\) だけ平行移動したものです。</p>
+<ul><li>定義域：\(\displaystyle x\ne-\frac{d}{c}\)　　 値域：\(\displaystyle y\ne\frac{a}{c}\)</li><li>漸近線：\(\displaystyle x=-\frac{d}{c},\quad y=\frac{a}{c}\)</li><li>点 \(\displaystyle\left(-\frac{d}{c},\frac{a}{c}\right)\) に関して対称です。</li></ul></div>
 <p>なお、\(ad-bc=0\) のときは、\(x=-\dfrac{d}{c}\) を除いた定数関数となります。</p>
 </article><article class="paper"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
 <div class="example"><strong>例題2</strong><p>\(y=\dfrac{2x+1}{x-1}\) を \(y=\dfrac{k}{x-p}+q\) の形に変形し、漸近線を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>分子を分母 \(x-1\) を利用して書き換えます。</p><div class="formula">\[\begin{aligned}2x+1&amp;=2(x-1)+3\\[3pt]\frac{2x+1}{x-1}&amp;=2+\frac{3}{x-1}\end{aligned}\]</div><p>したがって \(k=3,\ p=1,\ q=2\) であり、漸近線は \(x=1,\ y=2\) です。</p></div>
