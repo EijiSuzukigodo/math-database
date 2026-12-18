@@ -140,7 +140,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
 </svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
 
-<div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
+</section>
 <section class="panel"><h2>3．動く図：折れ線で曲線を近似する</h2><p>曲線 \(y=\frac23 x^{3/2}\)（\(0\leqq x\leqq3\)）を、等間隔の線分で近似します。分割数を増やすと折れ線が曲線に近づきます。</p><div class="graph"><svg aria-label="曲線と折れ線近似のグラフ。分割数で折れ線が変化します" id="curveSvg" role="img" viewbox="0 0 720 360"><rect fill="white" height="360" rx="10" width="720"></rect><g id="axes"></g><path fill="none" id="smooth" stroke="#1e71b5" stroke-width="4"></path><path fill="none" id="polyline" stroke="#ed8b38" stroke-width="2.6"></path><g id="points"></g></svg><label for="segments">分割数 \(n\)：<output id="segNum">6</output></label><input id="segments" max="80" min="2" step="1" type="range" value="6"/><div aria-live="polite" class="result" id="result">折れ線の長さを計算しています</div></div><p>この曲線について \(f'(x)=\sqrt{x}\) なので、正確な長さは</p><div class="mathbox">\[\begin{aligned}L&amp;=\int_0^3\sqrt{1+x}\,dx\\&amp;=\left[\frac23(1+x)^{3/2}\right]_0^3\\&amp;=\frac{14}{3}\end{aligned}\]</div></section>
 <section class="panel"><h2 id="hs-examples">4．例題と解説</h2>
 <div class="example"><h3>例題1　直線の長さ</h3><p>\(y=2x\)、\(0\leqq x\leqq3\) の長さを求めなさい。</p><div class="answer"><p>\(y'=2\) より、</p><div class="mathbox">\[L=\int_0^3\sqrt{1+2^2}\,dx=3\sqrt5\]</div><p>両端の座標は \((0,0)\)、\((3,6)\) なので、三平方の定理でも \(\sqrt{3^2+6^2}=3\sqrt5\) と確かめられます。</p></div></div>
