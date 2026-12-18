@@ -49,7 +49,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .arc-proof-figure{margin:0;text-align:center}
 .arc-proof-figure svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
 .arc-proof-figure figcaption{font-size:14px;color:#526a80;line-height:1.65;margin-top:6px}
-.arc-proof-figure .arc-math-label{font-family:"Times New Roman",serif;font-size:20px;font-style:italic;fill:#18314c}
+.arc-proof-figure .arc-math-label{font-family:"Times New Roman","Cambria Math",serif;font-size:16px;font-style:italic;fill:#18314c}
 .arc-proof-figure .arc-blue-label{fill:#1765ad}
 .arc-proof-figure .arc-red-label{fill:#bc3e3e}
 .arc-proof-layout .mathbox{padding:8px 9px;margin:8px 0}
@@ -58,45 +58,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>曲線の長さ</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した曲線の長さの求め方</h2><p>曲線の長さの公式が成り立つ理由を学びます。関数のグラフや媒介変数で表された曲線について、積分区間と導関数を正しく使って長さを求めます。</p></section>
-<section class="panel"><h2 id="hs-explanation">1．曲線の長さを求める考え方</h2>
-<p>\(y=f(x)\) の導関数が区間 \(a\leqq x\leqq b\) で連続であるとき、曲線の長さを求めます。</p>
+<section class="panel"><h2 id="hs-explanation">1．曲線の長さの公式</h2>
+<p>媒介変数 \(t\) を用いて、曲線が \(x=f(t)\)、\(y=g(t)\)（\(\alpha\leqq t\leqq\beta\)）で表され、\(f'(t)\)、\(g'(t)\) が連続であるとします。</p>
 <div class="arc-proof-layout"><div>
-<p>曲線上に2点 \(P(x,f(x))\)、\(Q(x+\Delta x,f(x+\Delta x))\) をとります（\(\Delta x&gt;0\)）。</p>
-<p>\(P\) から \(Q\) までの弧の長さを \(\Delta s\)、\(y\) の増分を \(\Delta y\) とします。</p>
-<p>三平方の定理により、線分 \(PQ\) の長さは</p>
-<div class="mathbox">\[PQ=\sqrt{(\Delta x)^2+(\Delta y)^2}\]</div>
-<p>\(\Delta x\) が十分小さいとき、弧の長さ \(\Delta s\) は線分 \(PQ\) の長さで近似できます。</p>
-<div class="mathbox">\[\begin{aligned}\Delta s&amp;\approx PQ\\&amp;=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\,\Delta x\end{aligned}\]</div>
-</div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="関数のグラフで表された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
-<defs><marker id="function-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
-<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#function-arc-axis)"/><path d="M78 322 V15" marker-end="url(#function-arc-axis)"/></g>
-<g fill="none" stroke="#9aabb8" stroke-width="1.15" stroke-dasharray="5 4"><path d="M78 251 H125 V300 M78 202 H201 V300 M78 49 H364 V300"/></g>
-<path d="M125 251 C162 245 179 235 201 202 C228 153 269 126 303 116 C333 106 353 80 364 49" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
-<path d="M201 202 C228 153 269 126 303 116" fill="none" stroke="#1765ad" stroke-width="4.4" stroke-linecap="round"/>
-<path d="M201 202 H303 V116" fill="none" stroke="#5288b3" stroke-width="1.6"/>
-<path d="M291 202 V190 H303" stroke="#5288b3" fill="none" stroke-width="1.2"/>
-<path d="M201 202 L303 116" fill="none" stroke="#c34747" stroke-width="2" stroke-dasharray="6 4"/>
-<g fill="#1765ad"><circle cx="125" cy="251" r="3"/><circle cx="201" cy="202" r="3"/><circle cx="303" cy="116" r="3"/><circle cx="364" cy="49" r="3"/></g>
-<g class="arc-math-label"><text x="399" y="324">x</text><text x="57" y="18">y</text><text x="59" y="320">O</text>
-<text x="112" y="269">A</text><text x="180" y="194">P</text><text x="308" y="108">Q</text><text x="371" y="45">B</text>
-<text x="125" y="323" text-anchor="middle">a</text><text x="201" y="323" text-anchor="middle">x</text><text x="364" y="323" text-anchor="middle">b</text>
-<text x="69" y="257" text-anchor="end">f(a)</text><text x="69" y="208" text-anchor="end">f(x)</text><text x="69" y="55" text-anchor="end">f(b)</text>
-<text x="247" y="226" text-anchor="middle" class="arc-blue-label">Δx</text><text x="312" y="165" class="arc-blue-label">Δy</text>
-<text x="226" y="130" class="arc-blue-label">Δs</text>
-</g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
-</svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
-<p>区間を細かく分割すると、平均値の定理により各区間の \(\dfrac{\Delta y}{\Delta x}\) はその区間内のある点での導関数の値になります。</p>
-<p>分割幅を0に近づけると、折れ線の長さの和は曲線の長さ \(L\) に近づき、区分求積法から次の公式が得られます。</p>
-<div class="mathbox">\[L=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\]</div>
-<div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
-<section class="panel"><h2>2．動く図：折れ線で曲線を近似する</h2><p>曲線 \(y=\frac23 x^{3/2}\)（\(0\leqq x\leqq3\)）を、等間隔の線分で近似します。分割数を増やすと折れ線が曲線に近づきます。</p><div class="graph"><svg aria-label="曲線と折れ線近似のグラフ。分割数で折れ線が変化します" id="curveSvg" role="img" viewbox="0 0 720 360"><rect fill="white" height="360" rx="10" width="720"></rect><g id="axes"></g><path fill="none" id="smooth" stroke="#1e71b5" stroke-width="4"></path><path fill="none" id="polyline" stroke="#ed8b38" stroke-width="2.6"></path><g id="points"></g></svg><label for="segments">分割数 \(n\)：<output id="segNum">6</output></label><input id="segments" max="80" min="2" step="1" type="range" value="6"/><div aria-live="polite" class="result" id="result">折れ線の長さを計算しています</div></div><p>この曲線について \(f'(x)=\sqrt{x}\) なので、正確な長さは</p><div class="mathbox">\[\begin{aligned}L&amp;=\int_0^3\sqrt{1+x}\,dx\\&amp;=\left[\frac23(1+x)^{3/2}\right]_0^3\\&amp;=\frac{14}{3}\end{aligned}\]</div></section>
-<section class="panel"><h2>3．媒介変数で表された曲線の長さ</h2>
-<p>媒介変数 \(t\) を用いて \(x=f(t)\)、\(y=g(t)\)（\(\alpha\leqq t\leqq\beta\)）と表され、\(f'(t)\)、\(g'(t)\) が連続であるとします。</p>
-<div class="arc-proof-layout"><div>
-<p>曲線上の点 \(P(f(t),g(t))\) と、\(t\) が \(\Delta t\) だけ増加したときの点 \(Q\) を考えます（\(\Delta t&gt;0\)）。</p>
-<p>横と縦の増分をそれぞれ \(\Delta x\)、\(\Delta y\) とすると、弧の長さ \(\Delta s\) は</p>
-<div class="mathbox">\[\begin{aligned}\Delta s&amp;\approx\sqrt{(\Delta x)^2+(\Delta y)^2}\\&amp;=\sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2+\left(\frac{\Delta y}{\Delta t}\right)^2}\,\Delta t\end{aligned}\]</div>
-<p>\(\Delta t\) を0に近づけると、\(\dfrac{\Delta x}{\Delta t}\)、\(\dfrac{\Delta y}{\Delta t}\) はそれぞれ \(f'(t)\)、\(g'(t)\) に近づきます。</p>
+<p>曲線の始点 \(A\) から点 \(P(f(t),g(t))\) までの弧の長さを \(s(t)\) とします。</p>
+<p>曲線上に2点 \(P\)、\(Q\) をとります。<br>点 \(Q\) は媒介変数が \(t+\Delta t\) の点です。<br>（\(\Delta t&gt;0\)）</p>
+<p>\(t\) の増分を \(\Delta t\)、\(x\)、\(y\) の増分をそれぞれ \(\Delta x\)、\(\Delta y\) とし、弧の長さの増分を \(\Delta s=s(t+\Delta t)-s(t)\) とします。</p>
+<p>\(\Delta t\) が十分小さいとき、弧の長さ \(\Delta s\) は線分 \(PQ\) の長さに近くなります。</p>
+<p>三平方の定理より、</p>
+<div class="mathbox">\[\Delta s\fallingdotseq PQ=\sqrt{(\Delta x)^2+(\Delta y)^2}\]</div>
+<p>両辺を \(\Delta t\) で割ると、</p>
+<div class="mathbox">\[\frac{\Delta s}{\Delta t}\fallingdotseq\sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2+\left(\frac{\Delta y}{\Delta t}\right)^2}\]</div>
 </div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="媒介変数表示された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
 <defs><marker id="param-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
 <g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#param-arc-axis)"/><path d="M78 322 V15" marker-end="url(#param-arc-axis)"/></g>
@@ -115,9 +87,44 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <text x="226" y="130" class="arc-blue-label">Δs</text>
 </g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
 </svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
-<p>同じように、折れ線の長さの和を区分求積法で考えると、次の公式が得られます。</p>
-<div class="mathbox">\[L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div>
-<p>根号の中が平方の形に整理できるかを調べると、積分が簡単になることがあります。</p></section>
+<p>\(\Delta t\to0\) のとき、導関数の連続性により、弧と弦の長さの差を \(\Delta t\) で割った値は0に近づきます。したがって、</p>
+<div class="mathbox">\[\begin{aligned}\frac{ds}{dt}&amp;=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\\[4pt]&amp;=\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\end{aligned}\]</div>
+<p>そこで、\(\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\) の原始関数の1つを \(F(t)\) とすると、</p>
+<div class="mathbox">\[s(t)=F(t)+C\]</div>
+<p>初期条件 \(s(\alpha)=0\) より、</p>
+<div class="mathbox">\[F(\alpha)+C=0\quad\Longrightarrow\quad C=-F(\alpha)\]</div>
+<p>よって、\(s(t)=F(t)-F(\alpha)\)</p>
+<p>求める曲線の長さは \(L=s(\beta)\) なので、</p>
+<div class="mathbox">\[\begin{aligned}L&amp;=s(\beta)=F(\beta)-F(\alpha)\\[4pt]&amp;=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\\[4pt]&amp;=\int_\alpha^\beta\sqrt{\{f'(t)\}^2+\{g'(t)\}^2}\,dt\end{aligned}\]</div>
+</section>
+<section class="panel"><h2>2．\(y=f(x)\) で表された曲線の長さ</h2>
+<div class="arc-proof-layout"><div>
+<p>\(y=f(x)\) の導関数が区間 \(a\leqq x\leqq b\) で連続であるとします。</p>
+<p>曲線上の2点 \(P(x,f(x))\)、\(Q(x+\Delta x,f(x+\Delta x))\) をとります。<br>（\(\Delta x&gt;0\)）</p>
+<p>この曲線を \(x=t\)、\(y=f(t)\)（\(a\leqq t\leqq b\)）と媒介変数で表すと、</p>
+<div class="mathbox">\[\frac{dx}{dt}=1,\qquad\frac{dy}{dt}=f'(t)\]</div>
+<p>1の公式に代入して、積分変数を \(x\) に戻すと、</p>
+<div class="mathbox">\[\begin{aligned}L&amp;=\int_a^b\sqrt{1+\{f'(t)\}^2}\,dt\\[4pt]&amp;=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\end{aligned}\]</div>
+</div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="関数のグラフで表された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
+<defs><marker id="function-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
+<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#function-arc-axis)"/><path d="M78 322 V15" marker-end="url(#function-arc-axis)"/></g>
+<g fill="none" stroke="#9aabb8" stroke-width="1.15" stroke-dasharray="5 4"><path d="M78 251 H125 V300 M78 202 H201 V300 M78 49 H364 V300"/></g>
+<path d="M125 251 C162 245 179 235 201 202 C228 153 269 126 303 116 C333 106 353 80 364 49" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M201 202 C228 153 269 126 303 116" fill="none" stroke="#1765ad" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M201 202 H303 V116" fill="none" stroke="#5288b3" stroke-width="1.6"/>
+<path d="M291 202 V190 H303" stroke="#5288b3" fill="none" stroke-width="1.2"/>
+<path d="M201 202 L303 116" fill="none" stroke="#c34747" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#1765ad"><circle cx="125" cy="251" r="3"/><circle cx="201" cy="202" r="3"/><circle cx="303" cy="116" r="3"/><circle cx="364" cy="49" r="3"/></g>
+<g class="arc-math-label"><text x="399" y="324">x</text><text x="57" y="18">y</text><text x="59" y="320">O</text>
+<text x="112" y="269">A</text><text x="180" y="194">P</text><text x="308" y="108">Q</text><text x="371" y="45">B</text>
+<text x="125" y="323" text-anchor="middle">a</text><text x="201" y="323" text-anchor="middle">x</text><text x="364" y="323" text-anchor="middle">b</text>
+<text x="69" y="257" text-anchor="end">f(a)</text><text x="69" y="208" text-anchor="end">f(x)</text><text x="69" y="55" text-anchor="end">f(b)</text>
+<text x="247" y="226" text-anchor="middle" class="arc-blue-label">Δx</text><text x="312" y="165" class="arc-blue-label">Δy</text>
+<text x="226" y="130" class="arc-blue-label">Δs</text>
+</g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
+</svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
+<div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
+<section class="panel"><h2>3．動く図：折れ線で曲線を近似する</h2><p>曲線 \(y=\frac23 x^{3/2}\)（\(0\leqq x\leqq3\)）を、等間隔の線分で近似します。分割数を増やすと折れ線が曲線に近づきます。</p><div class="graph"><svg aria-label="曲線と折れ線近似のグラフ。分割数で折れ線が変化します" id="curveSvg" role="img" viewbox="0 0 720 360"><rect fill="white" height="360" rx="10" width="720"></rect><g id="axes"></g><path fill="none" id="smooth" stroke="#1e71b5" stroke-width="4"></path><path fill="none" id="polyline" stroke="#ed8b38" stroke-width="2.6"></path><g id="points"></g></svg><label for="segments">分割数 \(n\)：<output id="segNum">6</output></label><input id="segments" max="80" min="2" step="1" type="range" value="6"/><div aria-live="polite" class="result" id="result">折れ線の長さを計算しています</div></div><p>この曲線について \(f'(x)=\sqrt{x}\) なので、正確な長さは</p><div class="mathbox">\[\begin{aligned}L&amp;=\int_0^3\sqrt{1+x}\,dx\\&amp;=\left[\frac23(1+x)^{3/2}\right]_0^3\\&amp;=\frac{14}{3}\end{aligned}\]</div></section>
 <section class="panel"><h2 id="hs-examples">4．例題と解説</h2>
 <div class="example"><h3>例題1　直線の長さ</h3><p>\(y=2x\)、\(0\leqq x\leqq3\) の長さを求めなさい。</p><div class="answer"><p>\(y'=2\) より、</p><div class="mathbox">\[L=\int_0^3\sqrt{1+2^2}\,dx=3\sqrt5\]</div><p>両端の座標は \((0,0)\)、\((3,6)\) なので、三平方の定理でも \(\sqrt{3^2+6^2}=3\sqrt5\) と確かめられます。</p></div></div>
 <div class="example"><h3>例題2　根号が簡単になる曲線</h3><p>\(y=\frac23 x^{3/2}\)、\(0\leqq x\leqq3\) の長さを求めなさい。</p><div class="answer"><p>\(y'=\sqrt x\) を代入します。</p><div class="mathbox">\[L=\int_0^3\sqrt{1+x}\,dx=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac{14}{3}\]</div></div></div>
