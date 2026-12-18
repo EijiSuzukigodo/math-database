@@ -107,8 +107,11 @@ y&amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
 (function(){'use strict';
 const get=id=>document.getElementById(id);
 const blue='#1765ad',red='#c94750',gray='#8290a0';
+const plots=new Map();
 function plot(id,k,p,q,base=false,extent=7){
+ plots.set(id,[k,p,q,base,extent]);
  const el=get(id),ctx=el.getContext('2d'),W=360,M=18,L=W-M,R=M,U=(W-2*M)/(2*extent),C=W/2;
+ const fontScale=W/(el.getBoundingClientRect().width||W);
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,W);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,W);
  const X=x=>C+x*U,Y=y=>C-y*U;
  const line=(x1,y1,x2,y2,color,width,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
@@ -125,13 +128,13 @@ function plot(id,k,p,q,base=false,extent=7){
  line(X(p),M,X(p),L,red,1.45,[5,4]);line(M,Y(q),L,Y(q),red,1.45,[5,4]);
  curve(k,p,q,blue,2.2);
  ctx.restore();
- ctx.font='12px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.textBaseline='middle';
+ ctx.font=(12*fontScale)+'px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.textBaseline='middle';
  for(let v=-Math.floor(extent);v<=extent;v++){if(v===0||Math.abs(v)===extent)continue;
  line(X(v),Y(0)-3,X(v),Y(0)+3,'#526274',.8);line(X(0)-3,Y(v),X(0)+3,Y(v),'#526274',.8);
  if(v%2===0){ctx.fillText(String(v),X(v),Y(0)+11);ctx.textAlign='right';ctx.fillText(String(v),X(0)-7,Y(v));ctx.textAlign='center';}
  }
- ctx.font='italic 16px "Times New Roman",serif';ctx.fillStyle='#26384b';ctx.fillText('x',W-8,Y(0)-9);ctx.fillText('y',X(0)+11,9);ctx.fillText('O',X(0)-10,Y(0)+11);
- if(p!==0||q!==0){ctx.fillStyle=red;ctx.beginPath();ctx.arc(X(p),Y(q),2.5,0,Math.PI*2);ctx.fill();ctx.font='13px "Times New Roman",serif';let tx=X(p)+8;ctx.textAlign=tx>W-72?'right':'left';if(tx>W-72)tx=X(p)-8;ctx.fillText('('+p+', '+q+')',tx,Y(q)-9);}
+ ctx.font='italic '+(15.5*fontScale)+'px "Times New Roman",serif';ctx.fillStyle='#26384b';ctx.fillText('x',W-8,Y(0)-9);ctx.fillText('y',X(0)+11,9);ctx.fillText('O',X(0)-10,Y(0)+11);
+ if(p!==0||q!==0){ctx.fillStyle=red;ctx.beginPath();ctx.arc(X(p),Y(q),2.5,0,Math.PI*2);ctx.fill();ctx.font=(13*fontScale)+'px "Times New Roman",serif';let tx=X(p)+8;ctx.textAlign=tx>W-72?'right':'left';if(tx>W-72)tx=X(p)-8;ctx.fillText('('+p+', '+q+')',tx,Y(q)-9);}
 }
 const fmt=n=>String(n).replace('-','−');
 function mount(id,shift){
@@ -147,5 +150,7 @@ function mount(id,shift){
 }
 plot('basic-pos',2,0,0,false,5);plot('basic-neg',-2,0,0,false,5);plot('shift-example',2,3,1,true);plot('linear-example',7,3,2);
 mount('basic',false);mount('shift',true);
+ const redraw=()=>{for(const [id,args] of plots)plot(id,...args);};
+ if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(redraw);for(const id of plots.keys())ro.observe(get(id));}else window.addEventListener('resize',redraw);
 })();
 </script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
