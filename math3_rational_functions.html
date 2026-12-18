@@ -54,9 +54,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-formula{background:#eaf4fe;padding:10px 16px;border-radius:8px;margin:12px 0;overflow-x:auto}
 .rf-controls label{margin:8px 0}.rf-controls input[type=range]{display:block;margin-top:3px}
 .rf-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 17px;font-size:14px;color:#374b61}.rf-line{display:inline-block;width:23px;vertical-align:middle;border-top:2px solid #1765ad;margin-right:5px}.rf-red{border-top:2px dashed #c94750}.rf-grey{border-top:2px dotted #888}
-.rf-table{border-collapse:collapse;margin:8px 0;width:100%;text-align:center}.rf-table th,.rf-table td{border:1px solid #d6e3f0;padding:6px 4px}.rf-table th{background:#eaf4fe}
+.rf-table{border-collapse:collapse;margin:8px 0;width:100%;text-align:center;table-layout:fixed!important}.rf-table th,.rf-table td{width:14.285714%!important;text-align:center!important}.rf-table th,.rf-table td{border:1px solid #d6e3f0;padding:6px 4px}.rf-table th{background:#eaf4fe}
 .example{background:#eaf4fe;border-left-color:#4c89bc}.answer{background:white;border:0;padding:6px 10px}
-.rf-live-equation{font-family:"Times New Roman",serif;font-size:20px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rf-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.3}.rf-frac span:first-child{border-bottom:1px solid currentColor;padding:0 5px}.rf-frac span:last-child{padding:0 5px}
+.rf-live-equation{font-family:"Times New Roman",serif;font-size:16px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rf-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.3}.rf-frac span:first-child{border-bottom:1px solid currentColor;padding:0 5px}.rf-frac span:last-child{padding:0 5px}
 @media(max-width:720px){.rf-split{grid-template-columns:1fr;gap:10px}.rf-pair{gap:10px}.rf-figure canvas{max-width:340px}}
 @media(max-width:450px){.rf-pair{grid-template-columns:1fr}}
 </style></head><body>
@@ -72,7 +72,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h3>一般の場合</h3>
 <div class="rf-formula">\[y=\frac{k}{x}\qquad(k\ne0)\]
 <ul><li>定義域：\(x\ne0\)　　 値域：\(y\ne0\)</li><li>漸近線：\(x=0,\quad y=0\)</li><li>原点に関して対称です。</li><li>\(k&gt;0\) のとき第1・第3象限、\(k&lt;0\) のとき第2・第4象限にグラフがあります。</li></ul></div>
-<div class="rf-split"><figure class="rf-figure"><canvas id="basic-live" width="720" height="720" role="img" aria-label="k の値とグラフの変化"></canvas><figcaption>k の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure><div class="rf-controls"><label for="basick">\(k\) ： <output class="live-number" id="basick-out">2</output><input id="basick" type="range" min="-6" max="6" value="2" step="0.5"></label><button class="button" id="basic-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="basic-num">2</span><span id="basic-den">x</span></span><span id="basic-shift"></span></div><p id="basic-info" style="margin:8px 0 0"></p></div><p class="muted">ここでは \(k\ne0\) とし、0を飛ばして値を変えます。</p></div></div>
+<div class="rf-split"><figure class="rf-figure"><canvas id="basic-live" width="720" height="720" role="img" aria-label="k の値とグラフの変化"></canvas><figcaption>\(k\) の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure><div class="rf-controls"><label for="basick">\(k\) ： <output class="live-number" id="basick-out">2</output><input id="basick" type="range" min="-6" max="6" value="2" step="0.5"></label><button class="button" id="basic-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="basic-num">2</span><span id="basic-den" style="font-style:italic">x</span></span><span id="basic-shift"></span></div><p id="basic-info" style="margin:8px 0 0">漸近線：\(x=0,\quad y=0\)<br>定義域：\(x\ne0\)<br>値域：\(y\ne0\)</p></div><p class="muted">ここでは \(k\ne0\) とし、\(0\) を飛ばして値を変えます。</p></div></div>
 </article><article class="paper"><h2>2．\(y=\dfrac{k}{x-p}+q\) のグラフ</h2>
 <div class="rf-split"><div><p>例えば、次の関数のグラフを考えます。</p><div class="formula">\[y=\frac{2}{x-3}+1\]</div>
 <p>式を変形すると</p><div class="formula">\[y-1=\frac{2}{x-3}\]</div>
@@ -139,7 +139,7 @@ function mount(id,shift){
  function draw(){let v=+k.value;if(v===0){v=prev>0?-.5:.5;k.value=v;}prev=v;const b=p?+p.value:0,d=q?+q.value:0;
  get(id+'k-out').textContent=fmt(v);if(p)get(id+'p-out').textContent=fmt(b);if(q)get(id+'q-out').textContent=fmt(d);
  get(id+'-num').textContent=fmt(v);get(id+'-den').textContent=b===0?'x':('x '+(b>0?'− ':'+ ')+Math.abs(b));get(id+'-shift').textContent=d===0?'':((d>0?'+ ':'− ')+Math.abs(d));
- get(id+'-info').textContent='漸近線：x = '+fmt(b)+'、y = '+fmt(d)+'　定義域：x ≠ '+fmt(b)+'　値域：y ≠ '+fmt(d);
+ if(shift)get(id+'-info').textContent='漸近線：x = '+fmt(b)+'、y = '+fmt(d)+'　定義域：x ≠ '+fmt(b)+'　値域：y ≠ '+fmt(d);
  plot(id+'-live',v,b,d,shift);
  }
  [k,p,q].filter(Boolean).forEach(e=>e.addEventListener('input',draw));
