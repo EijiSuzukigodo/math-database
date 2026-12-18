@@ -61,16 +61,16 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:450px){.rf-pair{grid-template-columns:1fr}}
 </style><style>
 .rf-division-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px}
-.rf-division-layout>.formula{flex:1 1 185px;min-width:0}
-.rf-division-layout.rf-general-division>.formula{flex-basis:330px}
+.rf-division-layout>.formula{flex:0 1 170px;min-width:0}
+.rf-division-layout.rf-general-division>.formula{flex-basis:235px}
 .rf-division-block{flex:0 0 auto;max-width:100%;overflow-x:auto;margin:4px 0 0;padding:3px 0}
-.rf-general-division>.rf-division-block{margin-right:22px}
+.rf-division-layout>.rf-division-block{position:relative;top:-18px}.rf-general-division>.rf-division-block{top:0;margin-top:42px;margin-right:0}
 .rf-division{width:auto!important;table-layout:auto!important;border-collapse:collapse!important;margin:0 auto!important;background:none!important;border:0!important}
 .rf-division td{width:auto!important;border:0!important;padding:3px 4px!important;background:none!important;white-space:nowrap;text-align:right!important;vertical-align:middle!important}
-.rf-division td.rf-divisor{border-right:1px solid #24374a!important;padding-right:7px!important}
-.rf-division td.rf-dividend{border-top:1px solid #24374a!important}
+.rf-division td.rf-divisor{border-right:0!important;position:relative;padding-right:17px!important}.rf-division td.rf-divisor::after{content:'';position:absolute;top:0;bottom:0;right:0;width:10px;border-right:1px solid #24374a;border-radius:0 100% 100% 0 / 0 50% 50% 0;pointer-events:none}
+.rf-division td.rf-dividend{border-top:1px solid #24374a!important;position:relative}.rf-division td.rf-divisor+.rf-dividend::before{content:'';position:absolute;top:-1px;right:100%;width:10px;border-top:1px solid #24374a;pointer-events:none}
 .rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
-.rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}
+.rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}@media(max-width:520px){.rf-division-layout>.rf-division-block{top:0}.rf-general-division>.rf-division-block{margin-top:8px}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。</p></section>
