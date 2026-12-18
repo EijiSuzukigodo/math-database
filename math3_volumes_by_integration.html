@@ -99,7 +99,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-partition-layout>.vol-figure{grid-row:1;grid-column:2;margin:0;max-width:none;width:100%;box-sizing:border-box}
 .vol-partition-layout .vol-riemann canvas{height:245px}
 #partitionScheme{touch-action:auto;cursor:default}
-.vol-legend .vol-hatch{background:repeating-linear-gradient(135deg,#a66b23 0 1px,#fff2d8 1px 4px);border:1px solid #be791c}
+.vol-legend .vol-hatch{background:repeating-linear-gradient(135deg,#c99a5a 0 1px,#f9e7c8 1px 5px);border:1px solid #bb8544}
 .vol-partition-layout .vol-riemann .vol-readout{gap:4px 14px;padding:6px 10px}
 .vol-partition-layout .vol-riemann>p{margin:4px 0 8px}
 @media(max-width:730px){.vol-partition-layout>.vol-figure{grid-row:auto;grid-column:auto}.vol-partition-layout .vol-riemann canvas{height:255px}}
@@ -216,7 +216,7 @@ C&amp;=-T(a)
 <div class="vol-figure vol-partition-figure" data-kind="partition">
 <h4>立体を \(n\) 等分したときの断面</h4>
 <canvas id="partitionScheme" role="img" aria-label="立体を等しい幅に区分し、第k区間の立体と右端の断面積S(x_k)を強調した図" width="420" height="245"></canvas>
-<div class="vol-legend"><span><i style="--sw:#e89b35"></i>第 \(k\) 番目の区間</span><span><i class="vol-hatch"></i>断面積 \(S(x_k)\)</span></div>
+<div class="vol-legend"><span><i style="--sw:#eac180"></i>第 \(k\) 番目の区間</span><span><i class="vol-hatch"></i>断面積 \(S(x_k)\)</span></div>
 </div>
 </div>
 <div class="vol-columns vol-proof-flow vol-partition-layout">
@@ -237,8 +237,9 @@ V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
 <h4>区分求積法で体積に近づける</h4>
 
 <canvas aria-label="分割数に応じて円柱の体積の和が立体の体積に近づく回転可能な図" tabindex="0"></canvas>
-<div class="vol-legend"><span><i style="--sw:#3279ba"></i>円柱の体積の和</span><span><i class="vol-dash" style="--sw:#c34242"></i>もとの立体の輪郭</span></div>
+<div class="vol-legend"><span><i style="--sw:#3279ba"></i>円柱の側面</span><span><i style="--sw:#c1def2;border:1px solid #7197b5"></i>円柱の切り口</span><span><i class="vol-dash" style="--sw:#c34242"></i>もとの立体の輪郭</span></div>
 <div class="vol-modes" role="group" aria-label="円柱に使う断面積"><button type="button" data-mode="min" aria-pressed="false">最小値</button><button type="button" data-mode="right" aria-pressed="true">右端の値</button><button type="button" data-mode="max" aria-pressed="false">最大値</button></div>
+<p class="vol-hint">上の図と同じ立体です。断面積が単調に増加するため、\(m_k=S(x_{k-1})\)、\(M_k=S(x_k)\) となります。この場合は右端の値と最大値が一致しますが、一般の立体では必ずしも一致しません。</p>
 <label class="vol-control">分割数 \(n\)：<output data-value="n">4</output><input data-input="n" type="range" min="1" max="32" step="1" value="4"></label>
 <div class="vol-readout" aria-live="polite">
 <span>円柱の体積の和：
@@ -248,7 +249,6 @@ V(b)&amp;=\lim_{n\to\infty}\sum_{k=1}^{n} S(x_k)\Delta x\\
 </span>
 </div>
 <div class="vol-buttons"><button type="button" data-action="rotate">自動回転</button><button type="button" data-action="reset">初期状態に戻す</button></div>
-<p class="vol-hint">上の図と同じ立体です。この立体では断面積が増加するため、右端の値と最大値は一致します。</p>
 </div>
 </div>
 </div>
@@ -410,7 +410,7 @@ faces.push({ps,depth,fill:"rgb("+col.map(v=>Math.round(clamp(v*shade,0,255))).jo
 function mesh(l,r,fn,col,segments=10,capRight=col,capLeft=col){
 if(r-l<.0001)return;
 const n=40;let prev=ring(l,fn(l),n);
-face(prev,capLeft,.82,"rgba(31,73,106,.35)");
+if(capLeft!==null)face(prev,capLeft,.82,"rgba(31,73,106,.35)");
 for(let j=1;j<=segments;j++){
 const t=l+(r-l)*j/segments,cur=ring(t,fn(t),n);
 for(let k=0;k<n;k++){const k2=(k+1)%n,ang=(k+.5)*tau/n;
@@ -418,7 +418,7 @@ const shade=.82+.25*Math.max(0,Math.cos(ang-.52))+ .10*Math.sin(ang+yaw);
 face([prev[k],cur[k],cur[k2],prev[k2]],col,shade);}
 prev=cur;
 }
-face(prev,capRight,1.04,"rgba(31,73,106,.45)");
+if(capRight!==null)face(prev,capRight,1.04,"rgba(31,73,106,.45)");
 }
 function stroke(points,color,width=1.15,dash=[],closed=false){
 if(!points.length)return;const ps=points.map(project);
@@ -446,9 +446,11 @@ for(const n of nodes){ctx.beginPath();ctx.moveTo(n.p[0],n.p[1]);ctx.lineTo(n.tx,
 if(kind==="partition"){
  const n=8,k=4,step=4/n,l=(k-1)*step,r=k*step,pale=[211,226,237];
  // Use the same radius and 3D projection as all the other diagrams.
- mesh(0,l,radius,pale,12,pale,pale);
- mesh(l,r,radius,colors.orange,5,colors.orange,colors.orange);
- mesh(r,4,radius,pale,12,pale,pale);
+ // Only the end faces of the whole solid are opaque; internal
+ // boundaries are indicated without drawing artificial exposed caps.
+ mesh(0,l,radius,pale,12,null,pale);
+ mesh(l,r,radius,[236,192,126],5,null,null);
+ mesh(r,4,radius,pale,12,pale,null);
  flush();
  function sectionRing(t,color){
   const rr=radius(t),angle=Math.atan2(cp*c,sp);
@@ -456,17 +458,19 @@ if(kind==="partition"){
   const front=Array.from({length:33},(_,i)=>{const th=angle-Math.PI/2+i*Math.PI/32;return [t,rr*Math.cos(th),rr*Math.sin(th)]});
   stroke(front,color,1.35);
  }
- for(let i=1;i<n;i++)if(i!==k)sectionRing(i*step,i===k-1?"#be791c":"#6a8ca1");
- stroke(ring(0,radius(0)),"#6a8ca1",1.2,[],true);
- stroke(ring(4,radius(4)),"#6a8ca1",1.5,[],true);
- // A hatching overlay makes the right-end cross section identifiable.
+ // A gentle see-through indication of the internal cross section.
+ // Preserve the surface shading and use a dashed rear outline instead
+ // of covering the solid with an opaque, detached-looking disc.
  const disc=ring(r,radius(r)).map(project);
  function discPath(){ctx.beginPath();ctx.moveTo(disc[0][0],disc[0][1]);for(let i=1;i<disc.length;i++)ctx.lineTo(disc[i][0],disc[i][1]);ctx.closePath()}
- ctx.save();discPath();ctx.fillStyle="#fff0d5";ctx.fill();ctx.clip();
- ctx.strokeStyle="#be791c";ctx.lineWidth=.85;
+ ctx.save();discPath();ctx.fillStyle="rgba(255,218,155,.20)";ctx.fill();ctx.clip();
+ ctx.strokeStyle="rgba(162,103,35,.36)";ctx.lineWidth=.65;
  const minPX=Math.min(...disc.map(p=>p[0]))-h,maxPX=Math.max(...disc.map(p=>p[0]))+h;
- for(let i=minPX;i<maxPX;i+=5){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-h,h);ctx.stroke()}
- ctx.restore();discPath();ctx.strokeStyle="#be791c";ctx.lineWidth=1.45;ctx.stroke();
+ for(let i=minPX;i<maxPX;i+=7){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i-h,h);ctx.stroke()}
+ ctx.restore();
+ for(let i=1;i<n;i++)sectionRing(i*step,i===k||i===k-1?"#a96b22":"#6a8ca1");
+ stroke(ring(0,radius(0)),"#6a8ca1",1.2,[],true);
+ stroke(ring(4,radius(4)),"#6a8ca1",1.5,[],true);
  // Alternating vertical leaders locate the eight equal intervals on the x axis.
  const axisY=h-43,loc=t=>project([t,-radius(t),0]),p0=loc(0),p4=loc(4);
  const axisLeft=Math.max(9,p0[0]-15),axisRight=Math.min(w-10,p4[0]+28);
@@ -529,8 +533,11 @@ labels([[a,"x"],[b,"x + Δx"]],yr);
 }else{
 const n=state.n,step=4/n;
 for(let k=0;k<n;k++){
-const l=k*step,r=(k+1)*step,rr=radius(state.mode==="min"?l:r),col=k%2?[81,151,203]:colors.blue;
-mesh(l,r,()=>rr,col,1,col,col);
+ const l=k*step,r=(k+1)*step,rr=radius(state.mode==="min"?l:r),col=k%2?[84,155,206]:[52,127,189];
+ // The blue sidewalls alternate subtly; the planar cut faces are
+ // light blue for a clear distinction from each cylinder's curved side.
+ const cut=k%2?[199,226,244]:[177,213,239];
+ mesh(l,r,()=>rr,col,1,cut,cut);
 }
 flush();
 wire(0,4,radius,"#bd3838",[5,4],4);
