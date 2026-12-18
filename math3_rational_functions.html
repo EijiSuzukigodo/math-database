@@ -82,7 +82,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="rf-formula">\[y=\frac{k}{x-p}+q\qquad(k\ne0)\]
 <p>\(y=\dfrac{k}{x}\) のグラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動したものです。</p>
 <ul><li>定義域：\(x\ne p\)　　 値域：\(y\ne q\)</li><li>漸近線：\(x=p,\quad y=q\)</li><li>点 \((p,q)\) に関して対称です。</li></ul></div>
-<div class="rf-split"><figure class="rf-figure"><canvas id="shift-live" width="720" height="720" role="img" aria-label="k、p、q の値とグラフの変化"></canvas><figcaption>k、p、q の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure><div class="rf-controls"><label for="shiftk">\(k\) ： <output class="live-number" id="shiftk-out">2</output><input id="shiftk" type="range" min="-6" max="6" value="2" step="0.5"></label><label for="shiftp">\(p\) ： <output class="live-number" id="shiftp-out">3</output><input id="shiftp" type="range" min="-4" max="4" value="3" step="1"></label><label for="shiftq">\(q\) ： <output class="live-number" id="shiftq-out">1</output><input id="shiftq" type="range" min="-4" max="4" value="1" step="1"></label><button class="button" id="shift-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="shift-num">2</span><span id="shift-den">x − 3</span></span><span id="shift-shift">+ 1</span></div><p id="shift-info" style="margin:8px 0 0"></p></div><p class="muted">ここでは \(k\ne0\) とし、0を飛ばして値を変えます。</p></div></div>
+<div class="rf-split"><figure class="rf-figure"><canvas id="shift-live" width="720" height="720" role="img" aria-label="k、p、q の値とグラフの変化"></canvas><figcaption>\(k\)、\(p\)、\(q\) の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure><div class="rf-controls"><label for="shiftk">\(k\) ： <output class="live-number" id="shiftk-out">2</output><input id="shiftk" type="range" min="-6" max="6" value="2" step="0.5"></label><label for="shiftp">\(p\) ： <output class="live-number" id="shiftp-out">3</output><input id="shiftp" type="range" min="-4" max="4" value="3" step="1"></label><label for="shiftq">\(q\) ： <output class="live-number" id="shiftq-out">1</output><input id="shiftq" type="range" min="-4" max="4" value="1" step="1"></label><button class="button" id="shift-reset" type="button">初期状態に戻す</button><div class="live-info"><div id="shift-equation" aria-label="現在の関数式">\(y=\dfrac{2}{x-3}+1\)</div><p id="shift-info" style="margin:8px 0 0">漸近線：<span id="shift-asym">\(x=3,\quad y=1\)</span><br>定義域：<span id="shift-domain">\(x\ne3\)</span><br>値域：<span id="shift-range">\(y\ne1\)</span></p></div><p class="muted">ここでは \(k\ne0\) とし、\(0\) を飛ばして値を変えます。</p></div></div>
 </article><article class="paper"><h2>3．\(y=\dfrac{ax+b}{cx+d}\) のグラフ</h2>
 <div class="rf-split"><div><p>次の関数のグラフを考えます。</p>
 <div class="formula">\[y=\frac{2x+1}{x-3}\]</div><p>分子を分母 \(x-3\) を用いて変形します。</p>
@@ -137,12 +137,23 @@ function plot(id,k,p,q,base=false,extent=7){
  if(p!==0||q!==0){ctx.fillStyle=red;ctx.beginPath();ctx.arc(X(p),Y(q),2.5,0,Math.PI*2);ctx.fill();ctx.font=(13*fontScale)+'px "Times New Roman",serif';let tx=X(p)+8;ctx.textAlign=tx>W-72?'right':'left';if(tx>W-72)tx=X(p)-8;ctx.fillText('('+p+', '+q+')',tx,Y(q)-9);}
 }
 const fmt=n=>String(n).replace('-','−');
+function liveMath(id,tex,fallback){const el=get(id);if(window.MathJax&&typeof MathJax.tex2chtml==='function'&&window.mathPageReady){try{el.replaceChildren(MathJax.tex2chtml(tex,{display:false}));return;}catch(e){}}el.textContent=fallback;el.style.fontFamily='"Times New Roman",serif';}
 function mount(id,shift){
- const k=get(id+'k'),p=shift?get(id+'p'):null,q=shift?get(id+'q'):null;let prev=2;
+ const k=get(id+'k'),p=shift?get(id+'p'):null,q=shift?get(id+'q'):null;let prev=2,first=true;
  function draw(){let v=+k.value;if(v===0){v=prev>0?-.5:.5;k.value=v;}prev=v;const b=p?+p.value:0,d=q?+q.value:0;
  get(id+'k-out').textContent=fmt(v);if(p)get(id+'p-out').textContent=fmt(b);if(q)get(id+'q-out').textContent=fmt(d);
- get(id+'-num').textContent=fmt(v);get(id+'-den').textContent=b===0?'x':('x '+(b>0?'− ':'+ ')+Math.abs(b));get(id+'-shift').textContent=d===0?'':((d>0?'+ ':'− ')+Math.abs(d));
- if(shift)get(id+'-info').textContent='漸近線：x = '+fmt(b)+'、y = '+fmt(d)+'　定義域：x ≠ '+fmt(b)+'　値域：y ≠ '+fmt(d);
+ if(shift){
+   if(!first){
+    const den=b===0?'x':('x'+(b>0?'-':'+')+Math.abs(b)),tail=d===0?'':((d>0?'+':'-')+Math.abs(d));
+    liveMath('shift-equation','y='+ (v<0?'-':'')+'\\dfrac{'+Math.abs(v)+'}{'+den+'}'+tail,'y = '+v+' / ('+den+')'+tail);
+    liveMath('shift-asym','x='+b+',\\quad y='+d,'x = '+fmt(b)+', y = '+fmt(d));
+    liveMath('shift-domain','x\\ne'+b,'x ≠ '+fmt(b));
+    liveMath('shift-range','y\\ne'+d,'y ≠ '+fmt(d));
+   }
+ }else{
+   get(id+'-num').textContent=fmt(v);get(id+'-den').textContent='x';get(id+'-shift').textContent='';
+ }
+ first=false;
  plot(id+'-live',v,b,d,shift);
  }
  [k,p,q].filter(Boolean).forEach(e=>e.addEventListener('input',draw));
