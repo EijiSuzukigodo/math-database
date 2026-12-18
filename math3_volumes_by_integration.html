@@ -315,7 +315,7 @@ V&amp;=\int_0^r 2x\sqrt{r^2-x^2}\,dx\\
 </div>
 </div>
 </section>
-<section class="panel"><h2>2．回転体の体積（円板法）</h2>
+<section class="panel"><h2>2．\(x\) 軸のまわりの回転体</h2>
 <div class="vol-columns vol-rotation-layout">
 <div>
 <p>連続な関数 \(y=f(x)\) のグラフと \(x\) 軸、および2直線 \(x=a,\ x=b\) で囲まれた部分を、\(x\) 軸のまわりに1回転させてできる立体を考えます。</p>
@@ -462,22 +462,181 @@ V&amp;=\pi\int_{-r}^{r}\left(\sqrt{r^2-x^2}\right)^2\,dx\\
 </div>
 </div>
 </section>
-<section class="panel"><h2>3．穴のある回転体（ワッシャー法）</h2><p>外側の半径を \(R(x)\)、内側の半径を \(r(x)\) とすると、断面はドーナツ状になります。断面積は「外側の円の面積 − 内側の円の面積」です。</p><div class="formula">\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,dx\]</div><div class="tip">積分する前に、回転軸から測った<strong>外側と内側の半径</strong>を図で確かめましょう。回転軸が \(y=k\) の場合には、軸からの距離で半径を表します。</div></section>
-<section class="panel"><h2>4．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
-<section class="panel"><h2 id="hs-examples">5．例題と詳しい解説</h2>
-<div class="example"><h3>例題5　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
-<div class="example"><h3>例題6　2曲線の間を回転する</h3><p>\(y=\sqrt{x}\) と \(y=x\) で囲まれた部分を \(x\) 軸のまわりに回転させた体積を求めなさい。</p><div class="solution"><p>交点は \(x=0,1\)。\(0\leqq x\leqq1\) では \(\sqrt{x}\geqq x\) なので、外半径は \(\sqrt{x}\)、内半径は \(x\)。</p><div class="formula">\[V=\pi\int_0^1(x-x^2)\,dx=\pi\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac\pi6\]</div></div></div>
-<div class="example"><h3>例題7　\(y\) 軸まわりの回転</h3><p>\(x=y^2\)、\(y=0\)、\(y=2\)、\(y\) 軸で囲まれた部分を \(y\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>\(y\) に垂直に切ると、半径が \(y^2\) の円です。</p><div class="formula">\[V=\pi\int_0^2 y^4\,dy=\pi\left[\frac{y^5}5\right]_0^2=\frac{32\pi}{5}\]</div></div></div>
-<div class="example"><h3>例題8　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
-<div class="example"><h3>例題9　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
-<section class="panel"><h2 id="hs-practice">6．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
+<section class="panel"><h2>3．\(y\) 軸のまわりの回転体</h2>
+<div class="vol-columns vol-rotation-layout">
+<div>
+<p>連続な関数 \(x=g(y)\) のグラフと \(y\) 軸、および2直線 \(y=c,\ y=d\)（\(c&lt;d\)）で囲まれた部分を、\(y\) 軸のまわりに1回転させてできる立体を考えます。</p>
+<p>位置 \(y\) で \(y\) 軸に垂直な平面で切ると、断面は半径 \(|g(y)|\) の円になります。したがって、断面積は</p>
+<div class="proof-equations">\[S(y)=\pi\{g(y)\}^2\]</div>
+<p>よって、回転体の体積は</p>
+<div class="formula">\[V=\pi\int_c^d\{g(y)\}^2\,dy=\pi\int_c^d x^2\,dy\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 260" role="img" aria-labelledby="y-volume-title">
+<title id="y-volume-title">y軸のまわりの回転体と、半径がg(y)の絶対値である円形断面</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M210 244V17M27 221H404" stroke="#344353" stroke-width="1.5"/>
+  <path d="M206 26L210 17L214 26M396 217L405 221L396 225" fill="#344353" stroke="#344353"/>
+  <path d="M289 65 C257 110 263 154 280 177 A70 13 0 0 1 140 177 C157 154 163 110 131 65 A79 15 0 0 1 289 65Z" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
+  <ellipse cx="210" cy="65" rx="79" ry="15" fill="#dbeaf5" stroke="#406e90" stroke-width="1.6"/>
+  <path d="M140 177 A70 13 0 0 1 280 177" stroke="#6b879e" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <ellipse cx="210" cy="129.25" rx="56.125" ry="10.5" fill="#a8d5f0" fill-opacity=".9"/>
+  <path d="M153.875 129.25 A56.125 10.5 0 0 0 266.125 129.25" stroke="#2676a9" stroke-width="1.7"/>
+  <path d="M153.875 129.25 A56.125 10.5 0 0 1 266.125 129.25" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M210 65V177" stroke="#536577" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M289 65 C257 110 263 154 280 177" stroke="#236da2" stroke-width="2.2"/>
+  <path d="M210 129.25H266.125M210 125V133.5M266.125 125V133.5" stroke="#285e86" stroke-width="1.4"/>
+  <path d="M242 129.25L286 112H305M149 155L171 135M308 51L291 64" stroke="#285e86" stroke-width="1.1"/>
+</g>
+<g fill="#344353"><circle cx="210" cy="65" r="2.5"/><circle cx="210" cy="129.25" r="2.5"/><circle cx="210" cy="177" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
+  <text x="199" y="17">y</text><text x="408" y="235">x</text><text x="197" y="237">O</text>
+  <text text-anchor="end" x="202" y="70">d</text><text text-anchor="end" x="202" y="134.25">y</text><text text-anchor="end" x="202" y="182">c</text>
+  <text x="312" y="55" fill="#236da2">x = g(y)</text><text x="309" y="116" fill="#285e86">|g(y)|</text><text x="145" y="160" text-anchor="end" fill="#285e86">S(y)</text>
+</g>
+</svg>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題5　\(y\) 軸のまわりの回転体</h3>
+<p>曲線 \(x=y^2\)、\(y\) 軸および直線 \(y=2\) で囲まれた部分を、\(y\) 軸のまわりに1回転させてできる立体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>\(y\) 軸に垂直な断面は半径 \(y^2\) の円です。したがって、回転体の体積の公式より、</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\pi\int_0^2 (y^2)^2\,dy\\
+&amp;=\pi\int_0^2 y^4\,dy\\
+&amp;=\pi\left[\frac{y^5}{5}\right]_0^2\\
+&amp;=\frac{32\pi}{5}
+\end{aligned}\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 255" role="img" aria-labelledby="y-basic-title">
+<title id="y-basic-title">x=y²をy軸のまわりに回転した立体の断面</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M210 237V6M26 218H405" stroke="#344353" stroke-width="1.4"/>
+  <path d="M206 15L210 6L214 15M397 214L405 218L397 222" fill="#344353" stroke="#344353"/>
+  <path d="M80 44 Q210 131 210 218 Q210 131 340 44 A130 25 0 0 0 80 44Z" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
+  <ellipse cx="210" cy="44" rx="130" ry="25" fill="#dbeaf5" stroke="#406e90" stroke-width="1.6"/>
+  <ellipse cx="210" cy="87.5" rx="73.125" ry="14.06" fill="#a8d5f0" fill-opacity=".84"/>
+  <path d="M136.875 87.5 A73.125 14.06 0 0 0 283.125 87.5" stroke="#2676a9" stroke-width="1.7"/>
+  <path d="M136.875 87.5 A73.125 14.06 0 0 1 283.125 87.5" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M210 44V218" stroke="#536577" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M210 218 Q210 131 340 44" stroke="#236da2" stroke-width="2.2"/>
+  <path d="M210 87.5H283.125M210 83.5V91.5M283.125 83.5V91.5M250 87.5L305 106H321M130 124L151 97M337 76L313 63" stroke="#285e86" stroke-width="1.1"/>
+</g>
+<g fill="#344353"><circle cx="210" cy="44" r="2.5"/><circle cx="210" cy="87.5" r="2.5"/><circle cx="210" cy="218" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
+  <text x="199" y="13">y</text><text x="408" y="232">x</text><text x="197" y="235">O</text>
+  <text x="202" y="49" text-anchor="end">2</text><text x="202" y="92.5" text-anchor="end">y</text>
+  <text x="342" y="81" fill="#236da2">x = y²</text><text x="325" y="110" fill="#285e86">y²</text><text x="126" y="131" text-anchor="end" fill="#285e86">S(y)</text>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題6　楕円を回転させてできる立体の体積</h3>
+<p>楕円 \(\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\)（\(a>0,\ b>0\)）で囲まれた部分を、次の軸のまわりに1回転させてできる立体の体積をそれぞれ求めなさい。</p>
+<p>（1）\(x\) 軸　　（2）\(y\) 軸</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p><strong>（1）\(x\) 軸のまわりに回転させる場合</strong></p>
+<p>楕円の方程式より、</p>
+<div class="proof-equations">\[y^2=b^2\left(1-\frac{x^2}{a^2}\right)\]</div>
+<p>\(x\) 軸に垂直な断面の面積は \(\pi y^2\) なので、</p>
+<div class="proof-equations">\[\begin{aligned}
+V_x&amp;=\pi b^2\int_{-a}^{a}\left(1-\frac{x^2}{a^2}\right)\,dx\\
+&amp;=\pi b^2\left[x-\frac{x^3}{3a^2}\right]_{-a}^{a}\\
+&amp;=\frac{4}{3}\pi ab^2
+\end{aligned}\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-x-title">
+<title id="ellipse-x-title">楕円をx軸のまわりに回転させた立体と断面</title>
+<defs><clipPath id="ellipse-x-clip"><ellipse cx="212" cy="110" rx="127" ry="73"/></clipPath></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M212 213V18M26 110H404" stroke="#344353" stroke-width="1.4"/>
+  <path d="M208 27L212 18L216 27M396 106L404 110L396 114" fill="#344353" stroke="#344353"/>
+  <ellipse cx="212" cy="110" rx="127" ry="73" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
+  <g clip-path="url(#ellipse-x-clip)">
+    <ellipse cx="259" cy="110" rx="15" ry="67.82" fill="#a8d5f0" fill-opacity=".82"/>
+    <path d="M259 42.18 A15 67.82 0 0 0 259 177.82" stroke="#2676a9" stroke-width="1.7"/>
+    <path d="M259 42.18 A15 67.82 0 0 1 259 177.82" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  </g>
+  <path d="M85 110H339M212 37V183" stroke="#536577" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M85 110 A127 73 0 0 1 339 110" stroke="#236da2" stroke-width="2.1"/>
+  <path d="M259 42.18V110M255 42.18H263M255 110H263M284 76H261M294 208L272 159" stroke="#285e86" stroke-width="1.2"/>
+</g>
+<g fill="#344353"><circle cx="85" cy="110" r="2.5"/><circle cx="212" cy="110" r="2.5"/><circle cx="259" cy="110" r="2.5"/><circle cx="339" cy="110" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
+  <text x="200" y="18">y</text><text x="408" y="124">x</text><text x="198" y="128">O</text>
+  <text x="80" y="130" text-anchor="middle">−a</text><text x="344" y="130" text-anchor="middle">a</text>
+  <text x="203" y="34" text-anchor="end">b</text><text x="203" y="198" text-anchor="end">−b</text>
+  <text x="259" y="129" text-anchor="middle">x</text><text x="289" y="81" fill="#285e86">y</text>
+  <text x="299" y="221" fill="#285e86">S(x)</text>
+</g>
+</svg>
+</div>
+</div>
+<div class="vol-example-grid">
+<div class="solution">
+<p><strong>（2）\(y\) 軸のまわりに回転させる場合</strong></p>
+<p>楕円の方程式より、</p>
+<div class="proof-equations">\[x^2=a^2\left(1-\frac{y^2}{b^2}\right)\]</div>
+<p>\(y\) 軸に垂直な断面の面積は \(\pi x^2\) なので、</p>
+<div class="proof-equations">\[\begin{aligned}
+V_y&amp;=\pi a^2\int_{-b}^{b}\left(1-\frac{y^2}{b^2}\right)\,dy\\
+&amp;=\pi a^2\left[y-\frac{y^3}{3b^2}\right]_{-b}^{b}\\
+&amp;=\frac{4}{3}\pi a^2b
+\end{aligned}\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-y-title">
+<title id="ellipse-y-title">楕円をy軸のまわりに回転させた立体と断面</title>
+<defs><clipPath id="ellipse-y-clip"><ellipse cx="212" cy="110" rx="127" ry="73"/></clipPath></defs>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M212 213V18M26 110H404" stroke="#344353" stroke-width="1.4"/>
+  <path d="M208 27L212 18L216 27M396 106L404 110L396 114" fill="#344353" stroke="#344353"/>
+  <ellipse cx="212" cy="110" rx="127" ry="73" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
+  <g clip-path="url(#ellipse-y-clip)">
+    <ellipse cx="212" cy="82" rx="117.29" ry="13" fill="#a8d5f0" fill-opacity=".82"/>
+    <path d="M94.71 82 A117.29 13 0 0 0 329.29 82" stroke="#2676a9" stroke-width="1.7"/>
+    <path d="M94.71 82 A117.29 13 0 0 1 329.29 82" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  </g>
+  <path d="M85 110H339M212 37V183" stroke="#536577" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <path d="M212 37 A127 73 0 0 1 212 183" stroke="#236da2" stroke-width="2.1"/>
+  <path d="M212 82H329.29M212 78V86M329.29 78V86M274 82L296 60H315M84 169L134 90" stroke="#285e86" stroke-width="1.2"/>
+</g>
+<g fill="#344353"><circle cx="85" cy="110" r="2.5"/><circle cx="212" cy="110" r="2.5"/><circle cx="212" cy="82" r="2.5"/><circle cx="339" cy="110" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
+  <text x="200" y="18">y</text><text x="408" y="124">x</text><text x="198" y="128">O</text>
+  <text x="80" y="130" text-anchor="middle">−a</text><text x="344" y="130" text-anchor="middle">a</text>
+  <text x="203" y="34" text-anchor="end">b</text><text x="203" y="198" text-anchor="end">−b</text>
+  <text x="204" y="87" text-anchor="end">y</text><text x="320" y="64" fill="#285e86">x</text>
+  <text x="80" y="183" text-anchor="end" fill="#285e86">S(y)</text>
+</g>
+</svg>
+</div>
+</div>
+<p>\(a\ne b\) のとき、回転軸によって体積が異なります。\(a=b=r\) のときは、どちらも球の体積 \(\dfrac{4}{3}\pi r^3\) になります。</p>
+</div>
+</section>
+<section class="panel"><h2>4．穴のある回転体（ワッシャー法）</h2><p>外側の半径を \(R(x)\)、内側の半径を \(r(x)\) とすると、断面はドーナツ状になります。断面積は「外側の円の面積 − 内側の円の面積」です。</p><div class="formula">\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,dx\]</div><div class="tip">積分する前に、回転軸から測った<strong>外側と内側の半径</strong>を図で確かめましょう。回転軸が \(y=k\) の場合には、軸からの距離で半径を表します。</div></section>
+<section class="panel"><h2>5．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
+<section class="panel"><h2 id="hs-examples">6．例題と詳しい解説</h2>
+<div class="example"><h3>例題7　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
+<div class="example"><h3>例題8　2曲線の間を回転する</h3><p>\(y=\sqrt{x}\) と \(y=x\) で囲まれた部分を \(x\) 軸のまわりに回転させた体積を求めなさい。</p><div class="solution"><p>交点は \(x=0,1\)。\(0\leqq x\leqq1\) では \(\sqrt{x}\geqq x\) なので、外半径は \(\sqrt{x}\)、内半径は \(x\)。</p><div class="formula">\[V=\pi\int_0^1(x-x^2)\,dx=\pi\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac\pi6\]</div></div></div>
+<div class="example"><h3>例題9　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
+<div class="example"><h3>例題10　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
+<section class="panel"><h2 id="hs-practice">7．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
 <div class="quiz"><strong>問1</strong>　\(y=x^2\)（\(0\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^1x^4\,dx=\frac\pi5\]</div></details></div>
 <div class="quiz"><strong>問2</strong>　\(y=\sqrt{x}\)（\(0\leqq x\leqq4\)）を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^4x\,dx=8\pi\]</div></details></div>
 <div class="quiz"><strong>問3</strong>　\(y=2\) と \(y=x\)（\(0\leqq x\leqq2\)）の間を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^2(4-x^2)\,dx=\frac{16\pi}{3}\]</div></details></div>
 <div class="quiz"><strong>問4</strong>　\(x=y\)（\(0\leqq y\leqq3\)）を \(y\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^3y^2\,dy=9\pi\]</div></details></div>
 <div class="quiz"><strong>問5</strong>　断面が一辺 \(\sqrt{x}\) の正方形で、\(1\leqq x\leqq4\) の立体の体積を求める。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\int_1^4x\,dx=\frac{15}{2}\]</div></details></div>
 <div class="quiz"><strong>問6</strong>　\(y=1-x^2\)（\(-1\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_{-1}^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\]</div></details></div></section>
-<section class="panel"><h2 id="hs-summary">7．発展問題とまとめ</h2><h3>発展：体積を求める方向を選ぶ</h3><p>\(y=x^2\)、\(x=0\)、\(y=1\) で囲まれた部分を \(y\) 軸のまわりに回転させる。\(y\) に垂直な断面は半径 \(\sqrt y\) の円です。</p><div class="formula">\[V=\pi\int_0^1(\sqrt y)^2\,dy=\frac\pi2\]</div><div class="tip"><strong>まとめ：</strong>まず回転軸と断面の向きを決め、断面積を式にし、最後に積分します。穴のある回転体では「外側の半径の2乗 − 内側の半径の2乗」です。</div></section>
+<section class="panel"><h2 id="hs-summary">8．発展問題とまとめ</h2><h3>発展：体積を求める方向を選ぶ</h3><p>\(y=x^2\)、\(x=0\)、\(y=1\) で囲まれた部分を \(y\) 軸のまわりに回転させる。\(y\) に垂直な断面は半径 \(\sqrt y\) の円です。</p><div class="formula">\[V=\pi\int_0^1(\sqrt y)^2\,dy=\frac\pi2\]</div><div class="tip"><strong>まとめ：</strong>まず回転軸と断面の向きを決め、断面積を式にし、最後に積分します。穴のある回転体では「外側の半径の2乗 − 内側の半径の2乗」です。</div></section>
 <nav id="md3-bottom-return"></nav></main>
 <footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script id="volume-proof-3d-script">
 (function(){
