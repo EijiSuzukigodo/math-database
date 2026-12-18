@@ -61,7 +61,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .arc-proof-result-row .arc-final-formula{width:100%;margin:0 0 6px auto;padding:12px 20px}
 .arc-function-summary{margin:12px 0 0;width:max-content;max-width:100%}
 .polar-figure-stack{min-width:0}
-.polar-figure-stack .arc-final-formula{width:100%;max-width:100%;margin:7px 0 0;padding:12px 16px}
+.polar-figure-stack .arc-final-formula{width:100%;max-width:100%;margin:45px 0 0;padding:12px 16px}
 .arc-final-formula strong{color:#175988}
 .arc-final-formula p{margin:3px 0 0}
 #md3-main .arc-final-formula mjx-container[display="true"]{margin:.4em 0 .2em!important}
@@ -175,6 +175,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="mathbox">\[x=f(\theta)\cos\theta,\qquad y=f(\theta)\sin\theta\]</div>
 <p>それぞれ \(\theta\) で微分すると、</p>
 <div class="mathbox">\[\begin{aligned}\frac{dx}{d\theta}&amp;=f'(\theta)\cos\theta-f(\theta)\sin\theta\\[4pt]\frac{dy}{d\theta}&amp;=f'(\theta)\sin\theta+f(\theta)\cos\theta\end{aligned}\]</div>
+<p>両式を2乗して加えると、積の項が打ち消し合うので、</p>
+<div class="mathbox">\[\begin{aligned}&amp;\left(\frac{dx}{d\theta}\right)^2+\left(\frac{dy}{d\theta}\right)^2\\[3pt]&amp;=\{f'(\theta)\}^2(\cos^2\theta+\sin^2\theta)\\&amp;\quad+\{f(\theta)\}^2(\sin^2\theta+\cos^2\theta)\\[3pt]&amp;=\{f'(\theta)\}^2+\{f(\theta)\}^2\end{aligned}\]</div>
+<p>媒介変数で表された曲線の長さの公式に代入すると、</p>
+<div class="mathbox">\[\begin{aligned}L&amp;=\int_\alpha^\beta\sqrt{\left(\frac{dx}{d\theta}\right)^2+\left(\frac{dy}{d\theta}\right)^2}\,d\theta\\[3pt]&amp;=\int_\alpha^\beta\sqrt{\{f(\theta)\}^2+\{f'(\theta)\}^2}\,d\theta\end{aligned}\]</div>
+
 </div><div class="polar-figure-stack"><figure class="arc-proof-figure"><svg viewBox="0 0 420 300" role="img" aria-label="極座標の点Pと動径r、偏角θ、直交座標の関係">
 <defs><marker id="polar-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
 <g stroke="#455969" stroke-width="1.4" fill="none"><path d="M35 160 H397" marker-end="url(#polar-axis)"/><path d="M155 268 V15" marker-end="url(#polar-axis)"/></g>
@@ -185,11 +190,6 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <circle cx="213.7058971747735" cy="82.90367630434288" r="3" fill="#1765ad"/>
 <g class="arc-math-label"><text x="397" y="181">x</text><text x="139" y="16">y</text><text x="138" y="181">O</text><text x="217.7058971747735" y="75.90367630434288">P</text><text x="192" y="123" fill="#bf5650">r</text><text x="197" y="145">θ</text><text x="213.7058971747735" y="184" text-anchor="middle">r cos θ</text><text x="138" y="87.90367630434288" text-anchor="end">r sin θ</text></g>
 </svg><figcaption>極座標 \((r,\theta)\) と直交座標の関係</figcaption></figure><div class="arc-final-formula"><strong>極方程式で表された曲線の長さの公式</strong><p>\(r=f(\theta)\quad(\alpha\leqq\theta\leqq\beta)\)</p>\[\begin{aligned}L&amp;=\int_\alpha^\beta\sqrt{r^2+\left(\frac{dr}{d\theta}\right)^2}\,d\theta\\[4pt]&amp;=\int_\alpha^\beta\sqrt{\{f(\theta)\}^2+\{f'(\theta)\}^2}\,d\theta\end{aligned}\]</div></div></div>
-<p>両式を2乗して加えると、積の項が打ち消し合うので、</p>
-<div class="mathbox">\[\begin{aligned}\left(\frac{dx}{d\theta}\right)^2+\left(\frac{dy}{d\theta}\right)^2&amp;=\{f'(\theta)\}^2(\cos^2\theta+\sin^2\theta)+\{f(\theta)\}^2(\sin^2\theta+\cos^2\theta)\\[4pt]&amp;=\{f'(\theta)\}^2+\{f(\theta)\}^2\end{aligned}\]</div>
-<p>媒介変数で表された曲線の長さの公式に代入すると、</p>
-<div class="mathbox">\[L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{d\theta}\right)^2+\left(\frac{dy}{d\theta}\right)^2}\,d\theta=\int_\alpha^\beta\sqrt{\{f(\theta)\}^2+\{f'(\theta)\}^2}\,d\theta\]</div>
-
 <p>例えば、原点を中心とする半径 \(a\) の円の極方程式は \(r=a\) です。中心角 \(\phi\)（ラジアン）の円弧の長さは、</p>
 <div class="mathbox">\[L=\int_0^\phi\sqrt{a^2+0^2}\,d\theta=a\phi\]</div>
 <p>となり、円弧の長さの公式と一致します。</p>
