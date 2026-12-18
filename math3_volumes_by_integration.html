@@ -129,6 +129,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-rotation-diagram{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:730px){.vol-rotation-layout{gap:12px}.vol-rotation-diagram{max-width:420px;margin:0 auto}}
 .vol-ellipse-shift{margin-top:1cm}
+.vol-shell-figure{margin-top:12px}
+.vol-shell-figure canvas{height:265px;touch-action:none;cursor:grab}
+.vol-shell-figure canvas:active{cursor:grabbing}
+@media(max-width:400px){.vol-example-figure.vol-shell-figure canvas{height:245px}}
+
 
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
@@ -680,6 +685,7 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
 &amp;=\pi\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1\\
 &amp;=\frac{\pi}{6}
 \end{aligned}\]</div>
+<p>できる立体は、外側が放物面で、内側に円錐状のくぼみがあります。</p>
 </div>
 <div>
 <svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 245" role="img" aria-labelledby="washer-curves-title">
@@ -713,6 +719,14 @@ V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
   <text x="341" y="215" text-anchor="middle" fill="#285e86">S(x)</text>
 </g>
 </svg>
+<div class="vol-figure vol-example-figure vol-shell-figure" id="shellExample">
+<h4>回転後の立体</h4>
+<canvas role="img" aria-label="外側が放物面、内側が円錐面である立体。全体表示と半分に切った表示を切り替えて回転できます。" width="420" height="265" tabindex="0"></canvas>
+<div class="vol-legend"><span><i style="--sw:#4b97cd"></i>外側の放物面</span><span><i style="--sw:#6cc0b8"></i>内側の円錐面</span><span><i style="--sw:#f4b85c"></i>切断面（半分表示）</span></div>
+<div class="vol-modes" role="group" aria-label="立体の表示方法"><button type="button" data-shell-mode="full" aria-pressed="false">全体</button><button type="button" data-shell-mode="cut" aria-pressed="true">半分に切った図</button></div>
+<div class="vol-buttons vol-example-controls"><button type="button" data-shell-action="rotate" aria-pressed="false">自動回転</button><button type="button" data-shell-action="reset">初期状態に戻す</button></div>
+<p class="vol-hint">図を指やマウスでドラッグすると回転します。半分表示の青い線は、上の図の円環が現れる位置を示しています。</p>
+</div>
 </div>
 </div>
 </div>
@@ -783,6 +797,116 @@ V&amp;=4\pi R\int_{-r}^{r}\sqrt{r^2-x^2}\,dx\\
 </div>
 <p class="proof-note">回転軸が直線 \(y=k\) の場合も、回転軸から測った距離で半径を表します。</p>
 </section>
+<script id="shell-render-script">
+(function(){
+"use strict";
+const root=document.getElementById("shellExample");
+if(!root)return;
+const canvas=root.querySelector("canvas"),ctx=canvas.getContext("2d");
+if(!ctx)return;
+const defaults={yaw:.38,pitch:.15,mode:"cut"};
+const state={...defaults};
+const buttons=Array.from(root.querySelectorAll("[data-shell-mode]"));
+const rotate=root.querySelector('[data-shell-action="rotate"]'),reset=root.querySelector('[data-shell-action="reset"]');
+const tau=2*Math.PI,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let anim=0,last=0,pointer=null;
+function draw(){
+ const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;
+ if(w<12||h<12)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2.5),pw=Math.round(w*dpr),ph=Math.round(h*dpr);
+ if(canvas.width!==pw||canvas.height!==ph){canvas.width=pw;canvas.height=ph}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const c=Math.cos(state.yaw),s=Math.sin(state.yaw),cp=Math.cos(state.pitch),sp=Math.sin(state.pitch);
+ // The same bounding sphere is used for both modes and every viewing angle.
+ const scale=Math.min((w-28)/2.30,(h-34)/2.30);
+ const project=p=>{const x=p[0]-.5,y=p[1],z=p[2],d=s*x+c*z;return [w/2+(c*x-s*z)*scale,h/2+(-cp*y+sp*d)*scale,cp*d+sp*y]};
+ function viewNormal(n){const d=s*n[0]+c*n[2];return [c*n[0]-s*n[2],cp*n[1]-sp*d,cp*d+sp*n[1]]}
+ const faces=[],outer=[75,151,205],inner=[108,192,184],cut=[244,184,92];
+ function add(points,normal,color,always=false){
+  const len=Math.hypot(...normal),n=viewNormal(normal.map(v=>v/len));
+  if(!always&&n[2]<-.015)return;
+  const ps=points.map(project),depth=ps.reduce((a,p)=>a+p[2],0)/ps.length;
+  const light=clamp(-.38*n[0]+.66*n[1]+.64*n[2],0,1);
+  const f=.73+.34*light;
+  const fill="rgb("+color.map(v=>Math.round(clamp(v*f,0,255))).join(",")+")";
+  faces.push({ps,depth,fill});
+ }
+ const position=(t,theta,inside)=>{const x=t*t,r=inside?x:t;return [x,r*Math.cos(theta),r*Math.sin(theta)]};
+ // t=√x makes the paraboloid smooth at its apex.
+ const nx=30,nt=state.mode==="cut"?36:72,start=state.mode==="cut"?Math.PI:0,end=tau,dt=(end-start)/nt;
+ for(let j=0;j<nx;j++){
+  const l=j/nx,r=(j+1)/nx,m=(l+r)/2;
+  for(let i=0;i<nt;i++){
+   const a=start+i*dt,b=a+dt,theta=(a+b)/2,cy=Math.cos(theta),sz=Math.sin(theta);
+   add([position(l,a,false),position(r,a,false),position(r,b,false),position(l,b,false)],[-1,2*m*cy,2*m*sz],outer);
+   add([position(l,a,true),position(l,b,true),position(r,b,true),position(r,a,true)],[1,-cy,-sz],inner);
+  }
+  if(state.mode==="cut")for(const theta of [Math.PI,tau]){
+   add([position(l,theta,false),position(r,theta,false),position(r,theta,true),position(l,theta,true)],[0,0,1],cut);
+  }
+ }
+ faces.sort((a,b)=>a.depth-b.depth);
+ for(const f of faces){
+  ctx.beginPath();ctx.moveTo(f.ps[0][0],f.ps[0][1]);for(let i=1;i<f.ps.length;i++)ctx.lineTo(f.ps[i][0],f.ps[i][1]);ctx.closePath();
+  ctx.fillStyle=f.fill;ctx.fill();ctx.strokeStyle=f.fill;ctx.lineWidth=.9;ctx.stroke();
+ }
+ function stroke(points,color,width=1.25,dash=[]){
+  const ps=points.map(project);ctx.beginPath();ctx.moveTo(ps[0][0],ps[0][1]);for(let i=1;i<ps.length;i++)ctx.lineTo(ps[i][0],ps[i][1]);
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
+ }
+ if(state.mode==="cut"&&viewNormal([0,0,1])[2]>.04){
+  for(const theta of [Math.PI,tau]){
+   stroke(Array.from({length:81},(_,i)=>position(i/80,theta,false)),"#296b9f",1.6);
+   stroke(Array.from({length:81},(_,i)=>position(i/80,theta,true)),"#347f79",1.55);
+  }
+  // Show the position of the same annular section as the planar diagram.
+  const t=Math.sqrt(57/162);
+  for(const theta of [Math.PI,tau])stroke([position(t,theta,true),position(t,theta,false)],"#245a82",1.65);
+  let visible=[];
+  for(let i=0;i<=96;i++){
+   const theta=Math.PI+i*Math.PI/96;
+   if(viewNormal([1,-Math.cos(theta),-Math.sin(theta)])[2]>0)visible.push(position(t,theta,true));
+   else if(visible.length){if(visible.length>1)stroke(visible,"#245a82",1.25);visible=[];}
+  }
+  if(visible.length>1)stroke(visible,"#245a82",1.25);
+ }
+ if(viewNormal([1,0,0])[2]>.15){
+  stroke(Array.from({length:121},(_,i)=>position(1,start+(end-start)*i/120,false)),"#315c7a",1.15);
+ }
+ // The dashed line is the axis, not a material edge.
+ stroke([[-.16,0,0],[1.47,0,0]],"#526779",1.2,[4,4]);
+ const o=project([0,0,0]),e=project([1,0,0]),tip=project([1.52,0,0]),shaft=project([1.39,0,0]);
+ const vx=tip[0]-shaft[0],vy=tip[1]-shaft[1],vl=Math.hypot(vx,vy);
+ if(vl>1.5){
+  const ux=vx/vl,uy=vy/vl;
+  ctx.beginPath();ctx.moveTo(tip[0],tip[1]);ctx.lineTo(tip[0]-7*ux+3*uy,tip[1]-7*uy-3*ux);ctx.lineTo(tip[0]-7*ux-3*uy,tip[1]-7*uy+3*ux);ctx.closePath();ctx.fillStyle="#526779";ctx.fill();
+ }
+ ctx.fillStyle="#24394e";ctx.font='italic 16px "Times New Roman",serif';ctx.textBaseline="middle";ctx.textAlign="center";
+ const distance=Math.hypot(e[0]-o[0],e[1]-o[1]);
+ if(distance>30){ctx.fillText("O",o[0]-8,o[1]+14);ctx.fillText("1",e[0]+5,e[1]+14);}
+ if(vl>1.5)ctx.fillText("x",clamp(tip[0]+11,10,w-10),clamp(tip[1]+10,10,h-10));
+}
+function sync(){buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.shellMode===state.mode)))}
+function stop(){
+ if(anim)cancelAnimationFrame(anim);anim=0;last=0;
+ rotate.textContent="自動回転";rotate.setAttribute("aria-pressed","false");
+}
+function tick(t){if(last)state.yaw+=(t-last)*.0006;last=t;draw();anim=requestAnimationFrame(tick)}
+buttons.forEach(b=>b.addEventListener("click",()=>{state.mode=b.dataset.shellMode;sync();draw()}));
+rotate.addEventListener("click",()=>{if(anim){stop();return}last=0;rotate.textContent="回転を停止";rotate.setAttribute("aria-pressed","true");anim=requestAnimationFrame(tick)});
+reset.addEventListener("click",()=>{stop();Object.assign(state,defaults);sync();draw()});
+canvas.addEventListener("pointerdown",e=>{stop();pointer={id:e.pointerId,x:e.clientX,y:e.clientY};if(canvas.setPointerCapture)canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener("pointermove",e=>{
+ if(!pointer||pointer.id!==e.pointerId)return;
+ state.yaw+=(e.clientX-pointer.x)*.012;state.pitch=clamp(state.pitch+(e.clientY-pointer.y)*.009,-1.3,1.3);pointer.x=e.clientX;pointer.y=e.clientY;draw();
+});
+function end(e){if(pointer&&pointer.id===e.pointerId)pointer=null}
+canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);canvas.addEventListener("lostpointercapture",end);
+canvas.addEventListener("keydown",e=>{const moves={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowUp:[0,-.10],ArrowDown:[0,.10]};if(!moves[e.key])return;e.preventDefault();stop();state.yaw+=moves[e.key][0];state.pitch=clamp(state.pitch+moves[e.key][1],-1.3,1.3);draw()});
+if("ResizeObserver" in window)new ResizeObserver(draw).observe(canvas);else window.addEventListener("resize",draw);
+sync();draw();
+})();
+</script>
 <script id="torus-render-script">
 (function(){
 "use strict";
