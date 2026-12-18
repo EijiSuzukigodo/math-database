@@ -71,13 +71,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>どちらのグラフも、\(x\) の絶対値が大きくなると \(y\) は \(0\) に近づき、\(x\) が \(0\) に近づくと \(y\) の絶対値は大きくなります。このように、グラフが限りなく近づいていく直線を<strong>漸近線</strong>といいます。</p>
 <h3>一般の場合</h3>
 <div class="rf-formula">\[y=\frac{k}{x}\qquad(k\ne0)\]
-<ul><li>定義域：\(x\ne0\)　　 値域：\(y\ne0\)</li><li>漸近線：\(x=0,\quad y=0\)</li><li>原点に関して対称です。</li><li>\(k&gt;0\) のとき第1・第3象限、\(k&lt;0\) のとき第2・第4象限にグラフがあります。</li></ul></div>
+<ul><li>定義域：\(x\ne0\)　　 値域：\(y\ne0\)</li><li>漸近線：\(x=0,\quad y=0\)</li><li>原点に関して対称です。</li><li>\(k&gt;0\) のとき第\(1\)・第\(3\)象限、\(k&lt;0\) のとき第\(2\)・第\(4\)象限にグラフがあります。</li></ul></div>
 <div class="rf-split"><figure class="rf-figure"><canvas id="basic-live" width="720" height="720" role="img" aria-label="k の値とグラフの変化"></canvas><figcaption>\(k\) の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure><div class="rf-controls"><label for="basick">\(k\) ： <output class="live-number" id="basick-out">2</output><input id="basick" type="range" min="-6" max="6" value="2" step="0.5"></label><button class="button" id="basic-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="basic-num">2</span><span id="basic-den" style="font-style:italic">x</span></span><span id="basic-shift"></span></div><p id="basic-info" style="margin:8px 0 0">漸近線：\(x=0,\quad y=0\)<br>定義域：\(x\ne0\)<br>値域：\(y\ne0\)</p></div><p class="muted">ここでは \(k\ne0\) とし、\(0\) を飛ばして値を変えます。</p></div></div>
 </article><article class="paper"><h2>2．\(y=\dfrac{k}{x-p}+q\) のグラフ</h2>
 <div class="rf-split"><div><p>例えば、次の関数のグラフを考えます。</p><div class="formula">\[y=\frac{2}{x-3}+1\]</div>
 <p>式を変形すると</p><div class="formula">\[y-1=\frac{2}{x-3}\]</div>
-<p>ここで、\(X=x-3,\ Y=y-1\) とおくと、</p><div class="formula">\[Y=\frac{2}{X}\]</div>
-<p>したがって、\(y=\dfrac2x\) のグラフを \(x\) 軸方向に3、\(y\) 軸方向に1だけ平行移動したものです。</p><p>漸近線は \(x=3,\ y=1\) で、点 \((3,1)\) に関して対称です。</p></div><figure class="rf-figure"><canvas id="shift-example" width="720" height="720" role="img" aria-label="平行移動したグラフ"></canvas><figcaption>平行移動したグラフ</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure></div>
+<p>これは、\(y=\dfrac{2}{x}\) において、</p><div class="formula">\[x\longrightarrow x-3,\qquad y\longrightarrow y-1\]</div>
+<p>と置き換えたものです。したがって、\(y=\dfrac{2}{x}\) のグラフを \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(1\) だけ平行移動したものです。</p><p>漸近線は \(x=3,\ y=1\) で、点 \((3,1)\) に関して対称です。</p></div><figure class="rf-figure"><canvas id="shift-example" width="720" height="720" role="img" aria-label="平行移動したグラフ"></canvas><figcaption>平行移動したグラフ</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure></div>
 <h3>一般の場合</h3>
 <div class="rf-formula">\[y=\frac{k}{x-p}+q\qquad(k\ne0)\]
 <p>\(y=\dfrac{k}{x}\) のグラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動したものです。</p>
