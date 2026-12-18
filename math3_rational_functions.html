@@ -235,7 +235,7 @@ function plot(id,k,p,q,base=false,extent=7){
     }
   }
   if(isInequality){
-   const color='#bf891d',first=isBasic?-1:0,last=isBasic?2:3;line(X(low),Y(0),X(first),Y(0),color,3.5);line(X(p),Y(0),X(last),Y(0),color,3.5);
+   const color='#bf891d',first=isBasic?-1:0,last=isBasic?2:3;for(const [a,b] of (isBasic?[[-1,-2],[2,1]]:[[3,2]])){line(X(a),Y(b),X(a),Y(0),'#66788b',1.5,[2,4]);}line(X(low),Y(0),X(first),Y(0),color,3.5);line(X(p),Y(0),X(last),Y(0),color,3.5);
    for(const a of [first,p,last]){ctx.beginPath();ctx.arc(X(a),Y(0),4,0,Math.PI*2);ctx.fillStyle=a===p?'#fff':color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();}
    ctx.font=(12*fontScale)+'px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';if(isBasic)ctx.fillText('−1',X(-1),Y(0)+11);else{ctx.fillText('1',X(1),Y(0)+11);ctx.fillText('3',X(3),Y(0)+11);}
   }
