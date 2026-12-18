@@ -76,10 +76,10 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-method{min-width:0;background:#f2f8ff;border:1px solid #c5d9eb;border-radius:9px;padding:12px 10px;overflow-x:auto}
 .rf-method h4{color:#174c7b;margin:0 0 12px;line-height:1.5;font-size:16px;min-height:48px}
 .rf-method p{margin:8px 0}.rf-method .formula{padding:2px 0;margin:4px 0}
-.rf-method-sign{border-collapse:collapse;width:100%;table-layout:auto;text-align:center;margin:10px 0}
-.rf-method-sign td,.rf-method-sign th{white-space:nowrap;padding:5px 2px!important;border:1px solid #c5d9eb!important;text-align:center!important}
+.rf-method-sign{border-collapse:collapse;width:100%;table-layout:fixed;text-align:center;margin:10px 0}.rf-method-sign th{width:24%;font-weight:400!important}
+.rf-method-sign td,.rf-method-sign th{white-space:nowrap;padding:5px 1px!important;border:0!important;border-bottom:1px solid #c5d9eb!important;text-align:center!important}
 .rf-method-sign th,.rf-method-sign thead td{background:#e4f0fe;font-weight:400}
-.rf-method-sign-result td,.rf-method-sign-result th{background:#e4f0fe;font-weight:700}
+.rf-method-sign-result td,.rf-method-sign-result th{background:#e4f0fe;font-weight:400!important}.rf-method-sign td.rf-sign-undefined{background:#e4f0fe;position:relative}.rf-sign-undefined::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom right,transparent calc(50% - .5px),#526b85 50%,transparent calc(50% + .5px));pointer-events:none}
 @media(max-width:850px){.rf-method-grid{grid-template-columns:1fr;gap:13px}.rf-method h4{min-height:0}.rf-method{padding:14px 16px}.rf-method-sign{max-width:540px}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
@@ -192,18 +192,18 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <div class="rf-method"><h4>① 分母の平方をかける方法</h4>
 <p>右辺を移項して通分すると、</p>
 <div class="formula">\[\frac{x(3-x)}{x-1}\geqq0\]</div>
-<p>\(x\ne1\) だから \((x-1)^2&gt;0\) です。両辺に \((x-1)^2\) をかけても不等号の向きは変わりません。</p>
+<p>\(x\ne1\) だから \((x-1)^2&gt;0\) です。<br>両辺に \((x-1)^2\) をかけても不等号の向きは変わりません。</p>
 <div class="formula">\[x(3-x)(x-1)\geqq0\]</div>
-<p>左辺の積が正になるのは \(x&lt;0\)、\(1&lt;x&lt;3\) のときです。積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
+<p>左辺の積が正になるのは、<br>\(x&lt;0\)、\(1&lt;x&lt;3\) のときです。<br>積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
 <p>\(x=1\) を除いて、</p>
 <div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
 </div>
 <div class="rf-method"><h4>② 分母の正負で場合分けする方法</h4>
-<p><strong>（i）</strong> \(x&gt;1\) のとき</p>
+<p>（i） \(x&gt;1\) のとき</p>
 <p>両辺に正の数 \(x-1\) をかけると、</p>
 <div class="formula">\[\begin{aligned}&amp;x+1\geqq(x-1)^2\\&amp;x(x-3)\leqq0\\&amp;0\leqq x\leqq3\end{aligned}\]</div>
 <p>\(x&gt;1\) より、 \(1&lt;x\leqq3\) です。</p>
-<p><strong>（ii）</strong> \(x&lt;1\) のとき</p>
+<p>（ii） \(x&lt;1\) のとき</p>
 <p>両辺に負の数 \(x-1\) をかけると、不等号の向きが逆になります。</p>
 <div class="formula">\[\begin{aligned}&amp;x+1\leqq(x-1)^2\\&amp;x(x-3)\geqq0\\&amp;x\leqq0,\quad 3\leqq x\end{aligned}\]</div>
 <p>\(x&lt;1\) より、\(x\leqq0\) です。</p>
@@ -214,11 +214,11 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>右辺を移項して通分すると、</p>
 <div class="formula">\[\frac{x(3-x)}{x-1}\geqq0\]</div>
 <p>分子・分母の因数の符号が変化する値 \(0,\ 1,\ 3\) で区間を分けます。</p>
-<table class="rf-method-sign" aria-label="分数式の符号表"><thead><tr><th>\(x\)</th><td>\(x&lt;0\)</td><td>\(0&lt;x&lt;1\)</td><td>\(1&lt;x&lt;3\)</td><td>\(3&lt;x\)</td></tr></thead><tbody>
-<tr><th>\(x\)</th><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td></tr>
-<tr><th>\(3-x\)</th><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(-\)</td></tr>
-<tr><th>\(x-1\)</th><td>\(-\)</td><td>\(-\)</td><td>\(+\)</td><td>\(+\)</td></tr>
-<tr class="rf-method-sign-result"><th>分数式</th><td>\(+\)</td><td>\(-\)</td><td>\(+\)</td><td>\(-\)</td></tr></tbody></table>
+<table class="rf-method-sign" aria-label="分数式の符号表"><thead><tr><th>\(x\)</th><td>\(\cdots\)</td><td>\(0\)</td><td>\(\cdots\)</td><td>\(1\)</td><td>\(\cdots\)</td><td>\(3\)</td><td>\(\cdots\)</td></tr></thead><tbody>
+<tr><th>\(x\)</th><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr><th>\(3-x\)</th><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td></tr>
+<tr><th>\(x-1\)</th><td>\(-\)</td><td>\(-\)</td><td>\(-\)</td><td>\(0\)</td><td>\(+\)</td><td>\(+\)</td><td>\(+\)</td></tr>
+<tr class="rf-method-sign-result"><th>分数式</th><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td><td class="rf-sign-undefined" aria-label="定義されない"></td><td>\(+\)</td><td>\(0\)</td><td>\(-\)</td></tr></tbody></table>
 <p>分数式は \(x=0,\ 3\) で \(0\) になります。\(x=1\) は分母が \(0\) になるので除きます。</p>
 <p>したがって、</p><div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
 </div>
