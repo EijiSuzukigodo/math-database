@@ -59,6 +59,18 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-live-equation{font-family:"Times New Roman",serif;font-size:16px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rf-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.3}.rf-frac span:first-child{border-bottom:1px solid currentColor;padding:0 5px}.rf-frac span:last-child{padding:0 5px}
 @media(max-width:720px){.rf-split{grid-template-columns:1fr;gap:10px}.rf-pair{gap:10px}.rf-plot{max-width:340px}}
 @media(max-width:450px){.rf-pair{grid-template-columns:1fr}}
+</style><style>
+.rf-division-layout{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px}
+.rf-division-layout>.formula{flex:1 1 185px;min-width:0}
+.rf-division-layout.rf-general-division>.formula{flex-basis:330px}
+.rf-division-block{flex:0 0 auto;max-width:100%;overflow-x:auto;margin:4px 0 0;padding:3px 0}
+.rf-general-division>.rf-division-block{margin-right:22px}
+.rf-division{width:auto!important;table-layout:auto!important;border-collapse:collapse!important;margin:0 auto!important;background:none!important;border:0!important}
+.rf-division td{width:auto!important;border:0!important;padding:3px 4px!important;background:none!important;white-space:nowrap;text-align:right!important;vertical-align:middle!important}
+.rf-division td.rf-divisor{border-right:1px solid #24374a!important;padding-right:7px!important}
+.rf-division td.rf-dividend{border-top:1px solid #24374a!important}
+.rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
+.rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。</p></section>
@@ -86,14 +98,25 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </article><article class="paper"><h2>3．\(y=\dfrac{ax+b}{cx+d}\) のグラフ</h2>
 <div class="rf-split"><div><p>次の関数のグラフを考えます。</p>
 <div class="formula">\[y=\frac{2x+1}{x-3}\]</div><p>分子を分母 \(x-3\) を用いて変形します。</p>
-<div class="formula">\[\begin{aligned}y&amp;=\frac{2(x-3)+7}{x-3}\\[4pt]&amp;=2+\frac{7}{x-3}\\[4pt]&amp;=\frac{7}{x-3}+2\end{aligned}\]</div>
+<div class="rf-division-layout"><div class="formula">\[\begin{aligned}y&amp;=\frac{2(x-3)+7}{x-3}\\[4pt]&amp;=2+\frac{7}{x-3}\\[4pt]&amp;=\frac{7}{x-3}+2\end{aligned}\]</div><div class="rf-division-block"><table class="rf-division" aria-label="多項式の割り算の筆算"><tbody>
+<tr><td></td><td></td><td>\(2\)</td></tr>
+<tr><td class="rf-divisor">\(x-3\)</td><td class="rf-dividend">\(2x\)</td><td class="rf-dividend">\(+1\)</td></tr>
+<tr><td></td><td class="rf-subtract">\(2x\)</td><td class="rf-subtract">\(-6\)</td></tr>
+<tr><td></td><td></td><td>\(7\)</td></tr>
+</tbody></table><p class="rf-division-note">商 \(2\)、余り \(7\)</p></div></div>
 <p>これより \(y=\dfrac7x\) のグラフを \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(2\) だけ平行移動したものです。</p><p>定義域は \(x\ne3\)、値域は \(y\ne2\)、漸近線は \(x=3,\ y=2\) です。</p></div><figure class="rf-figure"><div class="rf-plot" id="linear-plot"><canvas id="linear-example" width="720" height="720" role="img" aria-label="分子・分母が一次式の分数関数"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><figcaption>分子・分母が一次式の分数関数</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
 <h3>一般の場合</h3><p>\(c\ne0,\ ad-bc\ne0\) とします。分子を分母 \(cx+d\) を用いて書き換えると、</p>
-<div class="formula">\[\begin{aligned}
-y&amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
+<div class="rf-division-layout rf-general-division"><div class="formula">\[\begin{aligned}
+y&amp;=\frac{ax+b}{cx+d}\\[4pt]
+&amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
 &amp;=\frac{a}{c}+\frac{\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
 &amp;=\frac{\dfrac{bc-ad}{c^2}}{x+\dfrac{d}{c}}+\frac{a}{c}
-\end{aligned}\]</div>
+\end{aligned}\]</div><div class="rf-division-block"><table class="rf-division" aria-label="多項式の割り算の筆算"><tbody>
+<tr><td></td><td></td><td>\(\dfrac{a}{c}\)</td></tr>
+<tr><td class="rf-divisor">\(cx+d\)</td><td class="rf-dividend">\(ax\)</td><td class="rf-dividend">\(+b\)</td></tr>
+<tr><td></td><td class="rf-subtract">\(ax\)</td><td class="rf-subtract">\(+\dfrac{ad}{c}\)</td></tr>
+<tr><td></td><td></td><td>\(b-\dfrac{ad}{c}\)</td></tr>
+</tbody></table><p class="rf-division-note">商 \(\dfrac{a}{c}\)、余り \(\dfrac{bc-ad}{c}\)</p></div></div>
 <div class="rf-formula"><p>この形に変形すれば、2番で学んだグラフを利用できます。</p>
 <div class="formula">\[k=\frac{bc-ad}{c^2},\quad p=-\frac{d}{c},\quad q=\frac{a}{c}\]</div>
 <p>漸近線は \(\displaystyle x=-\frac{d}{c},\ y=\frac{a}{c}\) です。</p></div>
