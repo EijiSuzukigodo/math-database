@@ -1,11 +1,7 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
-
-<!DOCTYPE html>
-
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>曲線の長さ｜数学Ⅲ｜みんなの数学データベース</title>
+<html lang="ja" class="math-loading"><head><style>html{background:#f2f7fc!important}html.math-loading #md3-main,html.math-loading #md3-footer{opacity:0!important;visibility:hidden!important}html.math-loading #md3-main *,html.math-loading #md3-footer *{visibility:hidden!important}</style><script>window.revealMathPage=function(){if(window.mathPageRevealed)return;window.mathPageRevealed=true;document.documentElement.classList.remove("math-loading")};window.mathPageReady=false;window.finishMathPage=function(){if(!window.mathPageReady||document.readyState!=="complete")return;Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){requestAnimationFrame(function(){requestAnimationFrame(window.revealMathPage)})})};window.addEventListener("load",window.finishMathPage);</script><noscript><style>html.math-loading #md3-main,html.math-loading #md3-footer,html.math-loading #md3-main *,html.math-loading #md3-footer *{opacity:1!important;visibility:visible!important}</style></noscript><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>曲線の長さ｜数学Ⅲ｜みんなの数学データベース</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f2f7fc;color:#18314c;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:16px;line-height:1.85}header{background:linear-gradient(110deg,#17365d,#215f99);color:white;padding:25px 0 31px}header h1{font-size:clamp(26px,4.5vw,36px);margin:8px 0 2px}header p{margin:0;color:#e5f1ff;font-size:14px}.wrap{max-width:980px;padding:0 18px;margin:0 auto}main{padding-top:22px;padding-bottom:48px}.goal,.panel{border:1px solid #dae7f3;border-radius:15px;background:#fff;padding:21px 24px;margin:0 0 21px;box-shadow:0 4px 14px #183c600b}.goal .label{display:inline-block;background:#e5f2ff;color:#216694;border-radius:20px;padding:3px 12px;font-size:13px;font-weight:700}.goal h2{font-size:23px;color:#194f7f;margin:9px 0 5px;line-height:1.55}.goal p{margin:0;color:#506779}.panel h2{font-size:21px;color:#18547f;border-bottom:2px solid #e8f1fa;padding-bottom:9px;margin:0 0 12px}.panel h3{font-size:18px;color:#195680;margin:20px 0 8px}.panel p{margin:7px 0 10px}.mathbox{border:0;background:#f5faff;border-radius:9px;overflow-x:auto;padding:10px 12px;margin:13px 0}.note{background:#eaf4fe;border-left:4px solid #3787be;border-radius:7px;padding:10px 15px;margin:13px 0}.example,.exercise{border:1px solid #dfe9f3;border-radius:10px;padding:14px 16px;margin:13px 0}.example h3{margin-top:0}.answer{background:#f7fbff;border-radius:8px;padding:11px 13px}.graph{background:#fbfdff;border:1px solid #dce8f4;border-radius:12px;padding:12px}#curveSvg{display:block;width:100%;max-height:390px;height:auto}.graph label{font-weight:700;color:#215781}.graph input{width:100%;accent-color:#1975ad}.graph output{font-variant-numeric:tabular-nums}.graph .result{margin:10px 0 2px;border-radius:7px;padding:10px;background:#eaf4fd}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>div{background:#f7fbff;border-radius:10px;padding:12px}.two strong{color:#1b638c}details{margin-top:8px}summary{color:#17649a;cursor:pointer;font-weight:700}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;margin:.65em 0!important;padding:4px 1px;max-width:100%}.nav{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.nav a{background:#e6f2fc;border-radius:9px;color:#17618f;padding:10px 15px;text-decoration:none;font-weight:700}footer{background:#102e4c;color:#eaf3fd;padding:19px 0;font-size:13px}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffb34f;outline-offset:3px}@media(max-width:600px){.goal,.panel{padding:16px 15px}.two{grid-template-columns:1fr}.goal h2{font-size:20px}}</style>
-<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},chtml:{scale:1,matchFontHeight:false},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>
+<script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){window.mathPageReady=true;window.finishMathPage()},function(){window.mathPageReady=true;window.finishMathPage()})}},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1,matchFontHeight:false}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onerror="window.mathPageReady=true;window.finishMathPage()"></script><style>
 /* 数学Ⅲ 共通デザイン（全教材統一） */
 .md3-unified-header{background:linear-gradient(110deg,#17365d,#215f99)!important;color:#fff!important;padding:24px 0 29px!important;margin:0!important;border-radius:0!important}
 .md3-unified-header .md3-width,.md3-unified-footer .md3-width{max-width:970px;margin:0 auto;padding:0 17px}
@@ -47,12 +43,81 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
 <style>mjx-container{font-size:100%!important}mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important}</style>
+<style>
+.arc-proof-layout{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px;align-items:start}
+.arc-proof-layout>div,.arc-proof-layout>figure{min-width:0}
+.arc-proof-figure{margin:0;text-align:center}
+.arc-proof-figure svg{display:block;width:100%;height:auto;max-width:440px;margin:0 auto}
+.arc-proof-figure figcaption{font-size:14px;color:#526a80;line-height:1.65;margin-top:6px}
+.arc-proof-figure .arc-math-label{font-family:"Times New Roman",serif;font-size:20px;font-style:italic;fill:#18314c}
+.arc-proof-figure .arc-blue-label{fill:#1765ad}
+.arc-proof-figure .arc-red-label{fill:#bc3e3e}
+.arc-proof-layout .mathbox{padding:8px 9px;margin:8px 0}
+@media(max-width:720px){.arc-proof-layout{grid-template-columns:1fr;gap:12px}.arc-proof-figure{max-width:440px;margin:auto;width:100%}}
+</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>曲線の長さ</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した曲線の長さの求め方</h2><p>曲線の長さの公式が成り立つ理由を学びます。関数のグラフや媒介変数で表された曲線について、積分区間と導関数を正しく使って長さを求めます。</p></section>
-<section class="panel"><h2 id="hs-explanation">1．曲線の長さを求める考え方</h2><p>直線の長さは三平方の定理で求められます。曲線の場合は、区間を細かく分割して隣り合う点を線分で結び、それらの長さの和を考えます。</p><div class="mathbox">\[\Delta L\approx\sqrt{(\Delta x)^2+(\Delta y)^2}=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\,\Delta x\]</div><p>分割幅を0に近づけると、差分の比は導関数に近づきます。曲線が滑らかで必要な条件を満たすとき、次の公式を得ます。</p><div class="mathbox">\[L=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\]</div><div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
+<section class="panel"><h2 id="hs-explanation">1．曲線の長さを求める考え方</h2>
+<p>\(y=f(x)\) の導関数が区間 \(a\leqq x\leqq b\) で連続であるとき、曲線の長さを求めます。</p>
+<div class="arc-proof-layout"><div>
+<p>曲線上に2点 \(P(x,f(x))\)、\(Q(x+\Delta x,f(x+\Delta x))\) をとります（\(\Delta x&gt;0\)）。</p>
+<p>\(P\) から \(Q\) までの弧の長さを \(\Delta s\)、\(y\) の増分を \(\Delta y\) とします。</p>
+<p>三平方の定理により、線分 \(PQ\) の長さは</p>
+<div class="mathbox">\[PQ=\sqrt{(\Delta x)^2+(\Delta y)^2}\]</div>
+<p>\(\Delta x\) が十分小さいとき、弧の長さ \(\Delta s\) は線分 \(PQ\) の長さで近似できます。</p>
+<div class="mathbox">\[\begin{aligned}\Delta s&amp;\approx PQ\\&amp;=\sqrt{1+\left(\frac{\Delta y}{\Delta x}\right)^2}\,\Delta x\end{aligned}\]</div>
+</div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="関数のグラフで表された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
+<defs><marker id="function-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
+<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#function-arc-axis)"/><path d="M78 322 V15" marker-end="url(#function-arc-axis)"/></g>
+<g fill="none" stroke="#9aabb8" stroke-width="1.15" stroke-dasharray="5 4"><path d="M78 251 H125 V300 M78 202 H201 V300 M78 49 H364 V300"/></g>
+<path d="M125 251 C162 245 179 235 201 202 C228 153 269 126 303 116 C333 106 353 80 364 49" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M201 202 C228 153 269 126 303 116" fill="none" stroke="#1765ad" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M201 202 H303 V116" fill="none" stroke="#5288b3" stroke-width="1.6"/>
+<path d="M291 202 V190 H303" stroke="#5288b3" fill="none" stroke-width="1.2"/>
+<path d="M201 202 L303 116" fill="none" stroke="#c34747" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#1765ad"><circle cx="125" cy="251" r="3"/><circle cx="201" cy="202" r="3"/><circle cx="303" cy="116" r="3"/><circle cx="364" cy="49" r="3"/></g>
+<g class="arc-math-label"><text x="399" y="324">x</text><text x="57" y="18">y</text><text x="59" y="320">O</text>
+<text x="112" y="269">A</text><text x="180" y="194">P</text><text x="308" y="108">Q</text><text x="371" y="45">B</text>
+<text x="125" y="323" text-anchor="middle">a</text><text x="201" y="323" text-anchor="middle">x</text><text x="364" y="323" text-anchor="middle">b</text>
+<text x="69" y="257" text-anchor="end">f(a)</text><text x="69" y="208" text-anchor="end">f(x)</text><text x="69" y="55" text-anchor="end">f(b)</text>
+<text x="247" y="226" text-anchor="middle" class="arc-blue-label">Δx</text><text x="312" y="165" class="arc-blue-label">Δy</text>
+<text x="226" y="130" class="arc-blue-label">Δs</text>
+</g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
+</svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
+<p>区間を細かく分割すると、平均値の定理により各区間の \(\dfrac{\Delta y}{\Delta x}\) はその区間内のある点での導関数の値になります。</p>
+<p>分割幅を0に近づけると、折れ線の長さの和は曲線の長さ \(L\) に近づき、区分求積法から次の公式が得られます。</p>
+<div class="mathbox">\[L=\int_a^b\sqrt{1+\{f'(x)\}^2}\,dx\]</div>
+<div class="note"><strong>注意：</strong>求めるのは長さなので、積分する関数は常に0以上です。面積を求める積分とは区別しましょう。</div></section>
 <section class="panel"><h2>2．動く図：折れ線で曲線を近似する</h2><p>曲線 \(y=\frac23 x^{3/2}\)（\(0\leqq x\leqq3\)）を、等間隔の線分で近似します。分割数を増やすと折れ線が曲線に近づきます。</p><div class="graph"><svg aria-label="曲線と折れ線近似のグラフ。分割数で折れ線が変化します" id="curveSvg" role="img" viewbox="0 0 720 360"><rect fill="white" height="360" rx="10" width="720"></rect><g id="axes"></g><path fill="none" id="smooth" stroke="#1e71b5" stroke-width="4"></path><path fill="none" id="polyline" stroke="#ed8b38" stroke-width="2.6"></path><g id="points"></g></svg><label for="segments">分割数 \(n\)：<output id="segNum">6</output></label><input id="segments" max="80" min="2" step="1" type="range" value="6"/><div aria-live="polite" class="result" id="result">折れ線の長さを計算しています</div></div><p>この曲線について \(f'(x)=\sqrt{x}\) なので、正確な長さは</p><div class="mathbox">\[\begin{aligned}L&amp;=\int_0^3\sqrt{1+x}\,dx\\&amp;=\left[\frac23(1+x)^{3/2}\right]_0^3\\&amp;=\frac{14}{3}\end{aligned}\]</div></section>
-<section class="panel"><h2>3．曲線の長さを求める手順</h2><div class="two"><div><strong>① グラフが \(y=f(x)\) の場合</strong><p>導関数 \(f'(x)\) を計算し、\(1+\{f'(x)\}^2\) を整理して積分します。</p></div><div><strong>② 媒介変数の場合</strong><p>\(x=x(t),\;y=y(t)\) を微分して、速度の大きさを積分します。</p></div></div><div class="mathbox">\[L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div><p>根号の中が平方の形に整理できるかを調べると、積分が簡単になることがあります。</p></section>
+<section class="panel"><h2>3．媒介変数で表された曲線の長さ</h2>
+<p>媒介変数 \(t\) を用いて \(x=f(t)\)、\(y=g(t)\)（\(\alpha\leqq t\leqq\beta\)）と表され、\(f'(t)\)、\(g'(t)\) が連続であるとします。</p>
+<div class="arc-proof-layout"><div>
+<p>曲線上の点 \(P(f(t),g(t))\) と、\(t\) が \(\Delta t\) だけ増加したときの点 \(Q\) を考えます（\(\Delta t&gt;0\)）。</p>
+<p>横と縦の増分をそれぞれ \(\Delta x\)、\(\Delta y\) とすると、弧の長さ \(\Delta s\) は</p>
+<div class="mathbox">\[\begin{aligned}\Delta s&amp;\approx\sqrt{(\Delta x)^2+(\Delta y)^2}\\&amp;=\sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2+\left(\frac{\Delta y}{\Delta t}\right)^2}\,\Delta t\end{aligned}\]</div>
+<p>\(\Delta t\) を0に近づけると、\(\dfrac{\Delta x}{\Delta t}\)、\(\dfrac{\Delta y}{\Delta t}\) はそれぞれ \(f'(t)\)、\(g'(t)\) に近づきます。</p>
+</div><figure class="arc-proof-figure"><svg viewBox="0 0 420 345" role="img" aria-label="媒介変数表示された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
+<defs><marker id="param-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
+<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#param-arc-axis)"/><path d="M78 322 V15" marker-end="url(#param-arc-axis)"/></g>
+<g fill="none" stroke="#9aabb8" stroke-width="1.15" stroke-dasharray="5 4"><path d="M78 251 H125 V300 M78 202 H201 V300 M78 49 H364 V300"/></g>
+<path d="M125 251 C162 245 179 235 201 202 C228 153 269 126 303 116 C333 106 353 80 364 49" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M201 202 C228 153 269 126 303 116" fill="none" stroke="#1765ad" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M201 202 H303 V116" fill="none" stroke="#5288b3" stroke-width="1.6"/>
+<path d="M291 202 V190 H303" stroke="#5288b3" fill="none" stroke-width="1.2"/>
+<path d="M201 202 L303 116" fill="none" stroke="#c34747" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#1765ad"><circle cx="125" cy="251" r="3"/><circle cx="201" cy="202" r="3"/><circle cx="303" cy="116" r="3"/><circle cx="364" cy="49" r="3"/></g>
+<g class="arc-math-label"><text x="399" y="324">x</text><text x="57" y="18">y</text><text x="59" y="320">O</text>
+<text x="112" y="269">A</text><text x="180" y="194">P</text><text x="308" y="108">Q</text><text x="371" y="45">B</text>
+<text x="125" y="323" text-anchor="middle">f(α)</text><text x="201" y="323" text-anchor="middle">f(t)</text><text x="364" y="323" text-anchor="middle">f(β)</text>
+<text x="69" y="257" text-anchor="end">g(α)</text><text x="69" y="208" text-anchor="end">g(t)</text><text x="69" y="55" text-anchor="end">g(β)</text>
+<text x="247" y="226" text-anchor="middle" class="arc-blue-label">Δx</text><text x="312" y="165" class="arc-blue-label">Δy</text>
+<text x="226" y="130" class="arc-blue-label">Δs</text>
+</g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
+</svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
+<p>同じように、折れ線の長さの和を区分求積法で考えると、次の公式が得られます。</p>
+<div class="mathbox">\[L=\int_\alpha^\beta\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div>
+<p>根号の中が平方の形に整理できるかを調べると、積分が簡単になることがあります。</p></section>
 <section class="panel"><h2 id="hs-examples">4．例題と解説</h2>
 <div class="example"><h3>例題1　直線の長さ</h3><p>\(y=2x\)、\(0\leqq x\leqq3\) の長さを求めなさい。</p><div class="answer"><p>\(y'=2\) より、</p><div class="mathbox">\[L=\int_0^3\sqrt{1+2^2}\,dx=3\sqrt5\]</div><p>両端の座標は \((0,0)\)、\((3,6)\) なので、三平方の定理でも \(\sqrt{3^2+6^2}=3\sqrt5\) と確かめられます。</p></div></div>
 <div class="example"><h3>例題2　根号が簡単になる曲線</h3><p>\(y=\frac23 x^{3/2}\)、\(0\leqq x\leqq3\) の長さを求めなさい。</p><div class="answer"><p>\(y'=\sqrt x\) を代入します。</p><div class="mathbox">\[L=\int_0^3\sqrt{1+x}\,dx=\left[\frac23(1+x)^{3/2}\right]_0^3=\frac{14}{3}\]</div></div></div>
