@@ -217,7 +217,7 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>左辺の積が負になるのは、<br>\(x&lt;0\)、\(1&lt;x&lt;3\) のときです。<br>積が \(0\) になる値は \(0,\ 1,\ 3\) です。</p>
 <p>\(x=1\) を除いて、</p>
 <div class="formula">\[x\leqq0,\quad 1&lt;x\leqq3\]</div>
-<figure class="rf-cubic-figure"><div class="rf-cubic-plot"><canvas id="rf-cubic-method" width="600" height="420" role="img" aria-label="三次関数のグラフ。xが0、1、3でx軸と交わる"></canvas><span class="rf-axis rf-cubic-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-cubic-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-cubic-o" aria-hidden="true">\(O\)</span><span class="rf-axis rf-cubic-one" aria-hidden="true">\(1\)</span><span class="rf-axis rf-cubic-three" aria-hidden="true">\(3\)</span></div><figcaption>\(y=x(x-3)(x-1)\)</figcaption></figure></div>
+<figure class="rf-cubic-figure"><div class="rf-cubic-plot"><canvas id="rf-cubic-method" width="600" height="420" role="img" aria-label="三次関数のグラフ。xが0、1、3でx軸と交わる"></canvas><span class="rf-axis rf-cubic-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-cubic-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-cubic-o" aria-hidden="true">\(O\)</span><span class="rf-axis rf-cubic-one" aria-hidden="true">\(1\)</span><span class="rf-axis rf-cubic-three" aria-hidden="true">\(3\)</span></div><figcaption>\(y=x(x-3)(x-1)\)<br>白丸：元の分数不等式では \(x=1\) を除きます。</figcaption></figure></div>
 </div>
 <div class="note"><strong>解法の比較</strong><p>分母の符号が分からないまま両辺に分母をかけることはできません。分母の平方は常に正（分母が \(0\) でない場合）なので、不等号の向きを変えずに計算できます。また、符号表は分子や分母が高次の式の場合にも利用できます。</p></div>
 </article><article class="paper"><h2 id="hs-examples">5．例題と解説</h2><div class="example"><strong>例題7</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
@@ -319,7 +319,7 @@ function drawCubic(){
  ctx.fillStyle='#f9e8ad';for(const [l,r] of [[lo,0],[1,3]]){ctx.beginPath();ctx.moveTo(X(l),Y(0));for(let x=l;x<=r;x+=.009)ctx.lineTo(X(x),Y(f(x)));ctx.lineTo(X(r),Y(0));ctx.closePath();ctx.fill();}
  ctx.strokeStyle='#526274';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(M,Y(0));ctx.lineTo(W-M,Y(0));ctx.moveTo(X(0),M);ctx.lineTo(X(0),H-M);ctx.stroke();
  ctx.strokeStyle='#1765ad';ctx.lineWidth=2.4;ctx.beginPath();for(let x=lo;x<=hi;x+=.006){if(x===lo)ctx.moveTo(X(x),Y(f(x)));else ctx.lineTo(X(x),Y(f(x)));}ctx.stroke();
- ctx.fillStyle='#28394d';for(const x of [0,1,3]){ctx.beginPath();ctx.arc(X(x),Y(0),3.1,0,Math.PI*2);ctx.fill();}
+ for(const x of [0,1,3]){ctx.beginPath();ctx.arc(X(x),Y(0),3.5,0,Math.PI*2);ctx.fillStyle=x===1?'#fff':'#28394d';ctx.fill();if(x===1){ctx.strokeStyle='#28394d';ctx.lineWidth=1.4;ctx.stroke();}}
  ctx.restore();
 }
 drawCubic();
