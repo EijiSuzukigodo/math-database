@@ -2,7 +2,7 @@
 <html lang="ja" class="math-loading"><head><style>html{background:#f2f7fc!important}html.math-loading #md3-main,html.math-loading #md3-footer{opacity:0!important;visibility:hidden!important}html.math-loading #md3-main *,html.math-loading #md3-footer *{visibility:hidden!important}</style><script>window.revealMathPage=function(){if(window.mathPageRevealed)return;window.mathPageRevealed=true;document.documentElement.classList.remove("math-loading")};window.mathPageReady=false;window.finishMathPage=function(){if(!window.mathPageReady||document.readyState!=="complete")return;Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){requestAnimationFrame(function(){requestAnimationFrame(window.revealMathPage)})})};window.addEventListener("load",window.finishMathPage);</script><noscript><style>html.math-loading #md3-main,html.math-loading #md3-footer,html.math-loading #md3-main *,html.math-loading #md3-footer *{opacity:1!important;visibility:visible!important}</style></noscript><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>体積｜数学Ⅲ 第6章 積分法の応用｜みんなの数学データベース</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f7fc;color:#18314c;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif} .wrap{max-width:980px;margin:auto;padding:0 18px}header{background:linear-gradient(110deg,#17365d,#215f99);color:white;padding:22px 0 29px}header h1{margin:8px 0 3px;font-size:clamp(27px,4.5vw,35px);line-height:1.35}header p{margin:0;color:#dbeafa;font-size:14px}main{padding-top:22px;padding-bottom:45px}.goal,.panel{background:white;border:1px solid #d8e5f2;border-radius:14px;padding:21px 24px;margin-bottom:20px;box-shadow:0 4px 17px #17365d0a}.goal .tag{display:inline-block;background:#e5f2ff;color:#1a5e8e;border-radius:30px;padding:3px 12px;font-size:13px;font-weight:700}.goal h2{font-size:22px;color:#154d7c;margin:11px 0 8px}.goal p{margin:0;color:#4d6073}.panel h2{font-size:21px;color:#184f7b;margin:0 0 13px;padding-bottom:8px;border-bottom:2px solid #e1eff9}.panel h3{font-size:18px;color:#215882;margin:19px 0 7px}p{margin:9px 0}.formula{background:#f5faff;border:0;border-radius:9px;padding:10px 12px;margin:13px 0;overflow-x:auto}.tip{background:#eaf4fc;border-left:4px solid #3488c4;border-radius:7px;padding:11px 14px;margin:14px 0}.example{border:1px solid #dce7f0;border-radius:11px;padding:14px 16px;margin:14px 0}.example h3{margin:0 0 7px}.solution{background:#f6fbff;border-radius:8px;padding:9px 13px;margin:10px 0}.quiz{border:1px solid #dfebf5;border-radius:10px;padding:11px 15px;margin:11px 0}summary{color:#11629b;cursor:pointer;font-weight:700;margin-top:7px}.graphbox{border:1px solid #dce8f2;border-radius:12px;background:#fbfdff;padding:12px}#volumeGraph{display:block;width:100%;height:auto;max-height:360px}input[type=range]{width:100%;accent-color:#1a70ac}.readout{background:#ebf5fc;border-radius:8px;padding:10px;font-size:15px} .back{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}.back a{display:inline-block;background:#e6f1fc;color:#145c93;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700}footer{background:#112e4c;color:#e8f2fd;padding:19px 0;font-size:13px}mjx-container{max-width:100%;font-size:100%!important}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.65em 0!important}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #eda22c;outline-offset:3px}@media(max-width:560px){.goal,.panel{padding:17px 15px}.goal h2{font-size:20px}}
+*{box-sizing:border-box}body{margin:0;background:#f2f7fc;color:#18314c;font:16px/1.8 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif} .wrap{max-width:980px;margin:auto;padding:0 18px}header{background:linear-gradient(110deg,#17365d,#215f99);color:white;padding:22px 0 29px}header h1{margin:8px 0 3px;font-size:clamp(27px,4.5vw,35px);line-height:1.35}header p{margin:0;color:#dbeafa;font-size:14px}main{padding-top:22px;padding-bottom:45px}.goal,.panel{background:white;border:1px solid #d8e5f2;border-radius:14px;padding:21px 24px;margin-bottom:20px;box-shadow:0 4px 17px #17365d0a}.goal .tag{display:inline-block;background:#e5f2ff;color:#1a5e8e;border-radius:30px;padding:3px 12px;font-size:13px;font-weight:700}.goal h2{font-size:22px;color:#154d7c;margin:11px 0 8px}.goal p{margin:0;color:#4d6073}.panel h2{font-size:21px;color:#184f7b;margin:0 0 13px;padding-bottom:8px;border-bottom:2px solid #e1eff9}.panel h3{font-size:18px;color:#215882;margin:19px 0 7px}p{margin:9px 0}.formula{background:#f5faff;border:0;border-radius:9px;padding:10px 12px;margin:13px 0;overflow-x:auto}.tip{background:#eaf4fc;border-left:4px solid #3488c4;border-radius:7px;padding:11px 14px;margin:14px 0}.example{border:1px solid #dce7f0;border-radius:11px;padding:14px 16px;margin:14px 0}.example h3{margin:0 0 7px}.solution{background:#f6fbff;border-radius:8px;padding:9px 13px;margin:10px 0}.quiz{border:1px solid #dfebf5;border-radius:10px;padding:11px 15px;margin:11px 0}summary{color:#11629b;cursor:pointer;font-weight:700;margin-top:7px}.graphbox{border:1px solid #dce8f2;border-radius:12px;background:#fbfdff;padding:12px}input[type=range]{width:100%;accent-color:#1a70ac}.readout{background:#ebf5fc;border-radius:8px;padding:10px;font-size:15px} .back{display:flex;gap:10px;flex-wrap:wrap;margin:23px 0}.back a{display:inline-block;background:#e6f1fc;color:#145c93;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700}footer{background:#112e4c;color:#e8f2fd;padding:19px 0;font-size:13px}mjx-container{max-width:100%;font-size:100%!important}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.65em 0!important}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #eda22c;outline-offset:3px}@media(max-width:560px){.goal,.panel{padding:17px 15px}.goal h2{font-size:20px}}
 </style>
 <script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){window.mathPageReady=true;window.finishMathPage()},function(){window.mathPageReady=true;window.finishMathPage()})}},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1,matchFontHeight:false}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onerror="window.mathPageReady=true;window.finishMathPage()"></script><style>
 /* 数学Ⅲ 共通デザイン（全教材統一） */
@@ -123,6 +123,12 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:400px){.vol-example-figure canvas#wedgeExample{height:265px}}
 .vol-example-controls{gap:5px;margin:7px 0 4px}
 .vol-example-controls button{padding:6px 9px}
+.vol-rotation-layout{align-items:center;margin:12px 0 4px;gap:20px}
+.vol-rotation-layout>div:first-child>p:first-child{margin-top:0}
+.vol-rotation-layout .formula{margin-bottom:0}
+.vol-rotation-diagram{display:block;width:100%;height:auto;overflow:visible}
+@media(max-width:730px){.vol-rotation-layout{gap:12px}.vol-rotation-diagram{max-width:420px;margin:0 auto}}
+
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">定積分を利用した立体の体積の求め方</h2><p>微分と区分求積法の2通りの証明を通して、断面積を定積分することで立体の体積を求める考え方を学びます。<br/>回転体の断面が円や円環になる場合や、回転体以外の立体について、断面積から体積を求めます。</p></section>
@@ -309,11 +315,58 @@ V&amp;=\int_0^r 2x\sqrt{r^2-x^2}\,dx\\
 </div>
 </div>
 </section>
-<section class="panel"><h2>2．回転体の体積（円板法）</h2><p>\(y=f(x)\geqq0\) と \(x\) 軸で囲まれた部分を、\(x\) 軸のまわりに1回転させます。断面は半径 \(f(x)\) の円なので、断面積は \(\pi\{f(x)\}^2\) です。</p>
+<section class="panel"><h2>2．回転体の体積（円板法）</h2>
+<div class="vol-columns vol-rotation-layout">
+<div>
+<p>連続な関数 \(y=f(x)\) のグラフと \(x\) 軸、および2直線 \(x=a,\ x=b\) で囲まれた部分を、\(x\) 軸のまわりに1回転させてできる立体を考えます。</p>
+<p>位置 \(x\) で \(x\) 軸に垂直な平面で切ると、断面は半径 \(|f(x)|\) の円になります。したがって、断面積は</p>
+<div class="proof-equations">\[S(x)=\pi\{f(x)\}^2\]</div>
+<p>よって、回転体の体積は</p>
 <div class="formula">\[V=\pi\int_a^b \{f(x)\}^2\,dx\]</div>
-<h3>動く図：断面を動かして体積を考える</h3><p>\(y=\sqrt{x}\)（\(0\leqq x\leqq2\)）を \(x\) 軸のまわりに回転させた立体を考えます。スライダーで断面の位置を変えてください。図の楕円は、半径が \(\sqrt{x}\) の円を斜めから見た模式図です。</p>
-<div class="graphbox"><svg aria-label="回転体の断面の位置と大きさを示す動く図" id="volumeGraph" role="img" viewbox="0 0 760 350"><g id="volumeDrawing"></g></svg><label for="sectionX">断面の位置 x = <output id="sectionValue">1.0</output></label><input id="sectionX" max="2" min="0.1" step="0.05" type="range" value="1"/><div aria-live="polite" class="readout" id="sectionInfo">断面積：π、体積：2π</div></div>
-<p>全体の体積は、次のように計算できます。</p><div class="formula">\[V=\pi\int_0^2(\sqrt{x})^2\,dx=\pi\left[\frac{x^2}{2}\right]_0^2=2\pi\]</div></section>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 250" role="img" aria-labelledby="rotation-volume-title rotation-volume-desc">
+<title id="rotation-volume-title">x軸のまわりの回転体</title>
+<desc id="rotation-volume-desc">曲線とx軸の間の領域を回転させた立体。位置xにある水色の円形断面の半径はf(x)の絶対値で、断面積はS(x)です。</desc>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M46 230V19M17 128H112M343 128H411" stroke="#344353" stroke-width="1.5"/>
+  <path d="M42 27L46 18L50 27M403 124L412 128L403 132" fill="#344353" stroke="#344353" stroke-width="1"/>
+  <!-- Continuous surface of revolution, shown with a light wash. -->
+  <path d="M112 86 C187 85 274 64 343 32 A24 96 0 0 1 343 224 C274 192 187 171 112 170 A10 42 0 0 1 112 86 Z" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
+  <ellipse cx="343" cy="128" rx="24" ry="96" fill="#dbeaf5" stroke="#406e90" stroke-width="1.6"/>
+  <path d="M112 86 A10 42 0 0 1 112 170" stroke="#6b879e" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <!-- The cross section is a circle seen obliquely. -->
+  <ellipse cx="221.75" cy="128" rx="16" ry="57.375" fill="#a8d5f0" fill-opacity=".72"/>
+  <path d="M221.75 70.625 A16 57.375 0 0 0 221.75 185.375" stroke="#2676a9" stroke-width="1.7"/>
+  <path d="M221.75 70.625 A16 57.375 0 0 1 221.75 185.375" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <path d="M112 128H343" stroke="#536577" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M343 128H411" stroke="#344353" stroke-width="1.5"/>
+  <!-- Emphasize the generating curve. -->
+  <path d="M112 86 C187 85 274 64 343 32" stroke="#236da2" stroke-width="2.2"/>
+  <!-- Radius and short tick marks. -->
+  <path d="M221.75 70.625V128M216.75 70.625H226.75M216.75 128H226.75" stroke="#285e86" stroke-width="1.5"/>
+  <path d="M244 100L223.5 100M185 210L211 166" stroke="#285e86" stroke-width="1.1"/>
+</g>
+<g fill="#344353">
+  <circle cx="112" cy="128" r="2.7"/>
+  <circle cx="221.75" cy="128" r="2.7"/>
+  <circle cx="343" cy="128" r="2.7"/>
+</g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="19" font-style="italic">
+  <text x="33" y="19">y</text>
+  <text x="413" y="143">x</text>
+  <text x="31" y="146">O</text>
+  <text x="112" y="149" text-anchor="middle">a</text>
+  <text x="242" y="149" text-anchor="middle">x</text>
+  <text x="343" y="149" text-anchor="middle">b</text>
+  <text x="211" y="53" text-anchor="middle" fill="#236da2">y = f(x)</text>
+  <text x="248" y="106" fill="#285e86">|f(x)|</text>
+  <text x="179" y="227" text-anchor="end" fill="#285e86">S(x)</text>
+</g>
+</svg>
+</div>
+</div>
+</section>
 <section class="panel"><h2>3．穴のある回転体（ワッシャー法）</h2><p>外側の半径を \(R(x)\)、内側の半径を \(r(x)\) とすると、断面はドーナツ状になります。断面積は「外側の円の面積 − 内側の円の面積」です。</p><div class="formula">\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,dx\]</div><div class="tip">積分する前に、回転軸から測った<strong>外側と内側の半径</strong>を図で確かめましょう。回転軸が \(y=k\) の場合には、軸からの距離で半径を表します。</div></section>
 <section class="panel"><h2>4．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
 <section class="panel"><h2 id="hs-examples">5．例題と詳しい解説</h2>
@@ -331,18 +384,7 @@ V&amp;=\int_0^r 2x\sqrt{r^2-x^2}\,dx\\
 <div class="quiz"><strong>問6</strong>　\(y=1-x^2\)（\(-1\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_{-1}^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\]</div></details></div></section>
 <section class="panel"><h2 id="hs-summary">7．発展問題とまとめ</h2><h3>発展：体積を求める方向を選ぶ</h3><p>\(y=x^2\)、\(x=0\)、\(y=1\) で囲まれた部分を \(y\) 軸のまわりに回転させる。\(y\) に垂直な断面は半径 \(\sqrt y\) の円です。</p><div class="formula">\[V=\pi\int_0^1(\sqrt y)^2\,dy=\frac\pi2\]</div><div class="tip"><strong>まとめ：</strong>まず回転軸と断面の向きを決め、断面積を式にし、最後に積分します。穴のある回転体では「外側の半径の2乗 − 内側の半径の2乗」です。</div></section>
 <nav id="md3-bottom-return"></nav></main>
-<script>(function(){const s=document.getElementById('sectionX'),v=document.getElementById('sectionValue'),g=document.getElementById('volumeDrawing'),info=document.getElementById('sectionInfo');if(!s||!g)return;
-const X=x=>95+x*255,Y=y=>178-y*75;
-function draw(){let a=+s.value,r=Math.sqrt(a),px=X(a),ry=r*75;
-let top=[],bot=[];for(let i=0;i<=100;i++){let x=i/50, yy=Math.sqrt(x);top.push((i?'L':'M')+X(x).toFixed(2)+' '+Y(yy).toFixed(2));bot.push('L'+X(x).toFixed(2)+' '+(178+yy*75).toFixed(2));}
-let path=top.join(' ')+' '+bot.reverse().join(' ')+' Z';
-let axes='<line x1="75" y1="178" x2="650" y2="178" stroke="#42566d" stroke-width="2"/><line x1="95" y1="32" x2="95" y2="324" stroke="#42566d" stroke-width="2"/><text x="654" y="173" font-size="16">x</text>';
-let shape='<path d="'+path+'" fill="#d6eafb" stroke="#236da2" stroke-width="2" opacity=".88"/>';
-let disc='<ellipse cx="'+px+'" cy="178" rx="'+(Math.max(8,r*25))+'" ry="'+ry+'" fill="#f5b357" fill-opacity=".53" stroke="#cc771b" stroke-width="3"/>';
-let marker='<line x1="'+px+'" y1="'+(178-ry)+'" x2="'+px+'" y2="'+(178+ry)+'" stroke="#bd6415" stroke-width="2" stroke-dasharray="6 4"/>';
-g.innerHTML=axes+shape+disc+marker+'<text x="108" y="36" fill="#1b5785" font-size="17">y = √x を x 軸まわりに回転</text><text x="106" y="311" font-size="15" fill="#456078">青：回転体の輪郭（模式図）　橙：現在の断面</text>';
-v.textContent=a.toFixed(2);info.textContent='x = '+a.toFixed(2)+'、断面の半径 = '+r.toFixed(3)+'、断面積 = '+a.toFixed(2)+'π。全体の体積は 2π です。';}
-s.addEventListener('input',draw);draw();})();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script id="volume-proof-3d-script">
+<footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script id="volume-proof-3d-script">
 (function(){
 "use strict";
 const defaults={yaw:.53,pitch:.20,x:2.1,dx:1.2,n:4,mode:"all"};
