@@ -626,13 +626,196 @@ V_y&amp;=\pi a^2\int_{-b}^{b}\left(1-\frac{y^2}{b^2}\right)\,dy\\
 <p>\(a\ne b\) のとき、回転軸によって体積が異なります。\(a=b=r\) のときは、どちらも球の体積 \(\dfrac{4}{3}\pi r^3\) になります。</p>
 </div>
 </section>
-<section class="panel"><h2>4．穴のある回転体（ワッシャー法）</h2><p>外側の半径を \(R(x)\)、内側の半径を \(r(x)\) とすると、断面はドーナツ状になります。断面積は「外側の円の面積 − 内側の円の面積」です。</p><div class="formula">\[V=\pi\int_a^b\bigl(R(x)^2-r(x)^2\bigr)\,dx\]</div><div class="tip">積分する前に、回転軸から測った<strong>外側と内側の半径</strong>を図で確かめましょう。回転軸が \(y=k\) の場合には、軸からの距離で半径を表します。</div></section>
+<section class="panel"><h2>4．断面が円環となる回転体</h2>
+<div class="vol-columns vol-rotation-layout">
+<div>
+<p>\(x\) 軸のまわりに回転させてできる立体を、\(x\) 軸に垂直な平面で切ると、断面が円環になることがあります。</p>
+<p>回転軸から測った外側の半径を \(R(x)\)、内側の半径を \(r(x)\)（\(R(x)\geqq r(x)\geqq0\)）とすると、断面積は</p>
+<div class="proof-equations">\[S(x)=\pi\{R(x)^2-r(x)^2\}\]</div>
+<p>よって、回転体の体積は</p>
+<div class="formula">\[V=\pi\int_a^b\{R(x)^2-r(x)^2\}\,dx\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 250" role="img" aria-labelledby="washer-volume-title">
+<title id="washer-volume-title">内側と外側の半径が異なる回転体の円環状の断面</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M45 223V18M18 126H408" stroke="#344353" stroke-width="1.4"/>
+  <path d="M41 27L45 18L49 27M400 122L408 126L400 130" fill="#344353" stroke="#344353"/>
+  <path d="M105 73 Q214 67 330 41 A23 85 0 0 1 330 211 Q214 185 105 179 A14 53 0 0 1 105 73Z" fill="#edf5fa" stroke="#406e90" stroke-width="1.7"/>
+  <path d="M105 104 Q214 103 330 96 A8 30 0 0 1 330 156 Q214 149 105 148 A6 22 0 0 1 105 104Z" fill="#fff" fill-opacity=".74"/>
+  <path d="M105 104Q214 103 330 96M105 148Q214 149 330 156" stroke="#738da2" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <path d="M105 73 A14 53 0 0 1 105 179M105 104 A6 22 0 0 1 105 148" stroke="#728b9f" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- The pale blue ring at the fixed position x is not a full disk. -->
+  <path d="M215 62.2 A18 63.8 0 1 0 215 189.8 A18 63.8 0 1 0 215 62.2Z M215 101.5 A7 24.5 0 1 0 215 150.5 A7 24.5 0 1 0 215 101.5Z" fill="#9ecfed" fill-opacity=".78" fill-rule="evenodd"/>
+  <path d="M215 62.2 A18 63.8 0 0 0 215 189.8M215 101.5 A7 24.5 0 0 0 215 150.5" stroke="#2676a9" stroke-width="1.65"/>
+  <path d="M215 62.2 A18 63.8 0 0 1 215 189.8M215 101.5 A7 24.5 0 0 1 215 150.5" stroke="#2676a9" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <!-- The end face has a true visible opening. -->
+  <path d="M330 41 A23 85 0 1 0 330 211 A23 85 0 1 0 330 41Z M330 96 A8 30 0 1 0 330 156 A8 30 0 1 0 330 96Z" fill="#d6e9f5" fill-rule="evenodd" stroke="#406e90" stroke-width="1.5"/>
+  <ellipse cx="330" cy="126" rx="8" ry="30" fill="#fff" stroke="#406e90" stroke-width="1.4"/>
+  <path d="M105 126H330" stroke="#536577" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <path d="M345 126H408" stroke="#344353" stroke-width="1.4"/>
+  <path d="M105 73Q214 67 330 41" stroke="#236da2" stroke-width="2"/>
+  <path d="M215 62.2V126M211 62.2H219M215 126V150.5M211 150.5H219M217 88L242 82H258M216 145L243 159H258M178 216L205 177" stroke="#285e86" stroke-width="1.2"/>
+</g>
+<g fill="#344353"><circle cx="105" cy="126" r="2.5"/><circle cx="215" cy="126" r="2.5"/><circle cx="330" cy="126" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
+  <text x="33" y="19">y</text><text x="412" y="140">x</text><text x="31" y="141">O</text>
+  <text x="105" y="142" text-anchor="middle">a</text><text x="230" y="142">x</text><text x="330" y="143" text-anchor="middle">b</text>
+  <text x="262" y="86" fill="#285e86">R(x)</text><text x="262" y="164" fill="#285e86">r(x)</text><text x="173" y="225" text-anchor="end" fill="#285e86">S(x)</text>
+</g>
+</svg>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題7　2曲線で囲まれた部分の回転体</h3>
+<p>2曲線 \(y=\sqrt{x}\)、\(y=x\) で囲まれた部分を、\(x\) 軸のまわりに1回転させてできる立体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>2曲線の交点の \(x\) 座標は、\(\sqrt{x}=x\) より、\(x=0,1\) です。</p>
+<p>\(0\leqq x\leqq1\) において、\(\sqrt{x}\geqq x\) なので、外側の半径は \(\sqrt{x}\)、内側の半径は \(x\) です。</p>
+<p>したがって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=\pi\int_0^1\{(\sqrt{x})^2-x^2\}\,dx\\
+&amp;=\pi\int_0^1(x-x^2)\,dx\\
+&amp;=\pi\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1\\
+&amp;=\frac{\pi}{6}
+\end{aligned}\]</div>
+</div>
+<div>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 245" role="img" aria-labelledby="washer-curves-title">
+<title id="washer-curves-title">y=√xとy=xの間の領域、およびその回転で得られる円環の断面</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M55 216V16M20 190H245" stroke="#344353" stroke-width="1.4"/>
+  <path d="M51 24L55 16L59 24M237 186L245 190L237 194" fill="#344353" stroke="#344353"/>
+  <path d="M55 190 Q55 109 217 28 L55 190Z" fill="#c3e1f3" fill-opacity=".9"/>
+  <path d="M55 190Q55 109 217 28" stroke="#236da2" stroke-width="2.2"/>
+  <path d="M55 190L217 28" stroke="#b35c35" stroke-width="2"/>
+  <path d="M217 28V190M55 28H217" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 4"/>
+  <!-- At the chosen x position the vertical segment spans the annular washer. -->
+  <path d="M112 190V94" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 3"/>
+  <path d="M112 94V133" stroke="#2676a9" stroke-width="3"/>
+  <path d="M111 92L126 81" stroke="#285e86" stroke-width="1.1"/>
+  <!-- Cross section perpendicular to x: outer and inner radii. -->
+  <circle cx="341" cy="131" r="59" fill="#add7ef" stroke="#2676a9" stroke-width="1.5"/>
+  <circle cx="341" cy="131" r="35" fill="white" stroke="#285e86" stroke-width="1.3"/>
+  <path d="M341 131V72M341 131H376" stroke="#285e86" stroke-width="1.35"/>
+  <path d="M338 72H344M376 128V134" stroke="#285e86" stroke-width="1.15"/>
+  
+  <path d="M348 91l4-2 3 7 4-13h15M135 56l4-2 3 7 4-13h15" stroke="#285e86" stroke-width="1.15"/>
+</g>
+<g fill="#344353"><circle cx="55" cy="190" r="2.5"/><circle cx="217" cy="28" r="2.5"/><circle cx="341" cy="131" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-style="italic" font-size="16">
+  <text x="43" y="16">y</text><text x="247" y="204">x</text><text x="42" y="207">O</text>
+  <text x="217" y="207" text-anchor="middle">1</text><text x="46" y="33" text-anchor="end">1</text><text x="112" y="207" text-anchor="middle">x</text>
+  <text x="105" y="61" fill="#236da2">y =</text><text x="149" y="61" fill="#236da2">x</text>
+  <text x="161" y="133" fill="#b35c35">y = x</text>
+  <text x="362" y="96" fill="#285e86">x</text><text x="356" y="148" fill="#285e86">x</text>
+  <text x="341" y="215" text-anchor="middle" fill="#285e86">S(x)</text>
+</g>
+</svg>
+</div>
+</div>
+</div>
+<div class="example vol-intro-example">
+<h3>例題8　タイヤのチューブ（円環体）の体積</h3>
+<p>中心が \((0,R)\)、半径が \(r\) の円（\(R>r>0\)）で囲まれた部分を、\(x\) 軸のまわりに1回転させてできる円環体の体積を求めなさい。</p>
+<div class="vol-example-grid">
+<div class="solution">
+<p>円の方程式は</p>
+<div class="proof-equations">\[x^2+(y-R)^2=r^2\]</div>
+<p>これを \(y\) について解くと、</p>
+<div class="proof-equations">\[y=R\pm\sqrt{r^2-x^2}\]</div>
+<p>\(-r\leqq x\leqq r\) において、外側の半径は \(R+\sqrt{r^2-x^2}\)、内側の半径は \(R-\sqrt{r^2-x^2}\) です。</p>
+<p>したがって、断面積は</p>
+<div class="proof-equations">\[\begin{aligned}
+S(x)&amp;=\pi(R+\sqrt{r^2-x^2})^2\\
+&amp;\quad -\pi(R-\sqrt{r^2-x^2})^2\\
+&amp;=4\pi R\sqrt{r^2-x^2}
+\end{aligned}\]</div>
+<p>よって、求める体積は</p>
+<div class="proof-equations">\[\begin{aligned}
+V&amp;=4\pi R\int_{-r}^{r}\sqrt{r^2-x^2}\,dx\\
+&amp;=4\pi R\cdot\frac{1}{2}\pi r^2\\
+&amp;=2\pi^2Rr^2
+\end{aligned}\]</div>
+<p>ここで、\(\displaystyle\int_{-r}^{r}\sqrt{r^2-x^2}\,dx\) は、半径 \(r\) の半円の面積です。</p>
+</div>
+<div>
+<h4 style="font-size:16px;color:#20527b;margin:0 0 4px">回転前の円</h4>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 246" role="img" aria-labelledby="torus-circle-title">
+<title id="torus-circle-title">中心が(0,R)、半径がrの円と、x軸から測った外側と内側の半径</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M164 233V13M38 208H406" stroke="#344353" stroke-width="1.4"/>
+  <path d="M160 22L164 13L168 22M398 204L406 208L398 212" fill="#344353" stroke="#344353"/>
+  <circle cx="164" cy="91" r="54" fill="#c7e3f4" stroke="#236da2" stroke-width="1.8"/>
+  <path d="M164 91H110" stroke="#285e86" stroke-width="1.2"/>
+  <path d="M110 91V208M218 91V208M192 44.83V208M164 91V145" stroke="#8196a7" stroke-width="1" stroke-dasharray="4 4"/>
+  <path d="M192 44.83V137.17" stroke="#2676a9" stroke-width="3.0"/>
+  <path d="M192 44.83H248M192 137.17H248" stroke="#285e86" stroke-width="1.1"/>
+  <path d="M281 44l4-2 3 7 4-13h49M281 136l4-2 3 7 4-13h49" stroke="#285e86" stroke-width="1.1"/>
+</g>
+<g fill="#344353"><circle cx="164" cy="91" r="2.7"/><circle cx="164" cy="208" r="2.5"/><circle cx="192" cy="208" r="2.5"/></g>
+<g fill="#25384c" font-family="'Times New Roman','Cambria Math',serif" font-style="italic" font-size="16">
+  <text x="152" y="14">y</text><text x="409" y="222">x</text><text x="150" y="225">O</text>
+  <text x="158" y="106" text-anchor="end">R</text><text x="136" y="83" text-anchor="middle">r</text>
+  <text x="110" y="225" text-anchor="middle">−r</text><text x="218" y="225" text-anchor="middle">r</text><text x="192" y="225" text-anchor="middle">x</text>
+  <text x="252" y="49" fill="#285e86">R +</text><text x="295" y="49" fill="#285e86">r² − x²</text>
+  <text x="252" y="141" fill="#285e86">R −</text><text x="295" y="141" fill="#285e86">r² − x²</text>
+</g>
+</svg>
+<h4 style="font-size:16px;color:#20527b;margin:8px 0 4px">回転後の立体</h4>
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 250" role="img" aria-labelledby="torus-solid-title">
+<title id="torus-solid-title">円をx軸まわりに1回転してできる円環体</title>
+<defs>
+  <linearGradient id="torus-fallback-shade" x1="0" x2="1" y1="0" y2="1">
+    <stop offset="0" stop-color="#96cdec"/><stop offset=".5" stop-color="#5898c1"/><stop offset="1" stop-color="#3e6c86"/>
+  </linearGradient>
+</defs>
+<path d="M42 123H398" fill="none" stroke="#536577" stroke-width="1.4" stroke-dasharray="5 4"/>
+<g id="torus-solid-mesh" stroke-width=".45" stroke-linejoin="round">
+  <path d="M215 25A85 98 0 1 0 215 221A85 98 0 1 0 215 25Z M215 83A29 40 0 1 0 215 163A29 40 0 1 0 215 83Z" fill="url(#torus-fallback-shade)" fill-rule="evenodd"/>
+</g>
+<path d="M310 123H402 M394 119L402 123L394 127" fill="none" stroke="#344353" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="406" y="138" font-family="'Times New Roman','Cambria Math',serif" font-size="16" font-style="italic" fill="#25384c">x</text>
+</svg>
+</div>
+</div>
+</div>
+<p class="proof-note">回転軸が直線 \(y=k\) の場合も、回転軸から測った距離で半径を表します。</p>
+</section>
+<script id="torus-render-script">
+(function(){
+"use strict";
+const mesh=document.getElementById("torus-solid-mesh");
+if(!mesh)return;
+const R=2.1,r=.85,theta=35*Math.PI/180,cs=Math.cos(theta),sn=Math.sin(theta);
+const N=56,M=24,du=2*Math.PI/N,dv=2*Math.PI/M;
+function project(u,v){
+ const x=r*Math.sin(v),y=(R+r*Math.cos(v))*Math.cos(u),z=(R+r*Math.cos(v))*Math.sin(u);
+ return [215+33*(sn*x-cs*z),123-33*y,cs*x+sn*z];
+}
+function shade(u,v){
+ const nx=Math.sin(v),ny=Math.cos(v)*Math.cos(u),nz=Math.cos(v)*Math.sin(u);
+ const dot=-.36*(sn*nx-cs*nz)+.6*ny+.71*(cs*nx+sn*nz);
+ const f=.65+.52*Math.max(dot,0);
+ return "rgb("+[100,170,212].map(k=>Math.min(255,Math.round(k*f))).join(",")+")";
+}
+const faces=[];
+for(let i=0;i<N;i++)for(let j=0;j<M;j++){
+ const u=i*du,v=j*dv,ps=[project(u,v),project(u+du,v),project(u+du,v+dv),project(u,v+dv)];
+ const depth=ps.reduce((a,p)=>a+p[2],0)/4;
+ const d="M"+ps.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1)).join("L")+"Z";
+ faces.push({depth,d,color:shade(u+du/2,v+dv/2)});
+}
+faces.sort((a,b)=>a.depth-b.depth);
+mesh.innerHTML=faces.map(f=>'<path d="'+f.d+'" fill="'+f.color+'" stroke="'+f.color+'"/>').join("");
+})();
+</script>
 <section class="panel"><h2>5．回転体以外の立体</h2><p>断面が正方形、三角形、半円などの場合も、断面積 \(S(x)\) が求められれば同じ公式で体積が計算できます。</p><p>例えば、一辺が \(x\) の正方形が \(x\) 軸に垂直な断面となる立体（\(0\leqq x\leqq2\)）では、</p><div class="formula">\[V=\int_0^2 x^2\,dx=\left[\frac{x^3}{3}\right]_0^2=\frac83\]</div></section>
 <section class="panel"><h2 id="hs-examples">6．例題と詳しい解説</h2>
-<div class="example"><h3>例題7　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
-<div class="example"><h3>例題8　2曲線の間を回転する</h3><p>\(y=\sqrt{x}\) と \(y=x\) で囲まれた部分を \(x\) 軸のまわりに回転させた体積を求めなさい。</p><div class="solution"><p>交点は \(x=0,1\)。\(0\leqq x\leqq1\) では \(\sqrt{x}\geqq x\) なので、外半径は \(\sqrt{x}\)、内半径は \(x\)。</p><div class="formula">\[V=\pi\int_0^1(x-x^2)\,dx=\pi\left[\frac{x^2}2-\frac{x^3}3\right]_0^1=\frac\pi6\]</div></div></div>
-<div class="example"><h3>例題9　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
-<div class="example"><h3>例題10　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
+<div class="example"><h3>例題9　円錐の体積</h3><p>\(y=x\)、\(x=0\)、\(x=2\)、\(x\) 軸で囲まれた部分を \(x\) 軸のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので断面積は \(\pi x^2\) です。</p><div class="formula">\[V=\pi\int_0^2 x^2\,dx=\pi\left[\frac{x^3}{3}\right]_0^2=\frac{8\pi}{3}\]</div></div></div>
+<div class="example"><h3>例題10　回転軸が \(x\) 軸以外</h3><p>\(y=x^2\) と \(y=1\) で囲まれた部分を、直線 \(y=1\) のまわりに回転させる。体積を求めなさい。</p><div class="solution"><p>交点は \(x=\pm1\)。回転軸からの半径は \(1-x^2\)。</p><div class="formula">\[\begin{aligned}V&amp;=\pi\int_{-1}^{1}(1-x^2)^2\,dx\\&amp;=2\pi\int_0^1(1-2x^2+x^4)\,dx=\frac{16\pi}{15}\end{aligned}\]</div></div></div>
+<div class="example"><h3>例題11　半円形の断面</h3><p>\(0\leqq x\leqq2\) の各点で、直径が \(2x\) の半円を断面にもつ立体の体積を求めなさい。</p><div class="solution"><p>半径は \(x\) なので、半円の面積は \(S(x)=\frac12\pi x^2\)。</p><div class="formula">\[V=\frac\pi2\int_0^2x^2\,dx=\frac{4\pi}{3}\]</div></div></div></section>
 <section class="panel"><h2 id="hs-practice">7．練習問題</h2><p>自分で計算してから、解答・解説を開いて確かめましょう。</p>
 <div class="quiz"><strong>問1</strong>　\(y=x^2\)（\(0\leqq x\leqq1\)）と \(x\) 軸に囲まれた部分を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^1x^4\,dx=\frac\pi5\]</div></details></div>
 <div class="quiz"><strong>問2</strong>　\(y=\sqrt{x}\)（\(0\leqq x\leqq4\)）を \(x\) 軸まわりに回転させる。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[V=\pi\int_0^4x\,dx=8\pi\]</div></details></div>
