@@ -48,7 +48,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>mjx-container{font-size:100%!important}mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important}</style>
 <style>
 .rf-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}.rf-split>*{min-width:0}
-.rf-figure{margin:0;text-align:center}.rf-plot{position:relative;width:100%;max-width:390px;margin:0 auto}.rf-figure canvas{width:100%;max-width:none;margin:0 auto;aspect-ratio:1/1;display:block}.rf-axis{position:absolute;transform:translate(-50%,-50%);line-height:1!important;font-size:15.5px!important;color:#26384b;pointer-events:none;white-space:nowrap}.rf-axis-x{left:97.78%;top:47.5%}.rf-axis-y{left:53.06%;top:2.5%}.rf-axis-o{left:47.22%;top:53.06%}.rf-axis mjx-container{font-size:100%!important;margin:0!important}
+.rf-figure{margin:0;text-align:center}.rf-plot{position:relative;width:100%;max-width:390px;margin:0 auto}.rf-figure canvas{width:100%;max-width:none;margin:0 auto;aspect-ratio:1/1;display:block}.rf-axis{position:absolute;transform:translate(-50%,-50%);line-height:1!important;font-size:15.5px!important;color:#26384b;pointer-events:none;white-space:nowrap}.rf-axis-x{left:97.78%;top:47.5%}.rf-axis-y{left:53.06%;top:2.5%}.rf-axis-o{left:47.22%;top:53.06%}#linear-plot .rf-axis-x{top:66.79%}#linear-plot .rf-axis-y{left:33.77%}#linear-plot .rf-axis-o{left:27.94%;top:72.35%}.rf-axis mjx-container{font-size:100%!important;margin:0!important}
 .rf-figure figcaption{font-size:15px;color:#526a80;margin:5px 0}
 .rf-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rf-pair .rf-plot{max-width:320px}
 .rf-formula{background:#eaf4fe;padding:10px 16px;border-radius:8px;margin:12px 0;overflow-x:auto}
@@ -87,7 +87,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="rf-split"><div><p>次の関数のグラフを考えます。</p>
 <div class="formula">\[y=\frac{2x+1}{x-3}\]</div><p>分子を分母 \(x-3\) を用いて変形します。</p>
 <div class="formula">\[\begin{aligned}y&amp;=\frac{2(x-3)+7}{x-3}\\[4pt]&amp;=2+\frac{7}{x-3}\\[4pt]&amp;=\frac{7}{x-3}+2\end{aligned}\]</div>
-<p>これより \(y=\dfrac7x\) のグラフを \(x\) 軸方向に3、\(y\) 軸方向に2だけ平行移動したものです。</p><p>定義域は \(x\ne3\)、値域は \(y\ne2\)、漸近線は \(x=3,\ y=2\) です。</p></div><figure class="rf-figure"><div class="rf-plot"><canvas id="linear-example" width="720" height="720" role="img" aria-label="分子・分母が一次式の分数関数"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><figcaption>分子・分母が一次式の分数関数</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
+<p>これより \(y=\dfrac7x\) のグラフを \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(2\) だけ平行移動したものです。</p><p>定義域は \(x\ne3\)、値域は \(y\ne2\)、漸近線は \(x=3,\ y=2\) です。</p></div><figure class="rf-figure"><div class="rf-plot" id="linear-plot"><canvas id="linear-example" width="720" height="720" role="img" aria-label="分子・分母が一次式の分数関数"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><figcaption>分子・分母が一次式の分数関数</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
 <h3>一般の場合</h3><p>\(c\ne0,\ ad-bc\ne0\) とします。分子を分母 \(cx+d\) を用いて書き換えると、</p>
 <div class="formula">\[\begin{aligned}
 y&amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
@@ -113,13 +113,14 @@ function plot(id,k,p,q,base=false,extent=7){
  const el=get(id),ctx=el.getContext('2d'),W=360,M=18,L=W-M,R=M,U=(W-2*M)/(2*extent),C=W/2;
  const fontScale=W/(el.getBoundingClientRect().width||W);
  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,W);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,W);
- const X=x=>C+x*U,Y=y=>C-y*U;
+ const viewCenter=id==='linear-example'?3:0,low=viewCenter-extent,high=viewCenter+extent;
+ const X=x=>C+(x-viewCenter)*U,Y=y=>C-(y-viewCenter)*U;
  const line=(x1,y1,x2,y2,color,width,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
  ctx.save();ctx.beginPath();ctx.rect(M,M,W-2*M,W-2*M);ctx.clip();
  line(M,Y(0),L,Y(0),'#526274',1.2);line(X(0),M,X(0),L,'#526274',1.2);
  const curve=(a,b,d,color,width,dash=[])=>{
  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
- for(const [lo,hi] of [[-extent,b-.015],[b+.015,extent]]){
+ for(const [lo,hi] of [[low,b-.015],[b+.015,high]]){
  if(lo>=hi)continue;ctx.beginPath();let started=false;
  for(let x=lo;x<=hi;x+=.009){let y=a/(x-b)+d;if(!Number.isFinite(y)||Math.abs(y)>extent*4){started=false;continue;}if(!started){ctx.moveTo(X(x),Y(y));started=true;}else ctx.lineTo(X(x),Y(y));}
  ctx.stroke();}ctx.setLineDash([]);
@@ -129,7 +130,7 @@ function plot(id,k,p,q,base=false,extent=7){
  curve(k,p,q,blue,2.2);
  ctx.restore();
  ctx.font=(12*fontScale)+'px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.textBaseline='middle';
- for(let v=-Math.floor(extent);v<=extent;v++){if(v===0||Math.abs(v)===extent)continue;
+ for(let v=Math.ceil(low);v<=high;v++){if(v===0||v===low||v===high)continue;
  line(X(v),Y(0)-3,X(v),Y(0)+3,'#526274',.8);line(X(0)-3,Y(v),X(0)+3,Y(v),'#526274',.8);
  if(v%2===0){ctx.fillText(String(v),X(v),Y(0)+11);ctx.textAlign='right';ctx.fillText(String(v),X(0)-7,Y(v));ctx.textAlign='center';}
  }
