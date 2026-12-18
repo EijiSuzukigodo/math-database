@@ -46,38 +46,106 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
 <style>mjx-container{font-size:100%!important}mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important}</style>
-</head><body>
+<style>
+.rf-split{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:24px;align-items:start}.rf-split>*{min-width:0}
+.rf-figure{margin:0;text-align:center}.rf-figure canvas{width:100%;max-width:390px;margin:0 auto;aspect-ratio:1/1;display:block}
+.rf-figure figcaption{font-size:15px;color:#526a80;margin:5px 0}
+.rf-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rf-pair .rf-figure canvas{max-width:320px}
+.rf-formula{background:#eaf4fe;padding:10px 16px;border-radius:8px;margin:12px 0;overflow-x:auto}
+.rf-controls label{margin:8px 0}.rf-controls input[type=range]{display:block;margin-top:3px}
+.rf-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 17px;font-size:14px;color:#374b61}.rf-line{display:inline-block;width:23px;vertical-align:middle;border-top:2px solid #1765ad;margin-right:5px}.rf-red{border-top:2px dashed #c94750}.rf-grey{border-top:2px dotted #888}
+.rf-table{border-collapse:collapse;margin:8px 0;width:100%;text-align:center}.rf-table th,.rf-table td{border:1px solid #d6e3f0;padding:6px 4px}.rf-table th{background:#eaf4fe}
+.example{background:#eaf4fe;border-left-color:#4c89bc}.answer{background:white;border:0;padding:6px 10px}
+.rf-live-equation{font-family:"Times New Roman",serif;font-size:20px;display:flex;align-items:center;gap:5px;flex-wrap:wrap}.rf-frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.3}.rf-frac span:first-child{border-bottom:1px solid currentColor;padding:0 5px}.rf-frac span:last-child{padding:0 5px}
+@media(max-width:720px){.rf-split{grid-template-columns:1fr;gap:10px}.rf-pair{gap:10px}.rf-figure canvas{max-width:340px}}
+@media(max-width:450px){.rf-pair{grid-template-columns:1fr}}
+</style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
-<main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>分数関数の定義域と漸近線を求め、基本となるグラフの平行移動を利用してグラフを描きます。</p></section>
-<article class="paper"><h2 id="hs-explanation">1．分数関数とは</h2><p>分母に変数を含む分数式で表された関数を<strong>分数関数</strong>といいます。まず基本の関数を考えます。</p><div class="formula">\[y=\frac{1}{x}\quad(x\ne0)\]</div><p>この関数は、\(x\) が正なら \(y\) も正、\(x\) が負なら \(y\) も負です。また、\(x\) の絶対値が大きくなると \(y\) は0に近づきます。</p><p>一方、\(x\) を0に近づけると、関数値の絶対値は大きくなります。ただし \(x=0\) は定義域に含まれません。</p><div class="formula">\[y=\frac{a}{x-p}+q\qquad(a\ne0)\]</div><p>この形では、グラフは \(y=\dfrac{a}{x}\) のグラフを右に \(p\)、上に \(q\) だけ平行移動したものです（負の場合は反対方向）。</p><div class="note"><strong>重要：</strong>定義域は \(x\ne p\)、漸近線は \(x=p\) と \(y=q\) です。漸近線とは、グラフが限りなく近づいていく直線のことです。</div></article>
-<article class="paper"><span class="pill">動く図形</span><h2>2．グラフを動かして理解する</h2><p>スライダーを動かすと、\(a\)、\(p\)、\(q\) の値が変化します。<strong>青い曲線</strong>が分数関数、<strong>赤い破線</strong>が漸近線です。</p>
-<div class="graph-wrap"><div class="graph-panel"><canvas aria-label="分数関数のグラフ。スライダーで係数を変えられます" height="640" id="graph" role="img" width="640"></canvas></div><div><label for="paramA">係数 \(a\) ： <output class="live-number" id="aval">1</output><input id="paramA" max="5" min="-5" step="0.5" type="range" value="1"/></label><label for="paramP">左右への移動 \(p\) ： <output class="live-number" id="pval">2</output><input id="paramP" max="4" min="-4" step="0.5" type="range" value="2"/></label><label for="paramQ">上下への移動 \(q\) ： <output class="live-number" id="qval">1</output><input id="paramQ" max="4" min="-4" step="0.5" type="range" value="1"/></label><button class="button" id="reset" type="button">初期値に戻す</button><div class="live-info"><div id="expressionText">y = 1/(x − 2) + 1</div><div id="asymptoteText">漸近線：x = 2，y = 1</div><div id="domainText">定義域：x ≠ 2</div></div><p class="muted">※ \(a=0\) では分数関数でなく定数関数となるため、グラフの漸近線の扱いが変わります。ここではスライダーで0を選ぶと、最も近い0.5に調整します。</p></div></div>
-<h3>観察のポイント</h3><p>① \(p\) だけを変えると、垂直な漸近線はどう動くでしょうか。② \(q\) だけを変えると、水平な漸近線はどう動くでしょうか。③ \(a\) の符号を変えると、曲線が存在する象限の位置関係はどう変わるでしょうか。</p></article>
-<article class="paper"><span class="pill">解説付き例題</span><h2 id="hs-examples">3．例題と詳しい解答</h2><div class="example"><strong>例題1</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
-<div class="example"><strong>例題2</strong><p>\(y=\dfrac{2x+1}{x-1}\) を \(y=\dfrac{a}{x-p}+q\) の形に変形し、漸近線を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>分子を分母 \(x-1\) を利用して書き換えます。</p><div class="formula">\[\begin{aligned}2x+1&amp;=2(x-1)+3\\[3pt]\frac{2x+1}{x-1}&amp;=2+\frac{3}{x-1}\end{aligned}\]</div><p>したがって \(a=3,\ p=1,\ q=2\) であり、漸近線は \(x=1,\ y=2\) です。</p></div>
-<div class="example"><strong>例題3</strong><p>\(y=\dfrac{2}{x+1}-1\) の \(x\) 切片と \(y\) 切片を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>\(x\) 切片は \(y=0\) とおいて、\(\dfrac2{x+1}=1\) から \(x=1\)。\(y\) 切片は \(x=0\) を代入すると \(y=2-1=1\)。よって交点はどちらも座標が1であり、</p><div class="formula">\[(1,0),\qquad(0,1)\]</div></div></article>
-<article class="paper"><span class="pill">練習問題</span><h2 id="hs-practice">4．自分で解いてみよう</h2><div class="exercise"><strong>練習1</strong><p>\(y=\dfrac{3}{x+1}-2\) の定義域と漸近線を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>分母が0となる \(x=-1\) を除きます。\(x\ne-1\)、漸近線は \(x=-1,\ y=-2\) です。</p></details></div><div class="exercise"><strong>練習2</strong><p>\(y=\dfrac{x+4}{x-2}\) を平行移動が分かる形に変形しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[\frac{x+4}{x-2}=\frac{(x-2)+6}{x-2}=1+\frac6{x-2}\]</div><p>漸近線は \(x=2\) と \(y=1\) です。</p></details></div><div class="exercise"><strong>練習3</strong><p>\(y=\dfrac{-2}{x-1}+3\) のグラフは、中心 \((1,3)\) に対してどのような対称性をもつか説明しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>グラフは点 \((1,3)\) に関して点対称です。\(x-1\) の符号を反転すると、\(y-3\) の符号も反転するからです。</p></details></div></article>
-<article class="paper"><span class="pill">発展問題</span><h2>5．漸近線から式を求める</h2><div class="example"><p>\(y=\dfrac{a}{x-p}+q\) の漸近線が \(x=1\)、\(y=-2\) で、グラフが点 \((3,1)\) を通るとき、関数の式を求めなさい。</p></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer"><p>漸近線から \(p=1\)、\(q=-2\) です。したがって \(y=\dfrac{a}{x-1}-2\)。点 \((3,1)\) を代入して</p><div class="formula">\[1=\frac{a}{3-1}-2\quad\Longrightarrow\quad a=6\]</div><p>求める関数は \(y=\dfrac6{x-1}-2\) です。</p></div></details></article>
-<article class="paper"><h2 id="hs-summary">6．まとめ</h2><p>分数関数 \(y=\dfrac{a}{x-p}+q\)（\(a\ne0\)）のグラフでは、<strong>① 定義域 \(x\ne p\)、② 漸近線 \(x=p,\ y=q\)、③ 基本グラフの平行移動</strong>の3点を確認しましょう。</p></article>
-<nav id="md3-bottom-return"></nav></main>
-<script>
+<main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。</p></section>
+<article class="paper">
+<h2 id="hs-explanation">1．\(y=\dfrac{k}{x}\) のグラフ</h2>
+<p>まず、反比例の関数を考えます。</p>
+<div class="rf-pair"><div><div class="formula">\[y=\frac{2}{x}\]</div><table class="rf-table"><tr><th>\(x\)</th><td>−2</td><td>−1</td><td>1</td><td>2</td></tr><tr><th>\(y\)</th><td>−1</td><td>−2</td><td>2</td><td>1</td></tr></table><figure class="rf-figure"><canvas id="basic-pos" width="720" height="720" role="img" aria-label="第1象限・第3象限"></canvas><figcaption>第1象限・第3象限</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
+<div><div class="formula">\[y=-\frac{2}{x}\]</div><table class="rf-table"><tr><th>\(x\)</th><td>−2</td><td>−1</td><td>1</td><td>2</td></tr><tr><th>\(y\)</th><td>1</td><td>2</td><td>−2</td><td>−1</td></tr></table><figure class="rf-figure"><canvas id="basic-neg" width="720" height="720" role="img" aria-label="第2象限・第4象限"></canvas><figcaption>第2象限・第4象限</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div></div>
+<p>このように、多項式の商で表される関数を<strong>分数関数</strong>といいます。分母が0となる値は定義域に含まれません。</p>
+<p>どちらのグラフも、\(x\) の絶対値が大きくなると \(y\) は0に近づき、\(x\) が0に近づくと \(y\) の絶対値は大きくなります。このように、グラフが限りなく近づいていく直線を<strong>漸近線</strong>といいます。</p>
+<h3>一般の場合</h3>
+<div class="rf-formula">\[y=\frac{k}{x}\qquad(k\ne0)\]
+<ul><li>定義域：\(x\ne0\)　　 値域：\(y\ne0\)</li><li>漸近線：\(x=0,\quad y=0\)</li><li>原点に関して対称です。</li><li>\(k&gt;0\) のとき第1・第3象限、\(k&lt;0\) のとき第2・第4象限にグラフがあります。</li></ul></div>
+<div class="rf-split"><figure class="rf-figure"><canvas id="basic-live" width="720" height="720" role="img" aria-label="k の値とグラフの変化"></canvas><figcaption>k の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure><div class="rf-controls"><label for="basick">\(k\) ： <output class="live-number" id="basick-out">2</output><input id="basick" type="range" min="-6" max="6" value="2" step="0.5"></label><button class="button" id="basic-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="basic-num">2</span><span id="basic-den">x</span></span><span id="basic-shift"></span></div><p id="basic-info" style="margin:8px 0 0"></p></div><p class="muted">ここでは \(k\ne0\) とし、0を飛ばして値を変えます。</p></div></div>
+</article><article class="paper"><h2>2．\(y=\dfrac{k}{x-p}+q\) のグラフ</h2>
+<div class="rf-split"><div><p>例えば、次の関数のグラフを考えます。</p><div class="formula">\[y=\frac{2}{x-3}+1\]</div>
+<p>式を変形すると</p><div class="formula">\[y-1=\frac{2}{x-3}\]</div>
+<p>ここで、\(X=x-3,\ Y=y-1\) とおくと、</p><div class="formula">\[Y=\frac{2}{X}\]</div>
+<p>したがって、\(y=\dfrac2x\) のグラフを \(x\) 軸方向に3、\(y\) 軸方向に1だけ平行移動したものです。</p><p>漸近線は \(x=3,\ y=1\) で、点 \((3,1)\) に関して対称です。</p></div><figure class="rf-figure"><canvas id="shift-example" width="720" height="720" role="img" aria-label="平行移動したグラフ"></canvas><figcaption>平行移動したグラフ</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure></div>
+<h3>一般の場合</h3>
+<div class="rf-formula">\[y=\frac{k}{x-p}+q\qquad(k\ne0)\]
+<p>\(y=\dfrac{k}{x}\) のグラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動したものです。</p>
+<ul><li>定義域：\(x\ne p\)　　 値域：\(y\ne q\)</li><li>漸近線：\(x=p,\quad y=q\)</li><li>点 \((p,q)\) に関して対称です。</li></ul></div>
+<div class="rf-split"><figure class="rf-figure"><canvas id="shift-live" width="720" height="720" role="img" aria-label="k、p、q の値とグラフの変化"></canvas><figcaption>k、p、q の値とグラフの変化</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span><span><i class="rf-line rf-grey"></i>移動前</span></div></figure><div class="rf-controls"><label for="shiftk">\(k\) ： <output class="live-number" id="shiftk-out">2</output><input id="shiftk" type="range" min="-6" max="6" value="2" step="0.5"></label><label for="shiftp">\(p\) ： <output class="live-number" id="shiftp-out">3</output><input id="shiftp" type="range" min="-4" max="4" value="3" step="1"></label><label for="shiftq">\(q\) ： <output class="live-number" id="shiftq-out">1</output><input id="shiftq" type="range" min="-4" max="4" value="1" step="1"></label><button class="button" id="shift-reset" type="button">初期状態に戻す</button><div class="live-info"><div class="rf-live-equation" aria-label="現在の関数式"><i>y</i> = <span class="rf-frac"><span id="shift-num">2</span><span id="shift-den">x − 3</span></span><span id="shift-shift">+ 1</span></div><p id="shift-info" style="margin:8px 0 0"></p></div><p class="muted">ここでは \(k\ne0\) とし、0を飛ばして値を変えます。</p></div></div>
+</article><article class="paper"><h2>3．\(y=\dfrac{ax+b}{cx+d}\) のグラフ</h2>
+<div class="rf-split"><div><p>次の関数のグラフを考えます。</p>
+<div class="formula">\[y=\frac{2x+1}{x-3}\]</div><p>分子を分母 \(x-3\) を用いて変形します。</p>
+<div class="formula">\[\begin{aligned}y&amp;=\frac{2(x-3)+7}{x-3}\\[4pt]&amp;=2+\frac{7}{x-3}\\[4pt]&amp;=\frac{7}{x-3}+2\end{aligned}\]</div>
+<p>これより \(y=\dfrac7x\) のグラフを \(x\) 軸方向に3、\(y\) 軸方向に2だけ平行移動したものです。</p><p>定義域は \(x\ne3\)、値域は \(y\ne2\)、漸近線は \(x=3,\ y=2\) です。</p></div><figure class="rf-figure"><canvas id="linear-example" width="720" height="720" role="img" aria-label="分子・分母が一次式の分数関数"></canvas><figcaption>分子・分母が一次式の分数関数</figcaption><div class="rf-legend"><span><i class="rf-line"></i>分数関数</span><span><i class="rf-line rf-red"></i>漸近線</span></div></figure></div>
+<h3>一般の場合</h3><p>\(c\ne0,\ ad-bc\ne0\) とします。分子を分母 \(cx+d\) を用いて書き換えると、</p>
+<div class="formula">\[\begin{aligned}
+y&amp;=\frac{\dfrac{a}{c}(cx+d)+\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
+&amp;=\frac{a}{c}+\frac{\dfrac{bc-ad}{c}}{cx+d}\\[4pt]
+&amp;=\frac{\dfrac{bc-ad}{c^2}}{x+\dfrac{d}{c}}+\frac{a}{c}
+\end{aligned}\]</div>
+<div class="rf-formula"><p>この形に変形すれば、2番で学んだグラフを利用できます。</p>
+<div class="formula">\[k=\frac{bc-ad}{c^2},\quad p=-\frac{d}{c},\quad q=\frac{a}{c}\]</div>
+<p>漸近線は \(\displaystyle x=-\frac{d}{c},\ y=\frac{a}{c}\) です。</p></div>
+<p>なお、\(ad-bc=0\) のときは、\(x=-\dfrac{d}{c}\) を除いた定数関数となります。</p>
+</article><article class="paper"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1</strong><p>関数 \(y=\dfrac{1}{x-2}+1\) の定義域と漸近線を求め、グラフの特徴を説明しなさい。</p></div><div class="answer"><strong>解答</strong><p>分母が0になる \(x=2\) は除くので、定義域は \(x\ne2\) です。</p><p>基本のグラフ \(y=\dfrac1x\) を右に2、上に1だけ平行移動するので、漸近線は</p><div class="formula">\[x=2,\qquad y=1\]</div><p>また \(x&gt;2\) のとき \(y&gt;1\)、\(x&lt;2\) のとき \(y&lt;1\) です。</p></div>
+<div class="example"><strong>例題2</strong><p>\(y=\dfrac{2x+1}{x-1}\) を \(y=\dfrac{k}{x-p}+q\) の形に変形し、漸近線を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>分子を分母 \(x-1\) を利用して書き換えます。</p><div class="formula">\[\begin{aligned}2x+1&amp;=2(x-1)+3\\[3pt]\frac{2x+1}{x-1}&amp;=2+\frac{3}{x-1}\end{aligned}\]</div><p>したがって \(k=3,\ p=1,\ q=2\) であり、漸近線は \(x=1,\ y=2\) です。</p></div>
+<div class="example"><strong>例題3</strong><p>\(y=\dfrac{2}{x+1}-1\) の \(x\) 切片と \(y\) 切片を求めなさい。</p></div><div class="answer"><strong>解答</strong><p>\(x\) 切片は \(y=0\) とおいて、\(\dfrac2{x+1}=1\) から \(x=1\)。\(y\) 切片は \(x=0\) を代入すると \(y=2-1=1\)。したがって、座標軸との交点は</p><div class="formula">\[(1,0),\qquad(0,1)\]</div></div></article>
+<article class="paper"><h2 id="hs-practice">5．練習問題</h2><div class="exercise"><strong>練習1</strong><p>\(y=\dfrac{3}{x+1}-2\) の定義域と漸近線を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>分母が0となる \(x=-1\) を除きます。\(x\ne-1\)、漸近線は \(x=-1,\ y=-2\) です。</p></details></div><div class="exercise"><strong>練習2</strong><p>\(y=\dfrac{x+4}{x-2}\) を平行移動が分かる形に変形しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[\frac{x+4}{x-2}=\frac{(x-2)+6}{x-2}=1+\frac6{x-2}\]</div><p>漸近線は \(x=2\) と \(y=1\) です。</p></details></div><div class="exercise"><strong>練習3</strong><p>\(y=\dfrac{-2}{x-1}+3\) のグラフは、中心 \((1,3)\) に対してどのような対称性をもつか説明しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>グラフは点 \((1,3)\) に関して点対称です。\(x-1\) の符号を反転すると、\(y-3\) の符号も反転するからです。</p></details></div></article>
+<article class="paper"><h2>6．漸近線から式を求める</h2><div class="example"><p>\(y=\dfrac{k}{x-p}+q\) の漸近線が \(x=1\)、\(y=-2\) で、グラフが点 \((3,1)\) を通るとき、関数の式を求めなさい。</p></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer"><p>漸近線から \(p=1\)、\(q=-2\) です。したがって \(y=\dfrac{k}{x-1}-2\)。点 \((3,1)\) を代入して</p><div class="formula">\[1=\frac{k}{3-1}-2\quad\Longrightarrow\quad k=6\]</div><p>求める関数は \(y=\dfrac6{x-1}-2\) です。</p></div></details></article>
+<article class="paper"><h2 id="hs-summary">学習のまとめ</h2><ul><li>\(y=\dfrac{k}{x}\) のグラフは、\(k\) の正負によって位置が異なり、漸近線は座標軸です。</li><li>\(y=\dfrac{k}{x-p}+q\) は基本のグラフの平行移動で、漸近線は \(x=p,\ y=q\) です。</li><li>\(y=\dfrac{ax+b}{cx+d}\) は分数式を変形し、平行移動の形にしてグラフを描きます。</li></ul></article><nav id="md3-bottom-return"></nav></main><script>
 (function(){'use strict';
-const canvas=document.getElementById('graph'), ctx=canvas.getContext('2d'),els={a:document.getElementById('paramA'),p:document.getElementById('paramP'),q:document.getElementById('paramQ')};
-const units=40,S=640, center=S/2;
-function nfmt(n){return Number(n).toString()}
-function draw(){let a=Number(els.a.value),p=Number(els.p.value),q=Number(els.q.value);if(a===0){a=.5;els.a.value=a}
-document.getElementById('aval').textContent=nfmt(a);document.getElementById('pval').textContent=nfmt(p);document.getElementById('qval').textContent=nfmt(q);
-const signed=(x)=>x<0?'− '+nfmt(-x):'+ '+nfmt(x);
-document.getElementById('expressionText').textContent='y = '+nfmt(a)+' / (x '+signed(-p)+') '+signed(q);
-document.getElementById('asymptoteText').textContent='漸近線：x = '+nfmt(p)+'，y = '+nfmt(q);document.getElementById('domainText').textContent='定義域：x ≠ '+nfmt(p);
-ctx.clearRect(0,0,S,S);ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
-const sx=x=>center+x*units,sy=y=>center-y*units;
-ctx.lineWidth=1;ctx.strokeStyle='#e3eaf3';for(let v=-8;v<=8;v++){ctx.beginPath();ctx.moveTo(sx(v),0);ctx.lineTo(sx(v),S);ctx.moveTo(0,sy(v));ctx.lineTo(S,sy(v));ctx.stroke()}
-ctx.strokeStyle='#64748b';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(0,sy(0));ctx.lineTo(S,sy(0));ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),S);ctx.stroke();ctx.font='15px sans-serif';ctx.fillStyle='#536779';ctx.fillText('x',S-19,sy(0)-9);ctx.fillText('y',sx(0)+9,16);ctx.font='12px sans-serif';for(let v=-6;v<=6;v+=2){if(v===0)continue;ctx.fillText(v,sx(v)+2,sy(0)+14);ctx.fillText(v,sx(0)+4,sy(v)-3)}
-ctx.strokeStyle='#cc4855';ctx.setLineDash([10,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx(p),0);ctx.lineTo(sx(p),S);ctx.moveTo(0,sy(q));ctx.lineTo(S,sy(q));ctx.stroke();ctx.setLineDash([]);
-ctx.strokeStyle='#1965ad';ctx.lineWidth=3.3;
-for(let side=0;side<2;side++){let lo=side===0?-8:p+.025,hi=side===0?p-.025:8;if(lo>=hi)continue;ctx.beginPath();let started=false;for(let x=lo;x<=hi;x+=.008){let y=a/(x-p)+q;if(Math.abs(y)>25){started=false;continue}let X=sx(x),Y=sy(y);if(!started){ctx.moveTo(X,Y);started=true}else ctx.lineTo(X,Y)}ctx.stroke()}
+const get=id=>document.getElementById(id);
+const blue='#1765ad',red='#c94750',gray='#8290a0';
+function plot(id,k,p,q,base=false,extent=7){
+ const el=get(id),ctx=el.getContext('2d'),W=360,M=18,L=W-M,R=M,U=(W-2*M)/(2*extent),C=W/2;
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,W,W);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,W);
+ const X=x=>C+x*U,Y=y=>C-y*U;
+ const line=(x1,y1,x2,y2,color,width,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
+ ctx.save();ctx.beginPath();ctx.rect(M,M,W-2*M,W-2*M);ctx.clip();
+ line(M,Y(0),L,Y(0),'#526274',1.2);line(X(0),M,X(0),L,'#526274',1.2);
+ const curve=(a,b,d,color,width,dash=[])=>{
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);
+ for(const [lo,hi] of [[-extent,b-.015],[b+.015,extent]]){
+ if(lo>=hi)continue;ctx.beginPath();let started=false;
+ for(let x=lo;x<=hi;x+=.009){let y=a/(x-b)+d;if(!Number.isFinite(y)||Math.abs(y)>extent*4){started=false;continue;}if(!started){ctx.moveTo(X(x),Y(y));started=true;}else ctx.lineTo(X(x),Y(y));}
+ ctx.stroke();}ctx.setLineDash([]);
+ };
+ if(base&&(p!==0||q!==0))curve(k,0,0,gray,1.6,[3,4]);
+ line(X(p),M,X(p),L,red,1.45,[5,4]);line(M,Y(q),L,Y(q),red,1.45,[5,4]);
+ curve(k,p,q,blue,2.2);
+ ctx.restore();
+ ctx.font='12px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.textBaseline='middle';
+ for(let v=-Math.floor(extent);v<=extent;v++){if(v===0||Math.abs(v)===extent)continue;
+ line(X(v),Y(0)-3,X(v),Y(0)+3,'#526274',.8);line(X(0)-3,Y(v),X(0)+3,Y(v),'#526274',.8);
+ if(v%2===0){ctx.fillText(String(v),X(v),Y(0)+11);ctx.textAlign='right';ctx.fillText(String(v),X(0)-7,Y(v));ctx.textAlign='center';}
+ }
+ ctx.font='italic 16px "Times New Roman",serif';ctx.fillStyle='#26384b';ctx.fillText('x',W-8,Y(0)-9);ctx.fillText('y',X(0)+11,9);ctx.fillText('O',X(0)-10,Y(0)+11);
+ if(p!==0||q!==0){ctx.fillStyle=red;ctx.beginPath();ctx.arc(X(p),Y(q),2.5,0,Math.PI*2);ctx.fill();ctx.font='13px "Times New Roman",serif';let tx=X(p)+8;ctx.textAlign=tx>W-72?'right':'left';if(tx>W-72)tx=X(p)-8;ctx.fillText('('+p+', '+q+')',tx,Y(q)-9);}
 }
-Object.values(els).forEach(e=>e.addEventListener('input',draw));document.getElementById('reset').addEventListener('click',()=>{els.a.value=1;els.p.value=2;els.q.value=1;draw()});draw();
+const fmt=n=>String(n).replace('-','−');
+function mount(id,shift){
+ const k=get(id+'k'),p=shift?get(id+'p'):null,q=shift?get(id+'q'):null;let prev=2;
+ function draw(){let v=+k.value;if(v===0){v=prev>0?-.5:.5;k.value=v;}prev=v;const b=p?+p.value:0,d=q?+q.value:0;
+ get(id+'k-out').textContent=fmt(v);if(p)get(id+'p-out').textContent=fmt(b);if(q)get(id+'q-out').textContent=fmt(d);
+ get(id+'-num').textContent=fmt(v);get(id+'-den').textContent=b===0?'x':('x '+(b>0?'− ':'+ ')+Math.abs(b));get(id+'-shift').textContent=d===0?'':((d>0?'+ ':'− ')+Math.abs(d));
+ get(id+'-info').textContent='漸近線：x = '+fmt(b)+'、y = '+fmt(d)+'　定義域：x ≠ '+fmt(b)+'　値域：y ≠ '+fmt(d);
+ plot(id+'-live',v,b,d,shift);
+ }
+ [k,p,q].filter(Boolean).forEach(e=>e.addEventListener('input',draw));
+ get(id+'-reset').addEventListener('click',()=>{k.value=2;if(p)p.value=3;if(q)q.value=1;draw();});draw();
+}
+plot('basic-pos',2,0,0,false,5);plot('basic-neg',-2,0,0,false,5);plot('shift-example',2,3,1,true);plot('linear-example',7,3,2);
+mount('basic',false);mount('shift',true);
 })();
 </script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
