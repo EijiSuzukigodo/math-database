@@ -57,6 +57,10 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .motion-formula strong{color:#175988}.motion-line-summary{border:1.5px solid #3686bf}
 .motion-figure-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:22px;align-items:center}
 .motion-figure-layout>div{min-width:0}
+.motion-plane-layout{align-items:start}
+.motion-plane-figure{min-width:0;margin:0;text-align:center}
+.motion-plane-figure svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.motion-plane-figure figcaption{font-size:14px;color:#526a80;margin:3px 0 0}
 .motion-number-line{min-width:0;margin:0;text-align:center}
 .motion-number-line svg{width:100%;height:auto;max-width:420px;display:block;margin:auto}
 .motion-number-line figcaption{font-size:14px;color:#526a80;line-height:1.6;margin-top:2px}
@@ -100,16 +104,27 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>求める道のりを \(L=s(b)\) とすると、</p>
 <div class="mathbox">\[L=s(b)=F(b)-F(a)=\int_a^b|v(t)|\,dt\]</div>
 <div class="motion-formula motion-line-summary"><strong>直線上の運動の変位と道のり</strong>
-<div class="mathbox">\[\begin{aligned}&amp;\text{変位}=x(b)-x(a)=\int_a^b v(t)\,dt\\[4pt]&amp;\quad\text{道のり}=L=\int_a^b|v(t)|\,dt\end{aligned}\]</div></div>
+<div class="mathbox">\[\begin{aligned}&amp;\quad\text{変位}=x(b)-x(a)=\int_a^b v(t)\,dt\\[4pt]&amp;\quad\text{道のり}=L=\int_a^b|v(t)|\,dt\end{aligned}\]</div></div>
 <p>速度が負の区間も、道のりでは速さとして正の値を加えます。</p>
 </section>
 <section class="panel motion-proof"><h2>2．平面上を運動する点の道のり</h2>
-<p>平面上を運動する点 \(P\) の時刻 \(t\) における位置を \((x(t),y(t))\) とします。</p>
+<div class="motion-figure-layout motion-plane-layout"><div><p>平面上を運動する点 \(P\) の時刻 \(t\) における位置を \((x(t),y(t))\) とします。</p>
 <p>速度ベクトル \(\vec{v}(t)\) は、すでに学習したように、</p>
 <div class="mathbox">\[\vec{v}(t)=\left(\frac{dx}{dt},\frac{dy}{dt}\right)\]</div>
 <p>であり、その大きさ（速さ）は、</p>
 <div class="mathbox">\[|\vec{v}(t)|=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\]</div>
-<p>時刻 \(a\) から \(t\) までに点 \(P\) が進んだ道のりを \(s(t)\) とします。</p>
+<p>時刻 \(a\)、\(b\) における点 \(P\) の位置をそれぞれ \(A\)、\(B\) とします。時刻 \(a\) から \(t\) までに点 \(P\) が進んだ道のりを \(s(t)\) とします。</p></div><figure class="motion-plane-figure"><svg viewBox="0 0 420 320" role="img" aria-label="点Pが曲線C上を始点Aから終点Bへ運動する様子">
+<defs><marker id="plane-axis-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker><marker id="plane-motion-arrow" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#c47a32"/></marker></defs>
+<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M28 276 H402" marker-end="url(#plane-axis-arrow)"/><path d="M78 298 V19" marker-end="url(#plane-axis-arrow)"/></g>
+<g stroke="#9aabb8" stroke-width="1.1" stroke-dasharray="5 4" fill="none"><path d="M78 225 H121 V276 M78 137 H195 V276 M78 53 H350 V276"/></g>
+<path d="M121 225 C143 171 166 143 195 137 C235 129 247 207 283 188 C316 177 340 108 350 53" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M155 169 L172 150" stroke="#c47a32" stroke-width="1.6" fill="none" marker-end="url(#plane-motion-arrow)"/>
+<g fill="#1765ad"><circle cx="121" cy="225" r="3"/><circle cx="195" cy="137" r="3.5"/><circle cx="350" cy="53" r="3"/></g>
+<g font-family="Times New Roman,Cambria Math,serif" font-style="italic" font-size="16" fill="#18314c">
+<text x="403" y="296">x</text><text x="63" y="19">y</text><text x="60" y="296">O</text>
+<text x="105" y="242">A</text><text x="174" y="123">P(x,y)</text><text x="359" y="53">B</text><text x="315" y="110" fill="#1765ad">C</text>
+<text x="121" y="299" text-anchor="middle">x(a)</text><text x="195" y="299" text-anchor="middle">x(t)</text><text x="350" y="299" text-anchor="middle">x(b)</text>
+<text x="69" y="230" text-anchor="end">y(a)</text><text x="69" y="142" text-anchor="end">y(t)</text><text x="69" y="58" text-anchor="end">y(b)</text></g></svg><figcaption>曲線 \(C\) 上を点 \(A\) から点 \(B\) へ運動する点 \(P\)</figcaption></figure></div>
 <p>時間の増分を \(\Delta t\)（\(\Delta t&gt;0\)）、座標の増分を \(\Delta x\)、\(\Delta y\)、道のりの増分を \(\Delta s\) とすると、前のページの曲線の長さの考え方から、</p>
 <div class="mathbox">\[\Delta s\fallingdotseq\sqrt{(\Delta x)^2+(\Delta y)^2}\]</div>
 <p>両辺を \(\Delta t\) で割ると、</p>
