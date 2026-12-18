@@ -128,6 +128,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .vol-rotation-layout .formula{margin-bottom:0}
 .vol-rotation-diagram{display:block;width:100%;height:auto;overflow:visible}
 @media(max-width:730px){.vol-rotation-layout{gap:12px}.vol-rotation-diagram{max-width:420px;margin:0 auto}}
+.vol-ellipse-shift{margin-top:1cm}
 
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>体積</h1><p class="md3-common-bottom">数学Ⅲ ／ 積分法の応用</p></div></header>
@@ -511,11 +512,12 @@ V&amp;=\pi\int_0^2 (y^2)^2\,dy\\
 \end{aligned}\]</div>
 </div>
 <div>
-<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 255" role="img" aria-labelledby="y-basic-title">
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 295" role="img" aria-labelledby="y-basic-title">
 <title id="y-basic-title">x=y²をy軸のまわりに回転した立体の断面</title>
+<g transform="translate(0 40)">
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M210 237V6M26 218H405" stroke="#344353" stroke-width="1.4"/>
-  <path d="M206 15L210 6L214 15M397 214L405 218L397 222" fill="#344353" stroke="#344353"/>
+  <path d="M210 237V-34M26 218H405" stroke="#344353" stroke-width="1.4"/>
+  <path d="M206 -25L210 -34L214 -25M397 214L405 218L397 222" fill="#344353" stroke="#344353"/>
   <path d="M80 44 Q210 131 210 218 Q210 131 340 44 A130 25 0 0 0 80 44Z" fill="#eff6fb" stroke="#406e90" stroke-width="1.7"/>
   <ellipse cx="210" cy="44" rx="130" ry="25" fill="#dbeaf5" stroke="#406e90" stroke-width="1.6"/>
   <ellipse cx="210" cy="87.5" rx="73.125" ry="14.06" fill="#a8d5f0" fill-opacity=".84"/>
@@ -523,13 +525,15 @@ V&amp;=\pi\int_0^2 (y^2)^2\,dy\\
   <path d="M136.875 87.5 A73.125 14.06 0 0 1 283.125 87.5" stroke="#2676a9" stroke-width="1.3" stroke-dasharray="4 3"/>
   <path d="M210 44V218" stroke="#536577" stroke-width="1.2" stroke-dasharray="5 4"/>
   <path d="M210 218 Q210 131 340 44" stroke="#236da2" stroke-width="2.2"/>
+  <path d="M340 44 Q365.4 27 395.6 10 M80 44 Q54.6 27 24.4 10" stroke="#236da2" stroke-width="1.7" stroke-dasharray="1 5"/>
   <path d="M210 87.5H283.125M210 83.5V91.5M283.125 83.5V91.5M250 87.5L305 106H321M130 124L151 97M337 76L313 63" stroke="#285e86" stroke-width="1.1"/>
 </g>
 <g fill="#344353"><circle cx="210" cy="44" r="2.5"/><circle cx="210" cy="87.5" r="2.5"/><circle cx="210" cy="218" r="2.5"/></g>
 <g fill="#25384c" font-family="'Times New Roman', 'Cambria Math', serif" font-size="16" font-style="italic">
-  <text x="199" y="13">y</text><text x="408" y="232">x</text><text x="197" y="235">O</text>
+  <text x="199" y="-27">y</text><text x="408" y="232">x</text><text x="197" y="235">O</text>
   <text x="202" y="49" text-anchor="end">2</text><text x="202" y="92.5" text-anchor="end">y</text>
   <text x="342" y="81" fill="#236da2">x = y²</text><text x="325" y="110" fill="#285e86">y²</text><text x="126" y="131" text-anchor="end" fill="#285e86">S(y)</text>
+</g>
 </g>
 </svg>
 </div>
@@ -552,7 +556,7 @@ V_x&amp;=\pi b^2\int_{-a}^{a}\left(1-\frac{x^2}{a^2}\right)\,dx\\
 \end{aligned}\]</div>
 </div>
 <div>
-<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-x-title">
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram vol-ellipse-shift" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-x-title">
 <title id="ellipse-x-title">楕円をx軸のまわりに回転させた立体と断面</title>
 <defs><clipPath id="ellipse-x-clip"><ellipse cx="212" cy="110" rx="127" ry="73"/></clipPath></defs>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -592,7 +596,7 @@ V_y&amp;=\pi a^2\int_{-b}^{b}\left(1-\frac{y^2}{b^2}\right)\,dy\\
 \end{aligned}\]</div>
 </div>
 <div>
-<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-y-title">
+<svg xmlns="http://www.w3.org/2000/svg" class="vol-rotation-diagram vol-ellipse-shift" viewBox="0 0 430 230" role="img" aria-labelledby="ellipse-y-title">
 <title id="ellipse-y-title">楕円をy軸のまわりに回転させた立体と断面</title>
 <defs><clipPath id="ellipse-y-clip"><ellipse cx="212" cy="110" rx="127" ry="73"/></clipPath></defs>
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
