@@ -93,6 +93,15 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 .rad-shift-demo #state{font-size:14px!important;margin:6px 0 9px;line-height:1.6}
 .rad-shift-demo #reset{padding:5px 10px}
 @media(max-width:720px){.rad-shift-layout{grid-template-columns:1fr;gap:12px}.rad-shift-demo{max-width:480px;width:100%;margin:auto}}
+</style><style>
+.rad-shift-plot{position:relative;width:100%;margin:0 auto 6px;background:white;border:1px solid #d4e3f1;border-radius:5px;overflow:hidden}
+.rad-shift-demo .rad-shift-plot #graph{margin:0;border:0;border-radius:0}
+.rad-shift-plot .rad-graph-label{font-size:clamp(12px,1.8vw,15px)}
+.rad-shift-demo #live-eq{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:38px;height:38px;line-height:1.5;overflow-x:auto;font-size:17px!important;margin:4px 0 2px}
+.rad-shift-state{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:28px 28px;align-items:center;column-gap:5px;white-space:nowrap;margin:3px 0 8px}
+.rad-shift-state>span{font-size:14px;line-height:1.5;display:block}
+.rad-shift-demo #pv,.rad-shift-demo #qv{min-height:22px;height:22px;font-size:15px}
+@media(max-width:360px){.rad-shift-state>span{font-size:12px}.rad-shift-plot .rad-graph-label{font-size:12px}}
 </style></head>
 <body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無理関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
@@ -119,7 +128,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <p>同様に、\(y=-\sqrt{ax}\) のグラフを平行移動すると、</p>
 <div class="formula">\[y=-\sqrt{a(x-p)}+q\]</div>
 <p>となります。いずれも始点は \((0,0)\) から \((p,q)\) へ移ります。</p>
-</div><div class="rad-shift-demo"><h3>動くグラフで確かめよう</h3><div class="interactive"><canvas aria-label="平行移動と係数で変化する無理関数のグラフ" class="plot" height="460" id="graph" role="img" width="760"></canvas><div class="rad-key"><span class="rad-key-blue">移動後のグラフ</span><span class="rad-key-red">移動前のグラフ</span></div><div class="controls"><label>根号内の係数 \(a\) <select id="a"><option value="-4">−4</option><option value="-2">−2</option><option value="-1">−1</option><option value="-0.5">−0.5</option><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></label><label>根号外の符号 <select id="sg"><option value="1">＋</option><option value="-1">−</option></select></label><label>横の移動 \(p\)<input id="p" max="4" min="-4" step="0.5" type="range" value="0"/><span class="value" id="pv">p = 0</span></label><label>縦の移動 \(q\)<input id="q" max="4" min="-4" step="0.5" type="range" value="0"/><span class="value" id="qv">q = 0</span></label></div><p id="live-eq" class="rad-live-equation"></p><p aria-live="polite" id="state"></p><button id="reset" type="button">初期状態に戻す</button></div></div></div>
+</div><div class="rad-shift-demo"><h3>動くグラフで確かめよう</h3><div class="interactive"><div class="rad-shift-plot"><canvas aria-label="平行移動と係数で変化する無理関数のグラフ" class="plot" height="460" id="graph" role="img" width="760"></canvas><span class="rad-graph-label" style="left:98.947%;top:47.826%;transform:translate(-100%,-100%)">\(x\)</span><span class="rad-graph-label" style="left:51.579%;top:1.739%;transform:translate(0,0)">\(y\)</span><span class="rad-graph-label" style="left:48.816%;top:51.957%;transform:translate(-100%,0)">\(O\)</span><span class="rad-graph-label" style="left:7.895%;top:51.522%;transform:translate(-50%,0)">\(-8\)</span><span class="rad-graph-label" style="left:18.421%;top:51.522%;transform:translate(-50%,0)">\(-6\)</span><span class="rad-graph-label" style="left:28.947%;top:51.522%;transform:translate(-50%,0)">\(-4\)</span><span class="rad-graph-label" style="left:39.474%;top:51.522%;transform:translate(-50%,0)">\(-2\)</span><span class="rad-graph-label" style="left:60.526%;top:51.522%;transform:translate(-50%,0)">\(2\)</span><span class="rad-graph-label" style="left:71.053%;top:51.522%;transform:translate(-50%,0)">\(4\)</span><span class="rad-graph-label" style="left:81.579%;top:51.522%;transform:translate(-50%,0)">\(6\)</span><span class="rad-graph-label" style="left:92.105%;top:51.522%;transform:translate(-50%,0)">\(8\)</span><span class="rad-graph-label" style="left:48.947%;top:84.783%;transform:translate(-100%,-50%)">\(-4\)</span><span class="rad-graph-label" style="left:48.947%;top:67.391%;transform:translate(-100%,-50%)">\(-2\)</span><span class="rad-graph-label" style="left:48.947%;top:32.609%;transform:translate(-100%,-50%)">\(2\)</span><span class="rad-graph-label" style="left:48.947%;top:15.217%;transform:translate(-100%,-50%)">\(4\)</span></div><div class="rad-key"><span class="rad-key-blue">移動後のグラフ</span><span class="rad-key-red">移動前のグラフ</span></div><div class="controls"><label>根号内の係数 \(a\) <select id="a"><option value="-4">−4</option><option value="-2">−2</option><option value="-1">−1</option><option value="-0.5">−0.5</option><option value="0.5">0.5</option><option value="1" selected>1</option><option value="2">2</option><option value="4">4</option></select></label><label>根号外の符号 <select id="sg"><option value="1">＋</option><option value="-1">−</option></select></label><label>横の移動 \(p\)<input id="p" max="4" min="-4" step="0.5" type="range" value="0"/><span class="value" id="pv">\(p=0\)</span></label><label>縦の移動 \(q\)<input id="q" max="4" min="-4" step="0.5" type="range" value="0"/><span class="value" id="qv">\(q=0\)</span></label></div><p id="live-eq" class="rad-live-equation">\(y=\sqrt{x}\)</p><div id="state" aria-live="polite" class="rad-shift-state"><span>始点：<span id="st-origin">\((0,0)\)</span></span><span>定義域：<span id="st-domain">\(x\geqq0\)</span></span><span>値域：<span id="st-range">\(y\geqq0\)</span></span><span id="st-mono">単調に増加</span></div><button id="reset" type="button">初期状態に戻す</button></div></div></div>
 <h3>定義域・値域・増減のまとめ</h3><div class="hs-table"><table class="rad-summary-table"><thead><tr><th>関数</th><th>条件</th><th>定義域</th><th>値域</th><th>増減</th></tr></thead><tbody>
 <tr><td>\(y=\sqrt{a(x-p)}+q\)</td><td>\(a&gt;0\)</td><td>\(x\geqq p\)</td><td>\(y\geqq q\)</td><td>増加</td></tr>
 <tr><td>\(y=\sqrt{a(x-p)}+q\)</td><td>\(a&lt;0\)</td><td>\(x\leqq p\)</td><td>\(y\geqq q\)</td><td>減少</td></tr>
@@ -173,30 +182,45 @@ const num=n=>String(n).replace("-","−");
 function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
 function curve(A,S,P,Q,color,dash){
  ctx.save();ctx.beginPath();ctx.rect(12,10,W-24,H-20);ctx.clip();
- ctx.strokeStyle=color;ctx.lineWidth=3;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(px(P),py(Q));
+ ctx.strokeStyle=color;ctx.lineWidth=dash.length?3:4;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(px(P),py(Q));
  for(let i=1;i<=1000;i++){const x=P+Math.sign(A)*i/50;ctx.lineTo(px(x),py(S*Math.sqrt(Math.abs(A)*i/50)+Q))}ctx.stroke();ctx.restore();
 }
 function draw(){
  if(!ctx)return;
  const A=+a.value,S=+sg.value,P=+p.value,Q=+q.value;
- document.getElementById("pv").textContent="p = "+num(P);document.getElementById("qv").textContent="q = "+num(Q);
  ctx.clearRect(0,0,W,H);ctx.fillStyle="#fff";ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle="#e6edf4";ctx.lineWidth=0.9;
+ for(let x=-9;x<=9;x++)line(px(x),10,px(x),H-10);
+ for(let y=-5;y<=5;y++)line(12,py(y),W-12,py(y));
  ctx.lineWidth=1.3;ctx.strokeStyle="#536578";ctx.fillStyle="#26384b";
  line(12,oy,W-13,oy);line(ox,H-10,ox,9);
  ctx.beginPath();ctx.moveTo(W-12,oy);ctx.lineTo(W-21,oy-4);ctx.lineTo(W-21,oy+4);ctx.closePath();ctx.fill();
  ctx.beginPath();ctx.moveTo(ox,7);ctx.lineTo(ox-4,16);ctx.lineTo(ox+4,16);ctx.closePath();ctx.fill();
- ctx.font="27px Times New Roman, serif";ctx.textAlign="center";ctx.textBaseline="top";
- for(let x=-8;x<=8;x+=2){if(x){line(px(x),oy-4,px(x),oy+4);ctx.fillText(num(x),px(x),oy+7)}}
- ctx.textAlign="right";ctx.textBaseline="middle";
- for(let y=-4;y<=4;y+=2){if(y){line(ox-4,py(y),ox+4,py(y));ctx.fillText(num(y),ox-8,py(y))}}
- ctx.font="italic 27px Times New Roman, serif";ctx.textAlign="left";ctx.fillText("x",W-25,oy-17);ctx.fillText("y",ox+11,18);ctx.textAlign="right";ctx.fillText("O",ox-10,oy+18);
+ for(let x=-8;x<=8;x+=2){if(x)line(px(x),oy-4,px(x),oy+4)}
+ for(let y=-4;y<=4;y+=2){if(y)line(ox-4,py(y),ox+4,py(y))}
  curve(A,S,0,0,"#c94750",[8,6]);curve(A,S,P,Q,"#1765ad",[]);
  ctx.beginPath();ctx.arc(px(P),py(Q),4.5,0,2*Math.PI);ctx.fillStyle="#1765ad";ctx.fill();
- const inside=(A===1?"":A===-1?"−":num(A))+(P===0?"x":"(x "+(P>0?"− "+P:"+ "+Math.abs(P))+")");
- const radical=document.createElement("span");radical.className="rad-live-radicand";radical.textContent=inside;
- const eq=document.getElementById("live-eq");eq.replaceChildren(document.createTextNode("y = "+(S<0?"−":"")+"√"),radical,document.createTextNode(Q===0?"":Q>0?" + "+Q:" − "+Math.abs(Q)));
- document.getElementById("state").textContent="始点 ("+num(P)+", "+num(Q)+")　／　定義域 x "+(A>0?"≧":"≦")+" "+num(P)+"　／　値域 y "+(S>0?"≧":"≦")+" "+num(Q)+"　／　単調に"+(A*S>0?"増加":"減少");
+ updateReadout(A,S,P,Q);
 }
+let mathReady=false,readoutFrame=0,lastReadout="";
+function renderReadout(){
+ readoutFrame=0;if(!mathReady)return;
+ const A=+a.value,S=+sg.value,P=+p.value,Q=+q.value;
+ const key=[A,S,P,Q].join("|");if(key===lastReadout)return;
+ const inside=(A===1?"":A===-1?"-":String(A))+(P===0?"x":"(x"+(P>0?"-"+P:"+"+Math.abs(P))+")");
+ const eq="y="+(S<0?"-":"")+"\\sqrt{"+inside+"}"+(Q===0?"":Q>0?"+"+Q:String(Q));
+ const entries=[["live-eq",eq],["pv","p="+P],["qv","q="+Q],["st-origin","("+P+","+Q+")"],["st-domain","x"+(A>0?"\\geqq ":"\\leqq ")+P],["st-range","y"+(S>0?"\\geqq ":"\\leqq ")+Q]];
+ try{
+    const nodes=entries.map(([id,tex])=>[id,MathJax.tex2chtml(tex,{display:false})]);
+    nodes.forEach(([id,node])=>document.getElementById(id).replaceChildren(node));
+    document.getElementById("st-mono").textContent="単調に"+(A*S>0?"増加":"減少");
+    lastReadout=key;
+ }catch(e){console.warn("数学表示を更新できませんでした",e)}
+}
+function updateReadout(){if(mathReady&&!readoutFrame)readoutFrame=requestAnimationFrame(renderReadout)}
+function initReadout(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(function(){mathReady=true;renderReadout()});}}
+if(document.readyState==="complete")initReadout();else window.addEventListener("load",initReadout,{once:true});
+
 [a,sg,p,q].forEach(el=>{el.addEventListener("input",draw);el.addEventListener("change",draw)});
 document.getElementById("reset").addEventListener("click",()=>{a.value=1;sg.value=1;p.value=0;q.value=0;draw()});draw();
 })();
