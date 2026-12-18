@@ -152,13 +152,17 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <p>ただし、水平な直線 \(y=n\) や垂直な直線 \(x=t\) では、接していなくても共有点が \(1\) 個になる場合があります。漸近線 \(y=0,\ x=0\) との共有点は \(0\) 個です。</p>
 <h3>（2）分数方程式</h3>
 <p>分母に変数を含む分数式の方程式を<strong>分数方程式</strong>といいます。分母が \(0\) となる値を除いてから、両辺に分母をかけて解きます。</p>
-<div class="example"><strong>例題3</strong><p>分数方程式 \(\dfrac{x+1}{x-1}=x-1\) を解きなさい。</p></div>
-<div class="answer"><strong>解答</strong><p>\(x\ne1\) です。両辺に \(x-1\) をかけると、</p>
-<div class="formula">\[\begin{aligned}x+1&amp;=(x-1)^2\\x^2-3x&amp;=0\\x(x-3)&amp;=0\end{aligned}\]</div>
+<div class="rf-shared-example"><div class="example rf-example-flat"><strong>例題3</strong><p>分数方程式 \(\dfrac{2}{x}=x-1\) を解きなさい。</p></div>
+<div class="rf-split"><div class="answer"><strong>解答</strong><p>\(x\ne0\) です。両辺に \(x\) をかけると、</p>
+<div class="formula">\[\begin{aligned}&amp;2=x^2-x\\&amp;x^2-x-2=0\\&amp;(x+1)(x-2)=0\end{aligned}\]</div>
+<p>どちらも定義域に含まれるので、</p><div class="formula">\[x=-1,\quad 2\]</div>
+<p>この解は、例題1の共有点の \(x\) 座標と一致します。</p></div><figure class="rf-figure"><div class="rf-plot"><canvas id="rf-eq-basic" width="720" height="720" role="img" aria-label="共有点のx座標を示すグラフ"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac2x\)</span><span><i class="rf-line rf-green"></i>\(y=x-1\)</span></div><figcaption>方程式の解は共有点の \(x\) 座標 \(-1,\ 2\) です。</figcaption></figure></div></div>
+<div class="rf-shared-example"><div class="example rf-example-flat"><strong>例題4</strong><p>分数方程式 \(\dfrac{x+1}{x-1}=x-1\) を解きなさい。</p></div>
+<div class="rf-split"><div class="answer"><strong>解答</strong><p>\(x\ne1\) です。両辺に \(x-1\) をかけると、</p>
+<div class="formula">\[\begin{aligned}&amp;x+1=(x-1)^2\\&amp;x^2-3x=0\\&amp;x(x-3)=0\end{aligned}\]</div>
 <p>どちらも定義域に含まれるので、</p><div class="formula">\[x=0,\quad 3\]</div>
-<p>この解は例題2の共有点の \(x\) 座標と一致します。</p></div>
-<div class="example"><strong>例題4</strong><p>分数方程式 \(\dfrac{x+1}{x-1}=\dfrac{2}{x-1}\) を解きなさい。</p></div>
-<div class="answer"><strong>解答</strong><p>\(x\ne1\) です。両辺に \(x-1\) をかけると、</p><div class="formula">\[x+1=2\qquad\therefore\ x=1\]</div><p>しかし、\(x=1\) では分母が \(0\) になるので、元の方程式の解ではありません。</p><p><strong>解なし</strong></p></div>
+<p>この解は、例題2の共有点の \(x\) 座標と一致します。</p></div><figure class="rf-figure"><div class="rf-plot"><canvas id="rf-eq-shift" width="720" height="720" role="img" aria-label="共有点のx座標を示すグラフ"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{x+1}{x-1}\)</span><span><i class="rf-line rf-green"></i>\(y=x-1\)</span></div><figcaption>方程式の解は共有点の \(x\) 座標 \(0,\ 3\) です。</figcaption></figure></div></div>
+<p>分数方程式では、共有点の \(x\) 座標を求めればよく、\(y\) 座標を求める必要はありません。また、分母が \(0\) となる値は解から除きます。</p>
 <h3>（3）分数不等式</h3>
 <div class="example"><strong>例題5</strong><p>不等式 \(\dfrac{x+1}{x-1}\geqq x-1\) を解きなさい。</p></div>
 <div class="rf-split"><div class="answer"><strong>解答1（グラフを利用する方法）</strong>
@@ -198,7 +202,8 @@ function plot(id,k,p,q,base=false,extent=7){
  const line=(x1,y1,x2,y2,color,width,dash=[])=>{ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([])};
  ctx.save();ctx.beginPath();ctx.rect(M,M,W-2*M,W-2*M);ctx.clip();
  line(M,Y(0),L,Y(0),'#526274',1.2);line(X(0),M,X(0),L,'#526274',1.2);
- const isIntersection=id==='rf-intersections'||id==='rf-shift-intersections'||id==='rf-inequality',isInequality=id==='rf-inequality';
+ const isEquation=id==='rf-eq-basic'||id==='rf-eq-shift',isBasic=id==='rf-intersections'||id==='rf-eq-basic';
+ const isIntersection=isBasic||id==='rf-shift-intersections'||id==='rf-eq-shift'||id==='rf-inequality',isInequality=id==='rf-inequality';
  if(isInequality){
   ctx.fillStyle='#f9e8ad';
   for(const [lo,hi] of [[low,0],[1.015,3]]){ctx.beginPath();ctx.moveTo(X(lo),Y(lo-1));ctx.lineTo(X(hi),Y(hi-1));for(let t=hi;t>=lo;t-=.008)ctx.lineTo(X(t),Y(Math.max(low,Math.min(high,(2/(t-1)+1)))));ctx.lineTo(X(lo),Y(Math.max(low,Math.min(high,(2/(lo-1)+1)))));ctx.closePath();ctx.fill();}
@@ -225,7 +230,17 @@ function plot(id,k,p,q,base=false,extent=7){
  
  if(isIntersection){
   ctx.font=(13*fontScale)+'px "Times New Roman",serif';ctx.fillStyle='#28394d';ctx.textAlign='left';
-  for(const [a,b] of (id==='rf-intersections'?[[-1,-2],[2,1]]:[[0,-1],[3,2]])){ctx.beginPath();ctx.arc(X(a),Y(b),3.1,0,Math.PI*2);ctx.fill();let tx=X(a)+7,ty=Y(b)-10;if(id==='rf-intersections'){if(a===2){tx+=11.3*fontScale;ty+=7.6*fontScale;}else if(a===-1){tx-=56.7*fontScale;ty+=11.3*fontScale;}}else if(id==='rf-shift-intersections'){if(a===3){tx+=7.6*fontScale;ty+=7.6*fontScale;}else if(a===0){tx-=56.7*fontScale;ty+=7.6*fontScale;}}ctx.fillText('('+a+', '+b+')',tx,ty);}
+  for(const [a,b] of (isBasic?[[-1,-2],[2,1]]:[[0,-1],[3,2]])){ctx.beginPath();ctx.arc(X(a),Y(b),3.1,0,Math.PI*2);ctx.fill();let tx=X(a)+7,ty=Y(b)-10;if(isBasic){if(a===2){tx+=11.3*fontScale;ty+=7.6*fontScale;}else if(a===-1){tx-=56.7*fontScale;ty+=11.3*fontScale;}}else if(id==='rf-shift-intersections'||id==='rf-eq-shift'){if(a===3){tx+=7.6*fontScale;ty+=7.6*fontScale;}else if(a===0){tx-=56.7*fontScale;ty+=7.6*fontScale;}}ctx.fillText('('+a+', '+b+')',tx,ty);}
+  if(isEquation){
+    const color='#ba861c';
+    for(const [a,b] of (isBasic?[[-1,-2],[2,1]]:[[0,-1],[3,2]])){
+      line(X(a),Y(b),X(a),Y(0),color,1.8,[4,3]);
+      ctx.beginPath();ctx.arc(X(a),Y(0),4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
+      const lx=X(a)+(a===0?10:0),ly=Y(0)+12;
+      ctx.fillStyle='#fff';ctx.fillRect(lx-10,ly-7,20,14);
+      ctx.font=(14*fontScale)+'px "Times New Roman",serif';ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(String(a).replace('-','−'),lx,ly);
+    }
+  }
   if(isInequality){
    const color='#bf891d';line(X(low),Y(0),X(0),Y(0),color,3.5);line(X(1),Y(0),X(3),Y(0),color,3.5);
    for(const a of [0,1,3]){ctx.beginPath();ctx.arc(X(a),Y(0),4,0,Math.PI*2);ctx.fillStyle=a===1?'#fff':color;ctx.fill();ctx.strokeStyle=color;ctx.lineWidth=1.6;ctx.stroke();}
@@ -261,6 +276,7 @@ function mount(id,shift){
 plot('basic-pos',2,0,0,false,5);plot('basic-neg',-2,0,0,false,5);plot('shift-example',2,3,1,true);plot('linear-example',7,3,2);
 plot('rf-intersections',2,0,0,false,5);plot('rf-shift-intersections',2,1,1,false,5);plot('rf-inequality',2,1,1,false,5);
 plot('rf-disc-two',2,0,0,false,4);plot('rf-disc-one',2,0,0,false,4);plot('rf-disc-zero',2,0,0,false,4);
+plot('rf-eq-basic',2,0,0,false,5);plot('rf-eq-shift',2,1,1,false,5);
 mount('basic',false);mount('shift',true);
  const redraw=()=>{for(const [id,args] of plots)plot(id,...args);};
  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(redraw);for(const id of plots.keys())ro.observe(get(id));}else window.addEventListener('resize',redraw);
