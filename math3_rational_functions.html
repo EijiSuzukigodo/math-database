@@ -71,7 +71,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .rf-division td.rf-dividend{border-top:1px solid #24374a!important;position:relative}.rf-division td.rf-divisor+.rf-dividend::before{content:'';position:absolute;top:-1px;right:100%;width:10px;border-top:1px solid #24374a;pointer-events:none}
 .rf-division td.rf-subtract{border-bottom:1px solid #24374a!important}
 .rf-division-note{margin:8px 0 0;text-align:center;font-size:15px}@media(max-width:520px){.rf-division-layout>.rf-division-block{top:0}.rf-general-division>.rf-division-block{margin-top:8px}}
-</style><style>.rf-green{border-top-color:#247f59}.rf-yellow{border-top:7px solid #f3d77d}.rf-intersection .answer{margin:0;padding:5px 0}.rf-intersection .rf-split{align-items:start}.rf-intersection .rf-figure{margin-top:8px}.rf-intersection .formula{margin:4px 0}.rf-intersection .note{margin:12px 0 0}</style><style>.rf-intersection .rf-example-flat{border:0!important;background:#eaf4fe!important}.rf-intersection .rf-example-flat>*{background:transparent!important}</style><style>.rf-shared-example{background:#eaf4fe;border:0;border-radius:9px;padding:14px 16px;margin:14px 0}.rf-shared-example .rf-example-flat{padding:0!important;margin:0 0 9px!important}.rf-shared-example .answer{background:transparent!important;border:0!important}.rf-shared-example .rf-figure{margin-top:0}.rf-shared-example .rf-legend{margin-top:19px}.rf-shared-example .rf-figure figcaption{margin-top:9px}</style></head><body>
+</style><style>.rf-green{border-top-color:#247f59}.rf-yellow{border-top:7px solid #f3d77d}.rf-intersection .answer{margin:0;padding:5px 0}.rf-intersection .rf-split{align-items:start}.rf-intersection .rf-figure{margin-top:8px}.rf-intersection .formula{margin:4px 0}.rf-intersection .note{margin:12px 0 0}</style><style>.rf-intersection .rf-example-flat{border:0!important;background:#eaf4fe!important}.rf-intersection .rf-example-flat>*{background:transparent!important}</style><style>.rf-shared-example{background:#eaf4fe;border:0;border-radius:9px;padding:14px 16px;margin:14px 0}.rf-shared-example .rf-example-flat{padding:0!important;margin:0 0 9px!important}.rf-shared-example .answer{background:transparent!important;border:0!important}.rf-shared-example .rf-figure{margin-top:0}.rf-shared-example .rf-legend{margin-top:19px}.rf-shared-example .rf-figure figcaption{margin-top:9px}</style><style>.rf-cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 22px}.rf-cases .rf-plot{max-width:260px}.rf-cases .rf-legend{margin-top:10px;gap:4px 10px}.rf-cases .rf-figure{min-width:0;margin:0}.rf-cases h4{color:#19334e}.rf-cases .rf-figure figcaption{color:#19334e}@media(max-width:620px){.rf-cases{grid-template-columns:1fr;gap:22px}}</style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>分数関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">分数関数の性質とグラフの描き方</h2><p>反比例のグラフから出発し、平行移動と分数式の変形を利用して、分数関数のグラフを描きます。また、直線との共有点を求め、グラフを利用して不等式を解きます。</p></section>
 <article class="paper">
@@ -139,6 +139,17 @@ y&amp;=\frac{ax+b}{cx+d}\\[4pt]
 <div class="formula">\[\begin{aligned}&amp;x+1=(x-1)^2\\&amp;x^2-3x=0\\&amp;x(x-3)=0\end{aligned}\]</div>
 <p>よって、\(x=0,\ 3\) です。直線の式に代入すると、それぞれ \(y=-1,\ 2\) となります。</p>
 <p>したがって、共有点の座標は</p><div class="formula">\[(0,-1),\qquad (3,2)\]</div></div><figure class="rf-figure"><div class="rf-plot"><canvas id="rf-shift-intersections" width="720" height="720" role="img" aria-label="平行移動した双曲線と直線の共有点"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{x+1}{x-1}\)</span><span><i class="rf-line rf-green"></i>\(y=x-1\)</span></div><figcaption>グラフを描くときは、\(y=\dfrac{2}{x-1}+1\) に変形します。</figcaption></figure></div></div>
+<h3>共有点の個数と判別式</h3>
+<p>直角双曲線と直線の共有点の個数は、\(2\) 個、\(1\) 個、\(0\) 個のいずれかです。例えば、直角双曲線 \(y=\dfrac{2}{x}\) と次の直線を考えます。</p>
+<div class="rf-cases"><figure class="rf-figure"><h4 style="margin:0 0 4px">共有点 \(2\) 個</h4><div class="rf-plot"><canvas id="rf-disc-two" width="720" height="720" role="img" aria-label="共有点2個のグラフ"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{2}{x}\)</span><span><i class="rf-line rf-green"></i>\(y=x-1\)</span></div><figcaption>\(D=9>0\)</figcaption></figure><figure class="rf-figure"><h4 style="margin:0 0 4px">共有点 \(1\) 個</h4><div class="rf-plot"><canvas id="rf-disc-one" width="720" height="720" role="img" aria-label="共有点1個のグラフ"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{2}{x}\)</span><span><i class="rf-line rf-green"></i>\(y=-2x+4\)</span></div><figcaption>\(D=0\)</figcaption></figure><figure class="rf-figure"><h4 style="margin:0 0 4px">共有点 \(0\) 個</h4><div class="rf-plot"><canvas id="rf-disc-zero" width="720" height="720" role="img" aria-label="共有点0個のグラフ"></canvas><span class="rf-axis rf-axis-x" aria-hidden="true">\(x\)</span><span class="rf-axis rf-axis-y" aria-hidden="true">\(y\)</span><span class="rf-axis rf-axis-o" aria-hidden="true">\(O\)</span></div><div class="rf-legend"><span><i class="rf-line"></i>\(y=\dfrac{2}{x}\)</span><span><i class="rf-line rf-green"></i>\(y=-2x\)</span></div><figcaption>\(D=-16&lt;0\)</figcaption></figure></div>
+<p>一般に、直角双曲線 \(y=\dfrac{k}{x}\)（\(k\ne0\)）と直線 \(y=mx+n\) の共有点の \(x\) 座標は、</p>
+<div class="formula">\[\frac{k}{x}=mx+n\qquad(x\ne0)\]</div>
+<p>を満たします。両辺に \(x\) をかけると、</p>
+<div class="formula">\[mx^2+nx-k=0\]</div>
+<p>\(m\ne0\) のとき、これは二次方程式です。\(k\ne0\) より \(x=0\) は解ではないので、この二次方程式の実数解の個数が共有点の個数になります。</p>
+<div class="rf-formula"><p>判別式を \(D=n^2+4mk\) とすると、</p>
+<ul><li>\(D&gt;0\) のとき、共有点は \(2\) 個です。</li><li>\(D=0\) のとき、共有点は \(1\) 個です（接します）。</li><li>\(D&lt;0\) のとき、共有点は \(0\) 個です。</li></ul></div>
+<p>ただし、水平な直線 \(y=n\) や垂直な直線 \(x=t\) では、接していなくても共有点が \(1\) 個になる場合があります。漸近線 \(y=0,\ x=0\) との共有点は \(0\) 個です。</p>
 <h3>（2）分数方程式</h3>
 <p>分母に変数を含む分数式の方程式を<strong>分数方程式</strong>といいます。分母が \(0\) となる値を除いてから、両辺に分母をかけて解きます。</p>
 <div class="example"><strong>例題3</strong><p>分数方程式 \(\dfrac{x+1}{x-1}=x-1\) を解きなさい。</p></div>
@@ -201,7 +212,9 @@ function plot(id,k,p,q,base=false,extent=7){
  };
  if(base&&(p!==0||q!==0))curve(k,0,0,gray,1.6,[3,4]);
  line(X(p),M,X(p),L,red,1.45,[5,4]);line(M,Y(q),L,Y(q),red,1.45,[5,4]);
+ const discCase=id==='rf-disc-two'?[1,-1,[[-1,-2],[2,1]]]:id==='rf-disc-one'?[-2,4,[[1,2]]]:id==='rf-disc-zero'?[-2,0,[]]:null;
  if(isIntersection)line(X(low),Y(low-1),X(high),Y(high-1),'#247f59',2.1);
+ if(discCase)line(X(low),Y(discCase[0]*low+discCase[1]),X(high),Y(discCase[0]*high+discCase[1]),'#247f59',2.1);
  curve(k,p,q,blue,2.2);
  ctx.restore();
  ctx.font=(12*fontScale)+'px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -219,6 +232,7 @@ function plot(id,k,p,q,base=false,extent=7){
    ctx.font=(12*fontScale)+'px sans-serif';ctx.fillStyle='#46566b';ctx.textAlign='center';ctx.fillText('1',X(1),Y(0)+11);ctx.fillText('3',X(3),Y(0)+11);
   }
  }
+ if(discCase){ctx.fillStyle='#28394d';for(const [a,b] of discCase[2]){ctx.beginPath();ctx.arc(X(a),Y(b),3.5,0,Math.PI*2);ctx.fill();}}
  if(p!==0||q!==0){ctx.fillStyle=red;ctx.beginPath();ctx.arc(X(p),Y(q),2.5,0,Math.PI*2);ctx.fill();ctx.font=(13*fontScale)+'px "Times New Roman",serif';let tx=X(p)+8;ctx.textAlign=tx>W-72?'right':'left';if(tx>W-72)tx=X(p)-8;ctx.fillText('('+p+', '+q+')',tx,Y(q)-9);}
 }
 const fmt=n=>String(n).replace('-','−');
@@ -246,6 +260,7 @@ function mount(id,shift){
 }
 plot('basic-pos',2,0,0,false,5);plot('basic-neg',-2,0,0,false,5);plot('shift-example',2,3,1,true);plot('linear-example',7,3,2);
 plot('rf-intersections',2,0,0,false,5);plot('rf-shift-intersections',2,1,1,false,5);plot('rf-inequality',2,1,1,false,5);
+plot('rf-disc-two',2,0,0,false,4);plot('rf-disc-one',2,0,0,false,4);plot('rf-disc-zero',2,0,0,false,4);
 mount('basic',false);mount('shift',true);
  const redraw=()=>{for(const [id,args] of plots)plot(id,...args);};
  if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(redraw);for(const id of plots.keys())ro.observe(get(id));}else window.addEventListener('resize',redraw);
