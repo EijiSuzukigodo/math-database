@@ -60,6 +60,8 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .motion-plane-layout{align-items:start}
 .motion-plane-figure{min-width:0;margin:0;text-align:center}
 .motion-plane-figure svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.motion-increment-figure .motion-arc-math-label{font-family:"Times New Roman","Cambria Math",serif;font-size:16px;font-style:italic;fill:#18314c}
+.motion-increment-figure .motion-arc-blue-label{fill:#1765ad}
 .motion-plane-figure figcaption{font-size:14px;color:#526a80;margin:3px 0 0}
 .motion-number-line{min-width:0;margin:0;text-align:center}
 .motion-number-line svg{width:100%;height:auto;max-width:420px;display:block;margin:auto}
@@ -125,17 +127,34 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <text x="105" y="242">A</text><text x="174" y="123">P(x,y)</text><text x="359" y="53">B</text><text x="315" y="110" fill="#1765ad">C</text>
 <text x="121" y="299" text-anchor="middle">x(a)</text><text x="195" y="299" text-anchor="middle">x(t)</text><text x="350" y="299" text-anchor="middle">x(b)</text>
 <text x="69" y="230" text-anchor="end">y(a)</text><text x="69" y="142" text-anchor="end">y(t)</text><text x="69" y="58" text-anchor="end">y(b)</text></g></svg><figcaption>曲線 \(C\) 上を点 \(A\) から点 \(B\) へ運動する点 \(P\)</figcaption></figure></div>
-<p>時間の増分を \(\Delta t\)（\(\Delta t&gt;0\)）、座標の増分を \(\Delta x\)、\(\Delta y\)、道のりの増分を \(\Delta s\) とすると、前のページの曲線の長さの考え方から、</p>
+<div class="motion-figure-layout motion-plane-layout"><div><p>時刻 \(t\) における点を \(P\)、時刻 \(t+\Delta t\) における点を \(Q\) とします。</p><p>時間の増分を \(\Delta t\)（\(\Delta t&gt;0\)）、座標の増分を \(\Delta x\)、\(\Delta y\)、道のりの増分を \(\Delta s\) とすると、曲線の長さの考え方から、</p>
 <div class="mathbox">\[\Delta s\fallingdotseq\sqrt{(\Delta x)^2+(\Delta y)^2}\]</div>
 <p>両辺を \(\Delta t\) で割ると、</p>
 <div class="mathbox">\[\frac{\Delta s}{\Delta t}\fallingdotseq\sqrt{\left(\frac{\Delta x}{\Delta t}\right)^2+\left(\frac{\Delta y}{\Delta t}\right)^2}\]</div>
 <p>速度の各成分が連続であるとき、\(\Delta t\to0\) とすると、</p>
 <div class="mathbox">\[\frac{ds}{dt}=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}=|\vec{v}(t)|\]</div>
-<p>直線上の場合と同じように、道のりの変化率は速さとなります。</p>
+<p>直線上の場合と同じように、道のりの変化率は速さとなります。</p></div><figure class="motion-plane-figure motion-increment-figure"><svg viewBox="0 0 420 345" role="img" aria-label="媒介変数表示された曲線AB上の点P、Qと、横の増分、縦の増分、弧の長さ、弦を表す直角三角形">
+<defs><marker id="motion-arc-axis" markerWidth="7" markerHeight="7" refX="5.5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 Z" fill="#455969"/></marker></defs>
+<g stroke="#455969" stroke-width="1.4" fill="none"><path d="M42 300 H408" marker-end="url(#motion-arc-axis)"/><path d="M78 322 V15" marker-end="url(#motion-arc-axis)"/></g>
+<g fill="none" stroke="#9aabb8" stroke-width="1.15" stroke-dasharray="5 4"><path d="M78 251 H125 V300 M78 202 H201 V300 M78 49 H364 V300"/></g>
+<path d="M125 251 C162 245 179 235 201 202 C228 153 269 126 303 116 C333 106 353 80 364 49" fill="none" stroke="#1765ad" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M201 202 C228 153 269 126 303 116" fill="none" stroke="#1765ad" stroke-width="4.4" stroke-linecap="round"/>
+<path d="M201 202 H303 V116" fill="none" stroke="#5288b3" stroke-width="1.6"/>
+<path d="M291 202 V190 H303" stroke="#5288b3" fill="none" stroke-width="1.2"/>
+<path d="M201 202 L303 116" fill="none" stroke="#c34747" stroke-width="2" stroke-dasharray="6 4"/>
+<g fill="#1765ad"><circle cx="125" cy="251" r="3"/><circle cx="201" cy="202" r="3"/><circle cx="303" cy="116" r="3"/><circle cx="364" cy="49" r="3"/></g>
+<g class="motion-arc-math-label"><text x="399" y="324">x</text><text x="57" y="18">y</text><text x="59" y="320">O</text>
+<text x="112" y="269">A</text><text x="180" y="194">P</text><text x="308" y="108">Q</text><text x="371" y="45">B</text>
+<text x="125" y="323" text-anchor="middle">x(a)</text><text x="201" y="323" text-anchor="middle">x(t)</text><text x="364" y="323" text-anchor="middle">x(b)</text>
+<text x="69" y="257" text-anchor="end">y(a)</text><text x="69" y="208" text-anchor="end">y(t)</text><text x="69" y="55" text-anchor="end">y(b)</text>
+<text x="247" y="226" text-anchor="middle" class="motion-arc-blue-label">Δx</text><text x="312" y="165" class="motion-arc-blue-label">Δy</text>
+<text x="226" y="130" class="motion-arc-blue-label">Δs</text>
+</g><path d="M246 133 L253 141" fill="none" stroke="#1765ad" stroke-width="1.2"/>
+</svg><figcaption>青い曲線の太い部分：弧の長さ \(\Delta s\)<br>赤い破線：線分 \(PQ\)</figcaption></figure></div>
 <p>\(|\vec{v}(t)|\) の原始関数の1つを \(F(t)\) とすると、\(s(t)=F(t)+C\) です。</p>
 <p>初期条件 \(s(a)=0\) より \(C=-F(a)\) となるので、</p>
 <div class="mathbox">\[L=s(b)=F(b)-F(a)=\int_a^b|\vec{v}(t)|\,dt\]</div>
-<div class="motion-formula"><strong>平面上の運動の道のり</strong>
+<div class="motion-formula motion-line-summary"><strong>平面上の運動の道のり</strong>
 <div class="mathbox">\[L=\int_a^b|\vec{v}(t)|\,dt=\int_a^b\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}\,dt\]</div></div>
 <p>これは、媒介変数で表された曲線の長さの公式と同じです。</p>
 </section>
