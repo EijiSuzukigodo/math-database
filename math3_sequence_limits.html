@@ -274,7 +274,16 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .seq-param-example .seq-intro-example-grid>div:nth-child(2){grid-column:1;grid-row:2}
 .seq-param-example .seq-intro-example-grid>.seq-param-wide{grid-column:2;grid-row:1 / span 2;align-self:start}
 @media(max-width:600px){.seq-param-example .seq-intro-example-grid{grid-template-columns:1fr}.seq-param-example .seq-intro-example-grid>div:nth-child(n){grid-column:1;grid-row:auto}}
-</style><style id="seq-diff-style">.seq-diff-cards .seq-poly-component-legend{justify-content:flex-start;gap:7px 16px}.seq-diff-result-plot .seq-poly-axis-y{left:13%;top:0}.seq-diff-cards .seq-poly-axis-x{right:1%}</style></head><body style="opacity:0">
+</style><style id="seq-diff-style">.seq-diff-cards .seq-poly-component-legend{justify-content:flex-start;gap:7px 16px}.seq-diff-result-plot .seq-poly-axis-y{left:13%;top:0}.seq-diff-cards .seq-poly-axis-x{right:1%}</style><style id="seq-squeeze-style">
+.seq-sq-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:start;margin:14px 0;padding:15px 16px;border-radius:10px}
+.seq-sq-row>div{min-width:0}.seq-sq-row p{margin:5px 0}.seq-sq-example{background:#edf6ff}.seq-sq-theorem{padding:6px 0 12px}
+.seq-sq-math{padding:4px 0 4px 1em;overflow-x:auto;line-height:1.65}
+.seq-sq-formula{border:2px solid #6d9bc7;background:#f3f8ff;border-radius:9px;padding:15px 10px;margin:10px 0;overflow-x:auto;line-height:1.8}
+.seq-sq-conclusion{padding:7px 0 0 1em}.seq-sq-graph{background:#fff;border:1px solid #d6e5f3;border-radius:9px;padding:7px 8px}
+.seq-sq-graph svg{display:block;width:100%;height:auto}.seq-sq-legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 12px;font-size:14px;min-height:36px;padding:3px 0 6px}
+.seq-sq-status{display:flex;justify-content:space-between;align-items:center;gap:5px;padding:5px 3px;min-height:28px;font-size:12px;color:#526a80}.seq-sq-status [data-sq-result]{color:#166bb0}
+@media(max-width:700px){.seq-sq-row{grid-template-columns:1fr;gap:10px;padding:12px}.seq-sq-theorem{padding:0}.seq-sq-graph{width:100%;max-width:490px;margin:auto}}
+</style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．数列の極限とは</h2><p>数列の項が順にどのように変化していくかを、具体例で考えます。</p>
@@ -546,8 +555,85 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p><strong>\(\dfrac00\) の不定形</strong>　分子・分母がともに \(0\) に収束しても、商の極限はそれだけでは決まりません。詳しい計算方法は「関数の極限」で扱います。</p>
 </div>
 </section>
-<section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題7</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
-<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題8</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
+<section class="paper"><h2>3．はさみうちの原理</h2>
+<div class="seq-sq-row seq-sq-theorem">
+<div>
+<p>ある番号以降で、</p>
+<div class="seq-sq-math">\(\displaystyle a_n\leqq b_n\leqq c_n\)</div>
+<p>が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するとき、中央の数列も \(\alpha\) に収束します。</p>
+<div class="seq-sq-formula">
+\(\displaystyle\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\[4pt]\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=\alpha\end{array}\right\}\) 
+<div class="seq-sq-conclusion">\(\displaystyle\Longrightarrow\lim_{n\to\infty}b_n=\alpha\)</div>
+</div>
+<p>右の図は \(\alpha=1\) の場合の一例です。</p>
+</div>
+<div class="seq-sq-graph" data-sq-graph="general">
+<div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
+<div class="seq-sq-legend"><span style="color:#c43c43">● \(c_n\)</span><span style="color:#166bb0">● \(b_n\)</span><span style="color:#20834c">● \(a_n\)</span></div>
+<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
+</div>
+</div>
+<div class="seq-sq-row seq-sq-example">
+<div><p><strong>例題7</strong>　次の極限を求めなさい。</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\dfrac{(-1)^n}{n}\)</div>
+<p><strong>解答</strong></p>
+<p>すべての自然数 \(n\) について、</p>
+<div class="seq-sq-math">\(\displaystyle -1\leqq(-1)^n\leqq1\)</div>
+<p>より、</p>
+<div class="seq-sq-math">\(\displaystyle-\dfrac1n\leqq\dfrac{(-1)^n}{n}\leqq\dfrac1n\)</div>
+<p>ここで、</p>
+<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}\left(-\dfrac1n\right)=\lim_{n\to\infty}\dfrac1n=0\)</div>
+<p>はさみうちの原理より、</p>
+<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}\dfrac{(-1)^n}{n}=0\)</div>
+</div><div class="seq-sq-graph" data-sq-graph="alternating">
+<div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
+<div class="seq-sq-legend"><span style="color:#c43c43">● \(\dfrac1n\)</span><span style="color:#166bb0">● \(\dfrac{(-1)^n}{n}\)</span><span style="color:#20834c">● \(-\dfrac1n\)</span></div>
+<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
+</div>
+</div>
+<div class="seq-sq-row seq-sq-example">
+<div><p><strong>例題8</strong>　次の極限を求めなさい。</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sin n}{\sqrt n}\)</div>
+<p><strong>解答</strong></p>
+<p>すべての自然数 \(n\) について、</p>
+<div class="seq-sq-math">\(\displaystyle -1\leqq\sin n\leqq1\)</div>
+<p>より、</p>
+<div class="seq-sq-math">\(\displaystyle-\dfrac1{\sqrt n}\leqq\dfrac{\sin n}{\sqrt n}\leqq\dfrac1{\sqrt n}\)</div>
+<p>ここで、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\left(-\dfrac1{\sqrt n}\right)=\lim_{n\to\infty}\dfrac1{\sqrt n}=0\)</div>
+<p>はさみうちの原理より、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sin n}{\sqrt n}=0\)</div>
+</div><div class="seq-sq-graph" data-sq-graph="sine">
+<div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
+<div class="seq-sq-legend"><span style="color:#c43c43">● \(\dfrac1{\sqrt n}\)</span><span style="color:#166bb0">● \(\dfrac{\sin n}{\sqrt n}\)</span><span style="color:#20834c">● \(-\dfrac1{\sqrt n}\)</span></div>
+<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
+</div>
+</div>
+<div class="seq-sq-row seq-sq-example">
+<div><p><strong>例題9</strong>　次の極限を求めなさい。</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\left(2+\dfrac{\cos n}{n}\right)\)</div>
+<p><strong>解答</strong></p>
+<p>すべての自然数 \(n\) について、</p>
+<div class="seq-sq-math">\(\displaystyle -1\leqq\cos n\leqq1\)</div>
+<p>より、</p>
+<div class="seq-sq-math">\(\displaystyle 2-\dfrac1n\leqq 2+\dfrac{\cos n}{n}\leqq 2+\dfrac1n\)</div>
+<p>ここで、</p>
+<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}\left(2-\dfrac1n\right)=\lim_{n\to\infty}\left(2+\dfrac1n\right)=2\)</div>
+<p>はさみうちの原理より、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}\left(2+\dfrac{\cos n}{n}\right)=2\)</div>
+</div><div class="seq-sq-graph" data-sq-graph="cosine">
+<div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
+<div class="seq-sq-legend"><span style="color:#c43c43">● \(2+\dfrac1n\)</span><span style="color:#166bb0">● \(2+\dfrac{\cos n}{n}\)</span><span style="color:#20834c">● \(2-\dfrac1n\)</span></div>
+<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
+</div>
+</div>
+<p>正弦・余弦の角度はラジアンで表しています。</p>
+</section>
+<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題10</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
 <section class="paper"><h2 id="hs-practice">5．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
 <div class="exercise"><strong>問題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{5n-1}{n+4}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">分子・分母を \(n\) で割ると \(\displaystyle\frac{5-1/n}{1+4/n}\to\boxed{5}\) です。</div></details></div>
 <div class="exercise"><strong>問題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{n+2}{n^2+1}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(n^2\) で割ると \(\displaystyle\frac{1/n+2/n^2}{1+1/n^2}\to\boxed{0}\) です。</div></details></div>
@@ -708,5 +794,54 @@ document.querySelectorAll("[data-diff-graph]").forEach(card=>{
  });
  window.addEventListener("pageshow",event=>{if(event.persisted){if(timer!==null)clearInterval(timer);timer=null;step=0;draw();}});
  draw();
+});
+})();</script><script>(function(){
+const NS="http://www.w3.org/2000/svg",N=30,L=52,R=423,T=16,B=210;
+const red="#c43c43",green="#20834c",blue="#166bb0";
+const conf={
+general:{center:1,spread:n=>1/Math.pow(n,.65),mid:n=>1+.8*Math.cos(1.55*n)/Math.pow(n,.65),lo:-.15,hi:2.2,ticks:[0,.5,1,1.5,2]},
+alternating:{center:0,spread:n=>1/n,mid:n=>Math.pow(-1,n)/n,lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1]},
+sine:{center:0,spread:n=>1/Math.sqrt(n),mid:n=>Math.sin(n)/Math.sqrt(n),lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1]},
+cosine:{center:2,spread:n=>1/n,mid:n=>2+Math.cos(n)/n,lo:0,hi:3.25,ticks:[0,1,1.5,2,2.5,3]}
+};
+document.querySelectorAll("[data-sq-graph]").forEach(card=>{
+const c=conf[card.dataset.sqGraph],svg=card.querySelector("svg"),button=card.querySelector("button"),count=card.querySelector("[data-sq-count]"),result=card.querySelector("[data-sq-result]");
+let step=0,timer=null;
+const X=n=>L+(R-L)*n/N,Y=v=>B-(B-T)*(v-c.lo)/(c.hi-c.lo),up=n=>c.center+c.spread(n),down=n=>c.center-c.spread(n);
+function el(tag,attrs,txt){const node=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>node.setAttribute(k,v));if(txt!==undefined)node.textContent=txt;svg.appendChild(node);return node;}
+function line(x1,y1,x2,y2,attrs){return el("line",{x1,y1,x2,y2,...attrs});}
+function text(x,y,val,anchor="middle",italic=false){el("text",{x,y,"text-anchor":anchor,"font-family":"MathJax_Main, Georgia, Times New Roman, serif","font-style":italic?"italic":"normal","font-size":13.5,fill:"#34465a"},String(val).replace("-","−"));}
+function draw(){
+svg.replaceChildren();
+for(const v of c.ticks){if(v!==0){line(L,Y(v),R,Y(v),{stroke:"#e5ebf1","stroke-width":1});text(L-7,Y(v)+4,v,"end");}}
+for(const n of [1,5,10,15,20,25,30]){line(X(n),T,X(n),B,{stroke:"#edf1f5","stroke-width":1});text(X(n),B+19,n);}
+if(step>1){
+ const seq=Array.from({length:step},(_,i)=>i+1),points=(fn,arr=seq)=>arr.map(n=>X(n)+","+Y(fn(n))).join(" ");
+ el("polygon",{points:points(up)+" "+points(down,[...seq].reverse()),fill:"#dceafb","fill-opacity":.62});
+ for(const [fn,color] of [[up,red],[down,green]])el("polyline",{points:points(fn),fill:"none",stroke:color,"stroke-width":1.4,"stroke-dasharray":"4 3"});
+}
+line(L,Y(0),R+8,Y(0),{stroke:"#526b7d","stroke-width":1.3});line(L,B,L,T,{stroke:"#526b7d","stroke-width":1.3});
+el("path",{d:"M "+(R+8)+" "+Y(0)+" l -7 -3.5 v 7 z",fill:"#526b7d"});el("path",{d:"M "+L+" "+T+" l -3.5 7 h 7 z",fill:"#526b7d"});
+text(L-8,Y(0)+5,"O","end",true);text(R+19,Y(0)+5,"n","start",true);
+if(step>0){
+line(L,Y(c.center),R,Y(c.center),{stroke:"#7a8794","stroke-width":1.3,"stroke-dasharray":"5 4"});
+if(c.center!==0)text(R+7,Y(c.center)+5,card.dataset.sqGraph==="general"?"α=1":"2","start");
+if(timer!==null)line(X(step),Y(up(step)),X(step),Y(down(step)),{stroke:"#98a8bb","stroke-width":1.3,"stroke-dasharray":"2 3"});
+for(const [fn,color] of [[up,red],[down,green],[c.mid,blue]]){
+ for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(fn(n)),r:color===blue?(n===step&&timer!==null?3.8:2.6):3.8,fill:color,stroke:"#fff","stroke-width":color===blue?.4:.6});
+}
+}
+count.textContent=step===0?"再生ボタンを押してください。":"第"+step+"項まで";
+result.textContent=step>=N?"収束先："+c.center:"";
+button.textContent=timer!==null?"■ 停止":step>0&&step<N?"▶ 続き":"▶ 再生";
+button.setAttribute("aria-label",timer!==null?"作図を停止":step>0&&step<N?"作図を再開":"数列のグラフを再生");
+}
+button.addEventListener("click",()=>{
+if(timer!==null){clearInterval(timer);timer=null;draw();return;}
+if(step===0||step>=N)step=1;
+timer=setInterval(()=>{step++;if(step>=N){clearInterval(timer);timer=null;}draw();},180);draw();
+});
+window.addEventListener("pageshow",e=>{if(e.persisted){if(timer!==null)clearInterval(timer);timer=null;step=0;draw();}});
+draw();
 });
 })();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
