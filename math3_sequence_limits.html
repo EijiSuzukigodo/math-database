@@ -558,23 +558,30 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <section class="paper"><h2>3．はさみうちの原理</h2>
 <div class="seq-sq-row seq-sq-theorem">
 <div>
-<p>ある番号以降で、</p>
-<div class="seq-sq-math">\(\displaystyle a_n\leqq b_n\leqq c_n\)</div>
-<p>が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するとき、中央の数列も \(\alpha\) に収束します。</p>
-<div class="seq-sq-formula">
-\(\displaystyle\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\[4pt]\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=\alpha\end{array}\right\}\) 
-<div class="seq-sq-conclusion">\(\displaystyle\Longrightarrow\lim_{n\to\infty}b_n=\alpha\)</div>
+<div class="seq-sq-formula" style="margin:0">
+<p><strong>数列の極限と大小関係</strong></p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}a_n=\alpha,\quad\lim_{n\to\infty}b_n=\beta\)</div>
+<p>とする。</p>
+<p>（1）すべての \(n\) について</p>
+<div class="seq-sq-math">\(\displaystyle a_n\leqq b_n\)</div>
+<p>ならば、</p>
+<div class="seq-sq-math">\(\displaystyle \alpha\leqq\beta\)</div>
+<p>（2）すべての \(n\) について</p>
+<div class="seq-sq-math">\(\displaystyle a_n\leqq c_n\leqq b_n,\quad\text{かつ}\quad\alpha=\beta\)</div>
+<p>ならば、数列 \(\{c_n\}\) は収束し、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}c_n=\alpha\)</div>
 </div>
+<p>大小関係は、ある番号以降のすべての \(n\) について成り立つ場合でもかまいません。</p>
 </div>
 <div class="seq-rational-general" style="margin:0">
 <p><strong>等号がない場合</strong></p>
-<p>\(a_n&lt;b_n&lt;c_n\) の場合も、はさみうちの原理は成り立ちます。</p>
+<p>\(a_n&lt;c_n&lt;b_n\) の場合も、はさみうちの原理は成り立ちます。</p>
 <p>例えば、</p>
-<div class="seq-sq-math">\(\displaystyle a_n=1-\dfrac1n,\quad b_n=1,\quad c_n=1+\dfrac1n\)</div>
+<div class="seq-sq-math">\(\displaystyle a_n=1-\dfrac1n,\quad c_n=1,\quad b_n=1+\dfrac1n\)</div>
 <p>とすると、すべての自然数 \(n\) について、</p>
 <div class="seq-sq-math">\(\displaystyle 1-\dfrac1n&lt;1&lt;1+\dfrac1n\)</div>
 <p>となり、各項の値は互いに等しくなりません。しかし、極限をとると、</p>
-<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=\lim_{n\to\infty}c_n=1\)</div>
+<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=\lim_{n\to\infty}b_n=1\)</div>
 <p>となります。<strong>各項の値が異なっていても、同じ値に収束することがあります。</strong></p>
 </div>
 </div>
