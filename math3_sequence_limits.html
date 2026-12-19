@@ -520,6 +520,20 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 &amp;=\dfrac12
 \end{aligned}\)</div></div>
 </div></div>
+<div class="seq-rational-general" style="margin-top:16px">
+<h4>有理化が必要かどうかの判断</h4>
+<div class="seq-rational-general-result" style="overflow-x:auto">
+<table aria-label="根号の和・差とその逆数の極限、有理化の判断" style="min-width:480px">
+<colgroup><col style="width:54%"><col style="width:18%"><col style="width:28%"></colgroup>
+<thead><tr><th scope="col">極限の式</th><th scope="col">極限</th><th scope="col">有理化</th></tr></thead>
+<tbody>
+<tr><td>\(\displaystyle\lim_{n\to\infty}(\sqrt{n^2+1}+n)\)</td><td>\(+\infty\)</td><td>不要</td></tr>
+<tr><td>\(\displaystyle\lim_{n\to\infty}(\sqrt{n^2+1}-n)\)</td><td>\(0\)</td><td>有効</td></tr>
+<tr><td>\(\displaystyle\lim_{n\to\infty}\dfrac{1}{\sqrt{n^2+1}+n}\)</td><td>\(0\)</td><td>不要</td></tr>
+<tr><td>\(\displaystyle\lim_{n\to\infty}\dfrac{1}{\sqrt{n^2+1}-n}\)</td><td>\(+\infty\)</td><td>有効</td></tr>
+</tbody></table></div>
+<p>根号があるからといって、必ずしも有理化する必要はありません。そのままでは極限が求めにくいときに、有理化を考えます。</p>
+</div>
 <p>ほかにも \(0\times\infty\) や \(\dfrac00\) などの不定形があります。</p>
 </section>
 <section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題7</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
