@@ -132,60 +132,87 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 #md3-main > section.paper{box-sizing:border-box;background:#fff!important;border:1px solid #d6e3f0!important;border-radius:14px!important;padding:clamp(17px,3vw,34px)!important;padding-top:21px!important;margin:0 0 20px!important;box-shadow:none!important;width:100%}
 #md3-main > section.paper > h2:first-child{margin:0 0 13px!important;padding-bottom:8px}
 @media(max-width:640px){#md3-main > section.paper{padding-top:17px!important}}
+</style><style id="seq-intro-style">
+.seq-intro-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:start;margin:12px 0 24px}
+.seq-intro-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:14px}
+.seq-intro-list{display:grid;gap:8px}
+.seq-intro-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#edf6ff;border:1px solid #dce9f7;border-radius:8px;min-height:54px}
+.seq-intro-term{display:flex;align-items:center;gap:10px;min-width:0}
+.seq-intro-term strong{white-space:nowrap;font-size:14px}
+.seq-intro-term>span{min-width:0;overflow-x:auto;overflow-y:hidden;padding:3px 0}
+.seq-intro-row button,.seq-intro-toolbar button{font:inherit;font-weight:700;font-size:14px;color:#175988;background:#fff;border:1px solid #b5d0e8;border-radius:7px;cursor:pointer;flex-shrink:0;padding:5px 11px;min-height:34px}
+.seq-intro-row button[aria-pressed=true]{background:#176ba6;color:white;border-color:#176ba6}
+.seq-intro-toolbar button:disabled{opacity:.5;cursor:default}
+.seq-intro-graph{padding:10px 10px 7px;background:#f8fbff;border:1px solid #dce8f3;border-radius:12px}
+.seq-intro-formulas{height:46px;display:flex;align-items:center;justify-content:center;color:#166bb0;font-size:17px}
+.seq-intro-plot{position:relative;background:white;border-radius:8px}
+.seq-intro-plot svg{display:block;width:100%;height:auto;aspect-ratio:480/420}
+.seq-intro-axis{position:absolute;color:#34465a;font-size:17px;line-height:1;pointer-events:none}
+.seq-intro-x{right:2%;bottom:11%}.seq-intro-y{left:10%;top:1%}
+.seq-intro-result{text-align:center;padding:8px 0;min-height:95px}
+.seq-intro-limits{min-height:48px;color:#b33744;font-weight:600;display:flex;align-items:center;justify-content:center}
+.seq-intro-note{font-size:13px;color:#526a80;margin:4px 0!important}
+.seq-intro-grid [hidden]{display:none!important}
+@media(max-width:740px){.seq-intro-grid{grid-template-columns:1fr;gap:14px}.seq-intro-graph{max-width:600px;width:100%;margin:auto}}
 </style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
-<section class="paper"><h2 id="hs-explanation">1．数列の極限とは</h2><p>数列 \(\{a_n\}\) について、項番号 \(n\) を限りなく大きくしたときの \(a_n\) の振る舞いを調べます。</p><h3>収束</h3><p>\(n\) を大きくすると \(a_n\) がある一定の実数 \(\alpha\) に限りなく近づくとき、数列 \(\{a_n\}\) は \(\alpha\) に<strong>収束する</strong>といいます。</p><div class="formula">\[\lim_{n\to\infty}a_n=\alpha\]</div><div class="example"><strong>例</strong>　\(a_n=\dfrac1n\) のとき<br/>\(1,\dfrac12,\dfrac13,\dfrac14,\ldots\) となり、\(\displaystyle\lim_{n\to\infty}\frac1n=0\) です。</div><h3>発散</h3><p>一定の実数に収束しない数列を<strong>発散する</strong>といいます。発散には、\(+\infty\) に発散、\(-\infty\) に発散、振動する場合があります。</p><div class="formula">\[\lim_{n\to\infty}n=+\infty,\qquad \lim_{n\to\infty}(-n)=-\infty\]</div><p>例えば \((-1)^n\) は \(-1,1,-1,1,\ldots\) と振動し、極限は存在しません。<strong>無限大は実数の極限値ではない</strong>ことに注意しましょう。</p></section>
-<section class="paper"><h2>2．動くグラフで確かめよう</h2><p>数列を選び、表示する項数を変更してください。横軸は \(n\)、縦軸は \(a_n\) です。点がどの高さに近づくかを観察しましょう。</p><div class="controls"><div><label for="seq">数列を選択</label><select id="seq"><option value="recip">aₙ = 1/n</option><option value="fraction">aₙ = (n+1)/n</option><option value="alternating">aₙ = (−1)ⁿ</option><option value="linear">aₙ = n</option><option value="minus">aₙ = −n</option><option value="squeeze">aₙ = (−1)ⁿ/n</option></select></div><div><label for="count">表示する項数：<output id="num">20</output></label><input id="count" max="70" min="5" step="1" type="range" value="20"/></div></div><svg aria-label="数列の項を示すグラフ。数列を選択すると切り替わります。" class="graph-svg" id="plot" role="img" viewbox="0 0 900 450" xmlns="http://www.w3.org/2000/svg"><line class="grid-line" x1="65" x2="880" y1="395.0" y2="395.0"></line><text text-anchor="end" x="56" y="400.0">-0.30</text><line class="grid-line" x1="65" x2="880" y1="321.0" y2="321.0"></line><text text-anchor="end" x="56" y="326.0">0.02</text><line class="grid-line" x1="65" x2="880" y1="247.0" y2="247.0"></line><text text-anchor="end" x="56" y="252.0">0.34</text><line class="grid-line" x1="65" x2="880" y1="172.99999999999997" y2="172.99999999999997"></line><text text-anchor="end" x="56" y="177.99999999999997">0.66</text><line class="grid-line" x1="65" x2="880" y1="99.00000000000001" y2="99.00000000000001"></line><text text-anchor="end" x="56" y="104.00000000000001">0.98</text><line class="grid-line" x1="65" x2="880" y1="25.0" y2="25.0"></line><text text-anchor="end" x="56" y="30.0">1.30</text><text text-anchor="middle" x="65.0" y="420">1</text><text text-anchor="middle" x="236.57894736842104" y="420">5</text><text text-anchor="middle" x="451.05263157894734" y="420">10</text><text text-anchor="middle" x="665.5263157894736" y="420">15</text><text text-anchor="middle" x="880.0" y="420">20</text><path class="axis-line" d="M65 25 V395 H880" fill="none"></path><line class="limit-line" x1="65" x2="880" y1="325.625" y2="325.625"></line><circle class="seq-dot" cx="65.0" cy="94.37500000000001" r="5"></circle><circle class="seq-dot" cx="107.89473684210526" cy="210.0" r="5"></circle><circle class="seq-dot" cx="150.78947368421052" cy="248.54166666666669" r="5"></circle><circle class="seq-dot" cx="193.68421052631578" cy="267.8125" r="5"></circle><circle class="seq-dot" cx="236.57894736842104" cy="279.375" r="5"></circle><circle class="seq-dot" cx="279.4736842105263" cy="287.0833333333333" r="5"></circle><circle class="seq-dot" cx="322.36842105263156" cy="292.5892857142857" r="5"></circle><circle class="seq-dot" cx="365.2631578947368" cy="296.71875" r="5"></circle><circle class="seq-dot" cx="408.1578947368421" cy="299.93055555555554" r="5"></circle><circle class="seq-dot" cx="451.05263157894734" cy="302.49999999999994" r="5"></circle><circle class="seq-dot" cx="493.9473684210526" cy="304.60227272727275" r="5"></circle><circle class="seq-dot" cx="536.8421052631579" cy="306.3541666666667" r="5"></circle><circle class="seq-dot" cx="579.7368421052631" cy="307.8365384615385" r="5"></circle><circle class="seq-dot" cx="622.6315789473684" cy="309.1071428571429" r="5"></circle><circle class="seq-dot" cx="665.5263157894736" cy="310.20833333333337" r="5"></circle><circle class="seq-dot" cx="708.421052631579" cy="311.171875" r="5"></circle><circle class="seq-dot" cx="751.3157894736842" cy="312.0220588235294" r="5"></circle><circle class="seq-dot" cx="794.2105263157895" cy="312.77777777777777" r="5"></circle><circle class="seq-dot" cx="837.1052631578947" cy="313.4539473684211" r="5"></circle><circle class="seq-dot" cx="880.0" cy="314.0625" r="5"></circle><text x="873" y="440">n</text><text x="10" y="20">aₙ</text></svg><p aria-live="polite" class="reading" id="reading">数列 1/n は 0 に近づきます。</p><p class="small muted">青い点は各項を示します。収束する例では赤い破線が極限の値を示します。グラフの縦軸は選択に応じて自動調整されます。</p></section>
-<section class="paper"><h2>3．数列の極限の基本法則</h2><p>\(\displaystyle\lim_{n\to\infty}a_n=\alpha\)、\(\displaystyle\lim_{n\to\infty}b_n=\beta\)（\(\alpha,\beta\) は実数）とします。</p><div class="formula">\[\begin{aligned}\lim_{n\to\infty}(a_n\pm b_n)&amp;=\alpha\pm\beta\\\lim_{n\to\infty}(a_nb_n)&amp;=\alpha\beta\\\lim_{n\to\infty}\frac{a_n}{b_n}&amp;=\frac{\alpha}{\beta}\quad(\beta\ne0)\end{aligned}\]</div><p>商の法則では分母の極限が0でないことが必要です。<strong>\(\infty/\infty\) や \(0/0\) の形にはそのまま代入できません。</strong></p><h3>よく使う極限</h3><div class="formula">\[\lim_{n\to\infty}\frac1{n^k}=0\quad(k&gt;0)\]</div><div class="example"><strong id="hs-examples">例題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{3n+2}{2n-1}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を \(n\) で割ります。<div class="formula">\[\frac{3n+2}{2n-1}=\frac{3+\frac2n}{2-\frac1n}\longrightarrow\frac32\]</div>よって極限は \(\boxed{\dfrac32}\) です。</div><div class="example"><strong>例題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2-n+1}{n^2+3}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を最高次数の \(n^2\) で割ります。<div class="formula">\[\frac{2-\frac1n+\frac1{n^2}}{1+\frac3{n^2}}\longrightarrow\boxed{2}\]</div></div></section>
-<section class="paper"><h2>4．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題3</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
-<section class="paper"><h2>5．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題4</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
-<section class="paper"><h2 id="hs-practice">6．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
+<section class="paper"><h2 id="hs-explanation">1．数列の極限とは</h2><p>数列の項が順にどのように変化していくかを、具体例で考えます。</p>
+<div class="seq-intro-grid"><div class="seq-intro-left"><div class="seq-intro-toolbar"><span>数列を選んでグラフを描きましょう。</span><button type="button" id="seq-intro-stop" disabled>■ 停止</button></div><div class="seq-intro-list"><div class="seq-intro-row"><div class="seq-intro-term"><strong>例1</strong><span>\(1,\ \dfrac12,\ \dfrac13,\ \cdots,\ \dfrac1n,\ \cdots\)</span></div><button type="button" data-seq-intro="recip" aria-label="例1のグラフを再生" aria-pressed="true">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例2</strong><span>\(1,\ -\dfrac12,\ \dfrac13,\ \cdots,\ \dfrac{(-1)^{n-1}}{n},\ \cdots\)</span></div><button type="button" data-seq-intro="alternating" aria-label="例2のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例3</strong><span>\(1+1,\ 1+\dfrac12,\ 1+\dfrac13,\ \cdots,\ 1+\dfrac1n,\ \cdots\)</span></div><button type="button" data-seq-intro="shift" aria-label="例3のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例4</strong><span>\(1,\ -\dfrac12,\ \dfrac14,\ \cdots,\ \left(-\dfrac12\right)^{n-1},\ \cdots\)</span></div><button type="button" data-seq-intro="geo" aria-label="例4のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例5</strong><span>\(1,\ 2,\ 3,\ 4,\ \cdots,\ n,\ \cdots\)</span></div><button type="button" data-seq-intro="linear" aria-label="例5のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例6</strong><span>\(-1,\ -2,\ -3,\ -4,\ \cdots,\ -n,\ \cdots\)</span></div><button type="button" data-seq-intro="minus" aria-label="例6のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例7</strong><span>\(1,\ 4,\ 9,\ 16,\ \cdots,\ n^2,\ \cdots\)</span></div><button type="button" data-seq-intro="square" aria-label="例7のグラフを再生" aria-pressed="false">▶</button></div><div class="seq-intro-row"><div class="seq-intro-term"><strong>例8</strong><span>\(1,\ -1,\ 1,\ -1,\ \cdots,\ (-1)^{n-1},\ \cdots\)</span></div><button type="button" data-seq-intro="oscillate" aria-label="例8のグラフを再生" aria-pressed="false">▶</button></div></div></div><div class="seq-intro-graph"><div class="seq-intro-formulas"><span data-seq-intro-eq="recip">\(a_n=\dfrac1n\)</span><span data-seq-intro-eq="alternating" hidden>\(a_n=\dfrac{(-1)^{n-1}}{n}\)</span><span data-seq-intro-eq="shift" hidden>\(a_n=1+\dfrac1n=\dfrac{n+1}{n}\)</span><span data-seq-intro-eq="geo" hidden>\(a_n=\left(-\dfrac12\right)^{n-1}\)</span><span data-seq-intro-eq="linear" hidden>\(a_n=n\)</span><span data-seq-intro-eq="minus" hidden>\(a_n=-n\)</span><span data-seq-intro-eq="square" hidden>\(a_n=n^2\)</span><span data-seq-intro-eq="oscillate" hidden>\(a_n=(-1)^{n-1}\)</span></div><div class="seq-intro-plot"><svg id="seq-intro-svg" viewBox="0 0 480 420" role="img" aria-label="選んだ数列の項を順番に描くグラフ"><title>数列のグラフ</title></svg><span class="seq-intro-axis seq-intro-x">\(n\)</span><span class="seq-intro-axis seq-intro-y">\(a_n\)</span></div><div class="seq-intro-result" aria-live="polite"><div id="seq-intro-status">再生ボタンを押してください。</div><div class="seq-intro-limits"><span data-seq-intro-limit="recip" hidden>\(\displaystyle\lim_{n\to\infty}a_n=0\) です。</span><span data-seq-intro-limit="alternating" hidden>\(\displaystyle\lim_{n\to\infty}a_n=0\) です。</span><span data-seq-intro-limit="shift" hidden>\(\displaystyle\lim_{n\to\infty}a_n=1\) です。</span><span data-seq-intro-limit="geo" hidden>\(\displaystyle\lim_{n\to\infty}a_n=0\) です。</span><span data-seq-intro-limit="linear" hidden>\(\displaystyle\lim_{n\to\infty}a_n=+\infty\) です。</span><span data-seq-intro-limit="minus" hidden>\(\displaystyle\lim_{n\to\infty}a_n=-\infty\) です。</span><span data-seq-intro-limit="square" hidden>\(\displaystyle\lim_{n\to\infty}a_n=+\infty\) です。</span><span data-seq-intro-limit="oscillate" hidden>一定の値に近づかず、発散します。</span></div></div><p class="seq-intro-note">青い点が数列の各項です。細い線は項の変化を見やすくするための補助線です。</p></div></div>
+<h3>収束</h3><p>例1〜例4のように、数列 \(\{a_n\}\) について、\(n\) を限りなく大きくすると \(a_n\) がある一定の実数 \(\alpha\) に限りなく近づくとき、数列 \(\{a_n\}\) は \(\alpha\) に<strong>収束する</strong>といいます。</p>
+<div class="formula">\[\lim_{n\to\infty}a_n=\alpha\]</div><p>この \(\alpha\) を数列の極限値といいます。</p>
+<h3>発散</h3><p>一定の実数に収束しない数列を<strong>発散する</strong>といいます。例5・例7のように正の無限大へ発散する場合、例6のように負の無限大へ発散する場合、例8のように振動して収束しない場合があります。</p>
+<div class="formula">\[\lim_{n\to\infty}n=+\infty,\qquad \lim_{n\to\infty}(-n)=-\infty,\qquad \lim_{n\to\infty}n^2=+\infty\]</div>
+<p>無限大は実数の極限値ではありません。また、振動していても例2・例4のように一定の値に収束する数列があります。</p></section>
+<section class="paper"><h2>2．数列の極限の基本法則</h2><p>\(\displaystyle\lim_{n\to\infty}a_n=\alpha\)、\(\displaystyle\lim_{n\to\infty}b_n=\beta\)（\(\alpha,\beta\) は実数）とします。</p><div class="formula">\[\begin{aligned}\lim_{n\to\infty}(a_n\pm b_n)&amp;=\alpha\pm\beta\\\lim_{n\to\infty}(a_nb_n)&amp;=\alpha\beta\\\lim_{n\to\infty}\frac{a_n}{b_n}&amp;=\frac{\alpha}{\beta}\quad(\beta\ne0)\end{aligned}\]</div><p>商の法則では分母の極限が0でないことが必要です。<strong>\(\infty/\infty\) や \(0/0\) の形にはそのまま代入できません。</strong></p><h3>よく使う極限</h3><div class="formula">\[\lim_{n\to\infty}\frac1{n^k}=0\quad(k&gt;0)\]</div><div class="example"><strong id="hs-examples">例題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{3n+2}{2n-1}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を \(n\) で割ります。<div class="formula">\[\frac{3n+2}{2n-1}=\frac{3+\frac2n}{2-\frac1n}\longrightarrow\frac32\]</div>よって極限は \(\boxed{\dfrac32}\) です。</div><div class="example"><strong>例題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2-n+1}{n^2+3}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を最高次数の \(n^2\) で割ります。<div class="formula">\[\frac{2-\frac1n+\frac1{n^2}}{1+\frac3{n^2}}\longrightarrow\boxed{2}\]</div></div></section>
+<section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題3</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
+<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題4</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
+<section class="paper"><h2 id="hs-practice">5．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
 <div class="exercise"><strong>問題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{5n-1}{n+4}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">分子・分母を \(n\) で割ると \(\displaystyle\frac{5-1/n}{1+4/n}\to\boxed{5}\) です。</div></details></div>
 <div class="exercise"><strong>問題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{n+2}{n^2+1}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(n^2\) で割ると \(\displaystyle\frac{1/n+2/n^2}{1+1/n^2}\to\boxed{0}\) です。</div></details></div>
 <div class="exercise"><strong>問題3</strong>　数列 \(a_n=(-1)^n\) が収束しない理由を説明しなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">偶数番目の項は1、奇数番目の項は−1となります。1つの実数に近づかないので発散します。</div></details></div>
 <div class="exercise"><strong>問題4（発展）</strong>　\(\displaystyle\lim_{n\to\infty}\frac{\sin n}{n}\) を求めなさい（角度はラジアン）。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(-1\leqq\sin n\leqq1\) なので \(-1/n\leqq\sin n/n\leqq1/n\)。はさみうちの原理より \(\boxed{0}\) です。</div></details></div>
-</section><section class="paper"><h2 id="hs-summary">7．まとめ</h2><p>数列の極限では、まず収束・発散を判別します。分数式では最高次数で割る方法、振動する項を小さな数で抑える場合にはさみうちの原理が有効です。次の講義では、公比によって振る舞いが変わる<strong>無限等比数列</strong>を学びます。</p></section>
+</section><section class="paper"><h2 id="hs-summary">6．まとめ</h2><p>数列の極限では、まず収束・発散を判別します。分数式では最高次数で割る方法、振動する項を小さな数で抑える場合にはさみうちの原理が有効です。次の講義では、公比によって振る舞いが変わる<strong>無限等比数列</strong>を学びます。</p></section>
 <nav id="md3-bottom-return"></nav></main>
 <script>(function(){
-'use strict';
-var select=document.getElementById('seq');
-var slider=document.getElementById('count');
-var num=document.getElementById('num');
-var svg=document.getElementById('plot');
-var read=document.getElementById('reading');
-if(!select||!slider||!svg||!read)return;
-var NS='http://www.w3.org/2000/svg';
-var types={
- recip:{f:function(n){return 1/n},limit:0,msg:'数列 1/n は 0 に収束します。'},
- fraction:{f:function(n){return (n+1)/n},limit:1,msg:'数列 (n+1)/n は 1 に収束します。'},
- alternating:{f:function(n){return n%2===0?1:-1},limit:null,msg:'数列 (−1)ⁿ は −1 と 1 の間を振動し、収束しません。'},
- linear:{f:function(n){return n},limit:null,msg:'数列 n は +∞ に発散します。'},
- minus:{f:function(n){return -n},limit:null,msg:'数列 −n は −∞ に発散します。'},
- squeeze:{f:function(n){return (n%2===0?1:-1)/n},limit:0,msg:'数列 (−1)ⁿ/n は 0 に収束します（はさみうちの原理）。'}
+"use strict";
+const svg=document.getElementById("seq-intro-svg"),status=document.getElementById("seq-intro-status"),stopBtn=document.getElementById("seq-intro-stop");
+const buttons=[...document.querySelectorAll("[data-seq-intro]")],eqs=[...document.querySelectorAll("[data-seq-intro-eq]")],results=[...document.querySelectorAll("[data-seq-intro-limit]")],NS="http://www.w3.org/2000/svg";
+const modes={
+recip:{f:n=>1/n,lo:-.25,hi:1.25,ticks:[0,.5,1],limit:0},
+alternating:{f:n=>(-1)**(n-1)/n,lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1],limit:0},
+shift:{f:n=>1+1/n,lo:-.15,hi:2.25,ticks:[0,.5,1,1.5,2],limit:1},
+geo:{f:n=>(-.5)**(n-1),lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1],limit:0},
+linear:{f:n=>n,lo:-2,hi:22,ticks:[0,5,10,15,20],limit:null},
+minus:{f:n=>-n,lo:-22,hi:2,ticks:[-20,-15,-10,-5,0],limit:null},
+square:{f:n=>n*n,lo:-35,hi:440,ticks:[0,100,200,300,400],limit:null},
+oscillate:{f:n=>(-1)**(n-1),lo:-1.25,hi:1.25,ticks:[-1,-.5,0,.5,1],limit:null}
 };
-function element(tag,attrs,content){var e=document.createElementNS(NS,tag);Object.keys(attrs).forEach(function(k){e.setAttribute(k,String(attrs[k]));});if(content!==undefined)e.textContent=String(content);svg.appendChild(e);return e}
+const N=20,L=52,R=446,T=29,B=372,X=n=>L+n/21*(R-L);
+let key="recip",step=0,timer=null;
+function el(tag,attrs,txt,parent=svg){const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+function line(x1,y1,x2,y2,attrs={}){return el("line",{x1,y1,x2,y2,...attrs})}
+function txt(x,y,val,align="middle"){return el("text",{x,y,"text-anchor":align,"font-family":"Georgia, Times New Roman, serif","font-size":15,fill:"#34465a"},String(val).replace("-","−"))}
 function draw(){
- var mode=types[select.value]||types.recip,N=Number(slider.value)||20;
- var vals=[];for(var i=1;i<=N;i++)vals.push(mode.f(i));
- num.textContent=String(N);read.textContent=mode.msg;
- var ml=65,mr=20,mt=25,mb=55,W=900,H=450,cw=W-ml-mr,ch=H-mt-mb;
- var low=0,high=0;for(i=0;i<vals.length;i++){low=Math.min(low,vals[i]);high=Math.max(high,vals[i]);}
- if(mode.limit!==null){low=Math.min(low,mode.limit);high=Math.max(high,mode.limit)}
- var pad=Math.max((high-low)*.12,.3);low-=pad;high+=pad;
- var x=function(n){return ml+(n-1)/Math.max(1,N-1)*cw};
- var y=function(v){return mt+(high-v)/(high-low)*ch};
- while(svg.firstChild)svg.removeChild(svg.firstChild);
- for(i=0;i<=5;i++){var v=low+(high-low)*i/5,yy=y(v);
- element('line',{'class':'grid-line',x1:ml,y1:yy,x2:W-mr,y2:yy});
- element('text',{x:ml-9,y:yy+5,'text-anchor':'end'},v.toFixed(2));}
- var step=N<=20?2:(N<=40?5:10);
- for(i=1;i<=N;i++){if(i!==1&&i!==N&&i%step!==0)continue;element('text',{x:x(i),y:H-mb+25,'text-anchor':'middle'},i)}
- element('path',{'class':'axis-line',d:'M'+ml+' '+mt+' V'+(H-mb)+' H'+(W-mr),fill:'none'});
- if(mode.limit!==null)element('line',{'class':'limit-line',x1:ml,y1:y(mode.limit),x2:W-mr,y2:y(mode.limit)});
- for(i=0;i<N;i++)element('circle',{'class':'seq-dot',cx:x(i+1),cy:y(vals[i]),r:5});
- element('text',{x:W-mr-7,y:H-10},'n');element('text',{x:10,y:20},'aₙ');
+ const m=modes[key],Y=v=>B-(v-m.lo)/(m.hi-m.lo)*(B-T),y0=Y(0);
+ svg.replaceChildren();
+ for(const v of m.ticks){const y=Y(v);line(L,y,R,y,{stroke:"#e3eaf1","stroke-width":1});if(v!==0)txt(L-8,y+5,v,"end")}
+ [1,5,10,15,20].forEach(n=>{const x=X(n);line(x,T,x,B,{stroke:"#e3eaf1","stroke-width":1});line(x,y0-4,x,y0+4,{stroke:"#526b7d","stroke-width":1});const labelY=y0>B-24?y0-9:y0+19;txt(x,labelY,n)});
+ line(L,B,L,T,{stroke:"#526b7d","stroke-width":1.5});line(L,y0,R+12,y0,{stroke:"#526b7d","stroke-width":1.5});
+ el("path",{d:"M "+(R+12)+" "+y0+" l -8 -4 v 8 z",fill:"#526b7d"});el("path",{d:"M "+L+" "+T+" l -4 8 h 8 z",fill:"#526b7d"});
+ txt(L-8,y0+17,"O","end");
+ if(step>=N&&m.limit!==null){line(L,Y(m.limit),R,Y(m.limit),{stroke:"#c43c43","stroke-width":2.3,"stroke-dasharray":"7 5"});}
+ if(step>1)el("polyline",{points:Array.from({length:step},(_,i)=>X(i+1)+","+Y(m.f(i+1))).join(" "),fill:"none",stroke:"#7ba8cc","stroke-width":1.5,"stroke-dasharray":"3 3","stroke-linejoin":"round"});
+ for(let i=1;i<=step;i++)el("circle",{cx:X(i),cy:Y(m.f(i)),r:i===step&&step<N?5.2:3.9,fill:"#166bb0",stroke:"#fff","stroke-width":.8});
+ eqs.forEach(e=>e.hidden=e.dataset.seqIntroEq!==key);
+ results.forEach(e=>e.hidden=step<N||e.dataset.seqIntroLimit!==key);
+ buttons.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.seqIntro===key)));
+ stopBtn.disabled=timer===null;
+ status.textContent=step===0?"再生ボタンを押してください。":step<N?"第 "+step+" 項まで表示": "第 "+N+" 項まで表示しました。";
+ document.querySelector(".seq-intro-x").style.bottom=(100*(420-y0)/420+1)+"%";
 }
-select.addEventListener('change',draw);slider.addEventListener('input',draw);slider.addEventListener('change',draw);
-try{draw()}catch(e){read.textContent='初期グラフを表示しています。操作できない場合はSafariで再読み込みしてください。';}
+function stop(){if(timer!==null){clearInterval(timer);timer=null;}draw()}
+function start(k){if(timer!==null)clearInterval(timer);key=k;step=1;timer=setInterval(()=>{step++;if(step>=N){clearInterval(timer);timer=null;}draw()},260);draw()}
+buttons.forEach(b=>b.addEventListener("click",()=>start(b.dataset.seqIntro)));
+stopBtn.addEventListener("click",stop);draw();
 })();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
