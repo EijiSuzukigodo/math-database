@@ -234,7 +234,16 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .seq-poly-graph-limit{color:#c43c43;font-size:14px}.seq-poly-graph-growing{color:#166bb0}
 @media(min-width:701px) and (max-width:850px){.seq-poly-card{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"input graph" "work graph";row-gap:8px}.seq-poly-work{padding-top:6px;border-top:1px solid #cddfee}.seq-poly-graph{align-self:start}}
 @media(max-width:700px){.seq-poly-card{grid-template-columns:1fr;grid-template-areas:"input" "work" "graph";gap:8px}.seq-poly-graph{width:100%;max-width:370px;margin:0 auto}}
-</style><style id="seq-poly-work-adjust">.seq-poly-card .seq-poly-work{padding-left:1cm}@media(max-width:700px){.seq-poly-card .seq-poly-work{padding-left:min(1cm,5vw)}}</style></head><body style="opacity:0">
+</style><style id="seq-poly-work-adjust">.seq-poly-card .seq-poly-work{padding-left:1cm}@media(max-width:700px){.seq-poly-card .seq-poly-work{padding-left:min(1cm,5vw)}}</style><style id="seq-poly-components-style">
+@media(min-width:851px){.seq-poly-card{grid-template-columns:minmax(0,.88fr) minmax(0,1.04fr) minmax(0,1.14fr)}}
+@media(min-width:701px) and (max-width:850px){.seq-poly-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}}
+.seq-poly-component-legend{display:flex;justify-content:space-between;align-items:center;gap:5px;flex-wrap:wrap;font-size:13px;padding:3px 3px 0}
+.seq-poly-num{color:#20834c}.seq-poly-den{color:#c43c43}.seq-poly-quotient-value,.seq-poly-quotient-title{color:#166bb0}
+.seq-poly-quotient-title{font-size:13px;font-weight:600;padding:3px 3px 0;border-top:1px solid #e3eaf1}
+.seq-poly-live-values{font-family:Georgia,"Times New Roman",serif;font-size:15px;line-height:1.4;text-align:center;font-variant-numeric:tabular-nums;min-height:23px;white-space:nowrap;margin:2px 0}
+.seq-poly-live-values .seq-poly-num,.seq-poly-live-values .seq-poly-den,.seq-poly-live-values .seq-poly-quotient-value{font-weight:600}
+.seq-poly-components .seq-poly-axis-x{bottom:15%}.seq-poly-quotient .seq-poly-axis-x{bottom:13%}.seq-poly-quotient .seq-poly-axis-y{left:13%;top:0}
+</style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．数列の極限とは</h2><p>数列の項が順にどのように変化していくかを、具体例で考えます。</p>
@@ -286,11 +295,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>分子・分母を分母の最高次数の \(n\) のべきで割り、必要に応じて分子の項を最高次数の \(n\) のべきでくくります。</p>
 <div class="seq-poly-cards">
 <div class="seq-poly-card"><div class="seq-poly-input"><p><strong>（1）分母と分子の次数が等しい場合</strong></p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n-2}\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(3n-2)=+\infty\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(2n+1)=+\infty\)</div><p>したがって、\(\dfrac{\infty}{\infty}\) の不定形です。</p></div>
-<div class="seq-poly-work"><p>分子・分母を \(n\) で割ると、</p><div class="seq-poly-math">\(\displaystyle\dfrac{2n+1}{3n-2}=\dfrac{2+\dfrac1n}{3-\dfrac2n}\)</div><p>したがって、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n-2}=\dfrac23\)</div></div><div class="seq-poly-graph" data-poly-graph="equal"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n+1}{3n-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-plot"><svg viewBox="0 0 320 260" role="img" aria-label="数列の項の変化を示すグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit ">\(a_n\to \dfrac23\)</span></div></div></div>
+<div class="seq-poly-work"><p>分子・分母を \(n\) で割ると、</p><div class="seq-poly-math">\(\displaystyle\dfrac{2n+1}{3n-2}=\dfrac{2+\dfrac1n}{3-\dfrac2n}\)</div><p>したがって、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n-2}=\dfrac23\)</div></div><div class="seq-poly-graph" data-poly-graph="equal"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n+1}{3n-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-component-legend"><span class="seq-poly-num">● 分子 \(2n+1\)</span><span class="seq-poly-den">● 分母 \(3n-2\)</span></div><div class="seq-poly-plot seq-poly-components"><svg data-poly-components viewBox="0 0 320 176" role="img" aria-label="分子と分母の数列を比較するグラフ"></svg><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-quotient-title"><span>● 商（分子 ÷ 分母）</span></div><div class="seq-poly-plot seq-poly-quotient"><svg data-poly-quotient viewBox="0 0 320 210" role="img" aria-label="分子を分母で割った数列のグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-live-values"><span class="seq-poly-num" data-poly-value="num"></span> ÷ <span class="seq-poly-den" data-poly-value="den"></span> <span data-poly-value="relation">=</span> <span class="seq-poly-quotient-value" data-poly-value="quot"></span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit ">\(a_n\to \dfrac23\)</span></div></div></div>
 <div class="seq-poly-card"><div class="seq-poly-input"><p><strong>（2）分母の次数が大きい場合</strong></p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n^2-2}\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(3n^2-2)=+\infty\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(2n+1)=+\infty\)</div><p>したがって、\(\dfrac{\infty}{\infty}\) の不定形です。</p></div>
-<div class="seq-poly-work"><p>分子・分母を \(n^2\) で割ると、</p><div class="seq-poly-math">\(\begin{aligned}\dfrac{2n+1}{3n^2-2}&amp;=\dfrac{\dfrac2n+\dfrac1{n^2}}{3-\dfrac2{n^2}}\\[5pt]&amp;=\dfrac1n\cdot\dfrac{2+\dfrac1n}{3-\dfrac2{n^2}}\end{aligned}\)</div><p>したがって、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n^2-2}=0\)</div></div><div class="seq-poly-graph" data-poly-graph="less"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n+1}{3n^2-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-plot"><svg viewBox="0 0 320 260" role="img" aria-label="数列の項の変化を示すグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit ">\(a_n\to 0\)</span></div></div></div>
+<div class="seq-poly-work"><p>分子・分母を \(n^2\) で割ると、</p><div class="seq-poly-math">\(\begin{aligned}\dfrac{2n+1}{3n^2-2}&amp;=\dfrac{\dfrac2n+\dfrac1{n^2}}{3-\dfrac2{n^2}}\\[5pt]&amp;=\dfrac1n\cdot\dfrac{2+\dfrac1n}{3-\dfrac2{n^2}}\end{aligned}\)</div><p>したがって、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n^2-2}=0\)</div></div><div class="seq-poly-graph" data-poly-graph="less"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n+1}{3n^2-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-component-legend"><span class="seq-poly-num">● 分子 \(2n+1\)</span><span class="seq-poly-den">● 分母 \(3n^2-2\)</span></div><div class="seq-poly-plot seq-poly-components"><svg data-poly-components viewBox="0 0 320 176" role="img" aria-label="分子と分母の数列を比較するグラフ"></svg><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-quotient-title"><span>● 商（分子 ÷ 分母）</span></div><div class="seq-poly-plot seq-poly-quotient"><svg data-poly-quotient viewBox="0 0 320 210" role="img" aria-label="分子を分母で割った数列のグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-live-values"><span class="seq-poly-num" data-poly-value="num"></span> ÷ <span class="seq-poly-den" data-poly-value="den"></span> <span data-poly-value="relation">=</span> <span class="seq-poly-quotient-value" data-poly-value="quot"></span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit ">\(a_n\to 0\)</span></div></div></div>
 <div class="seq-poly-card"><div class="seq-poly-input"><p><strong>（3）分子の次数が大きい場合</strong></p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n^2+1}{3n-2}\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(3n-2)=+\infty\)</div><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}(2n^2+1)=+\infty\)</div><p>したがって、\(\dfrac{\infty}{\infty}\) の不定形です。</p></div>
-<div class="seq-poly-work"><p>分子・分母を \(n\) で割ると、</p><div class="seq-poly-math">\(\begin{aligned}\dfrac{2n^2+1}{3n-2}&amp;=\dfrac{2n+\dfrac1n}{3-\dfrac2n}\\[5pt]&amp;=n\cdot\dfrac{2+\dfrac1{n^2}}{3-\dfrac2n}\end{aligned}\)</div><p>分数部分は正の実数 \(\dfrac23\) に近づき、<br>\(n\) は正の無限大に発散するので、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n^2+1}{3n-2}=+\infty\)</div></div><div class="seq-poly-graph" data-poly-graph="greater"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n^2+1}{3n-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-plot"><svg viewBox="0 0 320 260" role="img" aria-label="数列の項の変化を示すグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit seq-poly-graph-growing">\(a_n\to +\infty\)</span></div></div></div>
+<div class="seq-poly-work"><p>分子・分母を \(n\) で割ると、</p><div class="seq-poly-math">\(\begin{aligned}\dfrac{2n^2+1}{3n-2}&amp;=\dfrac{2n+\dfrac1n}{3-\dfrac2n}\\[5pt]&amp;=n\cdot\dfrac{2+\dfrac1{n^2}}{3-\dfrac2n}\end{aligned}\)</div><p>分数部分は正の実数 \(\dfrac23\) に近づき、<br>\(n\) は正の無限大に発散するので、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n^2+1}{3n-2}=+\infty\)</div></div><div class="seq-poly-graph" data-poly-graph="greater"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n^2+1}{3n-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-component-legend"><span class="seq-poly-num">● 分子 \(2n^2+1\)</span><span class="seq-poly-den">● 分母 \(3n-2\)</span></div><div class="seq-poly-plot seq-poly-components"><svg data-poly-components viewBox="0 0 320 176" role="img" aria-label="分子と分母の数列を比較するグラフ"></svg><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-quotient-title"><span>● 商（分子 ÷ 分母）</span></div><div class="seq-poly-plot seq-poly-quotient"><svg data-poly-quotient viewBox="0 0 320 210" role="img" aria-label="分子を分母で割った数列のグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-live-values"><span class="seq-poly-num" data-poly-value="num"></span> ÷ <span class="seq-poly-den" data-poly-value="den"></span> <span data-poly-value="relation">=</span> <span class="seq-poly-quotient-value" data-poly-value="quot"></span></div><div class="seq-poly-graph-status"><span data-poly-count>第30項まで</span><span class="seq-poly-graph-limit seq-poly-graph-growing">\(a_n\to +\infty\)</span></div></div></div>
 </div>
 <p>いずれも \(\dfrac{\infty}{\infty}\) の不定形ですが、極限は \(\dfrac23,\ 0,\ +\infty\) と異なります。<strong>不定形とは、極限が存在しないという意味ではなく、その形だけでは極限が決まらないという意味です。</strong></p>
 <h3>よく使う極限</h3><div class="formula">\[\lim_{n\to\infty}\frac1{n^k}=0\quad(k&gt;0)\]</div><div class="example"><strong>例題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{3n+2}{2n-1}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を \(n\) で割ります。<div class="formula">\[\frac{3n+2}{2n-1}=\frac{3+\frac2n}{2-\frac1n}\longrightarrow\frac32\]</div>よって極限は \(\boxed{\dfrac32}\) です。</div><div class="example"><strong>例題3</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2-n+1}{n^2+3}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を最高次数の \(n^2\) で割ります。<div class="formula">\[\frac{2-\frac1n+\frac1{n^2}}{1+\frac3{n^2}}\longrightarrow\boxed{2}\]</div></div>
@@ -351,28 +360,41 @@ stopBtn.addEventListener("click",stop);draw();
 })();</script><script>(function(){
 "use strict";
 const config={
- equal:{f:n=>(2*n+1)/(3*n-2),max:3.35,ticks:[0,1,2,3],limit:2/3},
- less:{f:n=>(2*n+1)/(3*n*n-2),max:3.35,ticks:[0,1,2,3],limit:0},
- greater:{f:n=>(2*n*n+1)/(3*n-2),max:23,ticks:[0,5,10,15,20],limit:null}
+ equal:{num:n=>2*n+1,den:n=>3*n-2,componentMax:100,componentTicks:[0,30,60,90],max:3.35,ticks:[0,1,2,3],limit:2/3},
+ less:{num:n=>2*n+1,den:n=>3*n*n-2,componentMax:3000,componentTicks:[0,1000,2000,3000],max:3.35,ticks:[0,1,2,3],limit:0},
+ greater:{num:n=>2*n*n+1,den:n=>3*n-2,componentMax:2100,componentTicks:[0,500,1000,1500,2000],max:23,ticks:[0,5,10,15,20],limit:null}
 };
-const NS="http://www.w3.org/2000/svg",N=30,L=36,R=302,T=19,B=226;
+const NS="http://www.w3.org/2000/svg",N=30,L=47,R=302,T=16;
+const green="#20834c",red="#c43c43",blue="#166bb0";
 document.querySelectorAll("[data-poly-graph]").forEach(card=>{
- const cfg=config[card.dataset.polyGraph],svg=card.querySelector("svg"),button=card.querySelector("button"),counter=card.querySelector("[data-poly-count]");
- const X=n=>L+(R-L)*n/31,Y=v=>B-(B-T)*v/cfg.max;
+ const cfg=config[card.dataset.polyGraph],components=card.querySelector("[data-poly-components]"),quotient=card.querySelector("[data-poly-quotient]"),button=card.querySelector("button"),counter=card.querySelector("[data-poly-count]");
+ const nVal=card.querySelector('[data-poly-value="num"]'),dVal=card.querySelector('[data-poly-value="den"]'),qVal=card.querySelector('[data-poly-value="quot"]'),relation=card.querySelector('[data-poly-value="relation"]');
+ const X=n=>L+(R-L)*n/31,ratio=n=>cfg.num(n)/cfg.den(n);
  let step=N,timer=null;
- function el(tag,attrs,txt){const item=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>item.setAttribute(k,v));if(txt!==undefined)item.textContent=txt;svg.appendChild(item);return item;}
- function line(x1,y1,x2,y2,atts){el("line",{x1,y1,x2,y2,...atts});}
- function text(x,y,val,anchor){el("text",{x,y,"text-anchor":anchor||"middle","font-family":"Georgia, Times New Roman, serif","font-size":14,fill:"#34465a"},val);}
- function draw(){
+ function drawPlot(svg,B,max,ticks,series,limit=null){
   svg.replaceChildren();
-  for(const v of cfg.ticks){const y=Y(v);if(v!==0){line(L,y,R,y,{stroke:"#e3eaf1","stroke-width":1});text(L-6,y+4,v,"end");}}
-  for(const n of [5,10,20,30]){const x=X(n);line(x,T,x,B,{stroke:"#e3eaf1","stroke-width":1});text(x,B+19,n);}
-  text(X(1),B+19,1);text(L-7,B+18,"O","end");
+  const Y=v=>B-(B-T)*v/max;
+  function el(tag,attrs,txt){const item=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>item.setAttribute(k,v));if(txt!==undefined)item.textContent=txt;svg.appendChild(item);return item;}
+  function line(x1,y1,x2,y2,atts){el("line",{x1,y1,x2,y2,...atts});}
+  function text(x,y,val,anchor){el("text",{x,y,"text-anchor":anchor||"middle","font-family":"Georgia, Times New Roman, serif","font-size":13.5,fill:"#34465a"},val);}
+  for(const v of ticks){const y=Y(v);if(v!==0){line(L,y,R,y,{stroke:"#e3eaf1","stroke-width":1});text(L-6,y+4,v,"end");}}
+  for(const n of [5,10,20,30]){const x=X(n);line(x,T,x,B,{stroke:"#e3eaf1","stroke-width":1});text(x,B+18,n);}
+  text(X(1),B+18,1);text(L-7,B+17,"O","end");
   line(L,B,R+6,B,{stroke:"#526b7d","stroke-width":1.4});line(L,B,L,T,{stroke:"#526b7d","stroke-width":1.4});
   el("path",{d:"M "+(R+6)+" "+B+" l -7 -3.5 v 7 z",fill:"#526b7d"});el("path",{d:"M "+L+" "+T+" l -3.5 7 h 7 z",fill:"#526b7d"});
-  if(cfg.limit!==null)line(L,Y(cfg.limit),R,Y(cfg.limit),{stroke:"#c43c43","stroke-width":1.8,"stroke-dasharray":"5 4"});
-  if(step>1)el("polyline",{points:Array.from({length:step},(_,i)=>X(i+1)+","+Y(cfg.f(i+1))).join(" "),fill:"none",stroke:"#8aafcd","stroke-width":1.25,"stroke-dasharray":"3 3"});
-  for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(cfg.f(n)),r:n===step&&timer!==null?4:2.8,fill:"#166bb0",stroke:"#fff","stroke-width":.55});
+  if(limit!==null)line(L,Y(limit),R,Y(limit),{stroke:red,"stroke-width":1.8,"stroke-dasharray":"5 4"});
+  if(timer!==null)line(X(step),T,X(step),B,{stroke:"#a8b7c6","stroke-dasharray":"2 3","stroke-width":1});
+  for(const [fn,color] of series){
+    if(step>1)el("polyline",{points:Array.from({length:step},(_,i)=>X(i+1)+","+Y(fn(i+1))).join(" "),fill:"none",stroke:color,"stroke-opacity":.55,"stroke-width":1.2,"stroke-dasharray":"3 3"});
+    for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(fn(n)),r:n===step&&timer!==null?4:2.7,fill:color,stroke:"#fff","stroke-width":.5});
+  }
+ }
+ function draw(){
+  drawPlot(components,144,cfg.componentMax,cfg.componentTicks,[[cfg.den,red],[cfg.num,green]]);
+  drawPlot(quotient,178,cfg.max,cfg.ticks,[[ratio,blue]],cfg.limit);
+  const v=ratio(step),round=Math.round(v*1000)/1000;
+  nVal.textContent=cfg.num(step);dVal.textContent=cfg.den(step);qVal.textContent=String(round);
+  relation.textContent=Math.abs(v-round)<1e-10?"=":"≈";
   counter.textContent="第"+step+"項まで";button.textContent=timer!==null?"■ 停止":step<N?"▶ 続き":"▶ 再生";
   button.setAttribute("aria-label",timer!==null?"作図を停止":step<N?"作図を再開":"数列のグラフを再生");
  }
