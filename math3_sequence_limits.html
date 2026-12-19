@@ -643,6 +643,30 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 </div>
 <p>正弦・余弦の角度はラジアンで表しています。</p>
+<h4 class="seq-poly-heading">追い出しの原理</h4>
+<p>数列の大小関係を利用して、無限大への発散を調べることもできます。</p>
+<div class="seq-sq-row seq-sq-theorem">
+<div class="seq-sq-formula" style="margin:0">
+<p><strong>追い出しの原理</strong></p>
+<p>すべての \(n\) について \(a_n\leqq b_n\) とする。</p>
+<p>（1）\(\displaystyle\lim_{n\to\infty}a_n=+\infty\) ならば、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}b_n=+\infty\)</div>
+<p>（2）\(\displaystyle\lim_{n\to\infty}b_n=-\infty\) ならば、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}a_n=-\infty\)</div>
+</div>
+<div class="seq-rational-general" style="margin:0">
+<p><strong>具体例</strong></p>
+<p>（1）\(n-1\leqq n+\sin n\) であり、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}(n-1)=+\infty\)</div>
+<p>なので、追い出しの原理より</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}(n+\sin n)=+\infty\)</div>
+<p>（2）\(-n+\cos n\leqq -n+1\) であり、</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}(-n+1)=-\infty\)</div>
+<p>なので、追い出しの原理より</p>
+<div class="seq-sq-math">\(\displaystyle\lim_{n\to\infty}(-n+\cos n)=-\infty\)</div>
+</div>
+</div>
+<p>大小関係は、ある番号以降のすべての \(n\) について成り立つ場合でもかまいません。</p>
 </section>
 <section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題10</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
 <section class="paper"><h2 id="hs-practice">5．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
