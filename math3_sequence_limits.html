@@ -565,13 +565,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 \(\displaystyle\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\[4pt]\displaystyle\lim_{n\to\infty}a_n=\lim_{n\to\infty}c_n=\alpha\end{array}\right\}\) 
 <div class="seq-sq-conclusion">\(\displaystyle\Longrightarrow\lim_{n\to\infty}b_n=\alpha\)</div>
 </div>
-<p>右の図は \(\alpha=1\) の場合の一例です。</p>
 </div>
-<div class="seq-sq-graph" data-sq-graph="general">
-<div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
-<div class="seq-sq-legend"><span style="color:#c43c43">● \(c_n\)</span><span style="color:#166bb0">● \(b_n\)</span><span style="color:#20834c">● \(a_n\)</span></div>
-<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
-<div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
+<div class="seq-rational-general" style="margin:0">
+<p><strong>等号がない場合</strong></p>
+<p>\(a_n&lt;b_n&lt;c_n\) の場合も、はさみうちの原理は成り立ちます。</p>
+<p>例えば、</p>
+<div class="seq-sq-math">\(\displaystyle a_n=1-\dfrac1n,\quad b_n=1,\quad c_n=1+\dfrac1n\)</div>
+<p>とすると、すべての自然数 \(n\) について、</p>
+<div class="seq-sq-math">\(\displaystyle 1-\dfrac1n&lt;1&lt;1+\dfrac1n\)</div>
+<p>となり、各項の値は互いに等しくなりません。しかし、極限をとると、</p>
+<div class="seq-sq-math">\(\displaystyle \lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=\lim_{n\to\infty}c_n=1\)</div>
+<p>となります。<strong>各項の値が異なっていても、同じ値に収束することがあります。</strong></p>
 </div>
 </div>
 <div class="seq-sq-row seq-sq-example">
@@ -799,7 +803,6 @@ document.querySelectorAll("[data-diff-graph]").forEach(card=>{
 const NS="http://www.w3.org/2000/svg",N=30,L=52,R=423,T=16,B=210;
 const red="#c43c43",green="#20834c",blue="#166bb0";
 const conf={
-general:{center:1,spread:n=>1/Math.pow(n,.65),mid:n=>1+.8*Math.cos(1.55*n)/Math.pow(n,.65),lo:-.15,hi:2.2,ticks:[0,.5,1,1.5,2]},
 alternating:{center:0,spread:n=>1/n,mid:n=>Math.pow(-1,n)/n,lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1]},
 sine:{center:0,spread:n=>1/Math.sqrt(n),mid:n=>Math.sin(n)/Math.sqrt(n),lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1]},
 cosine:{center:2,spread:n=>1/n,mid:n=>2+Math.cos(n)/n,lo:0,hi:3.25,ticks:[0,1,1.5,2,2.5,3]}
@@ -825,7 +828,7 @@ el("path",{d:"M "+(R+8)+" "+Y(0)+" l -7 -3.5 v 7 z",fill:"#526b7d"});el("path",{
 text(L-8,Y(0)+5,"O","end",true);text(R+19,Y(0)+5,"n","start",true);
 if(step>0){
 line(L,Y(c.center),R,Y(c.center),{stroke:"#7a8794","stroke-width":1.3,"stroke-dasharray":"5 4"});
-if(c.center!==0)text(R+7,Y(c.center)+5,card.dataset.sqGraph==="general"?"α=1":"2","start");
+if(c.center!==0)text(R+7,Y(c.center)+5,"2","start");
 if(timer!==null)line(X(step),Y(up(step)),X(step),Y(down(step)),{stroke:"#98a8bb","stroke-width":1.3,"stroke-dasharray":"2 3"});
 for(const [fn,color] of [[up,red],[down,green],[c.mid,blue]]){
  for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(fn(n)),r:color===blue?(n===step&&timer!==null?3.8:2.6):3.8,fill:color,stroke:"#fff","stroke-width":color===blue?.4:.6});
