@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="ja" class="math-loading"><head><style>html{background:#f2f7fc!important}html.math-loading body{opacity:0!important;visibility:hidden!important}html.math-loading body *{visibility:hidden!important}</style><script>
+<html lang="ja" class="math-loading" style="opacity:0"><head><meta charset="utf-8"/><style>html{background:#f2f7fc!important}html.math-loading,html.math-loading body{opacity:0!important;visibility:hidden!important}html.math-loading body *{visibility:hidden!important}</style><script>
 window.mathPageReady=false;
-window.revealMathPage=function(){if(window.mathPageRevealed)return;window.mathPageRevealed=true;document.documentElement.classList.remove("math-loading")};
+window.revealMathPage=function(){if(window.mathPageRevealed)return;window.mathPageRevealed=true;document.documentElement.classList.remove("math-loading");document.documentElement.style.removeProperty("opacity");document.body.style.removeProperty("opacity")};
 window.finishMathPage=function(){
  if(!window.mathPageReady||document.readyState!=="complete"||window.mathPageFinishing)return;
  window.mathPageFinishing=true;
- Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){
- requestAnimationFrame(function(){requestAnimationFrame(window.revealMathPage)})
- },window.revealMathPage);
+ requestAnimationFrame(function(){
+  document.body.getBoundingClientRect();
+  Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){
+   requestAnimationFrame(function(){requestAnimationFrame(window.revealMathPage)})
+  },window.revealMathPage);
+ });
 };
 window.addEventListener("load",window.finishMathPage);
-</script><noscript><style>html.math-loading body,html.math-loading body *{opacity:1!important;visibility:visible!important}</style></noscript><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>逆関数と合成関数｜みんなの数学データベース</title>
+</script><noscript><style>html.math-loading,html.math-loading body,html.math-loading body *{opacity:1!important;visibility:visible!important}</style></noscript><meta content="width=device-width,initial-scale=1" name="viewport"/><title>逆関数と合成関数｜みんなの数学データベース</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f6fc;color:#1c3148;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;line-height:1.8}a{color:#176ba6}.wrap{max-width:1040px;margin:auto;padding:0 17px}header.standard-lesson-header{background:linear-gradient(110deg,#17365d,#24689c);color:white;padding:25px max(17px,calc((100% - 1006px)/2))}header a{color:white}header h1{font-size:clamp(26px,4vw,36px);margin:10px 0 4px}header p{color:#e3effc;margin:0;font-size:14px}main{padding-top:24px;padding-bottom:44px}.standard-lesson-goal{background:#eaf4ff;border-left:5px solid #2585bd;border-radius:10px;padding:15px 18px;margin:0 0 23px}.standard-goal-label{display:block;font-size:13px;font-weight:bold;color:#215f91}.standard-goal-title{font-size:clamp(21px,3.2vw,27px);color:#17365d;margin:3px 0 4px}.standard-goal-subtitle{font-size:14px;color:#526a80;margin:0}.paper{background:white;border:1px solid #d6e3f0;border-radius:14px;padding:clamp(17px,3vw,34px);margin:18px 0}.paper h2{color:#174c7b;border-bottom:2px solid #bcd3e8;padding-bottom:7px;margin:26px 0 15px}.paper h3{color:#123e65}.formula{background:#f3f8ff;border:1px solid #d6e5fa;border-radius:10px;padding:13px 8px;margin:13px 0;overflow:auto;text-align:center}.example,.answer,.exercise{border-radius:9px;padding:13px 16px;margin:12px 0}.example{background:#fff9ed;border-left:5px solid #e6a345}.answer{background:#f0faf5;border-left:5px solid #3ca07b}.exercise{background:#f8faff;border:1px solid #d6e3f0}details{margin-top:10px}summary{cursor:pointer;color:#145e95;font-weight:700;padding:4px}.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.control{background:#f4f8ff;padding:12px;border-radius:10px}.control label{display:block;font-weight:bold}.control input{width:100%;margin-top:10px;accent-color:#1e6caa}svg.graph{width:100%;height:auto;background:white;border:1px solid #d6e3f0;border-radius:10px;touch-action:pan-y}#readout{font-weight:bold;color:#17365d}nav.standard-lesson-bottom{text-align:center;max-width:1040px;margin:0 auto 20px;padding:0 17px}nav.standard-lesson-bottom a{display:inline-block;background:#e5f2ff;padding:10px 18px;border-radius:10px;font-weight:700}footer.standard-lesson-footer{background:#142f4d;color:#e9f2fc;text-align:center;padding:20px;font-size:13px}button,a,input,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid orange;outline-offset:3px}@media(max-width:550px){.control-grid{grid-template-columns:1fr}}
 </style><link href="lesson_common_style.css?v=20261115" rel="stylesheet"/><script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){window.mathPageReady=true;window.finishMathPage()},function(){window.mathPageReady=true;window.finishMathPage()})}},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1,matchFontHeight:false}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onerror="window.mathPageReady=true;window.finishMathPage()"></script><style>
@@ -62,7 +65,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 #md3-main>article.paper>h2:first-child{margin:0 0 13px!important;padding-bottom:8px}
 @media(max-width:640px){#md3-main>article.paper{padding-top:17px}}
 </style></head>
-<body>
+<body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">逆関数と合成関数の性質と求め方</h2><p>逆関数の定義域・値域やグラフの性質を理解し、逆関数と合成関数を求めます。また、合成する順序と定義域に注意し、逆関数と合成関数の関係を理解します。</p></section>
 
