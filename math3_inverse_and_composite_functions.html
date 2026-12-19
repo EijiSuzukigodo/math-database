@@ -66,7 +66,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 @media(max-width:640px){#md3-main>article.paper{padding-top:17px}}
 </style><style>
 .inv-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:12px 0}
-.inv-table{border-collapse:collapse;width:100%;text-align:center}.inv-table th,.inv-table td{border:1px solid #cbd9e6;padding:9px 6px}.inv-table th{background:#eef5fc;color:#234a6b;font-weight:normal}.inv-table thead th{font-weight:600}
+.inv-table{border-collapse:collapse;width:100%;text-align:center}.inv-value-table{table-layout:fixed}.inv-value-table th,.inv-value-table td{width:12.5%;padding-left:2px!important;padding-right:2px!important}.inv-table th,.inv-table td{border:1px solid #cbd9e6;padding:9px 6px}.inv-table th{background:#eef5fc;color:#234a6b;font-weight:normal}.inv-table thead th{font-weight:600}
 .inv-map{display:grid;gap:9px;justify-content:center}.inv-map>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}.inv-map-arrow{color:#176ba6}
 .inv-domain-note p{margin:5px 0}.inv-steps{margin:8px 0;padding-left:1.6em}.inv-steps li{margin:3px 0}
 .inv-graph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}.inv-graph-panel{min-width:0}.inv-graph-panel svg{display:block;width:100%;height:auto;border:0;background:white}.inv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:4px 0 10px}.inv-blue{color:#166bb0}.inv-red{color:#c43c43}.inv-gray{color:#64748b}.inv-readout{background:#f3f8fd;border-radius:8px;padding:9px 14px;line-height:1.7;min-height:100px}.inv-dynamic,.inv-controls output{font-family:Georgia,"Times New Roman",serif;font-size:1.08em;font-weight:400}.inv-controls{margin-top:12px}.inv-controls label{display:block}.inv-controls input[type=range]{width:100%;accent-color:#176ba6}.inv-controls .control-grid{gap:12px;margin-top:8px}.inv-controls button{background:#e5f2ff;color:#175988;border:1px solid #bdd4e8;border-radius:7px;font:inherit;padding:7px 16px;margin-top:8px;cursor:pointer}
@@ -81,15 +81,16 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <h3>具体例</h3>
 <p>まず、関数 \(y=2x+1\) を考えます。\(x\) の値を決めると、それに対応する \(y\) の値がただ一つ決まります。</p>
 <div class="inv-intro-grid">
-<div><table class="inv-table" aria-label="関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td></tr><tr><th scope="row">\(y\)</th><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td></tr></tbody></table></div>
+<div><table class="inv-table inv-value-table" aria-label="元の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr></tbody></table></div>
 <div class="inv-map">
 <div><span>\(x\)</span><span class="inv-map-arrow"> \(\xrightarrow{\quad f\quad}\) </span><span>\(y=2x+1\)</span></div>
 <div><span>\(x=\dfrac{y-1}{2}\)</span><span class="inv-map-arrow">\(\xleftarrow{\quad f^{-1}\quad}\)</span><span>\(y\)</span></div>
 </div></div>
-<p>逆に、\(y\) の値を決めると、それに対応する \(x\) の値もただ一つ決まります。</p>
-<div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div>
-<p>\(x\) と \(y\) を入れ替えると、逆の対応を表す関数は次のようになります。</p>
+<p>逆に、表の \(x\) と \(y\) を入れ替えて、新しい関数を考えます。元の関数の \(y\) を新しい \(x\) とし、元の関数の \(x\) を新しい \(y\) とすると、次の表になります。</p>
+<div class="inv-intro-grid"><div><table class="inv-table inv-value-table" aria-label="逆の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr></tbody></table></div><div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div></div>
+<p>式でも \(x\) と \(y\) を入れ替えると、新しい関数は</p>
 <div class="formula">\[y=\frac{x-1}{2}\]</div>
+<p>となります。このように、元の関数の対応を逆にして得られる関数を<strong>逆関数</strong>といいます。</p>
 <h3>逆関数の定義</h3>
 <p>関数 \(y=f(x)\) において、値域の各 \(y\) に対して、それに対応する \(x\) がただ一つ決まるとき、\(y\) から \(x\) を求める関数を \(f\) の<strong>逆関数</strong>といい、\(f^{-1}\) で表します。</p>
 <div class="formula">\[y=f(x)\quad\Longleftrightarrow\quad x=f^{-1}(y)\]</div>
