@@ -195,6 +195,21 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .seq-indeterminate-expressions{display:grid;grid-template-rows:repeat(3,minmax(57px,auto));align-items:center;gap:3px}
 .seq-indeterminate-expressions>div{padding:4px 0;overflow-x:auto}
 @media(max-width:600px){.seq-indeterminate-grid{grid-template-columns:1fr}}
+</style><style id="seq-finite-law-style">
+.seq-finite-law-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin:12px 0 15px}
+.seq-finite-law-box{border:2px solid #6d9bc7;border-radius:10px;padding:13px 10px;background:#f3f8ff}
+.seq-finite-law-line{display:flex;gap:8px;align-items:center;text-align:left;padding:8px 0;min-width:0}
+.seq-finite-law-num{flex:none;font-size:15px}
+.seq-finite-law-math{min-width:0;overflow-x:auto;overflow-y:hidden;padding:3px 0;line-height:1.75}
+.seq-sign-note{display:inline-block;font-size:13px;margin-left:.25em;white-space:nowrap}
+.seq-finite-law-examples{min-width:0;padding:4px 0}
+.seq-finite-law-examples p{margin:0 0 10px}
+.seq-finite-example-line{display:flex;align-items:flex-start;gap:8px;margin:14px 0;min-width:0}
+.seq-finite-example-line>span{flex:none}
+.seq-finite-example-math{min-width:0;overflow-x:auto;padding:3px 0;line-height:1.9}
+.seq-finite-example-math>div{margin:6px 0 0}
+@media(max-width:700px){.seq-finite-law-grid{grid-template-columns:1fr;gap:12px}}
+@media(min-width:701px) and (max-width:850px){.seq-finite-law-grid{gap:12px}.seq-finite-law-box{padding:10px 6px}.seq-finite-law-line{gap:3px}.seq-finite-example-line{gap:3px}}
 </style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
@@ -220,13 +235,15 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 </section>
 <section class="paper"><h2>2．数列の極限の基本法則</h2><h3>（1）実数に収束する場合</h3><p>\(\displaystyle\lim_{n\to\infty}a_n=\alpha\)、\(\displaystyle\lim_{n\to\infty}b_n=\beta\)（\(\alpha,\beta\) は実数）とします。また、\(k,l\) は実数の定数とします。</p>
-<div class="formula">\[\begin{aligned}
-(1)\quad&amp;\lim_{n\to\infty}(ka_n)&amp;=k\alpha\\[4pt]
-(2)\quad&amp;\lim_{n\to\infty}(a_n\pm b_n)&amp;=\alpha\pm\beta\quad\text{（複号同順）}\\[4pt]
-(3)\quad&amp;\lim_{n\to\infty}(ka_n+lb_n)&amp;=k\alpha+l\beta\\[4pt]
-(4)\quad&amp;\lim_{n\to\infty}(a_nb_n)&amp;=\alpha\beta\\[4pt]
-(5)\quad&amp;\lim_{n\to\infty}\dfrac{a_n}{b_n}&amp;=\dfrac{\alpha}{\beta}\quad(\beta\ne0)
-\end{aligned}\]</div>
+<div class="seq-finite-law-grid"><div class="seq-finite-law-box" aria-label="実数に収束する数列の極限の基本法則"><div class="seq-finite-law-line"><span class="seq-finite-law-num">（1）</span><span class="seq-finite-law-math">\(\displaystyle \lim_{n\to\infty}(ka_n)=k\alpha\)</span></div><div class="seq-finite-law-line"><span class="seq-finite-law-num">（2）</span><span class="seq-finite-law-math">\(\displaystyle \lim_{n\to\infty}(a_n\pm b_n)=\alpha\pm\beta\)<span class="seq-sign-note">（複号同順）</span></span></div><div class="seq-finite-law-line"><span class="seq-finite-law-num">（3）</span><span class="seq-finite-law-math">\(\displaystyle \lim_{n\to\infty}(ka_n+lb_n)=k\alpha+l\beta\)</span></div><div class="seq-finite-law-line"><span class="seq-finite-law-num">（4）</span><span class="seq-finite-law-math">\(\displaystyle \lim_{n\to\infty}(a_nb_n)=\alpha\beta\)</span></div><div class="seq-finite-law-line"><span class="seq-finite-law-num">（5）</span><span class="seq-finite-law-math">\(\displaystyle \lim_{n\to\infty}\dfrac{a_n}{b_n}=\dfrac{\alpha}{\beta}\quad(\beta\ne0)\)</span></div></div><div class="seq-finite-law-examples"><p><strong>具体例</strong></p>
+<p>\(\displaystyle\lim_{n\to\infty}a_n=0,\quad\lim_{n\to\infty}b_n=3\) のとき</p>
+<div class="seq-finite-example-line"><span>（1）</span><div class="seq-finite-example-math">\(\displaystyle\lim_{n\to\infty}(2a_n+3b_n)\)
+<div>\(\displaystyle=2\lim_{n\to\infty}a_n+3\lim_{n\to\infty}b_n\)</div>
+<div>\(\displaystyle=2\cdot0+3\cdot3=9\)</div></div></div>
+<div class="seq-finite-example-line"><span>（2）</span><div class="seq-finite-example-math">\(\displaystyle\lim_{n\to\infty}a_nb_n\)
+<div>\(\displaystyle=\left(\lim_{n\to\infty}a_n\right)\left(\lim_{n\to\infty}b_n\right)\)</div>
+<div>\(\displaystyle=0\cdot3=0\)</div></div></div>
+</div></div>
 <p>これらは両方の数列が実数に収束する場合の法則です。特に商の法則では、分母の極限が <span style="margin:0 .15em">\(0\)</span> でないことが必要です。</p>
 <h3>（2）無限大に発散する場合</h3>
 <p>\(\displaystyle\lim_{n\to\infty}a_n=+\infty\)、\(\displaystyle\lim_{n\to\infty}b_n=+\infty\) とします。</p>
