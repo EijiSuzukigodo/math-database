@@ -716,27 +716,32 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div></div>
 <div class="seq-rad-example">
 <p><strong>例題11</strong>　次の極限を求めなさい。</p>
-<div class="seq-example-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sum_{k=1}^{n}(2k^2+3k-1)}{\sum_{k=1}^{n}(3k^2+k)}\)</div>
-<p><strong>解答</strong>　分子・分母をそれぞれ \(n\) の多項式で表すと、</p>
+<div class="seq-example-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\displaystyle\sum\limits_{k=1}^{n}(2k^2+3k-1)}{\displaystyle\sum\limits_{k=1}^{n}(3k^2+k)}\)</div>
+<p><strong>解答</strong></p>
 <div class="seq-intro-example-grid">
-<div><p>分子</p><div class="seq-example-math">\(\begin{aligned}
-&amp;\sum_{k=1}^{n}(2k^2+3k-1)\\[4pt]
+<div>
+<p>分子・分母をそれぞれ \(n\) の多項式で表すと、</p>
+<p>分子</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\displaystyle\sum\limits_{k=1}^{n}(2k^2+3k-1)\\[4pt]
 &amp;=\dfrac{n(n+1)(2n+1)}3+\dfrac{3n(n+1)}2-n\\[4pt]
 &amp;=\dfrac23n^3+\dfrac52n^2+\dfrac56n
-\end{aligned}\)</div></div>
-<div><p>分母</p><div class="seq-example-math">\(\begin{aligned}
-&amp;\sum_{k=1}^{n}(3k^2+k)\\[4pt]
+\end{aligned}\)</div>
+<p>分母</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\displaystyle\sum\limits_{k=1}^{n}(3k^2+k)\\[4pt]
 &amp;=\dfrac{n(n+1)(2n+1)}2+\dfrac{n(n+1)}2\\[4pt]
 &amp;=n^3+2n^2+n
-\end{aligned}\)</div></div>
+\end{aligned}\)</div>
 </div>
+<div>
 <p>したがって、分子・分母を \(n^3\) で割ると、</p>
 <div class="seq-example-math">\(\begin{aligned}
-&amp;\lim_{n\to\infty}\dfrac{\sum_{k=1}^{n}(2k^2+3k-1)}{\sum_{k=1}^{n}(3k^2+k)}\\[5pt]
+&amp;\lim_{n\to\infty}\dfrac{\displaystyle\sum\limits_{k=1}^{n}(2k^2+3k-1)}{\displaystyle\sum\limits_{k=1}^{n}(3k^2+k)}\\[8pt]
 &amp;=\lim_{n\to\infty}\dfrac{\dfrac23n^3+\dfrac52n^2+\dfrac56n}{n^3+2n^2+n}\\[5pt]
 &amp;=\lim_{n\to\infty}\dfrac{\dfrac23+\dfrac{5}{2n}+\dfrac{5}{6n^2}}{1+\dfrac2n+\dfrac1{n^2}}\\[5pt]
 &amp;=\dfrac23
-\end{aligned}\)</div></div>
+\end{aligned}\)</div>
+</div>
+</div></div>
 </section>
 <section class="paper"><h2>5．与えられた極限から数列の極限を求める</h2>
 <p>数列 \(a_n\) を含む式の極限が与えられているときは、その式を \(b_n\) とおき、\(a_n\) について解きます。\(a_n\) が収束するとは限らないので、求める数列の極限が存在することも計算によって確認します。</p>
