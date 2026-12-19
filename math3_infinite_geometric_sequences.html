@@ -286,7 +286,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:740px){.geom-aligned-summary{display:none}.geom-limit-summary{display:grid}}
 </style><style id="geom-limit-proof-style">
 .geom-limit-proofs{margin:20px 0 0}
-#md3-main .geom-limit-proofs,#md3-main .geom-limit-proofs :is(h4,p,.geom-proof-math){font-size:0.9375rem!important}
+#md3-main .geom-limit-proofs,#md3-main .geom-limit-proofs .geom-proof-math{font-size:0.9375rem!important}
+#md3-main .geom-limit-proofs :is(h4,p){font-size:0.875rem!important}
+#md3-main .geom-limit-proofs :is(h4,p) mjx-container{font-size:0.9375rem!important}
 .geom-limit-proofs,.geom-limit-proofs :is(h3,h4,p){font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho","Noto Serif CJK JP",serif!important;font-weight:400!important}
 #md3-main .geom-limit-proofs>h3{font-size:16px!important;color:#174c7b;margin:0 0 9px;padding:0 0 7px;border-bottom:1px solid #c5d9eb}
 .geom-proof-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;border-bottom:1px solid #dce7f0;padding:14px 0}
