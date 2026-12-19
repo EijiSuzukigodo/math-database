@@ -80,7 +80,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 .inv-point-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.inv-point-controls button{background:#e5f2ff;color:#175988;border:1px solid #bdd4e8;border-radius:7px;font:inherit;font-size:14px;padding:7px 4px;cursor:pointer}.inv-point-controls button:first-child{background:#e0edfc;font-weight:bold}.inv-point-controls button:disabled{opacity:.45;cursor:default}
 #inv-forward-table .inv-cell-active{background:#e1efff!important;color:#135b9f!important}#inv-reverse-table .inv-cell-active{background:#fde6e7!important;color:#a62e36!important}
 @media(max-width:700px){.inv-plot-grid{grid-template-columns:1fr;gap:10px}.inv-plot-panel{max-width:450px;width:100%;margin:0 auto}}
-</style></head>
+</style><style>.inv-map-forward{max-width:420px;margin:10px auto 16px}.inv-map-forward>div{grid-template-columns:minmax(26px,.5fr) minmax(65px,.8fr) minmax(0,1.5fr);justify-content:center}.inv-map-forward .inv-blue{color:#166bb0}.inv-map-forward .inv-red{color:#c43c43}</style></head>
 <body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">逆関数と合成関数の性質と求め方</h2><p>逆関数の定義域・値域やグラフの性質を理解し、逆関数と合成関数を求めます。また、合成する順序と定義域に注意し、逆関数と合成関数の関係を理解します。</p></section>
@@ -95,6 +95,12 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <p>元の関数の \(y\) を新しい \(x\) とし、元の関数の \(x\) を新しい \(y\) とすると、次の表になります。</p>
 <table id="inv-reverse-table" class="inv-table inv-value-table" aria-label="逆の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr></tbody></table>
 <p>右のグラフで、元の点と座標を入れ替えた点を交互に打ち、最後にそれぞれの点を結んでみましょう。</p>
+<p>式でも、\(x\) と \(y\) を入れ替えてみます。</p>
+<div class="formula">\[x\longrightarrow y,\qquad y\longrightarrow x\]</div>
+<div class="formula">\[\begin{aligned}x&amp;=2y+1\\\therefore\quad y&amp;=\frac{x-1}{2}\end{aligned}\]</div>
+<p>元の関数 \(f(x)=2x+1\) に対し、この新しい関数を逆関数といい、</p>
+<div class="formula">\[f^{-1}(x)=\frac{x-1}{2}\]</div>
+<p>と表します。</p>
 </div>
 <div class="inv-plot-panel">
 <svg id="inv-point-graph" role="img" aria-label="元の点と座標を入れ替えた点を交互に描くグラフ" viewBox="0 0 400 400"></svg>
@@ -103,16 +109,11 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <div class="inv-point-controls"><button id="inv-point-start" type="button">作図開始</button><button id="inv-point-stop" type="button" disabled>停止</button><button id="inv-point-next" type="button">次へ</button><button id="inv-point-reset" type="button">初期状態に戻す</button></div>
 <div class="inv-point-equations"><span id="inv-point-blue-eq" class="inv-blue">\(y=2x+1\)</span><span id="inv-point-red-eq" class="inv-red">\(y=\dfrac{x-1}{2}\)</span></div>
 </div></div>
-<p>青い点から赤い点へ移るとき、\(x\) 座標と \(y\) 座標が入れ替わっています。</p>
-<div class="inv-map">
-<div><span>\(x\)</span><span class="inv-map-arrow">\(\xrightarrow{\quad f\quad}\)</span><span>\(y=2x+1\)</span></div>
-<div><span>\(x=\dfrac{y-1}{2}\)</span><span class="inv-map-arrow">\(\xleftarrow{\quad f^{-1}\quad}\)</span><span>\(y\)</span></div>
+<p>元の関数と逆関数を、それぞれ \(x\) を入力とする関数として表すと、次のようになります。</p>
+<div class="inv-map inv-map-forward">
+<div><span>\(x\)</span><span class="inv-map-arrow inv-blue">\(\xrightarrow{\quad f\quad}\)</span><span class="inv-blue">\(y=2x+1\)</span></div>
+<div><span>\(x\)</span><span class="inv-map-arrow inv-red">\(\xrightarrow{\quad f^{-1}\quad}\)</span><span class="inv-red">\(y=\dfrac{x-1}{2}\)</span></div>
 </div>
-<p>式でも、まず \(x\) について解くと、</p>
-<div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div>
-<p>\(x\) と \(y\) を入れ替えると、新しい関数は</p>
-<div class="formula">\[y=\frac{x-1}{2}\]</div>
-<p>となります。このように、元の関数の対応を逆にして得られる関数を<strong>逆関数</strong>といいます。</p>
 <h3>逆関数の定義</h3>
 <p>関数 \(y=f(x)\) において、値域の各 \(y\) に対して、それに対応する \(x\) がただ一つ決まるとき、\(y\) から \(x\) を求める関数を \(f\) の<strong>逆関数</strong>といい、\(f^{-1}\) で表します。</p>
 <div class="formula">\[y=f(x)\quad\Longleftrightarrow\quad x=f^{-1}(y)\]</div>
@@ -123,12 +124,14 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 </div>
 <p>なお、\(f^{-1}(x)\) は逆関数を表し、\(\dfrac{1}{f(x)}\) とは異なります。</p>
 <h3>逆関数を求める手順</h3>
-<ol class="inv-steps"><li>\(y=f(x)\) とおきます。</li><li>\(x\) について解きます。</li><li>\(x\) と \(y\) を入れ替えます。</li><li>定義域と値域を確認します。</li></ol>
+<ol class="inv-steps"><li>\(y=f(x)\) とおき、元の関数の定義域・値域を確認します。</li><li>\(x\) と \(y\) を、定義域・値域の条件も含めて入れ替えます。</li><li>\(y\) について解きます。</li></ol>
 <div class="example"><strong id="hs-examples">例題1</strong>　\(f(x)=2x-3\) の逆関数を求めなさい。</div>
-<div class="answer">\[\begin{aligned}y&amp;=2x-3\\x&amp;=\frac{y+3}{2}\end{aligned}\]
-<p>\(x\) と \(y\) を入れ替えて、</p>
+<div class="answer"><p>\(y=2x-3\) の定義域・値域はいずれも実数全体です。</p>
+<p>\(x\) と \(y\) を入れ替えると、</p>
+\[\begin{aligned}x&amp;=2y-3\\\therefore\quad y&amp;=\frac{x+3}{2}\end{aligned}\]
+<p>よって、</p>
 \[f^{-1}(x)=\frac{x+3}{2}\]
-<p>定義域、値域はいずれも実数全体です。</p></div>
+<p>逆関数の定義域、値域はいずれも実数全体です。</p></div>
 </article>
 <article class="paper"><h2>2．グラフで理解する逆関数</h2>
 <div class="inv-graph-grid">
