@@ -360,8 +360,18 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div><p>（2）分子・分母を \(n\) で割ると、</p><div class="seq-example-math">\(\begin{aligned}
 \lim_{n\to\infty}\dfrac{3n+2}{2n-1}&amp;=\lim_{n\to\infty}\dfrac{3+\dfrac2n}{2-\dfrac1n}\\[5pt]&amp;=\dfrac32
 \end{aligned}\)</div><p>\(\dfrac32\) に収束します。</p></div>
-<div><p>（3）分子・分母を \(n\) で割り、分子を \(n\) でくくると、</p><div class="seq-example-math">\(\displaystyle\dfrac{3n^2+2n-1}{2n+1}=n\cdot\dfrac{3+\dfrac2n-\dfrac1{n^2}}{2+\dfrac1n}\)</div><p>分数部分は \(\dfrac32&gt;0\) に収束するので、</p><div class="seq-example-math">\(\displaystyle\lim_{n\to\infty}\dfrac{3n^2+2n-1}{2n+1}=+\infty\)</div><p>正の無限大に発散します。</p></div>
-<div><p>（4）分子・分母を \(n\) で割り、分子を \(n\) でくくると、</p><div class="seq-example-math">\(\displaystyle\dfrac{-2n^2+n+1}{n+2}=n\cdot\dfrac{-2+\dfrac1n+\dfrac1{n^2}}{1+\dfrac2n}\)</div><p>分数部分は \(-2&lt;0\) に収束するので、</p><div class="seq-example-math">\(\displaystyle\lim_{n\to\infty}\dfrac{-2n^2+n+1}{n+2}=-\infty\)</div><p>負の無限大に発散します。</p></div>
+<div><p>（3）</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{3n^2+2n-1}{2n+1}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{3n+2-\dfrac1n}{2+\dfrac1n}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n\left(3+\dfrac2n-\dfrac1{n^2}\right)}{2+\dfrac1n}\\[5pt]
+&amp;=+\infty
+\end{aligned}\)</div></div>
+<div><p>（4）</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{-2n^2+n+1}{n+2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{-2n+1+\dfrac1n}{1+\dfrac2n}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n\left(-2+\dfrac1n+\dfrac1{n^2}\right)}{1+\dfrac2n}\\[5pt]
+&amp;=-\infty
+\end{aligned}\)</div></div>
 </div></div>
 <h4 class="seq-poly-heading">根号を含む分数式の極限</h4>
 <p>根号を含む場合は、根号の中を最高次数の \(n\) のべきでくくってから、根号の外に出します。自然数 \(n\) は正なので、</p>
