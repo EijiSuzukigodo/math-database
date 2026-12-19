@@ -92,7 +92,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 .inv-math-plot{position:relative;width:100%;max-width:400px;margin:0 auto}.inv-case-graph-panel .inv-math-plot{max-width:none}.inv-math-label{position:absolute;transform:translateY(-77%);font-size:clamp(12px,1.7vw,15px);line-height:1;white-space:nowrap;pointer-events:none;color:#34465a}.inv-math-label.inv-blue{color:#166bb0}.inv-math-label.inv-red{color:#c43c43}.inv-math-label.inv-gray{color:#64748b}.inv-math-label.inv-math-anchor-end{transform:translate(-100%,-77%)}.inv-math-label mjx-container{margin:0!important}
 .inv-case-button{grid-template-columns:minmax(62px,.7fr) minmax(0,1.6fr) 29px}.inv-case-play{display:flex;align-items:center;justify-content:center;width:27px;height:27px;background:#2479b4;border-radius:50%;justify-self:end}.inv-case-play:before{content:"";display:block;border-left:9px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
 .inv-case-stop-row{display:flex;justify-content:flex-end;margin:0 0 8px}.inv-case-stop-row button{display:inline-flex;align-items:center;gap:7px;border:1px solid #b5c9db;border-radius:7px;background:#e5f2ff;color:#175988;font:inherit;padding:5px 12px;cursor:pointer}.inv-case-stop-row button:disabled{opacity:.45;cursor:default}.inv-stop-symbol{width:10px;height:10px;background:currentColor;display:inline-block}
-</style></head>
+</style><style>.inv-case-stop-row{align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}.inv-case-stop-row .inv-case-instruction{margin:0;flex:1 1 190px;font-size:15px}.inv-case-stop-row button{flex:none}.inv-fold-axis-label{background:#fff;padding:0 3px}</style></head>
 <body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">逆関数と合成関数の性質と求め方</h2><p>逆関数の定義域・値域やグラフの性質を理解し、逆関数と合成関数を求めます。また、合成する順序と定義域に注意し、逆関数と合成関数の関係を理解します。</p></section>
@@ -194,8 +194,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <p>逆関数のグラフ上のどの点も、このように元のグラフ上の点を対称移動して得られます。よって、<strong>元の関数と逆関数のグラフは、直線 \(y=x\) に関して対称</strong>になります。</p>
 <div class="inv-case-grid">
 <div>
-<p class="inv-case-instruction">関数を選び、グラフを描いてみましょう。</p>
-<div class="inv-case-stop-row"><button type="button" id="inv-case-stop" disabled><span aria-hidden="true" class="inv-stop-symbol"></span>停止</button></div>
+<div class="inv-case-stop-row"><p class="inv-case-instruction">関数を選び、グラフを描いてみましょう。</p><button type="button" id="inv-case-stop" disabled><span aria-hidden="true" class="inv-stop-symbol"></span>停止</button></div>
 <div class="inv-case-buttons" aria-label="作図する関数を選択">
 <button type="button" class="inv-case-button" data-inv-case="line" aria-pressed="true"><span>直線</span><span>\(y=2x+1\)</span><span class="inv-case-play" aria-hidden="true"></span></button>
 <button type="button" class="inv-case-button" data-inv-case="quadratic" aria-pressed="false"><span>二次関数</span><span>\(y=x^2\quad(x\geqq0)\)</span><span class="inv-case-play" aria-hidden="true"></span></button>
@@ -207,7 +206,7 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <p class="inv-case-note">二次関数は、逆関数が存在するように定義域を \(x\geqq0\) に制限しています。</p>
 </div>
 <div class="inv-case-graph-panel">
-<div class="inv-math-plot"><svg id="inv-case-graph" role="img" aria-label="さまざまな関数と逆関数を交互に作図するグラフ" viewBox="0 0 440 440"></svg><span class="inv-math-label" style="left:95.34%;top:48.18%">\(x\)</span><span class="inv-math-label" style="left:51.82%;top:4.66%">\(y\)</span><span class="inv-math-label inv-math-anchor-end" style="left:48.18%;top:53.41%">\(O\)</span></div>
+<div class="inv-math-plot"><svg id="inv-case-graph" role="img" aria-label="さまざまな関数と逆関数を交互に作図するグラフ" viewBox="0 0 440 440"></svg><span class="inv-math-label" style="left:95.34%;top:48.18%">\(x\)</span><span class="inv-math-label" style="left:51.82%;top:4.66%">\(y\)</span><span class="inv-math-label inv-math-anchor-end" style="left:48.18%;top:53.41%">\(O\)</span><span class="inv-math-label inv-gray inv-fold-axis-label" style="left:83%;top:12%">\(y=x\)</span></div>
 <div class="inv-case-legend"><span class="inv-blue">● 元の点</span><span class="inv-red">● 入れ替えた点</span><span class="inv-gray">┄ \(y=x\)</span></div>
 <div class="inv-case-status" aria-live="polite"><div id="inv-case-message">関数を選ぶと作図が始まります。</div><div class="inv-case-coords"><span class="inv-blue">\(\mathrm{P}\)<span id="inv-case-p"> —</span></span><span class="inv-red">\(\mathrm{Q}\)<span id="inv-case-q"> —</span></span></div></div>
 
@@ -282,17 +281,18 @@ const cases={
  exp:{name:'指数関数',points:[[-2,.25],[-1,.5],[0,1],[1,2],[2,4]],segments:[[-6,Math.log2(6)]],fn:x=>[x,2**x]},
  log:{name:'対数関数',points:[[.25,-2],[.5,-1],[1,0],[2,1],[4,2]],segments:[[-6,Math.log2(6)]],fn:t=>[2**t,t]}
 };
+const FOLD_FRAMES=44;
 let key='line',stage=0,timer=null;const buttons=[...document.querySelectorAll('[data-inv-case]')],formulas=[...document.querySelectorAll('[data-inv-formula]')];
 function add(tag,attrs,txt,parent=svg){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
 function line(x,y,u,v,attrs={},parent=svg){return add('line',{x1:X(x),y1:Y(y),x2:X(u),y2:Y(v),...attrs},undefined,parent)}
 function label(x,y,t,attrs={}){add('text',{x,y,fill:'#34465a','font-family':'Georgia, Times New Roman, serif','font-size':14,...attrs},t)}
 function fmt(n){return String(Number(n.toFixed(5))).replace('-','−')}
 function coords(x,y){return '('+fmt(x)+', '+fmt(y)+')'}
-function path(c,inverse,parent){for(const [lo,hi] of c.segments){let d='';for(let k=0;k<=320;k++){const t=lo+(hi-lo)*k/320,[x,y]=c.fn(t);const u=inverse?y:x,v=inverse?x:y;if(!Number.isFinite(u)||!Number.isFinite(v))continue;d+=(d?'L':'M')+X(u).toFixed(3)+' '+Y(v).toFixed(3)+' ';}if(d)add('path',{d,fill:'none',stroke:inverse?red:blue,'stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'},undefined,parent)}}
+function path(c,inverse,parent,fold=null,style={}){for(const [lo,hi] of c.segments){let d='';for(let k=0;k<=320;k++){const t=lo+(hi-lo)*k/320,[x,y]=c.fn(t);let u=inverse?y:x,v=inverse?x:y;if(fold===1){u=y;v=x}else if(fold!==null){const mid=(x+y)/2,half=(x-y)/2*Math.cos(Math.PI*fold);u=mid+half;v=mid-half}if(!Number.isFinite(u)||!Number.isFinite(v))continue;d+=(d?'L':'M')+X(u).toFixed(3)+' '+Y(v).toFixed(3)+' ';}if(d)add('path',{d,fill:'none',stroke:inverse?red:blue,'stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round',...style},undefined,parent)}}
 function dot(x,y,color,overlap=false){add('circle',{cx:X(x),cy:Y(y),r:overlap?7:4.6,fill:overlap?'none':color,stroke:overlap?color:'white','stroke-width':overlap?2.2:1.1})}
-function stop(){if(timer!==null){clearInterval(timer);timer=null}}
+function stop(){if(timer!==null){clearTimeout(timer);timer=null}}
 function draw(){
- const c=cases[key],n=c.points.length,m=n*2;svg.replaceChildren();
+ const c=cases[key],n=c.points.length,m=n*2,end=m+2+FOLD_FRAMES+1;const folding=stage>m+2&&stage<end;const progress=folding?(stage-m-2)/FOLD_FRAMES:0;svg.replaceChildren();
  const defs=add('defs',{}),clip=add('clipPath',{id:'inv-case-clip'},undefined,defs);add('rect',{x:X(-L),y:Y(L),width:2*L*K,height:2*L*K},undefined,clip);
  const layer=add('g',{'clip-path':'url(#inv-case-clip)'});
  for(let i=-5;i<=5;i++){line(i,-L,i,L,{stroke:'#e5ebf1'},layer);line(-L,i,L,i,{stroke:'#e5ebf1'},layer)}
@@ -300,20 +300,30 @@ function draw(){
  line(-L,-L,L,L,{stroke:'#738397','stroke-width':1.7,'stroke-dasharray':'6 5'},layer);
  for(let i=-5;i<=5;i++){if(!i)continue;line(i,-.1,i,.1,{stroke:'#526b7d'},layer);line(-.1,i,.1,i,{stroke:'#526b7d'},layer);label(X(i),Y(0)+15,fmt(i),{'text-anchor':'middle','font-size':12});label(X(0)-8,Y(i)+4,fmt(i),{'text-anchor':'end','font-size':12})}
 
- if(stage>=m+1)path(c,false,layer);if(stage>=m+2)path(c,true,layer);
+ if(stage>=m+1)path(c,false,layer,null,folding?{'stroke-opacity':0.32,'stroke-dasharray':'5 4'}:{});
+ if(stage>=m+2)path(c,true,layer);
+ if(folding)path(c,false,layer,progress,{'stroke-width':3.2,...(progress===1?{'stroke-dasharray':'5 5'}:{})});
  if(stage>0&&stage<=m&&stage%2===0){const [x,y]=c.points[stage/2-1];if(Math.abs(x-y)>1e-8)line(x,y,y,x,{stroke:'#46586a','stroke-width':1.4,'stroke-dasharray':'3 4'},layer)}
  for(let i=0;i<n;i++){const [x,y]=c.points[i];if(stage>=2*i+1)dot(x,y,blue);if(stage>=2*i+2)dot(y,x,red,Math.abs(x-y)<1e-8)}
  let p=' —',q=' —',message='関数を選ぶと作図が始まります。';
  if(stage>0&&stage<=m){const [x,y]=c.points[Math.floor((stage-1)/2)];p=coords(x,y);if(stage%2===0){q=coords(y,x);message='座標を入れ替えた赤い点を打ちます。'}else message='元の青い点を打ちます。'}
  else if(stage===m+1)message='青い点を通る元のグラフを描きます。';
  else if(stage===m+2)message='赤い点を通る逆関数のグラフが完成しました。';
+ else if(folding)message=progress===1?'青いグラフが赤いグラフに重なりました。':'青いグラフを点線に沿って折り返します。';
+ else if(stage===end)message='元の関数と逆関数のグラフは点線に関して対称です。';
  el('inv-case-message').textContent=message;el('inv-case-p').textContent=p;el('inv-case-q').textContent=q;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.invCase===key)));
  formulas.forEach(f=>{f.hidden=f.dataset.invFormula!==key;f.querySelector('.inv-case-inverse').style.visibility=stage>=m+2?'visible':'hidden'});
  el('inv-case-stop').disabled=timer===null;
 }
-function advance(){const end=cases[key].points.length*2+2;if(stage<end)stage++;if(stage>=end)stop();draw()}
-function start(){if(timer!==null)return;if(stage>=cases[key].points.length*2+2)stage=0;timer=setInterval(advance,700);advance()}
+function advance(){
+ const m=cases[key].points.length*2,end=m+2+FOLD_FRAMES+1;
+ if(stage<end)stage++;
+ if(stage>=end){timer=null;draw();return}
+ const delay=stage<m+2?700:stage===m+2?1100:stage===end-1?1200:45;
+ timer=setTimeout(advance,delay);draw();
+}
+function start(){if(timer!==null)return;if(stage>=cases[key].points.length*2+2+FOLD_FRAMES+1)stage=0;advance()}
 buttons.forEach(b=>b.addEventListener('click',()=>{if(key!==b.dataset.invCase){stop();key=b.dataset.invCase;stage=0}start()}));
 el('inv-case-stop').addEventListener('click',()=>{stop();draw()});draw();
 })();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
