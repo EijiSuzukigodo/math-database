@@ -298,7 +298,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .geom-proof :is(h4,h3) mjx-container,.geom-limit-proofs>h3 mjx-container{font-weight:400!important}
 .geom-proof p{margin:5px 0;line-height:1.8}
 .geom-proof-math{padding:4px 0 4px 1em;line-height:1.9;overflow-x:auto;overflow-y:hidden}
-.geom-proof-single{padding:14px 0 8px;border-bottom:1px solid #dce7f0}
+.geom-proof-single{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;padding:14px 0 8px;border-bottom:1px solid #dce7f0}
+.geom-proof-recap{background:#edf6ff;border:1px solid #c9def1;border-radius:9px;padding:12px 13px;min-width:0}
+.geom-proof-recap h4{margin:0 0 6px;color:#174c7b}
+.geom-proof-recap table{width:100%;border-collapse:collapse}
+#md3-main .geom-proof-recap :is(th,td){font-size:15px!important;font-weight:400;vertical-align:middle;padding:6px 4px;white-space:nowrap;text-align:left}
+.geom-proof-recap .geom-proof-recap-converge{border-left:1px solid #809db8;color:#175988}
+@media(max-width:740px){.geom-proof-single{grid-template-columns:1fr;gap:12px}}
 @media(max-width:740px){.geom-proof-pair{grid-template-columns:1fr;gap:12px}.geom-proof-pair>.geom-proof+ .geom-proof{border-left:0;border-top:1px solid #e1e9f0;padding-left:0;padding-top:12px}.geom-proof-math{padding-left:.75em}}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限等比数列</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
@@ -350,7 +356,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}r^n=+\infty\)</div>
 <p>となります。</p>
 </div><div class="geom-proof">
-<h4>（7）\(r&lt;-1\) のとき</h4>
+<h4>（2）\(r&lt;-1\) のとき</h4>
 <p>\(s=-r\) とおくと、\(s&gt;1\) です。</p>
 <p>（1）の結果より、</p>
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}s^n=+\infty\)</div>
@@ -370,7 +376,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}r^n=\lim_{n\to\infty}\frac1{s^n}=0\)</div>
 <p>となります。</p>
 </div><div class="geom-proof">
-<h4>（5）\(-1&lt;r&lt;0\) のとき</h4>
+<h4>（4）\(-1&lt;r&lt;0\) のとき</h4>
 <p>\(s=-r\) とおくと、\(0&lt;s&lt;1\) です。</p>
 <p>（3）の結果より、</p>
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}s^n=0\)</div>
@@ -382,7 +388,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>となります。</p>
 </div></div>
 <div class="geom-proof-pair"><div class="geom-proof">
-<h4>（2）\(r=1\) のとき</h4>
+<h4>（5）\(r=1\) のとき</h4>
 <p>すべての自然数 \(n\) について \(r^n=1^n=1\) であるので、</p>
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}r^n=1\)</div>
 <p>となります。</p>
@@ -394,11 +400,19 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>したがって、数列 \(\{r^n\}\) は振動して発散し、極限は存在しません。</p>
 </div></div>
 <div class="geom-proof-single"><div class="geom-proof">
-<h4>（4）\(r=0\) のとき</h4>
+<h4>（7）\(r=0\) のとき</h4>
 <p>すべての自然数 \(n\geqq1\) について \(r^n=0^n=0\) であるので、</p>
 <div class="geom-proof-math">\(\displaystyle\lim_{n\to\infty}r^n=0\)</div>
 <p>となります。</p>
-</div></div></div>
+</div><aside class="geom-proof-recap" aria-label="無限等比数列の極限のまとめ">
+<h4>無限等比数列 \(\{r^n\}\) の極限</h4>
+<table><tbody>
+<tr><th scope="row">\(r&gt;1\)</th><td>\(\displaystyle\lim_{n\to\infty}r^n=+\infty\)</td><td></td></tr>
+<tr><th scope="row">\(r=1\)</th><td>\(\displaystyle\lim_{n\to\infty}r^n=1\)</td><td rowspan="2" class="geom-proof-recap-converge">収束</td></tr>
+<tr><th scope="row">\(|r|&lt;1\)</th><td>\(\displaystyle\lim_{n\to\infty}r^n=0\)</td></tr>
+<tr><th scope="row">\(r\leqq-1\)</th><td colspan="2">振動して発散（極限なし）</td></tr>
+</tbody></table>
+</aside></div></div>
 </section>
 <section class="paper"><span class="pill">重要事項</span><h2>2．公比による収束・発散の分類</h2>
 <p>次に、初項 \(a\)、公比 \(r\) の一般の無限等比数列</p><div class="formula">\[a,\ ar,\ ar^2,\ ar^3,\ \ldots,\ ar^{n-1},\ \ldots\]</div><p>を考えます。一般項は \(a_n=ar^{n-1}\) です。</p>
