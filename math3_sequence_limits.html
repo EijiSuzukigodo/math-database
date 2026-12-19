@@ -534,7 +534,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </tbody></table></div>
 <p>根号があるからといって、必ずしも有理化する必要はありません。そのままでは極限が求めにくいときに、有理化を考えます。</p>
 </div>
-<p>ほかにも \(0\times\infty\) や \(\dfrac00\) などの不定形があります。</p>
+<div class="seq-rational-general" style="margin-top:16px">
+<h4>補足：その他の不定形</h4>
+<p><strong>\(0\times\infty\) の不定形</strong>　積を商の形に直して極限を求めます。</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;padding:8px 0">
+<div>\(\displaystyle\lim_{n\to\infty}n\cdot\dfrac1{n^2+1}=\lim_{n\to\infty}\dfrac{n}{n^2+1}=0\)</div>
+<div>\(\displaystyle\lim_{n\to\infty}n\cdot\dfrac1{n+1}=\lim_{n\to\infty}\dfrac{n}{n+1}=1\)</div>
+<div>\(\displaystyle\lim_{n\to\infty}n^2\cdot\dfrac1{n+1}=\lim_{n\to\infty}\dfrac{n^2}{n+1}=+\infty\)</div>
+</div>
+<p>このように、\(0\times\infty\) の形だけでは極限は決まりません。</p>
+<p><strong>\(\dfrac00\) の不定形</strong>　分子・分母がともに \(0\) に収束しても、商の極限はそれだけでは決まりません。詳しい計算方法は「関数の極限」で扱います。</p>
+</div>
 </section>
 <section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題7</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
 <section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題8</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
