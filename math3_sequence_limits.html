@@ -668,13 +668,119 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div>
 <p>大小関係は、ある番号以降のすべての \(n\) について成り立つ場合でもかまいません。</p>
 </section>
-<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題10</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
-<section class="paper"><h2 id="hs-practice">5．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
+<section class="paper"><h2>4．和の公式を用いる数列の極限</h2>
+<p>和の記号 \(\sum\) を含む数列は、和の公式を利用して \(n\) の式で表してから、極限を求めます。</p>
+<div class="seq-rational-general">
+<h4>和の公式の確認</h4>
+<div class="seq-intro-example-grid">
+<div class="seq-example-math">\(\displaystyle\sum_{k=1}^{n}k=\dfrac{n(n+1)}2\)</div>
+<div class="seq-example-math">\(\displaystyle\sum_{k=1}^{n}k^2=\dfrac{n(n+1)(2n+1)}6\)</div>
+<div class="seq-example-math">\(\displaystyle\sum_{k=1}^{n}k^3=\left\{\dfrac{n(n+1)}2\right\}^2\)</div>
+<div class="seq-example-math">等差数列の和　\(\displaystyle S_n=\dfrac n2(a+l)\)<p>（初項 \(a\)、末項 \(l\)、項数 \(n\)）</p></div>
+</div></div>
+<div class="seq-intro-example">
+<p class="seq-intro-example-question"><strong>例題10</strong>　次の極限を求めなさい。</p>
+<div class="seq-intro-example-grid seq-example-questions">
+<div>（1） \(\displaystyle\lim_{n\to\infty}\dfrac{1}{n^2}\sum_{k=1}^{n}k\)</div>
+<div>（2） \(\displaystyle\lim_{n\to\infty}\dfrac{1}{n^3}\sum_{k=1}^{n}k^2\)</div>
+<div>（3） \(\displaystyle\lim_{n\to\infty}\dfrac{1}{n^4}\sum_{k=1}^{n}k^3\)</div>
+<div>（4） \(\displaystyle\lim_{n\to\infty}\dfrac{3+7+\cdots+(4n-1)}{n^2}\)</div>
+</div>
+<p><strong>解答</strong></p>
+<div class="seq-intro-example-grid seq-example-solutions">
+<div><p>（1）</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac1{n^2}\sum_{k=1}^{n}k\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n(n+1)}{2n^2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{1+\dfrac1n}{2}\\[5pt]
+&amp;=\dfrac12
+\end{aligned}\)</div></div>
+<div><p>（2）</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac1{n^3}\sum_{k=1}^{n}k^2\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n(n+1)(2n+1)}{6n^3}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\left(1+\dfrac1n\right)\left(2+\dfrac1n\right)}{6}\\[5pt]
+&amp;=\dfrac13
+\end{aligned}\)</div></div>
+<div><p>（3）</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac1{n^4}\sum_{k=1}^{n}k^3\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n^2(n+1)^2}{4n^4}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\left(1+\dfrac1n\right)^2}{4}\\[5pt]
+&amp;=\dfrac14
+\end{aligned}\)</div></div>
+<div><p>（4）分子は初項 \(3\)、公差 \(4\)、項数 \(n\) の等差数列の和です。</p>
+<div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{3+7+\cdots+(4n-1)}{n^2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\dfrac n2\{3+(4n-1)\}}{n^2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{2n^2+n}{n^2}\\[5pt]
+&amp;=\lim_{n\to\infty}\left(2+\dfrac1n\right)=2
+\end{aligned}\)</div></div>
+</div></div>
+<div class="seq-rad-example">
+<p><strong>例題11</strong>　次の極限を求めなさい。</p>
+<div class="seq-example-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sum_{k=1}^{n}(2k^2+3k-1)}{\sum_{k=1}^{n}(3k^2+k)}\)</div>
+<p><strong>解答</strong>　分子・分母をそれぞれ \(n\) の多項式で表すと、</p>
+<div class="seq-intro-example-grid">
+<div><p>分子</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\sum_{k=1}^{n}(2k^2+3k-1)\\[4pt]
+&amp;=\dfrac{n(n+1)(2n+1)}3+\dfrac{3n(n+1)}2-n\\[4pt]
+&amp;=\dfrac23n^3+\dfrac52n^2+\dfrac56n
+\end{aligned}\)</div></div>
+<div><p>分母</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\sum_{k=1}^{n}(3k^2+k)\\[4pt]
+&amp;=\dfrac{n(n+1)(2n+1)}2+\dfrac{n(n+1)}2\\[4pt]
+&amp;=n^3+2n^2+n
+\end{aligned}\)</div></div>
+</div>
+<p>したがって、分子・分母を \(n^3\) で割ると、</p>
+<div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{\sum_{k=1}^{n}(2k^2+3k-1)}{\sum_{k=1}^{n}(3k^2+k)}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\dfrac23n^3+\dfrac52n^2+\dfrac56n}{n^3+2n^2+n}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\dfrac23+\dfrac{5}{2n}+\dfrac{5}{6n^2}}{1+\dfrac2n+\dfrac1{n^2}}\\[5pt]
+&amp;=\dfrac23
+\end{aligned}\)</div></div>
+</section>
+<section class="paper"><h2>5．与えられた極限から数列の極限を求める</h2>
+<p>数列 \(a_n\) を含む式の極限が与えられているときは、その式を \(b_n\) とおき、\(a_n\) について解きます。\(a_n\) が収束するとは限らないので、求める数列の極限が存在することも計算によって確認します。</p>
+<div class="seq-intro-example"><p class="seq-intro-example-question"><strong>例題12</strong>　次の条件が成り立つとき、\(\displaystyle\lim_{n\to\infty}a_n\) を求めなさい。</p>
+<div class="seq-intro-example-grid seq-example-questions">
+<div>（1） \(\displaystyle\lim_{n\to\infty}\dfrac{3a_n+1}{a_n+2}=2\)</div>
+<div>（2） \(\displaystyle\lim_{n\to\infty}\dfrac{na_n+2}{2n+1}=3\)</div>
+</div>
+<p><strong>解答</strong></p>
+<div class="seq-intro-example-grid seq-example-solutions">
+<div><p>（1）\(\displaystyle b_n=\dfrac{3a_n+1}{a_n+2}\) とおくと、\(\displaystyle\lim_{n\to\infty}b_n=2\) です。</p>
+<p>\(a_n\) について解くと、</p>
+<div class="seq-example-math">\(\begin{aligned}
+b_n(a_n+2)&amp;=3a_n+1\\
+(3-b_n)a_n&amp;=2b_n-1\\[4pt]
+a_n&amp;=\dfrac{2b_n-1}{3-b_n}
+\end{aligned}\)</div>
+<p>\(3-b_n\) の極限は \(1\ne0\) なので、十分大きい \(n\) では分母は \(0\) になりません。</p>
+<div class="seq-example-math">\(\begin{aligned}
+\lim_{n\to\infty}a_n&amp;=\lim_{n\to\infty}\dfrac{2b_n-1}{3-b_n}\\[5pt]
+&amp;=\dfrac{2\cdot2-1}{3-2}\\[5pt]
+&amp;=3
+\end{aligned}\)</div></div>
+<div><p>（2）\(\displaystyle b_n=\dfrac{na_n+2}{2n+1}\) とおくと、\(\displaystyle\lim_{n\to\infty}b_n=3\) です。</p>
+<p>\(a_n\) について解くと、</p>
+<div class="seq-example-math">\(\begin{aligned}
+(2n+1)b_n&amp;=na_n+2\\
+na_n&amp;=(2n+1)b_n-2\\[4pt]
+a_n&amp;=\left(2+\dfrac1n\right)b_n-\dfrac2n
+\end{aligned}\)</div>
+<p>したがって、</p>
+<div class="seq-example-math">\(\begin{aligned}
+\lim_{n\to\infty}a_n&amp;=\lim_{n\to\infty}\left\{\left(2+\dfrac1n\right)b_n-\dfrac2n\right\}\\[5pt]
+&amp;=(2+0)\cdot3-0\\
+&amp;=6
+\end{aligned}\)</div></div>
+</div></div>
+</section>
+<section class="paper"><h2 id="hs-practice">6．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
 <div class="exercise"><strong>問題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{5n-1}{n+4}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">分子・分母を \(n\) で割ると \(\displaystyle\frac{5-1/n}{1+4/n}\to\boxed{5}\) です。</div></details></div>
 <div class="exercise"><strong>問題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{n+2}{n^2+1}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(n^2\) で割ると \(\displaystyle\frac{1/n+2/n^2}{1+1/n^2}\to\boxed{0}\) です。</div></details></div>
 <div class="exercise"><strong>問題3</strong>　数列 \(a_n=(-1)^n\) が収束しない理由を説明しなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">偶数番目の項は1、奇数番目の項は−1となります。1つの実数に近づかないので発散します。</div></details></div>
 <div class="exercise"><strong>問題4（発展）</strong>　\(\displaystyle\lim_{n\to\infty}\frac{\sin n}{n}\) を求めなさい（角度はラジアン）。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(-1\leqq\sin n\leqq1\) なので \(-1/n\leqq\sin n/n\leqq1/n\)。はさみうちの原理より \(\boxed{0}\) です。</div></details></div>
-</section><section class="paper"><h2 id="hs-summary">6．まとめ</h2><p>数列の極限では、まず収束・発散を判別します。分数式では最高次数で割る方法、振動する項を小さな数で抑える場合にはさみうちの原理が有効です。次の講義では、公比によって振る舞いが変わる<strong>無限等比数列</strong>を学びます。</p></section>
+</section><section class="paper"><h2 id="hs-summary">7．まとめ</h2><p>数列の極限では、まず収束・発散を判別します。分数式では最高次数で割る方法、振動する項を小さな数で抑える場合にはさみうちの原理が有効です。次の講義では、公比によって振る舞いが変わる<strong>無限等比数列</strong>を学びます。</p></section>
 <nav id="md3-bottom-return"></nav></main>
 <script>(function(){
 "use strict";
