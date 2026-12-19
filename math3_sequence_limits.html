@@ -255,6 +255,18 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .seq-poly-live-values{font-size:16px}
 .seq-poly-quotient .seq-poly-axis-y{left:10%;top:0}
 @media(max-width:700px){.seq-poly-card{grid-template-columns:1fr!important;grid-template-areas:"left" "graph"!important;gap:10px}.seq-poly-graph{width:100%;max-width:560px;margin:0 auto}}
+</style><style id="seq-rational-general-style">
+.seq-rational-general{border:2px solid #6d9bc7;border-radius:10px;background:#f3f8ff;padding:16px;margin:18px 0}
+.seq-rational-general h3{margin:0 0 10px!important;font-size:17px;color:#174c7b}
+.seq-rational-general p{margin:5px 0}
+.seq-rational-general-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin:12px 0}
+.seq-rational-general-math{padding:5px 0;text-align:left;overflow-x:auto}
+.seq-rational-general-result table{border-collapse:collapse;width:100%;background:white;table-layout:fixed}
+.seq-rational-general-result th,.seq-rational-general-result td{border:1px solid #c6dbef;text-align:center;padding:9px 5px;vertical-align:middle}
+.seq-rational-general-result th{background:#e8f2fc;font-size:15px}
+.seq-rational-general-result td span{display:block;font-size:13px;line-height:1.5;margin-top:3px}
+.seq-rational-general-result td{overflow-wrap:normal}
+@media(max-width:740px){.seq-rational-general-grid{grid-template-columns:1fr;gap:10px}}
 </style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
@@ -314,6 +326,24 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <div class="seq-poly-work"><p>分子・分母を \(n\) で割ると、</p><div class="seq-poly-math">\(\begin{aligned}\dfrac{2n^2+1}{3n-2}&amp;=\dfrac{2n+\dfrac1n}{3-\dfrac2n}\\[5pt]&amp;=n\cdot\dfrac{2+\dfrac1{n^2}}{3-\dfrac2n}\end{aligned}\)</div><p>分数部分は正の実数 \(\dfrac23\) に近づき、<br>\(n\) は正の無限大に発散するので、</p><div class="seq-poly-math">\(\displaystyle\lim_{n\to\infty}\dfrac{2n^2+1}{3n-2}=+\infty\)</div></div></div><div class="seq-poly-graph" data-poly-graph="greater"><div class="seq-poly-graph-head"><span>\(a_n=\dfrac{2n^2+1}{3n-2}\)</span><button type="button" aria-label="数列のグラフを再生">▶ 再生</button></div><div class="seq-poly-component-legend"><span class="seq-poly-num">● 分子 \(2n^2+1\)</span><span class="seq-poly-den">● 分母 \(3n-2\)</span></div><div class="seq-poly-plot seq-poly-components"><svg data-poly-components viewBox="0 0 480 176" role="img" aria-label="分子と分母の数列を比較するグラフ"></svg><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-quotient-title"><span>● 商（分子 ÷ 分母）</span></div><div class="seq-poly-plot seq-poly-quotient"><svg data-poly-quotient viewBox="0 0 480 210" role="img" aria-label="分子を分母で割った数列のグラフ"></svg><span class="seq-poly-axis seq-poly-axis-y">\(a_n\)</span><span class="seq-poly-axis seq-poly-axis-x">\(n\)</span></div><div class="seq-poly-live-values"><span class="seq-poly-num" data-poly-value="num"></span> ÷ <span class="seq-poly-den" data-poly-value="den"></span> <span data-poly-value="relation">=</span> <span class="seq-poly-quotient-value" data-poly-value="quot"></span></div><div class="seq-poly-graph-status"><span data-poly-count>再生ボタンを押してください。</span><span class="seq-poly-graph-limit seq-poly-graph-growing">\(a_n\to +\infty\)</span></div></div></div>
 </div>
 <p>いずれも \(\dfrac{\infty}{\infty}\) の不定形ですが、極限は \(\dfrac23,\ 0,\ +\infty\) と異なります。<strong>不定形とは、極限が存在しないという意味ではなく、その形だけでは極限が決まらないという意味です。</strong></p>
+<div class="seq-rational-general">
+<h3>分数式の極限のまとめ</h3>
+<p>分子の多項式 \(P(n)\) の次数を \(p\)、最高次の係数を \(a\)、分母の多項式 \(Q(n)\) の次数を \(q\)、最高次の係数を \(b\) とします。ただし、\(a\ne0,\ b\ne0\) とします。</p>
+<div class="seq-rational-general-grid"><div class="seq-rational-general-method">
+<div class="seq-rational-general-math">\(\displaystyle\dfrac{P(n)}{Q(n)}=\dfrac{an^p+\cdots}{bn^q+\cdots}\)</div>
+<p>分子・分母を \(n^q\) で割り、分子から \(n^{p-q}\) をくくると、</p>
+<div class="seq-rational-general-math">\(\displaystyle\dfrac{P(n)}{Q(n)}=n^{p-q}\cdot\dfrac{\dfrac{P(n)}{n^p}}{\dfrac{Q(n)}{n^q}}\)</div>
+<p>ここで、</p>
+<div class="seq-rational-general-math">\(\displaystyle\lim_{n\to\infty}\dfrac{P(n)}{n^p}=a,\quad\lim_{n\to\infty}\dfrac{Q(n)}{n^q}=b\)</div>
+<p>なので、分数部分は \(\dfrac ab\) に収束します。</p>
+</div><div class="seq-rational-general-result">
+<table aria-label="分子と分母の次数による極限の分類"><thead><tr><th>次数の関係</th><th>\(\displaystyle\lim_{n\to\infty}\dfrac{P(n)}{Q(n)}\)</th></tr></thead><tbody>
+<tr><td>\(p=q\)<span>分子と分母の次数が等しい</span></td><td>\(\dfrac ab\)</td></tr>
+<tr><td>\(p&lt;q\)<span>分母の次数が大きい</span></td><td>\(0\)</td></tr>
+<tr><td>\(p&gt;q\)<span>分子の次数が大きい</span></td><td>\(\begin{cases}+\infty&amp;\left(\dfrac ab&gt;0\right)\\[4pt]-\infty&amp;\left(\dfrac ab&lt;0\right)\end{cases}\)</td></tr>
+</tbody></table></div></div>
+<p>極限は、分子・分母の最高次数とその係数に着目すると求められます。</p>
+</div>
 <h3>よく使う極限</h3><div class="formula">\[\lim_{n\to\infty}\frac1{n^k}=0\quad(k&gt;0)\]</div><div class="example"><strong>例題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{3n+2}{2n-1}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を \(n\) で割ります。<div class="formula">\[\frac{3n+2}{2n-1}=\frac{3+\frac2n}{2-\frac1n}\longrightarrow\frac32\]</div>よって極限は \(\boxed{\dfrac32}\) です。</div><div class="example"><strong>例題3</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2-n+1}{n^2+3}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　分子と分母を最高次数の \(n^2\) で割ります。<div class="formula">\[\frac{2-\frac1n+\frac1{n^2}}{1+\frac3{n^2}}\longrightarrow\boxed{2}\]</div></div>
 <h4 class="seq-poly-heading">\(\infty-\infty\) の形</h4>
 <div class="seq-indeterminate-card seq-difference-preview"><div class="seq-indeterminate-expressions"><div>\(\displaystyle\lim_{n\to\infty}(n-n)=0\)</div><div>\(\displaystyle\lim_{n\to\infty}\{(n+2)-n\}=2\)</div><div>\(\displaystyle\lim_{n\to\infty}(n^2-n)=+\infty\)</div></div></div>
