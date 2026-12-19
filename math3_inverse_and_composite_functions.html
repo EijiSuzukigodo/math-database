@@ -72,6 +72,14 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 .inv-graph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}.inv-graph-panel{min-width:0}.inv-graph-panel svg{display:block;width:100%;height:auto;border:0;background:white}.inv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:4px 0 10px}.inv-blue{color:#166bb0}.inv-red{color:#c43c43}.inv-gray{color:#64748b}.inv-readout{background:#f3f8fd;border-radius:8px;padding:9px 14px;line-height:1.7;min-height:100px}.inv-dynamic,.inv-controls output{font-family:Georgia,"Times New Roman",serif;font-size:1.08em;font-weight:400}.inv-controls{margin-top:12px}.inv-controls label{display:block}.inv-controls input[type=range]{width:100%;accent-color:#176ba6}.inv-controls .control-grid{gap:12px;margin-top:8px}.inv-controls button{background:#e5f2ff;color:#175988;border:1px solid #bdd4e8;border-radius:7px;font:inherit;padding:7px 16px;margin-top:8px;cursor:pointer}
 #readout{font-weight:400;color:#166bb0}.inv-readout>div:nth-child(2){min-height:41px;display:flex;align-items:center;gap:5px}.inv-frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;text-align:center;line-height:1.1;margin:0 3px}.inv-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}.inv-frac>span:last-child{padding-top:2px}#inv-eq{color:#c43c43}
 @media(max-width:700px){.inv-intro-grid,.inv-graph-grid{grid-template-columns:1fr}.inv-graph-panel{max-width:460px;margin:auto;width:100%}.inv-graph-grid{gap:8px}}
+</style><style>
+.inv-plot-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.inv-plot-grid>div:first-child>p:first-child{margin-top:0}.inv-plot-panel{min-width:0}.inv-plot-panel svg{display:block;width:100%;height:auto;max-width:420px;margin:0 auto}
+.inv-point-legend,.inv-point-equations{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap}.inv-point-equations{min-height:48px}.inv-point-equations span{visibility:hidden}
+.inv-point-status{min-height:48px;display:flex;align-items:center;justify-content:center;background:#f3f8fd;border-radius:8px;padding:6px 8px;text-align:center;margin:7px 0;font-size:15px}.inv-point-coord{font-family:Georgia,"Times New Roman",serif;font-size:17px;margin-left:8px}
+.inv-point-controls{display:grid;grid-template-columns:1fr 1fr;gap:6px}.inv-point-controls button{background:#e5f2ff;color:#175988;border:1px solid #bdd4e8;border-radius:7px;font:inherit;font-size:14px;padding:7px 4px;cursor:pointer}.inv-point-controls button:first-child{background:#e0edfc;font-weight:bold}.inv-point-controls button:disabled{opacity:.45;cursor:default}
+#inv-forward-table .inv-cell-active{background:#e1efff!important;color:#135b9f!important}#inv-reverse-table .inv-cell-active{background:#fde6e7!important;color:#a62e36!important}
+@media(max-width:700px){.inv-plot-grid{grid-template-columns:1fr;gap:10px}.inv-plot-panel{max-width:450px;width:100%;margin:0 auto}}
 </style></head>
 <body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
@@ -79,16 +87,30 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 
 <article class="paper"><h2 id="hs-explanation">1．逆関数の定義</h2>
 <h3>具体例</h3>
+<div class="inv-plot-grid">
+<div>
 <p>まず、関数 \(y=2x+1\) を考えます。\(x\) の値を決めると、それに対応する \(y\) の値がただ一つ決まります。</p>
-<div class="inv-intro-grid">
-<div><table class="inv-table inv-value-table" aria-label="元の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr></tbody></table></div>
-<div class="inv-map">
-<div><span>\(x\)</span><span class="inv-map-arrow"> \(\xrightarrow{\quad f\quad}\) </span><span>\(y=2x+1\)</span></div>
-<div><span>\(x=\dfrac{y-1}{2}\)</span><span class="inv-map-arrow">\(\xleftarrow{\quad f^{-1}\quad}\)</span><span>\(y\)</span></div>
+<table id="inv-forward-table" class="inv-table inv-value-table" aria-label="元の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr></tbody></table>
+<p>逆に、表の \(x\) と \(y\) を入れ替えて、新しい関数を考えます。</p>
+<p>元の関数の \(y\) を新しい \(x\) とし、元の関数の \(x\) を新しい \(y\) とすると、次の表になります。</p>
+<table id="inv-reverse-table" class="inv-table inv-value-table" aria-label="逆の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr></tbody></table>
+<p>右のグラフで、元の点と座標を入れ替えた点を交互に打ち、最後にそれぞれの点を結んでみましょう。</p>
+</div>
+<div class="inv-plot-panel">
+<svg id="inv-point-graph" role="img" aria-label="元の点と座標を入れ替えた点を交互に描くグラフ" viewBox="0 0 400 400"></svg>
+<div class="inv-point-legend"><span class="inv-blue">● 元の点</span><span class="inv-red">● 入れ替えた点</span></div>
+<div id="inv-point-status" aria-live="polite" class="inv-point-status">作図開始を押してください。</div>
+<div class="inv-point-controls"><button id="inv-point-start" type="button">作図開始</button><button id="inv-point-stop" type="button" disabled>停止</button><button id="inv-point-next" type="button">次へ</button><button id="inv-point-reset" type="button">初期状態に戻す</button></div>
+<div class="inv-point-equations"><span id="inv-point-blue-eq" class="inv-blue">\(y=2x+1\)</span><span id="inv-point-red-eq" class="inv-red">\(y=\dfrac{x-1}{2}\)</span></div>
 </div></div>
-<p>逆に、表の \(x\) と \(y\) を入れ替えて、新しい関数を考えます。元の関数の \(y\) を新しい \(x\) とし、元の関数の \(x\) を新しい \(y\) とすると、次の表になります。</p>
-<div class="inv-intro-grid"><div><table class="inv-table inv-value-table" aria-label="逆の関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(\cdots\)</td><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td><td>\(\cdots\)</td></tr><tr><th scope="row">\(y\)</th><td>\(\cdots\)</td><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td><td>\(\cdots\)</td></tr></tbody></table></div><div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div></div>
-<p>式でも \(x\) と \(y\) を入れ替えると、新しい関数は</p>
+<p>青い点から赤い点へ移るとき、\(x\) 座標と \(y\) 座標が入れ替わっています。</p>
+<div class="inv-map">
+<div><span>\(x\)</span><span class="inv-map-arrow">\(\xrightarrow{\quad f\quad}\)</span><span>\(y=2x+1\)</span></div>
+<div><span>\(x=\dfrac{y-1}{2}\)</span><span class="inv-map-arrow">\(\xleftarrow{\quad f^{-1}\quad}\)</span><span>\(y\)</span></div>
+</div>
+<p>式でも、まず \(x\) について解くと、</p>
+<div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div>
+<p>\(x\) と \(y\) を入れ替えると、新しい関数は</p>
 <div class="formula">\[y=\frac{x-1}{2}\]</div>
 <p>となります。このように、元の関数の対応を逆にして得られる関数を<strong>逆関数</strong>といいます。</p>
 <h3>逆関数の定義</h3>
@@ -145,6 +167,42 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <article class="paper"><h2>7．発展問題</h2><div class="exercise">\(f(x)=\dfrac{x+1}{x-2}\; (x\ne2)\) の逆関数を求め、定義域と値域を答えなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary>\(y(x-2)=x+1\) より \((y-1)x=2y+1\)、\(x=\dfrac{2y+1}{y-1}\)。よって \[f^{-1}(x)=\frac{2x+1}{x-1}\quad(x\ne1)\] 逆関数の値域は \(y\ne2\) です。</details></div>
 </article>
 <article class="paper"><h2 id="hs-summary">学習のまとめ</h2><p>逆関数では <strong>1対1の条件、定義域と値域の交換、\(y=x\) についての対称性</strong>、合成関数では <strong>関数を適用する順序と定義域</strong> を必ず確認しましょう。</p></article><nav id="md3-bottom-return"></nav></main>
+<script>(function(){
+const el=id=>document.getElementById(id),svg=el('inv-point-graph'),ns='http://www.w3.org/2000/svg',C=200,K=32,X=x=>C+x*K,Y=y=>C-y*K;
+const blue='#166bb0',red='#c43c43',points=[[-2,-3],[-1,-1],[0,1],[1,3],[2,5]];
+let stage=0,timer=null;
+function add(tag,attrs,txt,parent=svg){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+function line(x,y,u,v,attrs={},parent=svg){return add('line',{x1:X(x),y1:Y(y),x2:X(u),y2:Y(v),...attrs},undefined,parent)}
+function label(x,y,t,attrs={}){add('text',{x,y,fill:'#34465a','font-family':'Georgia, Times New Roman, serif','font-size':13,...attrs},t)}
+function num(n){return String(n).replace('-','−')}
+function dot(x,y,c,overlap){add('circle',{cx:X(x),cy:Y(y),r:overlap?7:4.5,fill:overlap?'none':c,stroke:overlap?c:'#fff','stroke-width':overlap?2.3:1.2})}
+function highlight(table,col){const rows=el(table).rows;for(const row of rows){for(let k=0;k<row.cells.length;k++){row.cells[k].classList.toggle('inv-cell-active',k===col)}}}
+function draw(){
+ svg.replaceChildren();
+ const defs=add('defs',{}),clip=add('clipPath',{id:'inv-point-clip'},undefined,defs);add('rect',{x:24,y:24,width:352,height:352},undefined,clip);
+ const layer=add('g',{'clip-path':'url(#inv-point-clip)'});
+ for(let n=-5;n<=5;n++){line(n,-5.5,n,5.5,{stroke:'#e5ebf1'},layer);line(-5.5,n,5.5,n,{stroke:'#e5ebf1'},layer)}
+ line(-5.5,0,5.5,0,{stroke:'#526b7d','stroke-width':1.4},layer);line(0,-5.5,0,5.5,{stroke:'#526b7d','stroke-width':1.4},layer);
+ for(let n=-5;n<=5;n++){if(n===0)continue;line(n,-.1,n,.1,{stroke:'#526b7d'},layer);line(-.1,n,.1,n,{stroke:'#526b7d'},layer);if(n===-5||n===5||Math.abs(n)<5){label(X(n),Y(0)+15,num(n),{'text-anchor':'middle','font-size':11});label(X(0)-7,Y(n)+4,num(n),{'text-anchor':'end','font-size':11})}}
+ label(X(0)-7,Y(0)+15,'O',{'text-anchor':'end','font-style':'italic'});label(382,Y(0)-8,'x',{'font-style':'italic'});label(X(0)+8,18,'y',{'font-style':'italic'});
+ if(stage>=11)line(-6,-11,6,13,{stroke:blue,'stroke-width':2.6},layer);
+ if(stage>=12)line(-6,-3.5,6,2.5,{stroke:red,'stroke-width':2.6},layer);
+ for(let k=0;k<points.length;k++){const [x,y]=points[k];if(stage>=2*k+1)dot(x,y,blue,false);if(stage>=2*k+2)dot(y,x,red,x===y)}
+ const status=el('inv-point-status');status.replaceChildren();highlight('inv-forward-table',-1);highlight('inv-reverse-table',-1);
+ if(stage===0){status.textContent='作図開始を押してください。'}
+ else if(stage<=10){const k=Math.floor((stage-1)/2),isRed=stage%2===0,[x,y]=points[k];status.textContent=isRed?'座標を入れ替えた点：':'元の点：';const coord=document.createElement('span');coord.className='inv-point-coord';coord.style.color=isRed?red:blue;coord.textContent='('+num(isRed?y:x)+', '+num(isRed?x:y)+')';status.append(coord);highlight(isRed?'inv-reverse-table':'inv-forward-table',k+2)}
+ else{status.textContent=stage===11?'青い点を結びます。':'青と赤のグラフが完成しました。'}
+ el('inv-point-blue-eq').style.visibility=stage>=11?'visible':'hidden';el('inv-point-red-eq').style.visibility=stage>=12?'visible':'hidden';
+ el('inv-point-next').disabled=stage>=12;el('inv-point-stop').disabled=timer===null;el('inv-point-start').textContent=timer!==null?'作図中':stage===12?'もう一度作図':stage===0?'作図開始':'続きから作図';el('inv-point-start').disabled=timer!==null;
+}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}}
+function advance(){if(stage<12)stage++;if(stage>=12)stop();draw()}
+el('inv-point-start').addEventListener('click',()=>{if(timer!==null)return;if(stage===12)stage=0;timer=setInterval(advance,750);advance()});
+el('inv-point-stop').addEventListener('click',()=>{stop();draw()});
+el('inv-point-next').addEventListener('click',()=>{stop();advance()});
+el('inv-point-reset').addEventListener('click',()=>{stop();stage=0;draw()});
+draw();
+})();</script>
 <script>(function(){
 const svg=document.getElementById('graph'),sa=document.getElementById('a'),sb=document.getElementById('b'),st=document.getElementById('t'),ns='http://www.w3.org/2000/svg';let lastA=2;
 const el=id=>document.getElementById(id),W=440,H=440,K=25,C=220,X=x=>C+K*x,Y=y=>C-K*y;
