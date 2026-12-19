@@ -64,17 +64,69 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 #md3-main>article.paper{padding-top:21px;margin:0 0 20px}
 #md3-main>article.paper>h2:first-child{margin:0 0 13px!important;padding-bottom:8px}
 @media(max-width:640px){#md3-main>article.paper{padding-top:17px}}
+</style><style>
+.inv-intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin:12px 0}
+.inv-table{border-collapse:collapse;width:100%;text-align:center}.inv-table th,.inv-table td{border:1px solid #cbd9e6;padding:9px 6px}.inv-table th{background:#eef5fc;color:#234a6b;font-weight:normal}.inv-table thead th{font-weight:600}
+.inv-map{display:grid;gap:9px;justify-content:center}.inv-map>div{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:8px}.inv-map-arrow{color:#176ba6}
+.inv-domain-note p{margin:5px 0}.inv-steps{margin:8px 0;padding-left:1.6em}.inv-steps li{margin:3px 0}
+.inv-graph-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}.inv-graph-panel{min-width:0}.inv-graph-panel svg{display:block;width:100%;height:auto;border:0;background:white}.inv-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:4px 0 10px}.inv-blue{color:#166bb0}.inv-red{color:#c43c43}.inv-gray{color:#64748b}.inv-readout{background:#f3f8fd;border-radius:8px;padding:9px 14px;line-height:1.7;min-height:100px}.inv-dynamic,.inv-controls output{font-family:Georgia,"Times New Roman",serif;font-size:1.08em;font-weight:400}.inv-controls{margin-top:12px}.inv-controls label{display:block}.inv-controls input[type=range]{width:100%;accent-color:#176ba6}.inv-controls .control-grid{gap:12px;margin-top:8px}.inv-controls button{background:#e5f2ff;color:#175988;border:1px solid #bdd4e8;border-radius:7px;font:inherit;padding:7px 16px;margin-top:8px;cursor:pointer}
+#readout{font-weight:400;color:#166bb0}.inv-readout>div:nth-child(2){min-height:41px;display:flex;align-items:center;gap:5px}.inv-frac{display:inline-flex;flex-direction:column;vertical-align:middle;align-items:stretch;text-align:center;line-height:1.1;margin:0 3px}.inv-frac>span:first-child{border-bottom:1px solid currentColor;padding:0 4px 2px}.inv-frac>span:last-child{padding-top:2px}#inv-eq{color:#c43c43}
+@media(max-width:700px){.inv-intro-grid,.inv-graph-grid{grid-template-columns:1fr}.inv-graph-panel{max-width:460px;margin:auto;width:100%}.inv-graph-grid{gap:8px}}
 </style></head>
 <body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">逆関数と合成関数の性質と求め方</h2><p>逆関数の定義域・値域やグラフの性質を理解し、逆関数と合成関数を求めます。また、合成する順序と定義域に注意し、逆関数と合成関数の関係を理解します。</p></section>
 
-<article class="paper"><h2 id="hs-explanation">1．逆関数の定義</h2><p>関数 \(y=f(x)\) で、1つの \(y\) に対応する \(x\) がただ1つに決まるとき、\(x\) と \(y\) を交換して得られる関数を <strong>逆関数</strong> といい、\(f^{-1}(x)\) と書きます。</p><div class="formula">\[y=f(x)\quad\Longleftrightarrow\quad x=f^{-1}(y)\]</div><p>逆関数が存在するには、元の関数が指定した定義域で1対1であることが必要です。逆関数の<strong>定義域は元の関数の値域</strong>、逆関数の<strong>値域は元の関数の定義域</strong>です。</p><h3>逆関数を求める手順</h3><p>① \(y=f(x)\) とおく。② \(x\) について解く。③ \(x\) と \(y\) を入れ替える。④ 定義域と値域を確認する。</p>
-<div class="example"><strong id="hs-examples">例題1</strong>　\(f(x)=2x-3\) の逆関数を求めなさい。</div><div class="answer">\(y=2x-3\) から \(x=\dfrac{y+3}{2}\)。文字を入れ替えて、\[f^{-1}(x)=\frac{x+3}{2}\] です。</div>
+<article class="paper"><h2 id="hs-explanation">1．逆関数の定義</h2>
+<h3>具体例</h3>
+<p>まず、関数 \(y=2x+1\) を考えます。\(x\) の値を決めると、それに対応する \(y\) の値がただ一つ決まります。</p>
+<div class="inv-intro-grid">
+<div><table class="inv-table" aria-label="関数の値の対応"><tbody><tr><th scope="row">\(x\)</th><td>\(-2\)</td><td>\(-1\)</td><td>\(0\)</td><td>\(1\)</td><td>\(2\)</td></tr><tr><th scope="row">\(y\)</th><td>\(-3\)</td><td>\(-1\)</td><td>\(1\)</td><td>\(3\)</td><td>\(5\)</td></tr></tbody></table></div>
+<div class="inv-map">
+<div><span>\(x\)</span><span class="inv-map-arrow"> \(\xrightarrow{\quad f\quad}\) </span><span>\(y=2x+1\)</span></div>
+<div><span>\(x=\dfrac{y-1}{2}\)</span><span class="inv-map-arrow">\(\xleftarrow{\quad f^{-1}\quad}\)</span><span>\(y\)</span></div>
+</div></div>
+<p>逆に、\(y\) の値を決めると、それに対応する \(x\) の値もただ一つ決まります。</p>
+<div class="formula">\[y=2x+1\quad\Longleftrightarrow\quad x=\frac{y-1}{2}\]</div>
+<p>\(x\) と \(y\) を入れ替えると、逆の対応を表す関数は次のようになります。</p>
+<div class="formula">\[y=\frac{x-1}{2}\]</div>
+<h3>逆関数の定義</h3>
+<p>関数 \(y=f(x)\) において、値域の各 \(y\) に対して、それに対応する \(x\) がただ一つ決まるとき、\(y\) から \(x\) を求める関数を \(f\) の<strong>逆関数</strong>といい、\(f^{-1}\) で表します。</p>
+<div class="formula">\[y=f(x)\quad\Longleftrightarrow\quad x=f^{-1}(y)\]</div>
+<p>通常、逆関数も \(x\) を変数として、\(y=f^{-1}(x)\) と表します。</p>
+<div class="inv-intro-grid">
+<div><table class="inv-table"><thead><tr><th>関数</th><th>定義域</th><th>値域</th></tr></thead><tbody><tr><th>\(f\)</th><td>\(A\)</td><td>\(B\)</td></tr><tr><th>\(f^{-1}\)</th><td>\(B\)</td><td>\(A\)</td></tr></tbody></table></div>
+<div class="inv-domain-note"><p>逆関数の定義域は、元の関数の値域です。</p><p>逆関数の値域は、元の関数の定義域です。</p></div>
+</div>
+<p>なお、\(f^{-1}(x)\) は逆関数を表し、\(\dfrac{1}{f(x)}\) とは異なります。</p>
+<h3>逆関数を求める手順</h3>
+<ol class="inv-steps"><li>\(y=f(x)\) とおきます。</li><li>\(x\) について解きます。</li><li>\(x\) と \(y\) を入れ替えます。</li><li>定義域と値域を確認します。</li></ol>
+<div class="example"><strong id="hs-examples">例題1</strong>　\(f(x)=2x-3\) の逆関数を求めなさい。</div>
+<div class="answer">\[\begin{aligned}y&amp;=2x-3\\x&amp;=\frac{y+3}{2}\end{aligned}\]
+<p>\(x\) と \(y\) を入れ替えて、</p>
+\[f^{-1}(x)=\frac{x+3}{2}\]
+<p>定義域、値域はいずれも実数全体です。</p></div>
 </article>
-<article class="paper"><h2>2．グラフで理解する逆関数</h2><p>逆関数のグラフは、元のグラフを直線 \(y=x\) に関して対称移動したものです。スライダーを動かし、\(y=ax+b\) とその逆関数を比較しましょう（\(a\ne0\)）。</p>
-<div class="control-grid"><div class="control"><label for="a">傾き \(a\) ：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/></div><div class="control"><label for="b">切片 \(b\) ：<output id="bv">1</output></label><input id="b" max="4" min="-4" step="0.5" type="range" value="1"/></div></div>
-<p aria-live="polite" id="readout">青：y=2x+1 ／ 赤：y=(x−1)/2</p><svg aria-label="元の関数と逆関数のグラフ。青が元の関数、赤が逆関数、破線が y イコール x" class="graph" id="graph" role="img" viewbox="0 0 560 420"></svg><p style="font-size:14px;color:#526a80">青：元の関数　赤：逆関数　破線：\(y=x\)。傾き \(a=0\) は逆関数が存在しないので選択時に近い非零値へ調整されます。</p>
+<article class="paper"><h2>2．グラフで理解する逆関数</h2>
+<div class="inv-graph-grid">
+<div>
+<p>関数 \(y=f(x)\) のグラフ上に点 \(\mathrm{P}(u,v)\) をとると、</p>
+<div class="formula">\[v=f(u)\]</div>
+<p>逆関数の定義より、</p>
+<div class="formula">\[u=f^{-1}(v)\]</div>
+<p>したがって、逆関数 \(y=f^{-1}(x)\) のグラフは点 \(\mathrm{Q}(v,u)\) を通ります。</p>
+<p>点 \(\mathrm{P}(u,v)\) と点 \(\mathrm{Q}(v,u)\) は、直線 \(y=x\) に関して対称です。</p>
+<p>よって、<strong>元の関数と逆関数のグラフは、直線 \(y=x\) に関して対称</strong>になります。</p>
+</div>
+<div class="inv-graph-panel">
+<svg aria-label="元の関数と逆関数のグラフ、互いに対称な点PとQ" class="graph" id="graph" role="img" viewBox="0 0 440 440"></svg>
+<div class="inv-legend"><span class="inv-blue">━ \(y=f(x)\)</span><span class="inv-red">━ \(y=f^{-1}(x)\)</span><span class="inv-gray">┄ \(y=x\)</span></div>
+<div class="inv-readout" aria-live="polite"><div>青：<span id="readout" class="inv-dynamic">y = 2x + 1</span></div><div>赤：<span id="inv-eq" class="inv-dynamic">y = (x − 1)/2</span></div><div>\(\mathrm{P}\)<span class="inv-dynamic" id="inv-p">(1, 3)</span>　\(\mathrm{Q}\)<span class="inv-dynamic" id="inv-q">(3, 1)</span></div></div>
+<div class="inv-controls"><label for="t">点 \(\mathrm{P}\) の \(x\) 座標 \(u\)：<output id="tv">1</output></label><input id="t" min="-1.5" max="1.5" step="0.25" type="range" value="1"/>
+<div class="control-grid"><div><label for="a">傾き \(a\)：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/></div><div><label for="b">切片 \(b\)：<output id="bv">1</output></label><input id="b" max="3" min="-3" step="0.5" type="range" value="1"/></div></div>
+<button type="button" id="inv-reset">初期状態に戻す</button></div>
+</div></div>
+<p>スライダーを動かすと、元の関数と逆関数のグラフ、および対応する点の位置が変化します（\(a\ne0\)）。</p>
 </article>
 <article class="paper"><h2>3．定義域に注意する逆関数</h2><p>\(f(x)=x^2\) は、実数全体では \(f(2)=f(-2)=4\) なので1対1ではありません。しかし、定義域を \(x\geqq0\) に制限すれば逆関数をもちます。</p><div class="formula">\[f(x)=x^2\quad(x\geqq0)\quad\Longrightarrow\quad f^{-1}(x)=\sqrt{x}\quad(x\geqq0)\]</div><p>逆関数の式だけでなく、定義域・値域を書き忘れないことが重要です。</p>
 <div class="example"><strong>例題2</strong>　\(f(x)=\sqrt{x-1}+2\;(x\geqq1)\) の逆関数を求めなさい。</div><div class="answer">\(y-2=\sqrt{x-1}\) より \(y\geqq2\) に注意して、\((y-2)^2=x-1\)。よって \[f^{-1}(x)=(x-2)^2+1\quad(x\geqq2)\] です。逆関数の値域は \(y\geqq1\) です。</div>
@@ -92,4 +144,43 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 <article class="paper"><h2>7．発展問題</h2><div class="exercise">\(f(x)=\dfrac{x+1}{x-2}\; (x\ne2)\) の逆関数を求め、定義域と値域を答えなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary>\(y(x-2)=x+1\) より \((y-1)x=2y+1\)、\(x=\dfrac{2y+1}{y-1}\)。よって \[f^{-1}(x)=\frac{2x+1}{x-1}\quad(x\ne1)\] 逆関数の値域は \(y\ne2\) です。</details></div>
 </article>
 <article class="paper"><h2 id="hs-summary">学習のまとめ</h2><p>逆関数では <strong>1対1の条件、定義域と値域の交換、\(y=x\) についての対称性</strong>、合成関数では <strong>関数を適用する順序と定義域</strong> を必ず確認しましょう。</p></article><nav id="md3-bottom-return"></nav></main>
-<script>(function(){const svg=document.getElementById('graph'),sa=document.getElementById('a'),sb=document.getElementById('b'),ns='http://www.w3.org/2000/svg';function add(tag,attributes,text){let el=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attributes))el.setAttribute(k,v);if(text!==undefined)el.textContent=text;svg.appendChild(el);return el}function fmt(v){return v<0?String(v):'+'+v}function draw(){let a=Number(sa.value),b=Number(sb.value);if(a===0){a=0.5;sa.value='0.5'}document.getElementById('av').textContent=a;document.getElementById('bv').textContent=b;document.getElementById('readout').textContent=`青：y=${a}x${fmt(b)} ／ 赤：y=(x${fmt(-b)})/${a}`;svg.replaceChildren();const W=560,H=420,s=34,cx=W/2,cy=H/2;const X=x=>cx+x*s,Y=y=>cy-y*s;for(let i=-8;i<=8;i++){add('line',{x1:X(i),y1:0,x2:X(i),y2:H,stroke:'#e4ecf4'});add('line',{x1:0,y1:Y(i),x2:W,y2:Y(i),stroke:'#e4ecf4'})}add('line',{x1:0,y1:cy,x2:W,y2:cy,stroke:'#526b7d','stroke-width':1.5});add('line',{x1:cx,y1:0,x2:cx,y2:H,stroke:'#526b7d','stroke-width':1.5});add('text',{x:W-18,y:cy-10,fill:'#526b7d'},'x');add('text',{x:cx+12,y:16,fill:'#526b7d'},'y');const curves=[[x=>x,'#7b8391','6 5'],[x=>a*x+b,'#166bb0',''],[x=>(x-b)/a,'#d24c52','']];for(const [fn,color,dash]of curves){let x1=-9,x2=9;add('line',{x1:X(x1),y1:Y(fn(x1)),x2:X(x2),y2:Y(fn(x2)),stroke:color,'stroke-width':3,'stroke-dasharray':dash||'none'})}add('text',{x:14,y:25,fill:'#526b7d','font-size':14},'破線 y=x')}sa.addEventListener('input',draw);sb.addEventListener('input',draw);draw()})();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+<script>(function(){
+const svg=document.getElementById('graph'),sa=document.getElementById('a'),sb=document.getElementById('b'),st=document.getElementById('t'),ns='http://www.w3.org/2000/svg';let lastA=2;
+const el=id=>document.getElementById(id),W=440,H=440,K=25,C=220,X=x=>C+K*x,Y=y=>C-K*y;
+function add(tag,attrs,txt,parent=svg){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+function line(x,y,u,v,attrs={},p=svg){return add('line',{x1:X(x),y1:Y(y),x2:X(u),y2:Y(v),...attrs},undefined,p)}
+function fmt(n){return String(Number(n.toFixed(4))).replace('-','−')}
+function term(n){return n===0?'':(n<0?' − ':' + ')+fmt(Math.abs(n))}
+function coef(n){return n===1?'':n===-1?'−':fmt(n)}
+function label(x,y,t,attrs={}){add('text',{x,y,fill:'#34465a','font-family':'Georgia, Times New Roman, serif','font-size':14,...attrs},t)}
+function draw(){
+ let a=Number(sa.value),b=Number(sb.value),u=Number(st.value);
+ if(a===0){a=lastA<0?0.5:-0.5;sa.value=a}lastA=a;
+ let v=a*u+b;
+ el('av').textContent=fmt(a);el('bv').textContent=fmt(b);el('tv').textContent=fmt(u);
+ el('readout').textContent='y = '+coef(a)+'x'+term(b);
+ const eq=el('inv-eq');eq.textContent='y = ';
+ if(a===1||a===-1){eq.append(a===1?'x'+term(-b):'−x'+term(b))}else{
+ const frac=document.createElement('span'),num=document.createElement('span'),den=document.createElement('span');
+ frac.className='inv-frac';num.textContent='x'+term(-b);den.textContent=fmt(a);frac.append(num,den);eq.append(frac);
+ }
+ el('inv-p').textContent='('+fmt(u)+', '+fmt(v)+')';el('inv-q').textContent='('+fmt(v)+', '+fmt(u)+')';
+ svg.replaceChildren();
+ const defs=add('defs',{}),clip=add('clipPath',{id:'inv-clip'},undefined,defs);add('rect',{x:20,y:20,width:400,height:400},undefined,clip);
+ const layer=add('g',{'clip-path':'url(#inv-clip)'});
+ for(let i=-8;i<=8;i++){line(i,-8,i,8,{stroke:'#e5ebf1'},layer);line(-8,i,8,i,{stroke:'#e5ebf1'},layer)}
+ line(-8,0,8,0,{stroke:'#526b7d','stroke-width':1.4},layer);line(0,-8,0,8,{stroke:'#526b7d','stroke-width':1.4},layer);
+ for(let i=-8;i<=8;i+=2){if(i===0)continue;line(i,-.12,i,.12,{stroke:'#526b7d'},layer);line(-.12,i,.12,i,{stroke:'#526b7d'},layer);label(X(i),Y(0)+15,fmt(i),{'text-anchor':'middle','font-size':11});label(X(0)-8,Y(i)+4,fmt(i),{'text-anchor':'end','font-size':11})}
+ label(X(0)-8,Y(0)+15,'O',{'text-anchor':'end','font-style':'italic'});label(424,Y(0)-9,'x',{'font-style':'italic'});label(X(0)+10,17,'y',{'font-style':'italic'});
+ line(-8,-8,8,8,{stroke:'#738397','stroke-width':1.7,'stroke-dasharray':'6 5'},layer);
+ line(-20,-20*a+b,20,20*a+b,{stroke:'#166bb0','stroke-width':2.9},layer);
+ line(-20,(-20-b)/a,20,(20-b)/a,{stroke:'#c43c43','stroke-width':2.5},layer);
+ line(u,v,v,u,{stroke:'#46586a','stroke-width':1.7,'stroke-dasharray':'3 4'},layer);
+ const same=Math.abs(u-v)<1e-8;const pt=(x,y,color)=>add('circle',{cx:X(x),cy:Y(y),r:4.5,fill:color,stroke:'white','stroke-width':1.2});
+ pt(u,v,'#166bb0');if(!same)pt(v,u,'#c43c43');
+ const offset=u<v?-1:1;const style={'font-style':'italic','font-weight':'bold',stroke:'white','stroke-width':3,'paint-order':'stroke'};
+ label(X(u)+offset*10,Y(v)-9,same?'P = Q':'P',{...style,fill:'#166bb0','text-anchor':offset<0?'end':'start'});
+ if(!same)label(X(v)-offset*10,Y(u)+16,'Q',{...style,fill:'#c43c43','text-anchor':offset>0?'end':'start'});
+}
+[sa,sb,st].forEach(e=>e.addEventListener('input',draw));el('inv-reset').addEventListener('click',()=>{sa.value=2;sb.value=1;st.value=1;draw()});draw();
+})();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
