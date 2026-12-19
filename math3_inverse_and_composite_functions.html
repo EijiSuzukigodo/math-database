@@ -84,7 +84,11 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 .inv-example-card{background:#edf6ff;border-radius:10px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:18px;margin:14px 0 18px;align-items:center}
 .inv-example-text{min-width:0}.inv-example-text p{margin:5px 0}.inv-example-text .inv-example-question{margin:0 0 12px}.inv-example-domains{display:flex;flex-wrap:wrap;line-height:1.9;gap:0 12px;margin:4px 0 8px}.inv-example-domains span{white-space:nowrap}.inv-example-graph{min-width:0}.inv-example-graph svg{display:block;width:100%;max-width:340px;height:auto;margin:auto;background:white;border-radius:8px}.inv-example-legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 13px;margin:8px 0;font-size:14px}
 @media(max-width:700px){.inv-example-card{grid-template-columns:1fr;gap:10px;padding:13px}.inv-example-graph{max-width:360px;width:100%;margin:auto}}
-</style><style>.inv-definition-grid{align-items:start;gap:20px}.inv-domain-table{table-layout:fixed}.inv-domain-table th,.inv-domain-table td{width:33.333%}.inv-definition-grid .inv-domain-note{margin-top:10px}.inv-definition-grid>div>p:last-child{margin:12px 0 0}.inv-procedure-box{border:2px solid #3985bc;border-radius:10px;background:#f3f9ff;padding:15px 17px}.inv-procedure-box h3{margin:0 0 10px!important;color:#174c7b}.inv-procedure-box .inv-steps{margin:0;padding-left:1.5em}.inv-procedure-box .inv-steps li{margin:7px 0}</style></head>
+</style><style>.inv-definition-grid{align-items:start;gap:20px}.inv-domain-table{table-layout:fixed}.inv-domain-table th,.inv-domain-table td{width:33.333%}.inv-definition-grid .inv-domain-note{margin-top:10px}.inv-definition-grid>div>p:last-child{margin:12px 0 0}.inv-procedure-box{border:2px solid #3985bc;border-radius:10px;background:#f3f9ff;padding:15px 17px}.inv-procedure-box h3{margin:0 0 10px!important;color:#174c7b}.inv-procedure-box .inv-steps{margin:0;padding-left:1.5em}.inv-procedure-box .inv-steps li{margin:7px 0}</style><style>
+.inv-case-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start;margin-top:14px}
+.inv-case-instruction{margin:0 0 9px}.inv-case-buttons{display:grid;gap:8px}.inv-case-button{display:grid;grid-template-columns:minmax(68px,.7fr) minmax(0,1.6fr);align-items:center;gap:6px;padding:10px 12px;text-align:left;min-height:55px;font:inherit;color:#21486b;border:1px solid #becfe1;border-radius:8px;background:#f5f9fd;cursor:pointer}.inv-case-button>span:first-child{font-weight:600}.inv-case-button[aria-pressed="true"]{background:#e3efff;border:2px solid #267ab4;padding:9px 11px}.inv-case-note{margin:12px 0 0;color:#445d72}.inv-case-graph-panel{min-width:0;max-width:460px;width:100%;margin:auto}.inv-case-graph-panel svg{display:block;width:100%;height:auto;background:#fff}.inv-case-legend,.inv-case-coords{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 15px}.inv-case-status{background:#f3f8fd;border-radius:8px;padding:8px;min-height:65px;text-align:center;margin:7px 0;font-size:14px}.inv-case-coords{font-family:Georgia,"Times New Roman",serif;font-size:16px;min-height:25px}.inv-case-coords>span{white-space:nowrap;font-variant-numeric:tabular-nums}.inv-case-equations{min-height:83px;margin-top:7px}.inv-case-formulas{padding:4px 8px}.inv-case-formulas[hidden]{display:none!important}.inv-case-formulas>div{min-height:32px;display:flex;align-items:center;gap:5px}.inv-case-formulas .inv-case-inverse{visibility:hidden}
+@media(max-width:700px){.inv-case-grid{grid-template-columns:1fr;gap:12px}.inv-case-button{min-height:48px}}
+</style></head>
 <body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>逆関数と合成関数</h1><p class="md3-common-bottom">数学Ⅲ ／ 関数</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">逆関数と合成関数の性質と求め方</h2><p>逆関数の定義域・値域やグラフの性質を理解し、逆関数と合成関数を求めます。また、合成する順序と定義域に注意し、逆関数と合成関数の関係を理解します。</p></section>
@@ -157,25 +161,35 @@ mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important
 </div>
 </article>
 <article class="paper"><h2>2．グラフで理解する逆関数</h2>
-<div class="inv-graph-grid">
-<div>
-<p>関数 \(y=f(x)\) のグラフ上に点 \(\mathrm{P}(u,v)\) をとると、</p>
-<div class="formula">\[v=f(u)\]</div>
-<p>逆関数の定義より、</p>
-<div class="formula">\[u=f^{-1}(v)\]</div>
+<p>関数 \(y=f(x)\) のグラフ上に点 \(\mathrm{P}(u,v)\) をとると、\(v=f(u)\) です。逆関数の定義より、</p>
+<div class="formula">\[v=f(u)\quad\Longleftrightarrow\quad u=f^{-1}(v)\]</div>
 <p>したがって、逆関数 \(y=f^{-1}(x)\) のグラフは点 \(\mathrm{Q}(v,u)\) を通ります。</p>
-<p>点 \(\mathrm{P}(u,v)\) と点 \(\mathrm{Q}(v,u)\) は、直線 \(y=x\) に関して対称です。</p>
-<p>よって、<strong>元の関数と逆関数のグラフは、直線 \(y=x\) に関して対称</strong>になります。</p>
+<p>点 \(\mathrm{P}(u,v)\) と点 \(\mathrm{Q}(v,u)\) は直線 \(y=x\) に関して対称です。よって、<strong>元の関数と逆関数のグラフは、直線 \(y=x\) に関して対称</strong>になります。</p>
+<div class="inv-case-grid">
+<div>
+<p class="inv-case-instruction">関数を選び、グラフを描いてみましょう。</p>
+<div class="inv-case-buttons" aria-label="作図する関数を選択">
+<button type="button" class="inv-case-button" data-inv-case="line" aria-pressed="true"><span>直線</span><span>\(y=2x+1\)</span></button>
+<button type="button" class="inv-case-button" data-inv-case="quadratic" aria-pressed="false"><span>二次関数</span><span>\(y=x^2\quad(x\geqq0)\)</span></button>
+<button type="button" class="inv-case-button" data-inv-case="radical" aria-pressed="false"><span>無理関数</span><span>\(y=\sqrt{x}\quad(x\geqq0)\)</span></button>
+<button type="button" class="inv-case-button" data-inv-case="rational" aria-pressed="false"><span>分数関数</span><span>\(y=\dfrac{1}{x}+1\quad(x\ne0)\)</span></button>
+<button type="button" class="inv-case-button" data-inv-case="exp" aria-pressed="false"><span>指数関数</span><span>\(y=2^x\)</span></button>
+<button type="button" class="inv-case-button" data-inv-case="log" aria-pressed="false"><span>対数関数</span><span>\(y=\log_2 x\quad(x>0)\)</span></button>
 </div>
-<div class="inv-graph-panel">
-<svg aria-label="元の関数と逆関数のグラフ、互いに対称な点PとQ" class="graph" id="graph" role="img" viewBox="0 0 440 440"></svg>
-<div class="inv-legend"><span class="inv-blue">━ \(y=f(x)\)</span><span class="inv-red">━ \(y=f^{-1}(x)\)</span><span class="inv-gray">┄ \(y=x\)</span></div>
-<div class="inv-readout" aria-live="polite"><div>青：<span id="readout" class="inv-dynamic">y = 2x + 1</span></div><div>赤：<span id="inv-eq" class="inv-dynamic">y = (x − 1)/2</span></div><div>\(\mathrm{P}\)<span class="inv-dynamic" id="inv-p">(1, 3)</span>　\(\mathrm{Q}\)<span class="inv-dynamic" id="inv-q">(3, 1)</span></div></div>
-<div class="inv-controls"><label for="t">点 \(\mathrm{P}\) の \(x\) 座標 \(u\)：<output id="tv">1</output></label><input id="t" min="-1.5" max="1.5" step="0.25" type="range" value="1"/>
-<div class="control-grid"><div><label for="a">傾き \(a\)：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/></div><div><label for="b">切片 \(b\)：<output id="bv">1</output></label><input id="b" max="3" min="-3" step="0.5" type="range" value="1"/></div></div>
-<button type="button" id="inv-reset">初期状態に戻す</button></div>
+<p class="inv-case-note">二次関数は、逆関数が存在するように定義域を \(x\geqq0\) に制限しています。</p>
+</div>
+<div class="inv-case-graph-panel">
+<svg id="inv-case-graph" role="img" aria-label="さまざまな関数と逆関数を交互に作図するグラフ" viewBox="0 0 440 440"></svg>
+<div class="inv-case-legend"><span class="inv-blue">● 元の点</span><span class="inv-red">● 入れ替えた点</span><span class="inv-gray">┄ \(y=x\)</span></div>
+<div class="inv-case-status" aria-live="polite"><div id="inv-case-message">関数を選ぶと作図が始まります。</div><div class="inv-case-coords"><span class="inv-blue">\(\mathrm{P}\)<span id="inv-case-p"> —</span></span><span class="inv-red">\(\mathrm{Q}\)<span id="inv-case-q"> —</span></span></div></div>
+<div class="inv-point-controls"><button type="button" id="inv-case-start">作図開始</button><button type="button" id="inv-case-stop" disabled>停止</button><button type="button" id="inv-case-next">次へ</button><button type="button" id="inv-case-reset">初期状態に戻す</button></div>
+<div class="inv-case-equations"><div class="inv-case-formulas" data-inv-formula="line" ><div class="inv-blue">青：\(y=2x+1\)</div><div class="inv-red inv-case-inverse">赤：\(y=\dfrac{x-1}{2}\)</div></div>
+<div class="inv-case-formulas" data-inv-formula="quadratic" hidden><div class="inv-blue">青：\(y=x^2\quad(x\geqq0)\)</div><div class="inv-red inv-case-inverse">赤：\(y=\sqrt{x}\quad(x\geqq0)\)</div></div>
+<div class="inv-case-formulas" data-inv-formula="radical" hidden><div class="inv-blue">青：\(y=\sqrt{x}\quad(x\geqq0)\)</div><div class="inv-red inv-case-inverse">赤：\(y=x^2\quad(x\geqq0)\)</div></div>
+<div class="inv-case-formulas" data-inv-formula="rational" hidden><div class="inv-blue">青：\(y=\dfrac{1}{x}+1\quad(x\ne0)\)</div><div class="inv-red inv-case-inverse">赤：\(y=\dfrac{1}{x-1}\quad(x\ne1)\)</div></div>
+<div class="inv-case-formulas" data-inv-formula="exp" hidden><div class="inv-blue">青：\(y=2^x\)</div><div class="inv-red inv-case-inverse">赤：\(y=\log_2 x\quad(x>0)\)</div></div>
+<div class="inv-case-formulas" data-inv-formula="log" hidden><div class="inv-blue">青：\(y=\log_2 x\quad(x>0)\)</div><div class="inv-red inv-case-inverse">赤：\(y=2^x\)</div></div></div>
 </div></div>
-<p>スライダーを動かすと、元の関数と逆関数のグラフ、および対応する点の位置が変化します（\(a\ne0\)）。</p>
 </article>
 <article class="paper"><h2>3．定義域に注意する逆関数</h2><p>\(f(x)=x^2\) は、実数全体では \(f(2)=f(-2)=4\) なので1対1ではありません。しかし、定義域を \(x\geqq0\) に制限すれば逆関数をもちます。</p><div class="formula">\[f(x)=x^2\quad(x\geqq0)\quad\Longrightarrow\quad f^{-1}(x)=\sqrt{x}\quad(x\geqq0)\]</div><p>逆関数の式だけでなく、定義域・値域を書き忘れないことが重要です。</p>
 <div class="example"><strong>例題3</strong>　\(f(x)=\sqrt{x-1}+2\;(x\geqq1)\) の逆関数を求めなさい。</div><div class="answer">\(y-2=\sqrt{x-1}\) より \(y\geqq2\) に注意して、\((y-2)^2=x-1\)。よって \[f^{-1}(x)=(x-2)^2+1\quad(x\geqq2)\] です。逆関数の値域は \(y\geqq1\) です。</div>
@@ -230,42 +244,49 @@ el('inv-point-reset').addEventListener('click',()=>{stop();stage=0;draw()});
 draw();
 })();</script>
 <script>(function(){
-const svg=document.getElementById('graph'),sa=document.getElementById('a'),sb=document.getElementById('b'),st=document.getElementById('t'),ns='http://www.w3.org/2000/svg';let lastA=2;
-const el=id=>document.getElementById(id),W=440,H=440,K=25,C=220,X=x=>C+K*x,Y=y=>C-K*y;
-function add(tag,attrs,txt,parent=svg){const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
-function line(x,y,u,v,attrs={},p=svg){return add('line',{x1:X(x),y1:Y(y),x2:X(u),y2:Y(v),...attrs},undefined,p)}
-function fmt(n){return String(Number(n.toFixed(4))).replace('-','−')}
-function term(n){return n===0?'':(n<0?' − ':' + ')+fmt(Math.abs(n))}
-function coef(n){return n===1?'':n===-1?'−':fmt(n)}
+const el=id=>document.getElementById(id),svg=el('inv-case-graph'),NS='http://www.w3.org/2000/svg';
+const C=220,K=35,L=5.5,X=x=>C+K*x,Y=y=>C-K*y,blue='#166bb0',red='#c43c43';
+const cases={
+ line:{name:'直線',points:[[-2,-3],[-1,-1],[0,1],[1,3],[2,5]],segments:[[-6,6]],fn:x=>[x,2*x+1]},
+ quadratic:{name:'二次関数',points:[[0,0],[.5,.25],[1,1],[1.5,2.25],[2,4]],segments:[[0,Math.sqrt(6)]],fn:x=>[x,x*x]},
+ radical:{name:'無理関数',points:[[0,0],[.25,.5],[1,1],[2.25,1.5],[4,2]],segments:[[0,Math.sqrt(6)]],fn:t=>[t*t,t]},
+ rational:{name:'分数関数',points:[[-2,.5],[-1,0],[-.5,-1],[.5,3],[1,2],[2,1.5]],segments:[[-6,-.08],[.08,6]],fn:x=>[x,1/x+1]},
+ exp:{name:'指数関数',points:[[-2,.25],[-1,.5],[0,1],[1,2],[2,4]],segments:[[-6,Math.log2(6)]],fn:x=>[x,2**x]},
+ log:{name:'対数関数',points:[[.25,-2],[.5,-1],[1,0],[2,1],[4,2]],segments:[[-6,Math.log2(6)]],fn:t=>[2**t,t]}
+};
+let key='line',stage=0,timer=null;const buttons=[...document.querySelectorAll('[data-inv-case]')],formulas=[...document.querySelectorAll('[data-inv-formula]')];
+function add(tag,attrs,txt,parent=svg){const e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt!==undefined)e.textContent=txt;parent.appendChild(e);return e}
+function line(x,y,u,v,attrs={},parent=svg){return add('line',{x1:X(x),y1:Y(y),x2:X(u),y2:Y(v),...attrs},undefined,parent)}
 function label(x,y,t,attrs={}){add('text',{x,y,fill:'#34465a','font-family':'Georgia, Times New Roman, serif','font-size':14,...attrs},t)}
+function fmt(n){return String(Number(n.toFixed(5))).replace('-','−')}
+function coords(x,y){return '('+fmt(x)+', '+fmt(y)+')'}
+function path(c,inverse,parent){for(const [lo,hi] of c.segments){let d='';for(let k=0;k<=320;k++){const t=lo+(hi-lo)*k/320,[x,y]=c.fn(t);const u=inverse?y:x,v=inverse?x:y;if(!Number.isFinite(u)||!Number.isFinite(v))continue;d+=(d?'L':'M')+X(u).toFixed(3)+' '+Y(v).toFixed(3)+' ';}if(d)add('path',{d,fill:'none',stroke:inverse?red:blue,'stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'},undefined,parent)}}
+function dot(x,y,color,overlap=false){add('circle',{cx:X(x),cy:Y(y),r:overlap?7:4.6,fill:overlap?'none':color,stroke:overlap?color:'white','stroke-width':overlap?2.2:1.1})}
+function stop(){if(timer!==null){clearInterval(timer);timer=null}}
 function draw(){
- let a=Number(sa.value),b=Number(sb.value),u=Number(st.value);
- if(a===0){a=lastA<0?0.5:-0.5;sa.value=a}lastA=a;
- let v=a*u+b;
- el('av').textContent=fmt(a);el('bv').textContent=fmt(b);el('tv').textContent=fmt(u);
- el('readout').textContent='y = '+coef(a)+'x'+term(b);
- const eq=el('inv-eq');eq.textContent='y = ';
- if(a===1||a===-1){eq.append(a===1?'x'+term(-b):'−x'+term(b))}else{
- const frac=document.createElement('span'),num=document.createElement('span'),den=document.createElement('span');
- frac.className='inv-frac';num.textContent='x'+term(-b);den.textContent=fmt(a);frac.append(num,den);eq.append(frac);
- }
- el('inv-p').textContent='('+fmt(u)+', '+fmt(v)+')';el('inv-q').textContent='('+fmt(v)+', '+fmt(u)+')';
- svg.replaceChildren();
- const defs=add('defs',{}),clip=add('clipPath',{id:'inv-clip'},undefined,defs);add('rect',{x:20,y:20,width:400,height:400},undefined,clip);
- const layer=add('g',{'clip-path':'url(#inv-clip)'});
- for(let i=-8;i<=8;i++){line(i,-8,i,8,{stroke:'#e5ebf1'},layer);line(-8,i,8,i,{stroke:'#e5ebf1'},layer)}
- line(-8,0,8,0,{stroke:'#526b7d','stroke-width':1.4},layer);line(0,-8,0,8,{stroke:'#526b7d','stroke-width':1.4},layer);
- for(let i=-8;i<=8;i+=2){if(i===0)continue;line(i,-.12,i,.12,{stroke:'#526b7d'},layer);line(-.12,i,.12,i,{stroke:'#526b7d'},layer);label(X(i),Y(0)+15,fmt(i),{'text-anchor':'middle','font-size':11});label(X(0)-8,Y(i)+4,fmt(i),{'text-anchor':'end','font-size':11})}
- label(X(0)-8,Y(0)+15,'O',{'text-anchor':'end','font-style':'italic'});label(424,Y(0)-9,'x',{'font-style':'italic'});label(X(0)+10,17,'y',{'font-style':'italic'});
- line(-8,-8,8,8,{stroke:'#738397','stroke-width':1.7,'stroke-dasharray':'6 5'},layer);
- line(-20,-20*a+b,20,20*a+b,{stroke:'#166bb0','stroke-width':2.9},layer);
- line(-20,(-20-b)/a,20,(20-b)/a,{stroke:'#c43c43','stroke-width':2.5},layer);
- line(u,v,v,u,{stroke:'#46586a','stroke-width':1.7,'stroke-dasharray':'3 4'},layer);
- const same=Math.abs(u-v)<1e-8;const pt=(x,y,color)=>add('circle',{cx:X(x),cy:Y(y),r:4.5,fill:color,stroke:'white','stroke-width':1.2});
- pt(u,v,'#166bb0');if(!same)pt(v,u,'#c43c43');
- const offset=u<v?-1:1;const style={'font-style':'italic','font-weight':'bold',stroke:'white','stroke-width':3,'paint-order':'stroke'};
- label(X(u)+offset*10,Y(v)-9,same?'P = Q':'P',{...style,fill:'#166bb0','text-anchor':offset<0?'end':'start'});
- if(!same)label(X(v)-offset*10,Y(u)+16,'Q',{...style,fill:'#c43c43','text-anchor':offset>0?'end':'start'});
+ const c=cases[key],n=c.points.length,m=n*2;svg.replaceChildren();
+ const defs=add('defs',{}),clip=add('clipPath',{id:'inv-case-clip'},undefined,defs);add('rect',{x:X(-L),y:Y(L),width:2*L*K,height:2*L*K},undefined,clip);
+ const layer=add('g',{'clip-path':'url(#inv-case-clip)'});
+ for(let i=-5;i<=5;i++){line(i,-L,i,L,{stroke:'#e5ebf1'},layer);line(-L,i,L,i,{stroke:'#e5ebf1'},layer)}
+ line(-L,0,L,0,{stroke:'#526b7d','stroke-width':1.4},layer);line(0,-L,0,L,{stroke:'#526b7d','stroke-width':1.4},layer);
+ line(-L,-L,L,L,{stroke:'#738397','stroke-width':1.7,'stroke-dasharray':'6 5'},layer);
+ for(let i=-5;i<=5;i++){if(!i)continue;line(i,-.1,i,.1,{stroke:'#526b7d'},layer);line(-.1,i,.1,i,{stroke:'#526b7d'},layer);label(X(i),Y(0)+15,fmt(i),{'text-anchor':'middle','font-size':12});label(X(0)-8,Y(i)+4,fmt(i),{'text-anchor':'end','font-size':12})}
+ label(X(0)-8,Y(0)+15,'O',{'text-anchor':'end','font-style':'italic'});label(X(L)+7,Y(0)-8,'x',{'font-style':'italic'});label(X(0)+8,Y(L)-7,'y',{'font-style':'italic'});
+ if(stage>=m+1)path(c,false,layer);if(stage>=m+2)path(c,true,layer);
+ if(stage>0&&stage<=m&&stage%2===0){const [x,y]=c.points[stage/2-1];if(Math.abs(x-y)>1e-8)line(x,y,y,x,{stroke:'#46586a','stroke-width':1.4,'stroke-dasharray':'3 4'},layer)}
+ for(let i=0;i<n;i++){const [x,y]=c.points[i];if(stage>=2*i+1)dot(x,y,blue);if(stage>=2*i+2)dot(y,x,red,Math.abs(x-y)<1e-8)}
+ let p=' —',q=' —',message='関数を選ぶと作図が始まります。';
+ if(stage>0&&stage<=m){const [x,y]=c.points[Math.floor((stage-1)/2)];p=coords(x,y);if(stage%2===0){q=coords(y,x);message='座標を入れ替えた赤い点を打ちます。'}else message='元の青い点を打ちます。'}
+ else if(stage===m+1)message='青い点を通る元のグラフを描きます。';
+ else if(stage===m+2)message='赤い点を通る逆関数のグラフが完成しました。';
+ el('inv-case-message').textContent=message;el('inv-case-p').textContent=p;el('inv-case-q').textContent=q;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.invCase===key)));
+ formulas.forEach(f=>{f.hidden=f.dataset.invFormula!==key;f.querySelector('.inv-case-inverse').style.visibility=stage>=m+2?'visible':'hidden'});
+ el('inv-case-start').disabled=timer!==null;el('inv-case-stop').disabled=timer===null;el('inv-case-next').disabled=stage>=m+2;
+ el('inv-case-start').textContent=timer!==null?'作図中':stage===0?'作図開始':stage===m+2?'もう一度作図':'続きから作図';
 }
-[sa,sb,st].forEach(e=>e.addEventListener('input',draw));el('inv-reset').addEventListener('click',()=>{sa.value=2;sb.value=1;st.value=1;draw()});draw();
+function advance(){const end=cases[key].points.length*2+2;if(stage<end)stage++;if(stage>=end)stop();draw()}
+function start(){if(timer!==null)return;if(stage>=cases[key].points.length*2+2)stage=0;timer=setInterval(advance,700);advance()}
+buttons.forEach(b=>b.addEventListener('click',()=>{stop();key=b.dataset.invCase;stage=0;start()}));
+el('inv-case-start').addEventListener('click',start);el('inv-case-stop').addEventListener('click',()=>{stop();draw()});el('inv-case-next').addEventListener('click',()=>{stop();advance()});el('inv-case-reset').addEventListener('click',()=>{stop();stage=0;draw()});draw();
 })();</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
