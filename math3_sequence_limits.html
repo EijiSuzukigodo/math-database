@@ -377,39 +377,48 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <p>根号を含む場合は、根号の中を最高次数の \(n\) のべきでくくってから、根号の外に出します。自然数 \(n\) は正なので、</p>
 <div class="seq-rad-method"> \(\sqrt{n^2}=n,\qquad\sqrt{n^3}=n\sqrt n=n^{\frac32},\qquad\sqrt{n^4}=n^2\) </div>
 <p>一般に、\(\sqrt{n^p}=n^{\frac p2}\) です。根号の外に出した後は、これまでの分数式と同じように計算します。</p>
-<div class="seq-rad-example">
-<p><strong>例題3</strong>　\(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^2+n}}{3n-2}\) を求めなさい。</p>
-<p><strong>解答</strong>　分子・分母はともに正の無限大に発散するので、\(\dfrac{\infty}{\infty}\) の不定形です。</p>
-<p>分子の根号の中を \(n^2\) でくくると、</p>
-<div class="seq-rad-math">\(\displaystyle\sqrt{4n^2+n}=\sqrt{n^2\left(4+\dfrac1n\right)}=n\sqrt{4+\dfrac1n}\)</div>
-<p>分子・分母を \(n\) で割ると、</p>
-<div class="seq-rad-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^2+n}}{3n-2}=\lim_{n\to\infty}\dfrac{\sqrt{4+\dfrac1n}}{3-\dfrac2n}=\dfrac23\)</div>
+<div class="seq-intro-example seq-rad-four">
+<p class="seq-intro-example-question"><strong>例題3</strong>　次の極限を求めなさい。</p>
+<div class="seq-intro-example-grid seq-example-questions">
+<div>（1） \(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^2+n}}{3n-2}\)</div>
+<div>（2） \(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{\sqrt{9n^3+1}}\)</div>
+<div>（3） \(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{\sqrt{9n^2+1}}\)</div>
+<div>（4） \(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{1-3n}\)</div>
 </div>
-<div class="seq-rad-example">
-<p><strong>例題4</strong>　\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{\sqrt{9n^3+1}}\) を求めなさい。</p>
-<p><strong>解答</strong>　分子・分母はともに正の無限大に発散するので、\(\dfrac{\infty}{\infty}\) の不定形です。</p>
-<p>分母の根号の中を \(n^3\) でくくると、</p>
-<div class="seq-rad-math">\(\displaystyle\sqrt{9n^3+1}=\sqrt{n^3\left(9+\dfrac1{n^3}\right)}=n\sqrt n\sqrt{9+\dfrac1{n^3}}\)</div>
-<p>分子・分母を \(n\sqrt n\) で割ると、</p>
-<div class="seq-rad-math">\(\begin{aligned}\lim_{n\to\infty}\dfrac{2n+1}{\sqrt{9n^3+1}}&amp;=\lim_{n\to\infty}\dfrac{\dfrac2{\sqrt n}+\dfrac1{n\sqrt n}}{\sqrt{9+\dfrac1{n^3}}}\\[5pt]&amp;=\lim_{n\to\infty}\left(\dfrac1{\sqrt n}\cdot\dfrac{2+\dfrac1n}{\sqrt{9+\dfrac1{n^3}}}\right)=0\end{aligned}\)</div>
-</div>
-<div class="seq-rad-example">
-<p><strong>例題5</strong>　\(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{\sqrt{9n^2+1}}\) を求めなさい。</p>
-<p><strong>解答</strong>　分子・分母はともに正の無限大に発散するので、\(\dfrac{\infty}{\infty}\) の不定形です。</p>
-<p>分子、分母の根号の中をそれぞれ最高次数でくくると、</p>
-<div class="seq-rad-math">\(\displaystyle\sqrt{4n^4+n}=n^2\sqrt{4+\dfrac1{n^3}},\quad \sqrt{9n^2+1}=n\sqrt{9+\dfrac1{n^2}}\)</div>
-<p>分子・分母を \(n\) で割ると、</p>
-<div class="seq-rad-math">\(\displaystyle\dfrac{\sqrt{4n^4+n}}{\sqrt{9n^2+1}}=n\cdot\dfrac{\sqrt{4+\dfrac1{n^3}}}{\sqrt{9+\dfrac1{n^2}}}\)</div>
-<p>分数部分は \(\dfrac23\) に収束し、\(n\) は正の無限大に発散するので、</p>
-<div class="seq-rad-math">\(\displaystyle\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{\sqrt{9n^2+1}}=+\infty\)</div>
-</div>
+<p><strong>解答</strong></p>
+<div class="seq-intro-example-grid seq-example-solutions">
+<div><p>（1）根号の中を \(n^2\) でくくると、</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{\sqrt{4n^2+n}}{3n-2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n\sqrt{4+\dfrac1n}}{3n-2}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{\sqrt{4+\dfrac1n}}{3-\dfrac2n}\\[5pt]
+&amp;=\dfrac23
+\end{aligned}\)</div></div>
+<div><p>（2）根号の中を \(n^3\) でくくると、</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{2n+1}{\sqrt{9n^3+1}}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{2n+1}{n\sqrt n\sqrt{9+\dfrac1{n^3}}}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac1{\sqrt n}\cdot\dfrac{2+\dfrac1n}{\sqrt{9+\dfrac1{n^3}}}\\[5pt]
+&amp;=0
+\end{aligned}\)</div></div>
+<div><p>（3）根号の中を最高次数でくくると、</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{\sqrt{9n^2+1}}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n^2\sqrt{4+\dfrac1{n^3}}}{n\sqrt{9+\dfrac1{n^2}}}\\[5pt]
+&amp;=\lim_{n\to\infty}n\cdot\dfrac{\sqrt{4+\dfrac1{n^3}}}{\sqrt{9+\dfrac1{n^2}}}\\[5pt]
+&amp;=+\infty
+\end{aligned}\)</div></div>
+<div><p>（4）根号の中を \(n^4\) でくくると、</p><div class="seq-example-math">\(\begin{aligned}
+&amp;\lim_{n\to\infty}\dfrac{\sqrt{4n^4+n}}{1-3n}\\[5pt]
+&amp;=\lim_{n\to\infty}\dfrac{n^2\sqrt{4+\dfrac1{n^3}}}{1-3n}\\[5pt]
+&amp;=\lim_{n\to\infty}n\cdot\dfrac{\sqrt{4+\dfrac1{n^3}}}{\dfrac1n-3}\\[5pt]
+&amp;=-\infty
+\end{aligned}\)</div></div>
+</div></div>
 <p>根号を含む分数式でも、根号の外に出した \(n\) のべきの大きさを比較することで、極限を求められます。</p>
 <h4 class="seq-poly-heading">\(\infty-\infty\) の形</h4>
 <div class="seq-indeterminate-card seq-difference-preview"><div class="seq-indeterminate-expressions"><div>\(\displaystyle\lim_{n\to\infty}(n-n)=0\)</div><div>\(\displaystyle\lim_{n\to\infty}\{(n+2)-n\}=2\)</div><div>\(\displaystyle\lim_{n\to\infty}(n^2-n)=+\infty\)</div></div></div>
 <p>ほかにも \(0\times\infty\) や \(\dfrac00\) などの不定形があります。</p>
 </section>
-<section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題6</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
-<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題7</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
+<section class="paper"><h2>3．はさみうちの原理</h2><p>ある番号以降で \(a_n\leqq b_n\leqq c_n\) が成り立ち、両端の数列が同じ値 \(\alpha\) に収束するならば、中央の数列も \(\alpha\) に収束します。</p><div class="formula">\[\left.\begin{array}{l}a_n\leqq b_n\leqq c_n\\\lim a_n=\lim c_n=\alpha\end{array}\right\}\Longrightarrow\lim b_n=\alpha\]</div><div class="example"><strong>例題4</strong>　\(\displaystyle\lim_{n\to\infty}\frac{(-1)^n}{n}\) を求めましょう。</div><div class="answer"><strong>解答</strong>　すべての自然数 \(n\) について<div class="formula">\[-\frac1n\leqq\frac{(-1)^n}{n}\leqq\frac1n\]</div>両端はどちらも0に収束するので、はさみうちの原理より \(\boxed{0}\) です。</div></section>
+<section class="paper"><h2>4．発展：無限大に発散する数列</h2><p>最高次数に注目すると、分子・分母の次数の違いから振る舞いを調べられます。ただし係数の符号にも注意が必要です。</p><div class="example"><strong>例題5</strong>　\(\displaystyle\lim_{n\to\infty}\frac{2n^2+1}{n+3}\) を調べましょう。</div><div class="answer"><strong>解答</strong>　<div class="formula">\[\frac{2n^2+1}{n+3}=n\,\frac{2+\frac1{n^2}}{1+\frac3n}\]</div>右側の分数は2に近づき、\(n\) は限りなく大きくなるため、\(\boxed{+\infty}\) に発散します。</div></section>
 <section class="paper"><h2 id="hs-practice">5．練習問題</h2><p>先に自分で解いてから「解答・解説を表示」を押してください。</p>
 <div class="exercise"><strong>問題1</strong>　\(\displaystyle\lim_{n\to\infty}\frac{5n-1}{n+4}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">分子・分母を \(n\) で割ると \(\displaystyle\frac{5-1/n}{1+4/n}\to\boxed{5}\) です。</div></details></div>
 <div class="exercise"><strong>問題2</strong>　\(\displaystyle\lim_{n\to\infty}\frac{n+2}{n^2+1}\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="answer">\(n^2\) で割ると \(\displaystyle\frac{1/n+2/n^2}{1+1/n^2}\to\boxed{0}\) です。</div></details></div>
