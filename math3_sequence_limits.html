@@ -210,7 +210,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .seq-finite-example-math>div{margin:6px 0 0}
 @media(max-width:700px){.seq-finite-law-grid{grid-template-columns:1fr;gap:12px}}
 @media(min-width:701px) and (max-width:850px){.seq-finite-law-grid{gap:12px}.seq-finite-law-box{padding:10px 6px}.seq-finite-law-line{gap:3px}.seq-finite-example-line{gap:3px}}
-</style></head><body style="opacity:0">
+</style><style id="seq-finite-gap-fix">.seq-finite-law-grid:not(.seq-infinite-law-grid){margin-bottom:3px!important}.seq-finite-law-grid:not(.seq-infinite-law-grid)+p{margin-top:0!important}.seq-finite-law-grid:not(.seq-infinite-law-grid) .seq-finite-example-line:last-child{margin-bottom:0!important}</style></head><body style="opacity:0">
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>数列の極限</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">数列の収束・発散と極限の計算</h2><p>数列の項の振る舞いをグラフで確かめ、収束と発散の違いを理解します。また、極限の基本法則とはさみうちの原理を用いて極限を求めます。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．数列の極限とは</h2><p>数列の項が順にどのように変化していくかを、具体例で考えます。</p>
@@ -256,17 +256,17 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div></div>
 <p>負の無限大に発散する数列についても、符号に注意して同様に考えます。例えば、\(a_n\to-\infty\) のとき、\(\dfrac1{a_n}\to0\) です。</p>
 <h3>（3）不定形</h3>
-<p>\(a_n,b_n\) がともに正の無限大に発散しても、差や商の極限はそれだけでは決まりません。具体例で確認しましょう。</p>
+<p>\(a_n,b_n\) がともに正の無限大に発散しても、商や差の極限はそれだけでは決まりません。具体例で確認しましょう。</p>
 <div class="seq-indeterminate-grid">
+<div class="seq-indeterminate-card"><h4>\(\dfrac{\infty}{\infty}\) の形</h4>
+<div class="seq-indeterminate-expressions"><div>\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n-2}=\dfrac23\)</div>
+<div>\(\displaystyle\lim_{n\to\infty}\dfrac{2n+1}{3n^2-2}=0\)</div>
+<div>\(\displaystyle\lim_{n\to\infty}\dfrac{2n^2+1}{3n-2}=+\infty\)</div></div>
+</div>
 <div class="seq-indeterminate-card"><h4>\(\infty-\infty\) の形</h4>
 <div class="seq-indeterminate-expressions"><div>\(\displaystyle\lim_{n\to\infty}(n-n)=0\)</div>
 <div>\(\displaystyle\lim_{n\to\infty}\{(n+2)-n\}=2\)</div>
 <div>\(\displaystyle\lim_{n\to\infty}(n^2-n)=+\infty\)</div></div>
-</div>
-<div class="seq-indeterminate-card"><h4>\(\dfrac{\infty}{\infty}\) の形</h4>
-<div class="seq-indeterminate-expressions"><div>\(\displaystyle\lim_{n\to\infty}\dfrac{n}{n^2}=0\)</div>
-<div>\(\displaystyle\lim_{n\to\infty}\dfrac{2n}{n}=2\)</div>
-<div>\(\displaystyle\lim_{n\to\infty}\dfrac{n^2}{n}=+\infty\)</div></div>
 </div></div>
 <p>このように、同じ形でも極限が異なる場合があります。このような形を<strong>不定形</strong>といいます。</p>
 <p><strong>不定形とは、極限が存在しないという意味ではなく、その形だけでは極限が決まらないという意味です。</strong></p>
