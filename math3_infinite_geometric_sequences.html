@@ -286,13 +286,13 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:740px){.geom-aligned-summary{display:none}.geom-limit-summary{display:grid}}
 </style><style id="geom-limit-proof-style">
 .geom-limit-proofs{margin:20px 0 0}
-.geom-limit-proofs,.geom-limit-proofs :is(h4,p,.geom-proof-math){font-size:1rem!important}
+#md3-main .geom-limit-proofs,#md3-main .geom-limit-proofs :is(h4,p,.geom-proof-math){font-size:0.9375rem!important}
 .geom-limit-proofs,.geom-limit-proofs :is(h3,h4,p){font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","MS PMincho","Noto Serif CJK JP",serif!important;font-weight:400!important}
-.geom-limit-proofs>h3{font-size:17px!important;color:#174c7b;margin:0 0 9px;padding:0 0 7px;border-bottom:1px solid #c5d9eb}
+#md3-main .geom-limit-proofs>h3{font-size:16px!important;color:#174c7b;margin:0 0 9px;padding:0 0 7px;border-bottom:1px solid #c5d9eb}
 .geom-proof-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start;border-bottom:1px solid #dce7f0;padding:14px 0}
 .geom-proof-pair>.geom-proof+ .geom-proof{border-left:1px solid #e1e9f0;padding-left:18px}
 .geom-proof{min-width:0}
-.geom-proof h4{font-size:1rem!important;color:#174c7b;margin:0 0 8px;font-weight:400!important}
+.geom-proof h4{color:#174c7b;margin:0 0 8px;font-weight:400!important}
 .geom-proof :is(h4,h3) mjx-container,.geom-limit-proofs>h3 mjx-container{font-weight:400!important}
 .geom-proof p{margin:5px 0;line-height:1.8}
 .geom-proof-math{padding:4px 0 4px 1em;line-height:1.9;overflow-x:auto;overflow-y:hidden}
@@ -340,7 +340,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <h4>（1）\(r&gt;1\) のとき</h4>
 <p>\(r=1+h\) とおくと、\(h&gt;0\) です。</p>
 <p>二項定理より、\(n\geqq2\) のとき、</p>
-<div class="geom-proof-math">\(\displaystyle\begin{aligned} r^n &amp;=(1+h)^n\\ &amp;=1+nh+\sum_{k=2}^{n}{}_n\mathrm{C}_k h^k\end{aligned}\)</div>
+<div class="geom-proof-math">\(\displaystyle\begin{aligned} r^n &amp;=(1+h)^n\\ &amp;={}_n\mathrm{C}_0+{}_n\mathrm{C}_1h+{}_n\mathrm{C}_2h^2+\cdots+{}_n\mathrm{C}_n h^n\\ &amp;=1+nh+\sum_{k=2}^{n}{}_n\mathrm{C}_k h^k\end{aligned}\)</div>
 <p>右辺の各項は正なので、</p>
 <div class="geom-proof-math">\(\displaystyle r^n\geqq1+nh\)</div>
 <p>\(h&gt;0\) より、\(\displaystyle\lim_{n\to\infty}(1+nh)=+\infty\) です。</p>
