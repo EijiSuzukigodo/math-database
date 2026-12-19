@@ -210,10 +210,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </style><style id="geom-intro-layout">
 .seq-intro-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px}
 .seq-intro-row{min-height:54px;align-items:center;padding:8px 9px;gap:7px}
-.seq-intro-term{flex:1;min-width:0;display:flex;flex-direction:row;align-items:center;gap:8px;font-weight:400}
-.seq-intro-term>.geom-ratio-label{flex:0 0 auto;min-width:82px;white-space:nowrap;padding:3px 0;font-size:15px;font-weight:400;overflow:visible}
-.seq-intro-term>.geom-sequence-terms{flex:1 1 auto;min-width:0;white-space:nowrap;padding:3px 0 4px;font-weight:400;overflow-x:auto;overflow-y:hidden}
+.seq-intro-term{flex:1;min-width:0;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:8px;font-weight:400}
+.seq-intro-term>.geom-ratio-label{width:100px;min-width:100px;white-space:nowrap;padding:3px 0;font-size:15px;font-weight:400;overflow:visible}
+.seq-intro-term>.geom-sequence-terms{display:block;min-width:0;white-space:nowrap;text-align:left;padding:3px 0 4px;font-weight:400;overflow-x:auto;overflow-y:hidden}
 .seq-intro-term mjx-container{font-weight:400!important}
+.seq-intro-graph .seq-intro-formulas{height:calc(46px + 5mm)!important;min-height:calc(46px + 5mm)!important;max-height:calc(46px + 5mm)!important;box-sizing:border-box;align-items:center;justify-content:center;overflow:visible}
 .seq-intro-plot .seq-intro-axis-y{left:10%;top:1%}
 .seq-intro-plot svg{aspect-ratio:480/420}
 .seq-intro-limits{min-height:54px}
