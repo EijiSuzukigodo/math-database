@@ -276,7 +276,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media(max-width:600px){.seq-param-example .seq-intro-example-grid{grid-template-columns:1fr}.seq-param-example .seq-intro-example-grid>div:nth-child(n){grid-column:1;grid-row:auto}}
 </style><style id="seq-diff-style">.seq-diff-cards .seq-poly-component-legend{justify-content:flex-start;gap:7px 16px}.seq-diff-result-plot .seq-poly-axis-y{left:13%;top:0}.seq-diff-cards .seq-poly-axis-x{right:1%}</style><style id="seq-squeeze-style">
 .seq-sq-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:20px;align-items:start;margin:14px 0;padding:15px 16px;border-radius:10px}
-.seq-sq-row>div{min-width:0}.seq-sq-row p{margin:5px 0}.seq-sq-example{background:#edf6ff}.seq-sq-theorem{padding:6px 0 12px}
+.seq-sq-row>div{min-width:0}.seq-sq-row p{margin:5px 0}.seq-sq-example{background:#edf6ff;grid-template-columns:minmax(0,max(270px,calc(47.17% - 9.43px - 2cm))) minmax(0,1fr)}.seq-sq-theorem{padding:6px 0 12px}
 .seq-sq-math{padding:4px 0 4px 1em;overflow-x:auto;line-height:1.65}
 .seq-sq-formula{border:2px solid #6d9bc7;background:#f3f8ff;border-radius:9px;padding:15px 10px;margin:10px 0;overflow-x:auto;line-height:1.8}
 .seq-sq-conclusion{padding:7px 0 0 1em}.seq-sq-graph{background:#fff;border:1px solid #d6e5f3;border-radius:9px;padding:7px 8px}
@@ -600,7 +600,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div><div class="seq-sq-graph" data-sq-graph="alternating">
 <div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
 <div class="seq-sq-legend"><span style="color:#c43c43">● \(\dfrac1n\)</span><span style="color:#166bb0">● \(\dfrac{(-1)^n}{n}\)</span><span style="color:#20834c">● \(-\dfrac1n\)</span></div>
-<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<svg viewBox="0 0 480 280" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
 <div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
 </div>
 </div>
@@ -619,7 +619,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div><div class="seq-sq-graph" data-sq-graph="sine">
 <div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
 <div class="seq-sq-legend"><span style="color:#c43c43">● \(\dfrac1{\sqrt n}\)</span><span style="color:#166bb0">● \(\dfrac{\sin n}{\sqrt n}\)</span><span style="color:#20834c">● \(-\dfrac1{\sqrt n}\)</span></div>
-<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<svg viewBox="0 0 480 280" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
 <div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
 </div>
 </div>
@@ -638,7 +638,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 </div><div class="seq-sq-graph" data-sq-graph="cosine">
 <div class="seq-poly-graph-head"><strong>数列のグラフ</strong><button type="button">▶ 再生</button></div>
 <div class="seq-sq-legend"><span style="color:#c43c43">● \(2+\dfrac1n\)</span><span style="color:#166bb0">● \(2+\dfrac{\cos n}{n}\)</span><span style="color:#20834c">● \(2-\dfrac1n\)</span></div>
-<svg viewBox="0 0 480 245" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
+<svg viewBox="0 0 480 280" role="img" aria-label="上限と下限の数列に挟まれて中央の数列が収束するグラフ"></svg>
 <div class="seq-sq-status"><span data-sq-count>再生ボタンを押してください。</span><span data-sq-result aria-hidden="true"></span></div>
 </div>
 </div>
@@ -831,7 +831,7 @@ document.querySelectorAll("[data-diff-graph]").forEach(card=>{
  draw();
 });
 })();</script><script>(function(){
-const NS="http://www.w3.org/2000/svg",N=30,L=52,R=423,T=16,B=210;
+const NS="http://www.w3.org/2000/svg",N=30,L=52,R=423,T=16,B=245;
 const red="#c43c43",green="#20834c",blue="#166bb0";
 const conf={
 alternating:{center:0,spread:n=>1/n,mid:n=>Math.pow(-1,n)/n,lo:-1.15,hi:1.15,ticks:[-1,-.5,0,.5,1]},
@@ -862,7 +862,7 @@ line(L,Y(c.center),R,Y(c.center),{stroke:"#7a8794","stroke-width":1.3,"stroke-da
 if(c.center!==0)text(R+7,Y(c.center)+5,"2","start");
 if(timer!==null)line(X(step),Y(up(step)),X(step),Y(down(step)),{stroke:"#98a8bb","stroke-width":1.3,"stroke-dasharray":"2 3"});
 for(const [fn,color] of [[up,red],[down,green],[c.mid,blue]]){
- for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(fn(n)),r:color===blue?(n===step&&timer!==null?3.8:2.6):3.8,fill:color,stroke:"#fff","stroke-width":color===blue?.4:.6});
+ for(let n=1;n<=step;n++)el("circle",{cx:X(n),cy:Y(fn(n)),r:color===blue?(n===step&&timer!==null?4.6:3.6):1.75,fill:color,stroke:"#fff","stroke-width":color===blue?.4:.3});
 }
 }
 count.textContent=step===0?"再生ボタンを押してください。":"第"+step+"項まで";
