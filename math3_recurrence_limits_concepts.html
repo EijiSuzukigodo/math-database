@@ -151,6 +151,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 .rc-visualizer #rc-status,.rc-visualizer #rc-initial-note{border-left:1px solid #bcd4e8;padding-left:12px}
 @media(min-width:900px){.rc-visualizer .rc-live{flex-wrap:nowrap}.rc-visualizer .rc-graph-controls{flex-wrap:nowrap}.rc-visualizer .rc-initial-control{margin-left:auto}}
 @media(max-width:720px){.rc-visualizer .rc-live{gap:3px 8px}.rc-visualizer .rc-live-values{flex-basis:100%}.rc-visualizer #rc-status{border-left:0;padding-left:0}.rc-visualizer .rc-initial-control{max-width:none}}
+.rc-visualizer .rc-live-term-number{margin:0 .12em;font-variant-numeric:tabular-nums}
 </style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <h3 class="rc-intro-heading">（1）具体例</h3>
@@ -175,7 +176,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <div class="rc-grid rc-graph-pair">
 <div class="rc-plot-card"><h3>漸化式と関数のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=f(x)\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div><svg id="rc-cobweb" viewBox="0 0 450 410" role="img" aria-label="関数のグラフと直線y=xを用いた漸化式の作図"></svg></div>
 <div class="rc-plot-card"><h3>数列の各項のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(a_n\)</span><span><i class="rc-line-red"></i>不動点の値</span></div><svg id="rc-sequence" viewBox="0 0 450 410" role="img" aria-label="漸化式で定まる数列の各項のグラフ"></svg></div></div>
-<div class="rc-live" aria-live="polite"><div class="rc-live-values" id="rc-values">第1項：<span class="rc-live-math"><i>a</i><sub id="rc-term-index">1</sub> = <span id="rc-term-value">1</span></span>　／　不動点 <span class="rc-live-math"><i>α</i> = <span id="rc-fixed-value">6</span></span></div><div id="rc-status">作図前</div><div id="rc-initial-note"></div></div></div>
+<div class="rc-live" aria-live="polite"><div class="rc-live-values" id="rc-values">第<span class="rc-live-math rc-live-term-number" id="rc-term-index-label">1</span>項：<span class="rc-live-math"><i>a</i><sub id="rc-term-index">1</sub> = <span id="rc-term-value">1</span></span>　／　不動点 <span class="rc-live-math"><i>α</i> = <span id="rc-fixed-value">6</span></span></div><div id="rc-status">作図前</div><div id="rc-initial-note"></div></div></div>
 <p>青い曲線と赤い直線の交点は \(f(x)=x\) を満たす点です。その \(x\) 座標を<strong>不動点</strong>（固定点）といいます。グラフから近づくように見える場合も、数学的に収束を確かめることが大切です。</p><div class="rc-rule"><h3>初項による数列の変化のまとめ</h3>
 <p>初項を不動点より小さい値、等しい値、大きい値に変えたとき、数列の変化と極限は次のようになります。</p>
 <div class="rc-table-wrap"><table class="rc-table rc-initial-table"><thead><tr><th scope="col">漸化式と不動点</th><th scope="col">不動点より小さい</th><th scope="col">不動点と等しい</th><th scope="col">不動点より大きい</th></tr></thead><tbody><tr><th scope="row">\(a_{n+1}=\dfrac12a_n+3\)<br>\(\alpha=6\)</th><td>\(a_1&lt;6\)<br>単調増加<br>\(\displaystyle\lim_{n\to\infty}a_n=6\)</td><td>\(a_1=6\)<br>定数列<br>\(\displaystyle\lim_{n\to\infty}a_n=6\)</td><td>\(a_1&gt;6\)<br>単調減少<br>\(\displaystyle\lim_{n\to\infty}a_n=6\)</td></tr><tr><th scope="row">\(a_{n+1}=2a_n-3\)<br>\(\alpha=3\)</th><td>\(a_1&lt;3\)<br>単調減少<br>\(\displaystyle\lim_{n\to\infty}a_n=-\infty\)</td><td>\(a_1=3\)<br>定数列<br>\(\displaystyle\lim_{n\to\infty}a_n=3\)</td><td>\(a_1&gt;3\)<br>単調増加<br>\(\displaystyle\lim_{n\to\infty}a_n=+\infty\)</td></tr><tr><th scope="row">\(a_{n+1}=\sqrt{2+a_n}\)<br>\(\alpha=2\)</th><td>\(0\leqq a_1&lt;2\)<br>単調増加<br>\(\displaystyle\lim_{n\to\infty}a_n=2\)</td><td>\(a_1=2\)<br>定数列<br>\(\displaystyle\lim_{n\to\infty}a_n=2\)</td><td>\(a_1&gt;2\)<br>単調減少<br>\(\displaystyle\lim_{n\to\infty}a_n=2\)</td></tr><tr><th scope="row">\(a_{n+1}=\dfrac3{a_n+2}\)<br>\(\alpha=1\)</th><td>\(0\leqq a_1&lt;1\)<br>下から始まり上下に振動<br>\(\displaystyle\lim_{n\to\infty}a_n=1\)</td><td>\(a_1=1\)<br>定数列<br>\(\displaystyle\lim_{n\to\infty}a_n=1\)</td><td>\(a_1&gt;1\)<br>上から始まり上下に振動<br>\(\displaystyle\lim_{n\to\infty}a_n=1\)</td></tr></tbody></table></div>
@@ -340,7 +341,7 @@ function render(){
  for(const btn of modeButtons)btn.setAttribute("aria-pressed",String(btn.dataset.rcPlay===modeKey));
  $("rc-initial-note").textContent=initialNote();
  $("rc-initial-val").textContent=fmt(terms[0]);
- values.firstChild.textContent="第"+terms.length+"項：";
+ $("rc-term-index-label").textContent=terms.length;
  $("rc-term-index").textContent=terms.length;
  $("rc-term-value").textContent=fmt(terms[terms.length-1]);
  $("rc-fixed-value").textContent=mode.fixed;
