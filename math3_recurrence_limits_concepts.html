@@ -196,6 +196,8 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 @media(max-width:720px){.rc-p-theory .rc-table-wrap{display:block}.rc-p-theory .rc-table tbody tr{height:65px}}
 
 .rc-linear-proof .rc-step{margin:15px 0 5px}.rc-linear-proof .rc-linear-general,.rc-linear-repeated .rc-rule{max-width:540px}.rc-linear-proof .rc-linear-color{padding-left:1em}.rc-linear-proof .rc-linear-general .rc-math{padding:0 0 0 1em}
+
+.rc-linear-derivations{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start;margin:8px 0 14px}.rc-linear-derivations>div{min-width:0}.rc-linear-derivations>div>h3:first-child{margin-top:0}.rc-linear-derivations .rc-linear-color{padding-left:0}.rc-linear-derivations .rc-linear-repeated .rc-math{padding-left:0}@media(max-width:720px){.rc-linear-derivations{grid-template-columns:1fr;gap:12px}}
 </style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <h3 class="rc-intro-heading">（1）具体例</h3>
@@ -258,7 +260,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <p>いずれも、不動点の方程式を解いただけでは、数列がその値に収束するとは限りません。単調増加で上に有界、または単調減少で下に有界であることを示せば、収束することが保証されます。その後、不動点の方程式を解き、必要に応じて数列の値の範囲などから極限値を決定します。</p>
 <p><strong>単調性と有界性は極限値の存在を保証し、不動点の方程式は極限値の候補を求める役割をもちます。</strong>具体的な証明方法は第 \(4\) 節、第 \(5\) 節で学びます。</p></section><section class="paper"><h2>3．隣接三項間の特性方程式と一般項の形</h2>
 <p>隣接三項間の漸化式</p><div class="rc-center">\(\displaystyle a_{n+2}-pa_{n+1}+qa_n=0\)</div><p>を考えます。今度は、漸化式を満たす等比数列 \(a_n=x^{n-1}\)（\(x\ne0\)）を探します。代入すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}x^{n+1}-px^n+qx^{n-1}&amp;=0\\x^{n-1}(x^2-px+q)&amp;=0\end{aligned}\)</div><p>となるので、</p><div class="rc-center">\(\displaystyle x^2-px+q=0\)</div><p>が得られます。つまり、隣接三項間の特性方程式の解は、<strong>漸化式を満たす等比数列の公比</strong>を表しています。</p>
-<div class="rc-linear-proof">
+<div class="rc-grid rc-linear-derivations"><div class="rc-linear-proof">
 <h3>（1）異なる \(2\) つの実数解</h3>
 <p>\(\alpha,\beta\) を特性方程式 \(x^2-px+q=0\) の異なる \(0\) でない実数解とします。</p>
 <p class="rc-step">① それぞれの数列が漸化式を満たすことを確かめます。</p>
@@ -288,6 +290,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <p>解の一方が \(0\) の場合は、その解に対応する数列を \(1,0,0,\ldots\) として扱います。</p>
 </div>
 <div class="rc-linear-repeated"><h3>（2）重解をもつ場合</h3><p>特性方程式が重解 \(\alpha\ne0\) をもつとき、漸化式は</p><div class="rc-math">\(\displaystyle a_{n+2}-2\alpha a_{n+1}+\alpha^2a_n=0\)</div><p>です。両辺を \(\alpha^{n+1}\) で割って整理すると、</p><div class="rc-math">\(\displaystyle \dfrac{a_{n+2}}{\alpha^{n+1}}-\dfrac{a_{n+1}}{\alpha^n}=\dfrac{a_{n+1}}{\alpha^n}-\dfrac{a_n}{\alpha^{n-1}}\)</div><p>となり、数列 \(\left\{\dfrac{a_n}{\alpha^{n-1}}\right\}\) は等差数列です。その一般項は \(A+B(n-1)\) と表されるので、</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=\{A+B(n-1)\}\alpha^{n-1}\)</div></div><p>となります。定数を取り直せば \((C+Dn)\alpha^{n-1}\) と書いても同じです。重解が \(0\) のときは、第 \(3\) 項以降は \(0\) です。</p></div>
+</div>
 <div class="rc-grid">
 <div class="rc-card"><p class="rc-question"><strong>例題1</strong>　一般項の形を直接利用する（異なる実数解）</p><div class="rc-center">\(\displaystyle \begin{gathered}a_1=1,\ a_2=4\\a_{n+2}-5a_{n+1}+6a_n=0\end{gathered}\)</div><p class="rc-answer"><strong>解答</strong></p><div class="rc-math">\(\displaystyle x^2-5x+6=(x-2)(x-3)=0\)</div><p>特性方程式の解は \(2,3\) なので、</p><div class="rc-math">\(\displaystyle a_n=A\cdot2^{n-1}+B\cdot3^{n-1}\)</div><p>とおきます。初期条件より、</p><div class="rc-math">\(\displaystyle \begin{cases}A+B=1\\2A+3B=4\end{cases}\quad\therefore\quad A=-1,\ B=2\)</div><div class="rc-math">\(\displaystyle a_n=-2^{n-1}+2\cdot3^{n-1}\)</div><div class="rc-final"><p class="rc-step">極限</p><div class="rc-math">\(\displaystyle a_n=3^{n-1}\left\{2-\left(\dfrac23\right)^{n-1}\right\}\)</div><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=+\infty\)</div></div></div>
 <div class="rc-card"><p class="rc-question"><strong>例題2</strong>　一般項の形を直接利用する（重解）</p><div class="rc-center">\(\displaystyle \begin{gathered}a_1=1,\ a_2=6\\a_{n+2}-4a_{n+1}+4a_n=0\end{gathered}\)</div><p class="rc-answer"><strong>解答</strong></p><div class="rc-math">\(\displaystyle x^2-4x+4=(x-2)^2=0\)</div><p>重解は \(2\) なので、</p><div class="rc-math">\(\displaystyle a_n=\{A+B(n-1)\}2^{n-1}\)</div><p>とおきます。初期条件より、</p><div class="rc-math">\(\displaystyle \begin{cases}A=1\\2(A+B)=6\end{cases}\quad\therefore\quad A=1,\ B=2\)</div><div class="rc-math">\(\displaystyle a_n=(2n-1)2^{n-1}\)</div><div class="rc-final"><p class="rc-step">極限</p><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=+\infty\)</div></div></div></div>
