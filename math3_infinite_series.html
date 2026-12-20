@@ -70,6 +70,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>.series-double-example{margin:14px 0 0}.series-double-example>.series-example-question{min-height:0;margin-bottom:7px}.series-double-example .series-example-grid{margin:0;gap:20px 22px}.series-example-column{min-width:0}.series-example-column .series-math{padding-left:.15em}.series-example-column .series-answer{margin-top:6px}.series-example-column p:last-child{margin-bottom:4px}</style>
 <style>.series-applied-example{margin-top:14px}.series-applied-example>.series-example-question{min-height:0}.series-applied-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.series-applied-grid>div{min-width:0}.series-applied-figure{margin-top:6px}.series-applied-diagram{position:relative;container-type:inline-size;background:#fff;border:1px solid #d6e5f0;border-radius:8px;line-height:1;width:100%;padding:0}.series-applied-diagram svg{display:block;width:100%;height:auto}.series-diagram-label{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-size:clamp(11px,3.6cqw,16px);white-space:nowrap;line-height:1}.series-label-start{transform:translate(0,-50%)}.series-label-end{transform:translate(-100%,-50%)}.series-diagram-caption{text-align:center;font-size:14px;color:#526a80;margin:5px 0 0}@media(max-width:720px){.series-applied-grid{grid-template-columns:1fr;gap:8px}}</style>
 <style>.series-linearity-grid{margin:5px 0 0}.series-linearity-grid .series-key{max-width:none;margin:8px 0}.series-linearity-grid .series-example-question{min-height:0}.series-linearity-grid .series-example{margin:0}</style>
+<style>.series-necessary-grid .series-necessary-rule{max-width:none;margin:0 0 8px;padding:8px 13px}.series-necessary-rule h4{margin:4px 0 5px}.series-necessary-rule h4:not(:first-child){margin-top:12px}.series-necessary-rule p:last-child{margin-bottom:5px}.series-proof-title{color:#174c7b}</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
@@ -292,7 +293,40 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 &amp;=\dfrac14
 \end{aligned}\)</div>
 </div></div></section>
-<section class="paper"><h2>4．無限級数の収束・発散</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section>
+<section class="paper"><h2>4．無限級数の収束・発散と項の極限</h2>
+<h3>（1）無限級数が収束するための必要条件</h3>
+<p>無限級数の収束・発散を調べるときには、まず一般項の極限に注目することが大切です。</p>
+<div class="series-geometric-grid series-necessary-grid">
+<div>
+<div class="series-key series-necessary-rule"><h4>無限級数の収束と項の極限</h4>
+<p>無限級数 \(\displaystyle\sum_{n=1}^{\infty}a_n\) が収束するならば、</p>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}a_n=0\)</div>
+<p>が成り立ちます。</p>
+<h4>対偶命題</h4>
+<p>数列 \(\{a_n\}\) が \(0\) に収束しないならば、</p>
+<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}a_n\)</div>
+<p>は発散します。</p></div>
+<p>対偶命題は元の命題と同値です。一般項の極限が \(0\) 以外の場合や、一般項の極限が存在しない場合には、部分和を計算しなくても無限級数が発散すると判断できます。</p>
+</div>
+<div>
+<p class="series-proof-title"><strong>証明</strong></p>
+<p>第 \(n\) 項までの部分和を</p>
+<div class="series-math">\(\displaystyle S_n=a_1+a_2+\cdots+a_n\)</div>
+<p>とすると、\(n\geqq2\) のとき、</p>
+<div class="series-math">\(\displaystyle a_n=S_n-S_{n-1}\)</div>
+<p>が成り立ちます。無限級数が収束し、その和が \(S\) であるとすると、</p>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_n=S,\qquad \lim_{n\to\infty}S_{n-1}=S\)</div>
+<p>です。したがって、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}\lim_{n\to\infty}a_n&amp;=\lim_{n\to\infty}(S_n-S_{n-1})\\&amp;=S-S\\&amp;=0\end{aligned}\)</div>
+<p>となります。</p>
+</div></div>
+<h3>（2）逆は成り立つか</h3>
+<p>一般項が \(0\) に収束するからといって、無限級数が収束するとは限りません。</p>
+<p>例えば、調和級数</p>
+<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1n=1+\dfrac12+\dfrac13+\cdots\)</div>
+<p>では \(\displaystyle\lim_{n\to\infty}\dfrac1n=0\) ですが、無限級数は発散します。</p>
+<p>したがって、\(\displaystyle\lim_{n\to\infty}a_n=0\) は無限級数が収束するための<strong>必要条件</strong>ですが、<strong>十分条件ではありません</strong>。</p>
+</section>
 <section class="paper"><h2 id="hs-practice">5．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
 <nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
