@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ja" class="math-loading" style="opacity:0"><head><meta charset="utf-8"/><style>html{background:#f2f7fc!important}html.math-loading,html.math-loading body{opacity:0!important;visibility:hidden!important}html.math-loading body *{visibility:hidden!important}</style><script>
+window.mathPageReady=false;
+window.revealMathPage=function(){if(window.mathPageRevealed)return;window.mathPageRevealed=true;document.documentElement.classList.remove("math-loading");document.documentElement.style.removeProperty("opacity");document.body.style.removeProperty("opacity")};
+window.finishMathPage=function(){
+ if(!window.mathPageReady||document.readyState!=="complete"||window.mathPageFinishing)return;
+ window.mathPageFinishing=true;
+ requestAnimationFrame(function(){
+  document.body.getBoundingClientRect();
+  Promise.resolve(document.fonts?document.fonts.ready:null).then(function(){
+   requestAnimationFrame(function(){requestAnimationFrame(window.revealMathPage)})
+  },window.revealMathPage);
+ });
+};
+window.addEventListener("load",window.finishMathPage);
+</script><noscript><style>html.math-loading,html.math-loading body,html.math-loading body *{opacity:1!important;visibility:visible!important}</style></noscript><meta content="width=device-width,initial-scale=1" name="viewport"/><title>漸化式と極限の考え方｜数学Ⅲ｜みんなの数学データベース</title><script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){window.mathPageReady=true;window.finishMathPage()},function(){window.mathPageReady=true;window.finishMathPage()})}},tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],processEscapes:true},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']},chtml:{scale:1,matchFontHeight:false}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" onerror="window.mathPageReady=true;window.finishMathPage()"></script><style id="md3-final-unified-css">
+/* 数学Ⅲ全授業の構造を統一（グラフのsvgには干渉しない） */
+html,body{margin:0}body{background:#f2f7fc;color:#19334e;line-height:1.8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+#md3-header{background:linear-gradient(110deg,#17365d,#215f99)!important;color:white!important;padding:24px 0 29px!important;min-height:0!important}
+#md3-header .md3-common-width{max-width:970px;margin:auto;padding:0 17px}
+#md3-header .md3-common-top{font-size:14px!important;font-weight:400!important;color:#e4effc!important;line-height:1.6!important;margin:0!important}
+#md3-header h1{color:#fff!important;font-size:clamp(25px,4.5vw,35px)!important;line-height:1.4!important;margin:8px 0 5px!important;padding:0!important;border:0!important;text-align:left!important}
+#md3-header .md3-common-bottom{color:#e4effc!important;font-size:14px!important;line-height:1.6!important;margin:0!important}
+#md3-main{padding-top:22px!important;padding-bottom:40px!important;box-sizing:border-box!important;max-width:970px!important;margin:0 auto!important;width:calc(100% - 34px)!important}
+#md3-goal{box-sizing:border-box!important;background:white!important;border:1px solid #dbe6f1!important;border-radius:14px!important;margin:0 0 22px!important;padding:22px 25px!important;box-shadow:0 3px 13px #193a5b0a!important;color:#19334e!important;width:100%!important;max-width:none!important;display:block!important}
+#md3-goal .md3-goal-tag{display:inline-block!important;background:#e6f3ff!important;color:#145888!important;border-radius:20px!important;font-weight:700!important;padding:2px 12px!important;font-size:13px!important;line-height:1.7!important}
+#md3-goal .md3-goal-title{border:0!important;padding:0!important;font-size:23px!important;color:#174b78!important;margin:10px 0 7px!important;line-height:1.5!important;text-align:left!important}
+#md3-goal p{margin:0!important;color:#445d72!important;font-size:16px!important;line-height:1.8!important}
+#md3-bottom-return{max-width:970px!important;margin:25px auto 0!important;padding:0!important;display:block!important;text-align:left!important;border:0!important;background:none!important;box-shadow:none!important}
+#md3-bottom-return a{color:#175988!important;background:#e5f1fd!important;border-radius:9px!important;padding:10px 15px!important;font-size:15px!important;font-weight:700!important;display:inline-block!important;text-decoration:none!important;line-height:1.7!important;border:0!important}
+#md3-footer{background:#112e4c!important;color:#ecf5fc!important;font-size:13px!important;line-height:1.7!important;padding:20px 0!important;margin:0!important;text-align:left!important;border:0!important}
+#md3-footer .md3-common-width{max-width:970px;margin:auto;padding:0 17px}
+#md3-main mjx-container svg{max-width:none!important;width:auto!important;height:auto!important}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+@media(max-width:640px){#md3-goal{padding:17px 15px!important}#md3-goal .md3-goal-title{font-size:20px!important}}
+</style><link rel="stylesheet" href="lesson_common_style.css"><link rel="stylesheet" href="high_school_lesson_reading.css"><style id="seq-paper-layout">
+#md3-main > section.paper{box-sizing:border-box;background:#fff!important;border:1px solid #d6e3f0!important;border-radius:14px!important;padding:clamp(17px,3vw,34px)!important;padding-top:21px!important;margin:0 0 20px!important;box-shadow:none!important;width:100%}
+#md3-main > section.paper > h2:first-child{margin:0 0 13px!important;padding-bottom:8px}
+@media(max-width:640px){#md3-main > section.paper{padding-top:17px!important}}
+</style><style id="seq-math-size">mjx-container{font-size:100%!important}</style><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f7fc;color:#19334e;font-size:16px;line-height:1.8;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+a{color:#176cae}h2{font-size:clamp(21px,3vw,26px);color:#174c7b;border-bottom:2px solid #c5d9eb;padding-bottom:7px}h3{color:#174c7b;font-size:18px;margin:16px 0 9px}h4{color:#174c7b;font-size:16px;margin:9px 0 5px}
+p{overflow-wrap:anywhere;margin:7px 0}#md3-main{padding-left:0;padding-right:0}
+.rc-math{padding:6px 0 6px 1em;line-height:1.9;overflow-x:auto;overflow-y:hidden}
+.rc-center{padding:8px 3px;text-align:center;overflow-x:auto;overflow-y:hidden}
+.rc-rule{background:#edf6ff;border:2px solid #4388bb;border-radius:9px;padding:12px 16px;margin:13px 0 17px}
+.rc-rule h3{font-size:17px;margin:0 0 7px}
+.rc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;align-items:start;margin:12px 0}
+.rc-grid>*{min-width:0}
+.rc-card{background:#edf6ff;border-radius:10px;padding:14px 16px;margin:12px 0}
+.rc-grid .rc-card{height:100%;margin:0}
+.rc-question{margin:0 0 10px}
+.rc-answer{color:#174c7b;margin:12px 0 5px}
+.rc-step{font-size:15px;color:#174c7b;font-weight:700;margin:13px 0 4px}
+.rc-final{margin-top:12px;padding-top:8px;border-top:1px solid #c5d9eb}
+.rc-table-wrap{overflow-x:auto}
+.rc-table{width:100%;border-collapse:collapse;background:#fff}
+.rc-table th,.rc-table td{border:1px solid #c9def1;padding:9px 10px;vertical-align:middle;text-align:left}
+.rc-table th{background:#e5f1fc;color:#174c7b}
+.rc-exercise{background:#f7faff;border:1px solid #d7e3f0;border-radius:10px;padding:12px 16px;margin:10px 0}
+summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:inherit}
+.rc-graph-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;margin:13px 0}
+.rc-graph-controls label{display:block;font-weight:600;color:#174c7b;margin-bottom:4px}
+.rc-graph-controls select{display:block;width:100%;padding:9px;color:#19334e;background:#fff;border:1px solid #a9c6df;border-radius:7px}
+.rc-graph-controls input[type=range]{display:block;width:100%;accent-color:#176ba6;margin:9px 0}
+.rc-buttons{display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 13px}
+.rc-buttons button{border:1px solid #a9c6df;border-radius:7px;background:#fff;color:#175988;font-weight:700;padding:8px 12px;cursor:pointer;min-height:42px}
+.rc-buttons button:first-child{background:#176ba6;color:#fff;border-color:#176ba6}
+.rc-buttons button:disabled{opacity:.45;cursor:default}
+.rc-plot-card{min-width:0;border:1px solid #d4e3f0;border-radius:10px;padding:8px 9px;background:#fff}
+.rc-plot-card h3{font-size:16px;text-align:center;margin:3px 0 4px}
+.rc-plot-card svg{display:block;width:100%;height:auto}
+.rc-legend{display:flex;justify-content:center;gap:8px 14px;flex-wrap:wrap;font-size:14px;margin:2px 0 5px;color:#34465a}
+.rc-line-blue,.rc-line-red,.rc-line-orange{display:inline-block;width:18px;vertical-align:middle;margin-right:4px;border-top:2px solid #176ba6}
+.rc-line-red{border-top:2px dashed #bf444b}.rc-line-orange{border-top-color:#dc832c}
+.rc-live{padding:9px 13px;background:#edf6ff;border-radius:8px;margin-top:10px;min-height:57px;line-height:1.6}
+.rc-live-values{font-family:Georgia,"Times New Roman",serif;font-variant-numeric:tabular-nums;font-size:18px;color:#174c7b}
+.rc-note{font-size:14px;color:#526a80}
+.rc-svg-math{font-family:Georgia,"Times New Roman",serif;fill:#34465a;font-size:15px}
+@media(max-width:720px){.rc-grid{grid-template-columns:1fr}.rc-graph-controls{grid-template-columns:1fr}.rc-plot-card{max-width:560px;margin:auto;width:100%}}
+@media(max-width:580px){.rc-rule,.rc-card{padding:12px}.rc-table th,.rc-table td{padding:7px}}
+</style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
+<main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
+<p>初項 \(a_1\) と関数 \(f(x)\) によって定められる漸化式</p><div class="rc-center">\(\displaystyle a_{n+1}=f(a_n)\)</div>
+<p>を考えます。グラフ \(y=f(x)\) で \(x=a_n\) のときの \(y\) の値 \(a_{n+1}\) を読み取り、直線 \(y=x\) を利用してその値を次の \(x\) 座標に移します。この操作を繰り返すと、数列の各項を作図できます。</p>
+<div class="rc-graph-controls"><div><label for="rc-kind">漸化式</label><select id="rc-kind">
+<option value="sqrt">aₙ₊₁ = √(2 + aₙ)</option><option value="affine">aₙ₊₁ = ½aₙ + 3</option><option value="osc">aₙ₊₁ = 3/(aₙ + 2)</option><option value="away">aₙ₊₁ = 2aₙ − 3</option></select></div>
+<div><label for="rc-initial">初項 \(a_1\)：<output id="rc-initial-val">1.0</output></label><input id="rc-initial" type="range" min="0" max="4" step="0.1" value="1"></div></div>
+<div class="rc-buttons"><button type="button" id="rc-play">作図開始</button><button type="button" id="rc-stop" disabled>停止</button><button type="button" id="rc-step">1項進む</button><button type="button" id="rc-reset">初期状態に戻す</button></div>
+<div class="rc-grid">
+<div class="rc-plot-card"><h3>漸化式と関数のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=f(x)\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div><svg id="rc-cobweb" viewBox="0 0 450 410" role="img" aria-label="関数のグラフと直線y=xを用いた漸化式の作図"></svg></div>
+<div class="rc-plot-card"><h3>数列の各項のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(a_n\)</span><span><i class="rc-line-red"></i>不動点の値</span></div><svg id="rc-sequence" viewBox="0 0 450 410" role="img" aria-label="漸化式で定まる数列の各項のグラフ"></svg></div></div>
+<div class="rc-live" aria-live="polite"><div class="rc-live-values" id="rc-values">第1項：a₁ = 1</div><div id="rc-status">作図開始、または1項進むを押してください。</div></div>
+<p>青い曲線と赤い直線の交点は \(f(x)=x\) を満たす点です。その \(x\) 座標を<strong>不動点</strong>（固定点）といいます。グラフから近づくように見える場合も、数学的に収束を確かめることが大切です。</p></section><section class="paper"><h2>2．不動点と特性方程式の意味</h2>
+<h3>（1）一次の特性方程式</h3><p>漸化式 \(a_{n+1}=pa_n+q\) において、\(p\ne1\) とします。</p>
+<div class="rc-grid"><div><div class="rc-math">\(\displaystyle \alpha=p\alpha+q\)</div><p>を満たす \(\alpha\) は不動点です。元の漸化式からこの式を引くと、</p><div class="rc-math">\(\displaystyle a_{n+1}-\alpha=p(a_n-\alpha)\)</div><p>となります。数列 \(\{a_n-\alpha\}\) は初項 \(a_1-\alpha\)、公比 \(p\) の等比数列です。</p><div class="rc-math">\(\displaystyle a_n-\alpha=(a_1-\alpha)p^{n-1}\)</div></div>
+<div class="rc-rule"><h3>具体例</h3><div class="rc-math">\(\displaystyle a_{n+1}=\dfrac12a_n+3\)</div><div class="rc-math">\(\displaystyle \alpha=\dfrac12\alpha+3\)</div><div class="rc-math">\(\displaystyle \alpha=6\)</div><p>つまり、\(6\) からの差は次々に半分になります。</p><div class="rc-math">\(\displaystyle a_{n+1}-6=\dfrac12(a_n-6)\)</div><p>不動点 \(6\) を基準にすると、変化が等比数列として表せます。</p></div></div>
+<p>したがって、特性方程式を解くことには、<strong>等比数列に変形するための基準を見つける</strong>という意味があります。</p>
+<h3>（2）不動点は必ずしも極限値ではない</h3>
+<p>\(a_{n+1}=pa_n+q\) の場合、初項が不動点と一致しなければ、\(p\) の値によって収束・発散が変わります。</p>
+<div class="rc-table-wrap"><table class="rc-table"><thead><tr><th scope="col">条件（\(p\ne1,\ a_1\ne\alpha\)）</th><th scope="col">数列の変化</th></tr></thead><tbody>
+<tr><th scope="row">\(0\leqq p&lt;1\)</th><td>不動点 \(\alpha\) に単調に近づきます。</td></tr>
+<tr><th scope="row">\(-1&lt;p&lt;0\)</th><td>不動点 \(\alpha\) の上下を交互に移りながら近づきます。</td></tr>
+<tr><th scope="row">\(p&gt;1\)</th><td>不動点から離れて、正または負の無限大に発散します。</td></tr>
+<tr><th scope="row">\(p\leqq-1\)</th><td>振動して発散します。</td></tr>
+</tbody></table></div>
+<p>例えば、\(a_1=4,\ a_{n+1}=2a_n-3\) の不動点は \(3\) ですが、一般項は \(a_n=3+2^{n-1}\) となり、正の無限大に発散します。</p>
+<div class="rc-rule"><h3>不動点と極限値の関係</h3><p>漸化式 \(a_{n+1}=f(a_n)\) で、数列が \(\alpha\) に収束し、\(f\) が \(\alpha\) で連続ならば、</p><div class="rc-center">\(\displaystyle \alpha=f(\alpha)\)</div><p>が成り立ちます。しかし、この方程式に解があるだけでは、数列がその解に収束するとは限りません。</p></div>
+<h3>（3）分数型の特性方程式</h3><p>分数型 \(a_{n+1}=\dfrac{pa_n+q}{ra_n+s}\) の特性方程式</p><div class="rc-math">\(\displaystyle x=\dfrac{px+q}{rx+s}\)</div><p>も不動点を求める方程式です。異なる \(2\) つの実数の不動点が得られた場合は、その不動点からの差の比を考えることで等比数列に変形できます。重解の場合は、不動点からの差の逆数を用いて等差数列に変形します。具体的な解法は <a href="math3_recurrence_relations.html#rec-mobius">漸化式の分数型</a> を参照してください。</p></section><section class="paper"><h2>3．隣接三項間の特性方程式と一般項の形</h2>
+<p>隣接三項間の漸化式</p><div class="rc-center">\(\displaystyle a_{n+2}-pa_{n+1}+qa_n=0\)</div><p>を考えます。今度は、漸化式を満たす等比数列 \(a_n=x^{n-1}\)（\(x\ne0\)）を探します。代入すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}x^{n+1}-px^n+qx^{n-1}&amp;=0\\x^{n-1}(x^2-px+q)&amp;=0\end{aligned}\)</div><p>となるので、</p><div class="rc-center">\(\displaystyle x^2-px+q=0\)</div><p>が得られます。つまり、隣接三項間の特性方程式の解は、<strong>漸化式を満たす等比数列の公比</strong>を表しています。</p>
+<div class="rc-grid"><div><h3>（1）異なる \(2\) つの実数解</h3><p>\(\alpha,\beta\) を異なる \(0\) でない解とすると、\(\alpha^{n-1}\) と \(\beta^{n-1}\) はそれぞれ漸化式を満たします。</p><p>元の漸化式は各項について一次式なので、これらを定数倍して加えた数列</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=A\alpha^{n-1}+B\beta^{n-1}\)</div></div><p>も漸化式を満たします。</p><div class="rc-math">\(\displaystyle \begin{cases}A+B=a_1\\ \alpha A+\beta B=a_2\end{cases}\)</div><p>\(\alpha\ne\beta\) なので、初期条件から \(A,B\) が一意に決まります。初めの \(2\) 項が同じなら、その後の項も漸化式によって順に決まるので、この形が求める一般項です。</p><p>解の一方が \(0\) の場合は、その等比数列の第 \(2\) 項以降を \(0\) として扱います。</p></div>
+<div><h3>（2）重解をもつ場合</h3><p>特性方程式が重解 \(\alpha\ne0\) をもつとき、漸化式は</p><div class="rc-math">\(\displaystyle a_{n+2}-2\alpha a_{n+1}+\alpha^2a_n=0\)</div><p>です。両辺を \(\alpha^{n+1}\) で割って整理すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}&amp;\dfrac{a_{n+2}}{\alpha^{n+1}}-\dfrac{a_{n+1}}{\alpha^n}\\&amp;=\dfrac{a_{n+1}}{\alpha^n}-\dfrac{a_n}{\alpha^{n-1}}\end{aligned}\)</div><p>となり、数列 \(\left\{\dfrac{a_n}{\alpha^{n-1}}\right\}\) は等差数列です。その一般項は \(A+B(n-1)\) と表されるので、</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=\{A+B(n-1)\}\alpha^{n-1}\)</div></div><p>となります。定数を取り直せば \((C+Dn)\alpha^{n-1}\) と書いても同じです。重解が \(0\) のときは、第 \(3\) 項以降は \(0\) です。</p></div></div>
+<div class="rc-grid">
+<div class="rc-card"><p class="rc-question"><strong>例題1</strong>　一般項の形を直接利用する（異なる実数解）</p><div class="rc-center">\(\displaystyle \begin{gathered}a_1=1,\ a_2=4\\a_{n+2}-5a_{n+1}+6a_n=0\end{gathered}\)</div><p class="rc-answer"><strong>解答</strong></p><div class="rc-math">\(\displaystyle x^2-5x+6=(x-2)(x-3)=0\)</div><p>特性方程式の解は \(2,3\) なので、</p><div class="rc-math">\(\displaystyle a_n=A\cdot2^{n-1}+B\cdot3^{n-1}\)</div><p>とおきます。初期条件より、</p><div class="rc-math">\(\displaystyle \begin{cases}A+B=1\\2A+3B=4\end{cases}\quad\therefore\quad A=-1,\ B=2\)</div><div class="rc-math">\(\displaystyle a_n=-2^{n-1}+2\cdot3^{n-1}\)</div><div class="rc-final"><p class="rc-step">極限</p><div class="rc-math">\(\displaystyle a_n=3^{n-1}\left\{2-\left(\dfrac23\right)^{n-1}\right\}\)</div><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=+\infty\)</div></div></div>
+<div class="rc-card"><p class="rc-question"><strong>例題2</strong>　一般項の形を直接利用する（重解）</p><div class="rc-center">\(\displaystyle \begin{gathered}a_1=1,\ a_2=6\\a_{n+2}-4a_{n+1}+4a_n=0\end{gathered}\)</div><p class="rc-answer"><strong>解答</strong></p><div class="rc-math">\(\displaystyle x^2-4x+4=(x-2)^2=0\)</div><p>重解は \(2\) なので、</p><div class="rc-math">\(\displaystyle a_n=\{A+B(n-1)\}2^{n-1}\)</div><p>とおきます。初期条件より、</p><div class="rc-math">\(\displaystyle \begin{cases}A=1\\2(A+B)=6\end{cases}\quad\therefore\quad A=1,\ B=2\)</div><div class="rc-math">\(\displaystyle a_n=(2n-1)2^{n-1}\)</div><div class="rc-final"><p class="rc-step">極限</p><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=+\infty\)</div></div></div></div>
+<p>このように、一般項の形を直接利用する方法は計算を短くできます。背景となる等比数列・等差数列への変形も理解しておくと、特性方程式の意味が明確になります。</p></section><section class="paper"><h2>4．単調性と有界性を利用した収束の証明</h2>
+<p>一般項を求めにくい漸化式でも、数列が収束することを示せば、不動点の方程式を利用して極限値を求められることがあります。</p>
+<div class="rc-rule"><h3>単調数列の収束</h3><ul><li>単調増加で上に有界な数列は収束します。</li><li>単調減少で下に有界な数列は収束します。</li></ul><p>上に有界とは、すべての項がある実数以下に収まっていることです。下に有界とは、すべての項がある実数以上に収まっていることです。</p></div>
+<div class="rc-card"><p class="rc-question"><strong>例題3</strong>　次の漸化式で定められる数列が収束することを示し、極限値を求めなさい。</p><div class="rc-center">\(\displaystyle a_1=1,\quad a_{n+1}=\sqrt{2+a_n}\)</div><p class="rc-answer"><strong>解答1　単調性と有界性を利用する</strong></p>
+<p class="rc-step">① 上に有界であることを示す</p><p>\(0&lt;a_n&lt;2\) と仮定すると、</p><div class="rc-math">\(\displaystyle 0&lt;\sqrt{2+a_n}&lt;2\)</div><p>すなわち \(0&lt;a_{n+1}&lt;2\) です。初項 \(a_1=1\) はこの範囲に入っているので、数学的帰納法より、すべての自然数 \(n\) について、</p><div class="rc-math">\(\displaystyle 0&lt;a_n&lt;2\)</div><p>が成り立ち、上に有界です。</p>
+<p class="rc-step">② 単調増加であることを示す</p><div class="rc-math">\(\displaystyle \begin{aligned}a_{n+1}^2-a_n^2&amp;=2+a_n-a_n^2\\&amp;=(2-a_n)(a_n+1)\\&amp;&gt;0\end{aligned}\)</div><p>各項は正なので、\(a_{n+1}&gt;a_n\) となります。したがって、単調増加です。</p>
+<p class="rc-step">③ 収束を示す</p><p>数列は単調増加で上に有界なので、収束します。</p>
+<p class="rc-step">④ 極限値を求める</p><p>極限値を \(\alpha=\displaystyle\lim_{n\to\infty}a_n\) とおきます。両辺の極限を取り、平方根の連続性を利用すると、</p><div class="rc-math">\(\displaystyle \alpha=\sqrt{2+\alpha}\)</div><div class="rc-math">\(\displaystyle \begin{aligned}\alpha^2-\alpha-2&amp;=0\\(\alpha-2)(\alpha+1)&amp;=0\end{aligned}\)</div><p>\(0\leqq\alpha\leqq2\) より、</p><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=2\)</div></div>
+</section><section class="paper"><h2>5．不動点との差の評価とはさみうちの原理</h2>
+<p>不動点 \(\alpha\) からの距離が一定の割合以下で小さくなることが示せれば、単調性を調べなくても収束を証明できます。</p>
+<div class="rc-rule"><h3>不動点との差の評価</h3><p>定数 \(r\)（\(0\leqq r&lt;1\)）に対して、すべての \(n\geqq1\) について、</p><div class="rc-center">\(\displaystyle 0\leqq|a_{n+1}-\alpha|\leqq r|a_n-\alpha|\)</div><p>が成り立つとします。不等式を繰り返し利用すると、\(n\geqq2\) のとき、</p><div class="rc-math">\(\displaystyle \begin{aligned}0\leqq|a_n-\alpha|&amp;\leqq r|a_{n-1}-\alpha|\\&amp;\leqq r^2|a_{n-2}-\alpha|\\&amp;\leqq\cdots\\&amp;\leqq r^{n-1}|a_1-\alpha|\end{aligned}\)</div><p>\(r^{n-1}|a_1-\alpha|\to0\) であるので、はさみうちの原理より、</p><div class="rc-center">\(\displaystyle \lim_{n\to\infty}a_n=\alpha\)</div></div>
+<div class="rc-card"><p class="rc-question"><strong>例題3の別解</strong>　同じ漸化式をはさみうちの原理で解きます。</p><div class="rc-center">\(\displaystyle a_1=1,\quad a_{n+1}=\sqrt{2+a_n}\)</div><p class="rc-answer"><strong>解答2　不動点との差を評価する</strong></p>
+<p class="rc-step">① 極限値の候補を求める</p><p>不動点の方程式 \(\alpha=\sqrt{2+\alpha}\) を解くと、\(\alpha=2\) が得られます。ただし、この段階では収束はまだ示されていません。各項は正であることが漸化式から分かります。</p>
+<p class="rc-step">② 不動点との差を評価する</p><div class="rc-math">\(\displaystyle \begin{aligned}|a_{n+1}-2|&amp;=|\sqrt{2+a_n}-2|\\&amp;=\dfrac{|a_n-2|}{\sqrt{2+a_n}+2}\\&amp;\leqq\dfrac12|a_n-2|\end{aligned}\)</div>
+<p class="rc-step">③ はさみうちの原理を利用する</p><div class="rc-math">\(\displaystyle\begin{aligned}0\leqq|a_n-2|&amp;\leqq\left(\dfrac12\right)^{n-1}|a_1-2|\\&amp;=\left(\dfrac12\right)^{n-1}\end{aligned}\)</div><p>右辺は \(0\) に収束するので、</p><div class="rc-math">\(\displaystyle \lim_{n\to\infty}|a_n-2|=0\)</div><div class="rc-math">\(\displaystyle \therefore\quad\lim_{n\to\infty}a_n=2\)</div></div>
+<div class="rc-card"><p class="rc-question"><strong>例題4</strong>　振動しながら収束する場合</p><div class="rc-center">\(\displaystyle a_1=\dfrac52,\quad a_{n+1}=\dfrac3{a_n+2}\)</div><p>数列が収束することを示し、極限値を求めなさい。</p><p class="rc-answer"><strong>解答</strong></p><p>各項は正です。不動点の方程式は</p><div class="rc-math">\(\displaystyle \alpha=\dfrac3{\alpha+2}\)</div><div class="rc-math">\(\displaystyle (\alpha-1)(\alpha+3)=0\)</div><p>正の範囲にある不動点は \(1\) です。</p><div class="rc-math">\(\displaystyle \begin{aligned}|a_{n+1}-1|&amp;=\left|\dfrac{3}{a_n+2}-1\right|\\&amp;=\dfrac{|a_n-1|}{a_n+2}\\&amp;\leqq\dfrac12|a_n-1|\end{aligned}\)</div><p>繰り返し用いると、</p><div class="rc-math">\(\displaystyle 0\leqq|a_n-1|\leqq\dfrac32\left(\dfrac12\right)^{n-1}\)</div><p>はさみうちの原理より、</p><div class="rc-math">\(\displaystyle \lim_{n\to\infty}a_n=1\)</div><p>また \(a_{n+1}-1=-\dfrac{a_n-1}{a_n+2}\) なので、\(1\) の上下を交互に移りながら収束します。第 \(1\) 節の動くグラフで確認できます。</p></div>
+<div class="rc-rule"><h3>2つの解法の使い分け</h3><table class="rc-table"><thead><tr><th scope="col">単調性と有界性</th><th scope="col">不動点との差の評価</th></tr></thead><tbody><tr><td>単調増加・単調減少と、有界性を示して収束を証明します。</td><td>不動点との差の絶対値が一定の割合以下で小さくなることを示します。</td></tr><tr><td>収束することを示してから、不動点の方程式を解きます。</td><td>不動点を候補として求め、その値に収束することを証明します。</td></tr><tr><td>単調性が必要です。</td><td>単調性は必要ありません。振動しながら収束する場合にも使えます。</td></tr></tbody></table></div></section><section class="paper"><h2>6．漸化式と極限の求め方の選択</h2>
+<p>漸化式の極限を求める問題では、最初にどの方法が使いやすいか考えます。</p>
+<div class="rc-table-wrap"><table class="rc-table"><thead><tr><th scope="col">状況</th><th scope="col">解法</th></tr></thead><tbody>
+<tr><th scope="row">一般項を求めやすい場合</th><td>等差数列、等比数列、階差数列などに変形して一般項を求め、極限を計算します。</td></tr>
+<tr><th scope="row">一般項が求めにくく、単調性と有界性を示せる場合</th><td>収束することを証明してから、不動点の方程式を解きます。</td></tr>
+<tr><th scope="row">不動点との差が一定の割合以下で小さくなる場合</th><td>不等式を繰り返し、はさみうちの原理でその不動点に収束することを示します。</td></tr>
+</tbody></table></div>
+<p>一般項を求めるさまざまな解法は、前の教材 <a href="math3_recurrence_relations.html">漸化式</a> にまとめています。</p></section>
+<section class="paper"><h2 id="hs-practice">7．練習問題</h2>
+<div class="rc-exercise"><p><strong>問1</strong>　\(a_1=5,\ a_{n+1}=-\dfrac12a_n+3\) とする。不動点と数列の極限を求め、数列が単調に近づくか確認しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>不動点の方程式 \(\alpha=-\dfrac12\alpha+3\) より、\(\alpha=2\) です。</p><div class="rc-math">\(\displaystyle a_{n+1}-2=-\dfrac12(a_n-2)\)</div><p>数列 \(\{a_n-2\}\) は初項 \(3\)、公比 \(-\dfrac12\) の等比数列なので、</p><div class="rc-math">\(\displaystyle a_n=2+3\left(-\dfrac12\right)^{n-1}\)</div><p>\(2\) の上下を交互に移りながら近づき、\(\displaystyle\lim_{n\to\infty}a_n=2\) となります。</p></details></div>
+<div class="rc-exercise"><p><strong>問2</strong>　\(a_1=1,\ a_{n+1}=\sqrt{6+a_n}\) とする。単調性と有界性を利用して収束を示し、極限値を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>初項は \(0&lt;a_1&lt;3\) を満たします。\(0&lt;a_n&lt;3\) のとき \(0&lt;\sqrt{6+a_n}&lt;3\) なので、数学的帰納法より \(0&lt;a_n&lt;3\) です。</p><div class="rc-math">\(\displaystyle a_{n+1}^2-a_n^2=6+a_n-a_n^2=(3-a_n)(a_n+2)&gt;0\)</div><p>各項は正なので \(a_{n+1}&gt;a_n\)。単調増加で上に有界なので収束します。極限値を \(\alpha\) とすると、</p><div class="rc-math">\(\displaystyle \alpha=\sqrt{6+\alpha}\)</div><div class="rc-math">\(\displaystyle (\alpha-3)(\alpha+2)=0\)</div><p>\(\alpha\geqq0\) より \(\displaystyle\lim_{n\to\infty}a_n=3\) です。</p></details></div>
+<div class="rc-exercise"><p><strong>問3</strong>　\(a_1=2,\ a_{n+1}=\dfrac5{a_n+4}\) とする。不動点との差を評価し、収束を示しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>すべての項は正です。不動点の方程式は \(\alpha=\dfrac5{\alpha+4}\) です。正の不動点は \(1\) です。</p><div class="rc-math">\(\displaystyle |a_{n+1}-1|=\dfrac{|a_n-1|}{a_n+4}\leqq\dfrac14|a_n-1|\)</div><div class="rc-math">\(\displaystyle 0\leqq |a_n-1|\leqq\left(\dfrac14\right)^{n-1}|a_1-1|\)</div><p>はさみうちの原理より、\(\displaystyle\lim_{n\to\infty}a_n=1\) です。</p></details></div>
+<div class="rc-exercise"><p><strong>問4</strong>　\(a_1=1,\ a_2=3,\ a_{n+2}=3a_{n+1}-2a_n\) とする。特性方程式の解から一般項の形を求め、極限を調べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>特性方程式 \(x^2-3x+2=0\) の解は \(1,2\) です。</p><div class="rc-math">\(\displaystyle a_n=A+B\cdot2^{n-1}\)</div><div class="rc-math">\(\displaystyle \begin{cases}A+B=1\\A+2B=3\end{cases}\quad\therefore\quad A=-1,\ B=2\)</div><div class="rc-math">\(\displaystyle a_n=2^n-1,\qquad\lim_{n\to\infty}a_n=+\infty\)</div></details></div>
+<div class="rc-exercise"><p><strong>問5</strong>　\(a_1=2,\ a_2=2,\ a_{n+2}=4a_{n+1}-4a_n\) とする。重解の場合の一般項の形を利用し、極限を調べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>特性方程式の重解は \(2\) です。一般項を</p><div class="rc-math">\(\displaystyle a_n=\{A+B(n-1)\}2^{n-1}\)</div><p>とおくと、初期条件から \(A=2,\ B=-1\) です。</p><div class="rc-math">\(\displaystyle a_n=(3-n)2^{n-1},\qquad \lim_{n\to\infty}a_n=-\infty\)</div></details></div>
+</section>
+<section class="paper"><h2 id="hs-summary">学習のまとめ</h2>
+<ul><li>漸化式 \(a_{n+1}=f(a_n)\) の不動点は、方程式 \(\alpha=f(\alpha)\) を満たす値です。収束する数列の極限値は、関数がその点で連続なら不動点になりますが、不動点があるだけでは収束は保証されません。</li>
+<li>隣接三項間の特性方程式は、漸化式を満たす基本的な等比数列の公比を求めるための方程式です。異なる実数解と重解とで一般項の形が変わります。</li>
+<li>単調増加で上に有界、または単調減少で下に有界であることを示せば、収束が分かります。</li>
+<li>不動点との差が \(0\) 以上、\(1\) 未満の一定の割合以下で小さくなるなら、はさみうちの原理を使って収束を示せます。</li></ul>
+</section><nav id="md3-bottom-return"></nav></main><script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const modes={
+ sqrt:{f:x=>Math.sqrt(2+x),fixed:2,lo:0,hi:4,ticks:[0,1,2,3,4],initial:1,min:0,max:4,step:.1},
+ affine:{f:x=>.5*x+3,fixed:6,lo:0,hi:10,ticks:[0,2,4,6,8,10],initial:1,min:0,max:10,step:.25},
+ osc:{f:x=>3/(x+2),fixed:1,lo:0,hi:3,ticks:[0,1,2,3],initial:2.5,min:0,max:3,step:.1},
+ away:{f:x=>2*x-3,fixed:3,lo:-3,hi:12,ticks:[-3,0,3,6,9,12],initial:4,min:2,max:4,step:.1}
+};
+const select=$("rc-kind"),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
+const svg1=$("rc-cobweb"),svg2=$("rc-sequence"),status=$("rc-status"),values=$("rc-values");
+const blue="#176ba6",red="#bf444b",orange="#dc832c",axis="#526b7d";
+const maxN=12;
+let mode=modes.sqrt,terms=[1],timer=null,finished=false,message="";
+function E(parent,name,attrs={},txt){
+ const node=document.createElementNS(NS,name);
+ for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
+ if(txt!==undefined)node.textContent=txt;
+ parent.appendChild(node);return node;
+}
+function line(parent,x1,y1,x2,y2,color=axis,width=1.2,dash=""){
+ return E(parent,"line",{x1,y1,x2,y2,stroke:color,"stroke-width":width,...(dash?{"stroke-dasharray":dash}:{})});
+}
+function label(parent,x,y,val,anchor="middle",color="#34465a",size=14){
+ return E(parent,"text",{x,y,"text-anchor":anchor,fill:color,"font-size":size,"font-family":"Georgia, Times New Roman, serif"},String(val).replace(/-/g,"−"));
+}
+function dot(parent,x,y,fill=blue,r=3.8){return E(parent,"circle",{cx:x,cy:y,r,fill,stroke:"white","stroke-width":.7});}
+function clip(svg,id,x,y,w,h){const defs=E(svg,"defs"),cp=E(defs,"clipPath",{id});E(cp,"rect",{x,y,width:w,height:h});return E(svg,"g",{"clip-path":"url(#"+id+")"});}
+function graph(){
+ svg1.replaceChildren();
+ const L=52,T=20,S=352,R=L+S,B=T+S,X=x=>L+S*(x-mode.lo)/(mode.hi-mode.lo),Y=y=>B-S*(y-mode.lo)/(mode.hi-mode.lo);
+ const x0=X(0),y0=Y(0),g=clip(svg1,"rc-cobweb-clip",L,T,S,S);
+ E(svg1,"rect",{x:L,y:T,width:S,height:S,fill:"none",stroke:"#dbe5ee","stroke-width":1});
+ line(svg1,L,y0,R+10,y0,axis,1.3);line(svg1,x0,B,x0,T-8,axis,1.3);
+ E(svg1,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});E(svg1,"path",{d:"M "+x0+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
+ for(const v of mode.ticks){
+  if(v!==0){line(svg1,X(v),y0-3,X(v),y0+3);label(svg1,X(v),y0+18,v);}
+  if(v!==0){line(svg1,x0-3,Y(v),x0+3,Y(v));label(svg1,x0-8,Y(v)+4,v,"end");}
+ }
+ label(svg1,x0-8,y0+16,"O","end");label(svg1,R+15,y0+5,"x","start",axis,16);label(svg1,x0+10,T-5,"y","start",axis,16);
+ line(g,X(mode.lo),Y(mode.lo),X(mode.hi),Y(mode.hi),red,1.8,"6 5");
+ let d="",pen=false;
+ for(let i=0;i<=400;i++){
+  const x=mode.lo+(mode.hi-mode.lo)*i/400,y=mode.f(x);
+  if(!Number.isFinite(y)){pen=false;continue;}
+  d+=(pen?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2);pen=true;
+ }
+ E(g,"path",{d,fill:"none",stroke:blue,"stroke-width":2.4,"stroke-linejoin":"round","stroke-linecap":"round"});
+ dot(g,X(mode.fixed),Y(mode.fixed),red,4.8);
+ label(svg1,X(mode.fixed)+10,Y(mode.fixed)-10,"α="+mode.fixed,"start",red,14);
+ for(let k=0;k<terms.length-1;k++){
+  const v=terms[k],next=terms[k+1];
+  const sx=X(v),sy=k===0?y0:Y(v),ny=Y(next),nx=X(next);
+  line(g,sx,sy,sx,ny,orange,2);
+  line(g,sx,ny,nx,ny,orange,2);
+  dot(g,sx,ny,orange,3);
+ }
+ dot(g,X(terms[0]),y0,orange,4);
+ const last=terms[terms.length-1];
+ if(terms.length>1&&last>=mode.lo&&last<=mode.hi)dot(g,X(last),Y(last),orange,4.6);
+}
+function sequence(){
+ svg2.replaceChildren();
+ const L=50,T=20,R=410,B=372,X=n=>L+(R-L)*(n-.5)/maxN,Y=v=>B-(B-T)*(v-mode.lo)/(mode.hi-mode.lo),y0=Y(0);
+ const g=clip(svg2,"rc-sequence-clip",L,T,R-L,B-T);
+ E(svg2,"rect",{x:L,y:T,width:R-L,height:B-T,fill:"none",stroke:"#dbe5ee","stroke-width":1});
+ line(svg2,L,y0,R+10,y0,axis,1.3);line(svg2,L,B,L,T-8,axis,1.3);
+ E(svg2,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});E(svg2,"path",{d:"M "+L+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
+ for(const v of mode.ticks)if(v!==0){line(svg2,L-3,Y(v),L+3,Y(v));label(svg2,L-8,Y(v)+4,v,"end");}
+ label(svg2,L-8,y0+16,"O","end");for(const n of [1,2,4,6,8,10,12]){line(svg2,X(n),y0-3,X(n),y0+3);label(svg2,X(n),y0+18,n);}
+ label(svg2,R+15,y0+5,"n","start",axis,16);label(svg2,L+8,T-5,"aₙ","start",axis,16);
+ line(g,L,Y(mode.fixed),R,Y(mode.fixed),red,1.8,"6 5");
+ label(svg2,R-5,Y(mode.fixed)-8,"α="+mode.fixed,"end",red,14);
+ if(terms.length>1)E(g,"polyline",{points:terms.map((v,k)=>X(k+1)+","+Y(v)).join(" "),fill:"none",stroke:blue,"stroke-dasharray":"3 4","stroke-width":1.4,"stroke-opacity":.58});
+ for(let k=0;k<terms.length;k++)if(terms[k]>=mode.lo&&terms[k]<=mode.hi)dot(g,X(k+1),Y(terms[k]),blue,k===terms.length-1?5:3.8);
+}
+function fmt(x){return Number.isFinite(x)?(Math.abs(x)<1e-10?"0":String(Math.round(x*10000)/10000)):"—";}
+function render(){
+ graph();sequence();
+ $("rc-initial-val").textContent=fmt(terms[0]);
+ values.textContent="第"+terms.length+"項：aₙ = "+fmt(terms[terms.length-1])+"　／　不動点 α = "+mode.fixed;
+ status.textContent=message||(timer!==null?"作図中です。":terms.length===1?"作図開始、または1項進むを押してください。":"停止中です。");
+ play.disabled=timer!==null||finished;stopButton.disabled=timer===null;stepButton.disabled=timer!==null||finished;
+}
+function clear(){if(timer!==null){clearInterval(timer);timer=null;}}
+function advance(){
+ if(finished)return;
+ const next=mode.f(terms[terms.length-1]);
+ if(!Number.isFinite(next)){finished=true;message="次の項が定義できません。";clear();render();return;}
+ terms.push(next);
+ if(next<mode.lo||next>mode.hi){finished=true;message="第"+terms.length+"項で表示範囲を超えました。";clear();}
+ else if(terms.length>=maxN){finished=true;message="第"+maxN+"項まで作図しました。";clear();}
+ else {message="";}
+ render();
+}
+function setInitial(useDefault){
+ clear();finished=false;message="";
+ if(useDefault){slider.min=String(mode.min);slider.max=String(mode.max);slider.step=String(mode.step);slider.value=String(mode.initial);}
+ terms=[Number(slider.value)];render();
+}
+select.addEventListener("change",()=>{mode=modes[select.value];setInitial(true);});
+slider.addEventListener("input",()=>setInitial(false));
+play.addEventListener("click",()=>{if(timer!==null||finished)return;message="";timer=setInterval(advance,650);render();});
+stopButton.addEventListener("click",()=>{clear();message="停止しました。";render();});
+stepButton.addEventListener("click",advance);
+resetButton.addEventListener("click",()=>setInitial(true));
+window.addEventListener("pagehide",clear);
+window.addEventListener("pageshow",e=>{if(e.persisted){clear();message="";render();}});
+setInitial(true);
+})();
+</script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
