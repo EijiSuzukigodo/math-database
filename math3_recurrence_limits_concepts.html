@@ -163,6 +163,27 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 @media(max-width:720px){.rc-visualizer .rc-graph-controls{grid-template-columns:1fr;gap:8px}.rc-visualizer .rc-initial-control{max-width:100%}}
 
 .rc-first-characteristic{align-items:start;margin:5px 0 12px;gap:16px 22px}.rc-first-characteristic>div:first-child>p:first-child{margin-top:0}.rc-first-characteristic .rc-first-example{height:auto;margin:0;padding:10px 15px;background:#edf6ff;border:0;border-radius:9px}.rc-first-example h3{margin:0 0 5px}.rc-first-example p:last-child{margin-bottom:0}
+
+.rc-p-compare{gap:18px;align-items:start;margin:8px 0 14px}
+.rc-p-theory .rc-table th,.rc-p-theory .rc-table td{padding:7px 8px}
+.rc-p-theory .rc-table th:first-child{width:40%}
+.rc-p-theory .rc-rule{margin:8px 0 0;padding:10px 12px}
+.rc-p-visualizer{min-width:0}
+.rc-p-visualizer h4{margin:0 0 4px;text-align:center}
+.rc-p-equation{text-align:center;margin:2px 0 5px}
+.rc-p-select-row{display:flex;gap:6px;align-items:center;margin:4px 0 7px}
+.rc-p-select{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;flex:1}
+.rc-p-select button{color:#174c7b;background:#fff;border:1px solid #a9c6df;border-radius:6px;min-width:0;min-height:43px;padding:3px 2px;cursor:pointer;font:inherit}
+.rc-p-select button[aria-pressed="true"]{background:#176ba6;border-color:#176ba6;color:#fff}
+.rc-p-actions{gap:5px;margin:0 0 7px}
+.rc-p-actions button{font-size:13px;line-height:1.35;padding:5px 8px;min-height:35px}
+.rc-p-plot{padding:4px 5px}
+.rc-p-plot .rc-legend{font-size:13px;gap:5px 10px;margin:2px 0 0}
+.rc-p-plot svg{display:block;width:100%;height:auto;max-height:395px;margin:0 auto}
+.rc-p-result{background:#edf6ff;border-radius:7px;padding:8px 10px;margin:6px 0 0;color:#34465a;font-size:14px;line-height:1.55}
+.rc-p-result .rc-live-math{font-family:"RC Math","Times New Roman",serif}.rc-p-result sub{font-size:.72em}.rc-p-result .rc-live-term-number{margin:0 .12em}
+.rc-p-result #rc-p-status{min-height:1.55em;color:#526a80}
+@media(max-width:720px){.rc-p-visualizer{width:100%;max-width:540px;margin:0 auto}}
 </style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <h3 class="rc-intro-heading">（1）具体例</h3>
@@ -199,7 +220,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 
 <h3>（2）不動点は必ずしも極限値ではない</h3>
 <p>\(a_{n+1}=pa_n+q\) の場合、初項が不動点と一致しなければ、\(p\) の値によって収束・発散が変わります。</p>
-<div class="rc-table-wrap"><table class="rc-table"><thead><tr><th scope="col">条件（\(p\ne1,\ a_1\ne\alpha\)）</th><th scope="col">数列の変化</th></tr></thead><tbody>
+<div class="rc-grid rc-p-compare"><div class="rc-p-theory"><div class="rc-table-wrap"><table class="rc-table"><thead><tr><th scope="col">条件（\(p\ne1,\ a_1\ne\alpha\)）</th><th scope="col">数列の変化</th></tr></thead><tbody>
 <tr><th scope="row">\(0\leqq p&lt;1\)</th><td>不動点 \(\alpha\) に単調に近づきます。</td></tr>
 <tr><th scope="row">\(-1&lt;p&lt;0\)</th><td>不動点 \(\alpha\) の上下を交互に移りながら近づきます。</td></tr>
 <tr><th scope="row">\(p&gt;1\)</th><td>不動点から離れて、正または負の無限大に発散します。</td></tr>
@@ -207,6 +228,15 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 </tbody></table></div>
 <p>例えば、\(a_1=4,\ a_{n+1}=2a_n-3\) の不動点は \(3\) ですが、一般項は \(a_n=3+2^{n-1}\) となり、正の無限大に発散します。</p>
 <div class="rc-rule"><h3>不動点と極限値の関係</h3><p>漸化式 \(a_{n+1}=f(a_n)\) で、数列が \(\alpha\) に収束し、\(f\) が \(\alpha\) で連続ならば、</p><div class="rc-center">\(\displaystyle \alpha=f(\alpha)\)</div><p>が成り立ちます。しかし、この方程式に解があるだけでは、数列がその解に収束するとは限りません。</p></div>
+</div><div class="rc-p-visualizer">
+<h4>\(p\) の値によるグラフの変化</h4>
+<div class="rc-p-equation">\(\displaystyle a_1=0,\quad a_{n+1}=pa_n+3\)</div>
+<div class="rc-p-select-row"><span>\(p=\)</span><div role="group" class="rc-p-select" aria-label="pの値を選択"><button type="button" data-rc-p="-2" aria-pressed="false">\(-2\)</button><button type="button" data-rc-p="-1" aria-pressed="false">\(-1\)</button><button type="button" data-rc-p="-0.5" aria-pressed="false">\(-\dfrac12\)</button><button type="button" data-rc-p="0" aria-pressed="false">\(0\)</button><button type="button" data-rc-p="0.5" aria-pressed="true">\(\dfrac12\)</button><button type="button" data-rc-p="2" aria-pressed="false">\(2\)</button></div></div>
+<div class="rc-buttons rc-p-actions"><button type="button" id="rc-p-start">作図開始</button><button type="button" id="rc-p-stop" disabled>停止</button><button type="button" id="rc-p-step">1項進む</button><button type="button" id="rc-p-reset">初期状態に戻す</button></div>
+<div class="rc-plot-card rc-p-plot"><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=px+3\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div>
+<svg id="rc-p-graph" viewBox="0 0 450 410" role="img" aria-label="傾きpの異なる一次関数と直線y=xを用いた作図"></svg></div>
+<div class="rc-p-result" aria-live="polite"><div>第<span class="rc-live-math rc-live-term-number" id="rc-p-index">1</span>項：<span class="rc-live-math"><i>a</i><sub id="rc-p-sub">1</sub> = <span id="rc-p-value">0</span></span> ／ 不動点 <span class="rc-live-math"><i>α</i> = <span id="rc-p-fixed">6</span></span></div><div id="rc-p-description"></div><div id="rc-p-status"></div></div>
+</div></div>
 <h3>（3）分数型の特性方程式</h3><p>分数型 \(a_{n+1}=\dfrac{pa_n+q}{ra_n+s}\) の特性方程式</p><div class="rc-math">\(\displaystyle x=\dfrac{px+q}{rx+s}\)</div><p>も不動点を求める方程式です。異なる \(2\) つの実数の不動点が得られた場合は、その不動点からの差の比を考えることで等比数列に変形できます。重解の場合は、不動点からの差の逆数を用いて等差数列に変形します。具体的な解法は <a href="math3_recurrence_relations.html#rec-mobius">漸化式の分数型</a> を参照してください。</p></section><section class="paper"><h2>3．隣接三項間の特性方程式と一般項の形</h2>
 <p>隣接三項間の漸化式</p><div class="rc-center">\(\displaystyle a_{n+2}-pa_{n+1}+qa_n=0\)</div><p>を考えます。今度は、漸化式を満たす等比数列 \(a_n=x^{n-1}\)（\(x\ne0\)）を探します。代入すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}x^{n+1}-px^n+qx^{n-1}&amp;=0\\x^{n-1}(x^2-px+q)&amp;=0\end{aligned}\)</div><p>となるので、</p><div class="rc-center">\(\displaystyle x^2-px+q=0\)</div><p>が得られます。つまり、隣接三項間の特性方程式の解は、<strong>漸化式を満たす等比数列の公比</strong>を表しています。</p>
 <div class="rc-grid"><div><h3>（1）異なる \(2\) つの実数解</h3><p>\(\alpha,\beta\) を異なる \(0\) でない解とすると、\(\alpha^{n-1}\) と \(\beta^{n-1}\) はそれぞれ漸化式を満たします。</p><p>元の漸化式は各項について一次式なので、これらを定数倍して加えた数列</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=A\alpha^{n-1}+B\beta^{n-1}\)</div></div><p>も漸化式を満たします。</p><div class="rc-math">\(\displaystyle \begin{cases}A+B=a_1\\ \alpha A+\beta B=a_2\end{cases}\)</div><p>\(\alpha\ne\beta\) なので、初期条件から \(A,B\) が一意に決まります。初めの \(2\) 項が同じなら、その後の項も漸化式によって順に決まるので、この形が求める一般項です。</p><p>解の一方が \(0\) の場合は、その等比数列の第 \(2\) 項以降を \(0\) として扱います。</p></div>
@@ -385,5 +415,69 @@ resetButton.addEventListener("click",()=>setInitial(true));
 window.addEventListener("pagehide",()=>{clear();});
 window.addEventListener("pageshow",e=>{if(e.persisted){clear();message="";render();}});
 setInitial(true);
+
+/* Compare slopes while q and the first term stay fixed. */
+(function pComparison(){
+ const plot=$("rc-p-graph");if(!plot)return;
+ const choices=Array.from(document.querySelectorAll("[data-rc-p]"));
+ const start=$("rc-p-start"),stop=$("rc-p-stop"),step=$("rc-p-step"),reset=$("rc-p-reset");
+ const lo=-6,hi=12,ticks=[-6,-3,0,3,6,9,12],q=3,limit=12;
+ let p=.5,seq=[0],clock=null,done=false,outside=false;
+ const getFixed=()=>q/(1-p);
+ function halt(){if(clock!==null){clearInterval(clock);clock=null;}}
+ function graphP(){
+  plot.replaceChildren();
+  const L=52,T=20,S=352,R=L+S,B=T+S,X=x=>L+S*(x-lo)/(hi-lo),Y=y=>B-S*(y-lo)/(hi-lo),x0=X(0),y0=Y(0),alpha=getFixed();
+  E(plot,"rect",{x:L,y:T,width:S,height:S,fill:"none",stroke:"#dbe5ee","stroke-width":1});
+  const g=clip(plot,"rc-p-clip",L,T,S,S);
+  line(plot,L,y0,R+10,y0,axis,1.3);line(plot,x0,B,x0,T-8,axis,1.3);
+  E(plot,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});
+  E(plot,"path",{d:"M "+x0+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
+  for(const v of ticks){
+   if(v===0)continue;
+   line(plot,X(v),y0-3,X(v),y0+3,axis);
+   if(Math.abs(v-alpha)>1.05)label(plot,X(v),y0+18,v,"middle",axis,14);
+   line(plot,x0-3,Y(v),x0+3,Y(v),axis);label(plot,x0-8,Y(v)+4,v,"end",axis,14);
+  }
+  label(plot,x0-7,y0+16,"O","end",axis,14);label(plot,R+15,y0+5,"x","start",axis,16);label(plot,x0+10,T-5,"y","start",axis,16);
+  line(g,X(lo),Y(lo),X(hi),Y(hi),red,1.8,"6 5");
+  line(g,X(lo),Y(p*lo+q),X(hi),Y(p*hi+q),blue,2.5);
+  line(g,X(alpha),Y(alpha),X(alpha),y0,red,1.25,"3 4");dot(g,X(alpha),Y(alpha),red,4.5);
+  label(plot,X(alpha),y0+18,"α="+fmt(alpha),"middle",red,14);
+  const defs=E(plot,"defs"),m=E(defs,"marker",{id:"rc-p-step-arrow",markerWidth:7,markerHeight:7,refX:6,refY:3,orient:"auto",markerUnits:"userSpaceOnUse"});
+  E(m,"path",{d:"M0 0 L6 3 L0 6 Z",fill:orange});
+  function move(x1,y1,x2,y2){
+   const seg=line(g,x1,y1,x2,y2,orange,2.15);
+   if(Math.hypot(x2-x1,y2-y1)>9&&x2>=L&&x2<=R&&y2>=T&&y2<=B)seg.setAttribute("marker-end","url(#rc-p-step-arrow)");
+  }
+  dot(g,X(seq[0]),Y(seq[0]),orange,3.8);
+  for(let k=0;k<seq.length-1;k++){const v=seq[k],n=seq[k+1];move(X(v),Y(v),X(v),Y(n));move(X(v),Y(n),X(n),Y(n));}
+  const last=seq[seq.length-1];if(last>=lo&&last<=hi)dot(g,X(last),Y(last),orange,4.4);
+ }
+ function renderP(){
+  graphP();
+  choices.forEach(btn=>btn.setAttribute("aria-pressed",String(Number(btn.dataset.rcP)===p)));
+  $("rc-p-index").textContent=seq.length;$("rc-p-sub").textContent=seq.length;
+  $("rc-p-value").textContent=fmt(seq[seq.length-1]);$("rc-p-fixed").textContent=fmt(getFixed());
+  $("rc-p-description").textContent=p===0?"第2項で不動点に達します。":p===-1?"不動点の上下を交互に移り、収束しません。":p>1?"不動点から離れ、正の無限大へ発散します。":p< -1?"不動点の上下を交互に移りながら離れていきます。":p>0?"不動点に単調に近づきます。":"不動点の上下を交互に移りながら近づきます。";
+  $("rc-p-status").textContent=outside?"表示範囲外に進んだので作図を終了しました。":done?"作図完了":clock!==null?"作図中":seq.length===1?"作図前":"停止中";
+  start.disabled=clock!==null||done;stop.disabled=clock===null;step.disabled=clock!==null||done;
+ }
+ function resetP(){halt();seq=[0];done=false;outside=false;renderP();}
+ function advanceP(){
+  if(done)return;
+  const v=p*seq[seq.length-1]+q;seq.push(v);
+  outside=v<lo||v>hi;
+  if(outside||seq.length>=limit){done=true;halt();}
+  renderP();
+ }
+ choices.forEach(btn=>btn.addEventListener("click",()=>{p=Number(btn.dataset.rcP);resetP();}));
+ start.addEventListener("click",()=>{if(clock!==null||done)return;clock=setInterval(advanceP,650);renderP();});
+ stop.addEventListener("click",()=>{halt();renderP();});
+ step.addEventListener("click",advanceP);reset.addEventListener("click",resetP);
+ window.addEventListener("pagehide",halt);window.addEventListener("pageshow",e=>{if(e.persisted){halt();renderP();}});
+ resetP();
+})();
+
 })();
 </script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
