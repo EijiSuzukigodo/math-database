@@ -184,6 +184,16 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 .rc-p-result .rc-live-math{font-family:"RC Math","Times New Roman",serif}.rc-p-result sub{font-size:.72em}.rc-p-result .rc-live-term-number{margin:0 .12em}
 .rc-p-result #rc-p-status{min-height:1.55em;color:#526a80}
 @media(max-width:720px){.rc-p-visualizer{width:100%;max-width:540px;margin:0 auto}}
+
+/* 比較表の各行の高さをそろえ、まとめの下端を右図に合わせる */
+.rc-p-compare{align-items:stretch}
+.rc-p-theory{display:flex;flex-direction:column;min-width:0}
+.rc-p-theory .rc-table-wrap{flex:1;display:flex;align-items:stretch}
+.rc-p-theory .rc-table{width:100%;height:100%;table-layout:fixed}
+.rc-p-theory .rc-table tbody tr{height:74px}
+.rc-p-theory .rc-table td,.rc-p-theory .rc-table th{vertical-align:middle}
+.rc-p-theory .rc-rule{flex:0 0 auto;margin:9px 0 0}
+@media(max-width:720px){.rc-p-theory .rc-table-wrap{display:block}.rc-p-theory .rc-table tbody tr{height:65px}}
 </style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <h3 class="rc-intro-heading">（1）具体例</h3>
@@ -226,7 +236,6 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <tr><th scope="row">\(p&gt;1\)</th><td>不動点から離れて、正または負の無限大に発散します。</td></tr>
 <tr><th scope="row">\(p\leqq-1\)</th><td>振動して発散します。</td></tr>
 </tbody></table></div>
-<p>例えば、\(a_1=4,\ a_{n+1}=2a_n-3\) の不動点は \(3\) ですが、一般項は \(a_n=3+2^{n-1}\) となり、正の無限大に発散します。</p>
 <div class="rc-rule"><h3>不動点と極限値の関係</h3><p>漸化式 \(a_{n+1}=f(a_n)\) で、数列が \(\alpha\) に収束し、\(f\) が \(\alpha\) で連続ならば、</p><div class="rc-center">\(\displaystyle \alpha=f(\alpha)\)</div><p>が成り立ちます。しかし、この方程式に解があるだけでは、数列がその解に収束するとは限りません。</p></div>
 </div><div class="rc-p-visualizer">
 <h4>\(p\) の値によるグラフの変化</h4>
