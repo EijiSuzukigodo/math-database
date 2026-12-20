@@ -67,6 +67,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>.series-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;align-items:start;margin:15px 0 0}.series-example{min-width:0;background:#edf6ff;border-radius:10px;padding:13px 15px}.series-example-question{margin:0 0 5px}.series-answer{color:#174c7b;margin:10px 0 5px}.series-example .series-math{padding-left:.3em}@media(max-width:720px){.series-example-grid{grid-template-columns:1fr}}</style>
 <style>.series-table-wrap{overflow-x:auto}.series-table{width:100%;border-collapse:collapse;background:#fff;table-layout:fixed}.series-table th,.series-table td{border:1px solid #c9def1;padding:9px 10px;text-align:left;vertical-align:middle}.series-table th{background:#e5f1fc;color:#174c7b}.series-geometric-table th:nth-child(1){width:22%}.series-geometric-table th:nth-child(3){width:18%}.series-geometric-table td:last-child{text-align:center}.series-key h4{color:#174c7b;margin:6px 0 2px}.series-example .series-example-question{min-height:2.8em}@media(max-width:640px){.series-table th,.series-table td{padding:7px 5px}.series-geometric-table{min-width:380px}}</style>
 <style>.series-geometric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin:6px 0 12px}.series-geometric-grid>div{min-width:0}.series-geometric-grid>div>p:first-child{margin-top:0}.series-geometric-grid .series-math{padding-left:.5em}.series-geometric-compare{align-items:stretch;margin:12px 0 8px}.series-geometric-compare .series-key{margin:0;max-width:none}.series-geometric-review{background:#f3f8ff;border-radius:9px;padding:6px 13px}.series-geometric-review h4{color:#174c7b;margin:4px 0 5px}.series-geometric-review p:last-child{margin-bottom:4px}@media(max-width:720px){.series-geometric-grid{grid-template-columns:1fr;gap:8px}}</style>
+<style>.series-double-example{margin:14px 0 0}.series-double-example>.series-example-question{min-height:0;margin-bottom:7px}.series-double-example .series-example-grid{margin:0;gap:20px 22px}.series-example-column{min-width:0}.series-example-column .series-math{padding-left:.15em}.series-example-column .series-answer{margin-top:6px}.series-example-column p:last-child{margin-bottom:4px}</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
@@ -164,6 +165,55 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <p>（3） \(r=-1\) なので、部分和が \(3\) と \(0\) を繰り返し、発散します。</p>
 <p>（4） \(r=-2\) なので、\(S_n=\dfrac{1-(-2)^n}{3}\) となります。奇数番目の部分和は正の無限大、偶数番目の部分和は負の無限大へ発散します。</p>
 </div></div>
+<div class="series-example series-double-example">
+<p class="series-example-question"><strong>例題5</strong>　次の無限等比級数が収束するような \(x\) の値の範囲を求め、収束するときの和を求めなさい。</p>
+<div class="series-example-grid">
+<div class="series-example-column">
+<div class="series-math">\(\displaystyle (1)\quad 1+(x-1)+(x-1)^2+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>初項 \(1\)、公比 \(r=x-1\) なので、収束する条件は</p>
+<div class="series-math">\(\displaystyle \begin{aligned}|x-1|&amp;&lt;1\\-1&lt;x-1&amp;&lt;1\\0&lt;x&amp;&lt;2\end{aligned}\)</div>
+<p>このとき、無限等比級数の和は</p>
+<div class="series-math">\(\displaystyle S=\dfrac1{1-(x-1)}=\dfrac1{2-x}\)</div>
+</div>
+<div class="series-example-column">
+<div class="series-math">\(\displaystyle (2)\quad x+x(2x-1)+x(2x-1)^2+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>初項が \(x\)、公比が \(2x-1\) なので、初項が \(0\) の場合と \(0\) でない場合に分けます。</p>
+<p><strong>① \(x=0\) のとき</strong></p>
+<p>すべての項が \(0\) となるので収束し、和は \(0\) です。</p>
+<p><strong>② \(x\ne0\) のとき</strong></p>
+<p>収束する条件は</p>
+<div class="series-math">\(\displaystyle \begin{aligned}|2x-1|&amp;&lt;1\\-1&lt;2x-1&amp;&lt;1\\0&lt;x&amp;&lt;1\end{aligned}\)</div>
+<p>このとき、無限等比級数の和は</p>
+<div class="series-math">\(\displaystyle S=\dfrac{x}{1-(2x-1)}=\dfrac{x}{2(1-x)}\)</div>
+<p>①、②より、収束する条件は</p>
+<div class="series-math">\(\displaystyle 0\leqq x&lt;1\)</div>
+<p>です。\(x=0\) のときも \(S=\dfrac{x}{2(1-x)}=0\) となるので、和はこの式でまとめられます。</p>
+</div></div></div>
+<div class="series-example series-double-example">
+<p class="series-example-question"><strong>例題6</strong>　次の無限等比級数の収束・発散を調べ、収束するときはその和を求めなさい。</p>
+<div class="series-example-grid">
+<div class="series-example-column">
+<div class="series-math">\(\displaystyle (1)\quad (\sqrt2-1)+(3-2\sqrt2)+(5\sqrt2-7)+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>初項 \(a=\sqrt2-1\)、公比は</p>
+<div class="series-math">\(\displaystyle \begin{aligned}r&amp;=\dfrac{3-2\sqrt2}{\sqrt2-1}\\&amp;=\dfrac{(\sqrt2-1)^2}{\sqrt2-1}\\&amp;=\sqrt2-1\end{aligned}\)</div>
+<p>\(0&lt;\sqrt2-1&lt;1\) なので、収束します。</p>
+<p>無限等比級数の和は</p>
+<div class="series-math">\(\displaystyle \begin{aligned}S&amp;=\dfrac{\sqrt2-1}{1-(\sqrt2-1)}\\
+&amp;=\dfrac{\sqrt2-1}{2-\sqrt2}\\
+&amp;=\dfrac{(\sqrt2-1)(2+\sqrt2)}{(2-\sqrt2)(2+\sqrt2)}\\
+&amp;=\dfrac{\sqrt2}{2}\end{aligned}\)</div>
+</div>
+<div class="series-example-column">
+<div class="series-math">\(\displaystyle (2)\quad (\sqrt2+1)+(3+2\sqrt2)+(7+5\sqrt2)+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>初項 \(a=\sqrt2+1\)、公比は</p>
+<div class="series-math">\(\displaystyle \begin{aligned}r&amp;=\dfrac{3+2\sqrt2}{\sqrt2+1}\\&amp;=\dfrac{(\sqrt2+1)^2}{\sqrt2+1}\\&amp;=\sqrt2+1\end{aligned}\)</div>
+<p>\(\sqrt2+1&gt;1\) なので、発散します。</p>
+<p>初項が正で公比が \(1\) より大きいので、部分和 \(S_n\) は正の無限大に発散します。</p>
+</div></div></div>
 </section>
 <section class="paper"><h2>3．無限級数の収束・発散</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section>
 <section class="paper"><h2 id="hs-practice">4．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
