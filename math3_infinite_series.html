@@ -69,6 +69,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>.series-geometric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start;margin:6px 0 12px}.series-geometric-grid>div{min-width:0}.series-geometric-grid>div>p:first-child{margin-top:0}.series-geometric-grid .series-math{padding-left:.5em}.series-geometric-compare{align-items:stretch;margin:12px 0 8px}.series-geometric-compare .series-key{margin:0;max-width:none}.series-geometric-review{background:#f3f8ff;border-radius:9px;padding:6px 13px}.series-geometric-review h4{color:#174c7b;margin:4px 0 5px}.series-geometric-review p:last-child{margin-bottom:4px}@media(max-width:720px){.series-geometric-grid{grid-template-columns:1fr;gap:8px}}</style>
 <style>.series-double-example{margin:14px 0 0}.series-double-example>.series-example-question{min-height:0;margin-bottom:7px}.series-double-example .series-example-grid{margin:0;gap:20px 22px}.series-example-column{min-width:0}.series-example-column .series-math{padding-left:.15em}.series-example-column .series-answer{margin-top:6px}.series-example-column p:last-child{margin-bottom:4px}</style>
 <style>.series-applied-example{margin-top:14px}.series-applied-example>.series-example-question{min-height:0}.series-applied-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.series-applied-grid>div{min-width:0}.series-applied-figure{margin-top:6px}.series-applied-diagram{position:relative;container-type:inline-size;background:#fff;border:1px solid #d6e5f0;border-radius:8px;line-height:1;width:100%;padding:0}.series-applied-diagram svg{display:block;width:100%;height:auto}.series-diagram-label{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-size:clamp(11px,3.6cqw,16px);white-space:nowrap;line-height:1}.series-label-start{transform:translate(0,-50%)}.series-label-end{transform:translate(-100%,-50%)}.series-diagram-caption{text-align:center;font-size:14px;color:#526a80;margin:5px 0 0}@media(max-width:720px){.series-applied-grid{grid-template-columns:1fr;gap:8px}}</style>
+<style>.series-linearity-grid{margin:5px 0 0}.series-linearity-grid .series-key{max-width:none;margin:8px 0}.series-linearity-grid .series-example-question{min-height:0}.series-linearity-grid .series-example{margin:0}</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
@@ -269,8 +270,30 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <div class="series-math">\(\displaystyle \dfrac{\dfrac{27}{100}}{1-\dfrac1{100}}=\dfrac{27}{99}=\dfrac3{11}\)</div>
 </div></div></div>
 </section>
-<section class="paper"><h2>3．無限級数の収束・発散</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section>
-<section class="paper"><h2 id="hs-practice">4．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
+<section class="paper"><h2>3．無限級数の性質（線形性）</h2>
+<div class="series-geometric-grid series-linearity-grid">
+<div>
+<p>\(k,l\) を定数とし、\(2\) つの無限級数がそれぞれ</p>
+<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}a_n=S,\qquad \sum_{n=1}^{\infty}b_n=T\)</div>
+<p>に収束しているとします。このとき、</p>
+<div class="series-key"><h4>無限級数の線形性</h4><div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}(ka_n+lb_n)=kS+lT\)</div></div>
+<p>が成り立ちます。有限の和の線形性と極限の性質から得られる公式です。</p>
+<p>ただし、\(2\) つの無限級数がそれぞれ収束していることが前提です。</p>
+</div>
+<div class="series-example">
+<p class="series-example-question"><strong>例題10</strong>　次の無限級数の和を求めなさい。</p>
+<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\left(\dfrac2{3^n}-\dfrac3{5^n}\right)\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>公比 \(\dfrac13,\dfrac15\) の無限等比級数はそれぞれ収束するので、線形性を利用すると、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}&amp;\sum_{n=1}^{\infty}\left(\dfrac2{3^n}-\dfrac3{5^n}\right)\\
+&amp;=2\sum_{n=1}^{\infty}\dfrac1{3^n}-3\sum_{n=1}^{\infty}\dfrac1{5^n}\\
+&amp;=2\cdot\dfrac{\dfrac13}{1-\dfrac13}-3\cdot\dfrac{\dfrac15}{1-\dfrac15}\\
+&amp;=2\cdot\dfrac12-3\cdot\dfrac14\\
+&amp;=\dfrac14
+\end{aligned}\)</div>
+</div></div></section>
+<section class="paper"><h2>4．無限級数の収束・発散</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section>
+<section class="paper"><h2 id="hs-practice">5．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
 <nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
 <h2>まとめ</h2>
