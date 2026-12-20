@@ -72,8 +72,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>.series-linearity-grid{margin:5px 0 0}.series-linearity-grid .series-key{max-width:none;margin:8px 0}.series-linearity-grid .series-example-question{min-height:0}.series-linearity-grid .series-example{margin:0}</style>
 <style>.series-necessary-grid .series-necessary-rule{max-width:none;margin:0 0 8px;padding:8px 13px}.series-necessary-rule h4{margin:4px 0 5px}.series-necessary-rule h4:not(:first-child){margin-top:12px}.series-necessary-rule p:last-child{margin-bottom:5px}.series-proof-title{color:#174c7b}</style>
 <style>.series-parity-table{min-width:0;margin-top:0;line-height:1.45}.series-parity-table th:nth-child(1){width:auto}.series-parity-table th,.series-parity-table td{padding:4px 7px}.series-parity-table th:last-child,.series-parity-table td:last-child{text-align:center;white-space:nowrap}</style>
+<style>.series-final-practice{align-items:start;gap:10px 16px}.series-final-practice .exercise{min-width:0}.series-final-practice .series-example-question{margin-top:0}.series-final-practice details{margin-top:8px}.series-final-practice .series-math{overflow-x:auto}.series-final-practice p{margin:6px 0}#hs-summary .series-geometric-grid ul{margin-top:6px;padding-left:1.4em}#hs-summary .series-geometric-grid li{margin:0 0 7px}</style>
 </head><body>
-<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
+<header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束・発散と和</h2><p>部分和の極限から無限級数の意味を理解し、部分分数分解や無限等比級数の公式、線形性を利用して和を求められるようにします。また、一般項の極限、部分和の単調性と有界性、偶数番目と奇数番目の部分和に着目して、無限級数の収束・発散を判定できるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
 <div class="series-intro-grid"><div>
 <p>無限数列 \(\{a_n\}\) の初項から第 \(n\) 項までの和を \(S_n\) とすると、数列 \(\{S_n\}\) は次のようになります。</p>
@@ -184,9 +185,9 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <div class="series-math">\(\displaystyle (2)\quad x+x(2x-1)+x(2x-1)^2+\cdots\)</div>
 <p class="series-answer"><strong>解答</strong></p>
 <p>初項が \(x\)、公比が \(2x-1\) なので、初項が \(0\) の場合と \(0\) でない場合に分けます。</p>
-<p><strong>① \(x=0\) のとき</strong></p>
+<p>① \(x=0\) のとき</p>
 <p>すべての項が \(0\) となるので収束し、和は \(0\) です。</p>
-<p><strong>② \(x\ne0\) のとき</strong></p>
+<p>② \(x\ne0\) のとき</p>
 <p>収束する条件は</p>
 <div class="series-math">\(\displaystyle \begin{aligned}|2x-1|&amp;&lt;1\\-1&lt;2x-1&amp;&lt;1\\0&lt;x&amp;&lt;1\end{aligned}\)</div>
 <p>このとき、無限等比級数の和は</p>
@@ -432,10 +433,39 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 </div></div>
 <p><strong>元の無限級数が収束していれば、順序を変えずに有限個ずつ括弧でまとめても和は変わりません。しかし、括弧でまとめた級数が収束しても、元の無限級数が収束するとは限りません。</strong></p>
 </section>
-<section class="paper"><h2 id="hs-practice">6．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
+<section class="paper"><h2 id="hs-practice">6．練習問題</h2><div class="series-geometric-grid series-final-practice"><div class="exercise"><p class="series-example-question"><strong>1．部分和を利用する</strong></p><div>次の無限級数の和を求めなさい。<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1{n(n+2)}\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(\displaystyle \dfrac1{k(k+2)}=\dfrac12\left(\dfrac1k-\dfrac1{k+2}\right)\) より、</p><div class="series-math">\(\displaystyle S_n=\dfrac12\left(1+\dfrac12-\dfrac1{n+1}-\dfrac1{n+2}\right)\longrightarrow\dfrac34\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>2．有理化</strong></p><div>次の無限級数の和を求めなさい。<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1{\sqrt{n+1}\sqrt{n+2}(\sqrt{n+1}+\sqrt{n+2})}\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>一般項を有理化して変形すると、\(\displaystyle \dfrac1{\sqrt{n+1}}-\dfrac1{\sqrt{n+2}}\) となるので、</p><div class="series-math">\(\displaystyle S_n=\dfrac1{\sqrt2}-\dfrac1{\sqrt{n+2}}\longrightarrow\dfrac{\sqrt2}{2}\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>3．無限等比級数</strong></p><div>次の無限級数の収束・発散を調べ、収束するときはその和を求めなさい。<div class="series-math">\(\displaystyle (1)\ 3-1+\dfrac13-\cdots\qquad (2)\ 2-4+8-\cdots\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>（1）公比 \(-\dfrac13\) なので収束し、\(\displaystyle S=\dfrac3{1+\dfrac13}=\dfrac94\) です。</p><p>（2）公比 \(-2\) なので発散します。</p></details></div>
+<div class="exercise"><p class="series-example-question"><strong>4．収束条件と未知数</strong></p><div>次の無限等比級数が収束するような \(x\) の値の範囲を求め、収束するときの和を求めなさい。<div class="series-math">\(\displaystyle (x-1)+(x-1)(x+1)+(x-1)(x+1)^2+\cdots\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(x=1\) のときはすべての項が \(0\) なので、和 \(0\) に収束します。</p><p>\(x\ne1\) のときは \(|x+1|&lt;1\) より \(-2&lt;x&lt;0\)。このとき \(\displaystyle S=\dfrac{x-1}{1-(x+1)}=\dfrac{1-x}{x}\) です。</p><p>したがって、\(-2&lt;x&lt;0\) または \(x=1\) です。</p></details></div>
+<div class="exercise"><p class="series-example-question"><strong>5．根号を含む無限等比級数</strong></p><div>次の無限級数の収束・発散を調べ、収束するときはその和を求めなさい。<div class="series-math">\(\displaystyle 1+(2-\sqrt3)+(7-4\sqrt3)+\cdots\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>公比は \(2-\sqrt3\) で、\(0&lt;2-\sqrt3&lt;1\) より収束します。</p><div class="series-math">\(\displaystyle S=\dfrac1{\sqrt3-1}=\dfrac{\sqrt3+1}{2}\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>6．図形への応用</strong></p><div>一辺が \(6\) の正方形から始め、次々に一辺を前の正方形の \(\dfrac13\) 倍にした正方形を作ります。これらの正方形の面積の総和を求めなさい。</div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>最初の面積は \(36\)、面積の公比は \(\dfrac19\) なので、</p><div class="series-math">\(\displaystyle S=\dfrac{36}{1-\dfrac19}=\dfrac{81}{2}\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>7．循環小数</strong></p><div>無限等比級数を利用して循環小数 \(0.\dot1\dot8=0.181818\cdots\) を分数で表しなさい。</div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="series-math">\(\displaystyle 0.18+0.0018+\cdots=\dfrac{\dfrac{18}{100}}{1-\dfrac1{100}}=\dfrac2{11}\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>8．線形性</strong></p><div>次の無限級数の和を求めなさい。<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\left(\dfrac3{2^n}+\dfrac2{3^n}\right)\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>各無限等比級数は収束するので、</p><div class="series-math">\(\displaystyle 3\sum_{n=1}^{\infty}\dfrac1{2^n}+2\sum_{n=1}^{\infty}\dfrac1{3^n}=3+1=4\)</div></details></div>
+<div class="exercise"><p class="series-example-question"><strong>9．一般項の極限</strong></p><div>次の無限級数の収束・発散を調べなさい。<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac{3n^2+1}{n^2+2}\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>一般項の極限は \(3\) であり、\(0\) に収束しないので発散します。</p></details></div>
+<div class="exercise"><p class="series-example-question"><strong>10．部分和の評価</strong></p><div>次の無限級数の収束・発散を調べなさい。<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1{n^2+3}\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>各項は正なので部分和は単調増加です。また、\(k\geqq2\) のとき、</p><div class="series-math">\(\displaystyle \dfrac1{k^2+3}&lt;\dfrac1{k(k-1)}=\dfrac1{k-1}-\dfrac1k\)</div><p>よって \(n\geqq2\) ならば、</p><div class="series-math">\(\displaystyle S_n&lt;\dfrac14+1-\dfrac1n&lt;\dfrac54\)</div><p>\(S_1=\dfrac14\) も含め、上に有界なので収束します。</p></details></div>
+<div class="exercise"><p class="series-example-question"><strong>11．偶数番目と奇数番目の部分和</strong></p><div>次の無限級数の収束・発散を調べなさい。収束するときはその和を求めなさい。<div class="series-math">\(\displaystyle 1-\dfrac12+\dfrac12-\dfrac13+\dfrac13-\dfrac14+\cdots\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="series-math">\(\displaystyle S_{2n}=1-\dfrac1{n+1},\qquad S_{2n-1}=1\)</div><p>偶数番目と奇数番目の部分和がともに \(1\) に収束するので、無限級数の和は \(1\) です。</p></details></div>
+<div class="exercise"><p class="series-example-question"><strong>12．括弧と収束・発散</strong></p><div>次の二つの無限級数の収束・発散をそれぞれ調べなさい。<div class="series-math">\(\displaystyle (1)\ 2-2+2-2+\cdots\)</div><div class="series-math">\(\displaystyle (2)\ (2-2)+(2-2)+\cdots\)</div></div><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>（1）\(S_{2n}=0\)、\(S_{2n-1}=2\) より、発散します。</p><p>（2）括弧ごとの項はすべて \(0\) なので、和 \(0\) に収束します。</p></details></div></div></section>
 <nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
-<h2>まとめ</h2>
-<p>無限級数は部分和の極限で定義します。一般項が0に近づくことだけでは収束を判定できません。</p>
+<h2>学習のまとめ</h2>
+<div class="series-geometric-grid">
+<div>
+<h3>無限級数の和の求め方</h3>
+<ul>
+<li>部分和 \(\displaystyle S_n=\sum_{k=1}^{n}a_k\) が有限の値 \(S\) に収束するとき、無限級数の和は \(\displaystyle\sum_{n=1}^{\infty}a_n=S\) です。</li>
+<li>部分分数分解や有理化によって部分和を簡単にし、その極限を求めます。</li>
+<li>初項 \(a\ne0\)、公比 \(r\) の無限等比級数は \(|r|&lt;1\) のときに限り収束し、和は \(\displaystyle\dfrac a{1-r}\) です。\(a=0\) ならば公比に関係なく和は \(0\) です。</li>
+<li>それぞれ収束する無限級数について、和や定数倍の線形性を利用できます。</li>
+</ul>
+</div>
+<div>
+<h3>収束・発散の判定</h3>
+<ul>
+<li>無限級数が収束するならば \(\displaystyle\lim_{n\to\infty}a_n=0\) です。対偶は成り立ちますが、逆は一般には成り立ちません。</li>
+<li>部分和が単調増加で上に有界、または単調減少で下に有界ならば、無限級数は収束します。</li>
+<li>偶数番目と奇数番目の部分和が同じ有限の極限値に収束するとき、無限級数は収束します。</li>
+<li>括弧でまとめた級数が収束しても、元の無限級数が収束するとは限りません。</li>
+</ul>
+</div></div>
 </section>
 </main><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
