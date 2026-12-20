@@ -152,6 +152,15 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 @media(min-width:900px){.rc-visualizer .rc-live{flex-wrap:nowrap}.rc-visualizer .rc-graph-controls{flex-wrap:nowrap}.rc-visualizer .rc-initial-control{margin-left:auto}}
 @media(max-width:720px){.rc-visualizer .rc-live{gap:3px 8px}.rc-visualizer .rc-live-values{flex-basis:100%}.rc-visualizer #rc-status{border-left:0;padding-left:0}.rc-visualizer .rc-initial-control{max-width:none}}
 .rc-visualizer .rc-live-term-number{margin:0 .12em;font-variant-numeric:tabular-nums}
+
+/* 漸化式を選択 → 初項を設定 → 作図開始 */
+.rc-visualizer button.rc-mode-card{font:inherit;color:#19334e;cursor:pointer;justify-content:center;text-align:center;appearance:none;-webkit-appearance:none}
+.rc-visualizer button.rc-mode-card.is-selected{color:#174c7b}
+.rc-visualizer button.rc-mode-card:focus-visible{outline:2px solid #176ba6;outline-offset:2px}
+.rc-visualizer .rc-graph-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+.rc-visualizer .rc-initial-control{width:100%;max-width:340px;min-width:0;margin:0}
+.rc-visualizer .rc-buttons{justify-content:flex-start;justify-self:start;flex-wrap:wrap}
+@media(max-width:720px){.rc-visualizer .rc-graph-controls{grid-template-columns:1fr;gap:8px}.rc-visualizer .rc-initial-control{max-width:100%}}
 </style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <h3 class="rc-intro-heading">（1）具体例</h3>
@@ -171,8 +180,8 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <h3 class="rc-intro-heading">（2）いろいろな漸化式のグラフ</h3>
 <p>それでは、いろいろな漸化式についてグラフの変化を見てみましょう。</p>
 <p>初項 \(a_1\) と関数 \(f(x)\) によって定められる漸化式 \(a_{n+1}=f(a_n)\) を考えます。<br>グラフ \(y=f(x)\) で \(x=a_n\) のときの \(y\) の値 \(a_{n+1}\) を読み取り、直線 \(y=x\) を利用してその値を次の \(x\) 座標に移します。この操作を繰り返すと、数列の各項を作図できます。</p>
-<p>それぞれの漸化式について、初項を不動点より小さい値、等しい値、大きい値に変えて作図し、数列の変化を比べてみましょう。</p><div class="rc-visualizer"><div class="rc-mode-grid" role="group" aria-label="漸化式を選んで作図"><div class="rc-mode-card is-selected" data-rc-mode="affine"><span class="rc-mode-formula">\(a_{n+1}=\dfrac12a_n+3\)</span><button type="button" class="rc-mode-play" data-rc-play="affine" aria-label="漸化式1の作図開始" aria-pressed="true">▶</button></div><div class="rc-mode-card" data-rc-mode="away"><span class="rc-mode-formula">\(a_{n+1}=2a_n-3\)</span><button type="button" class="rc-mode-play" data-rc-play="away" aria-label="漸化式2の作図開始" aria-pressed="false">▶</button></div><div class="rc-mode-card" data-rc-mode="sqrt"><span class="rc-mode-formula">\(a_{n+1}=\sqrt{2+a_n}\)</span><button type="button" class="rc-mode-play" data-rc-play="sqrt" aria-label="漸化式3の作図開始" aria-pressed="false">▶</button></div><div class="rc-mode-card" data-rc-mode="osc"><span class="rc-mode-formula">\(a_{n+1}=\dfrac3{a_n+2}\)</span><button type="button" class="rc-mode-play" data-rc-play="osc" aria-label="漸化式4の作図開始" aria-pressed="false">▶</button></div></div>
-<div class="rc-graph-controls"><div class="rc-buttons"><button type="button" id="rc-play">作図開始</button><button type="button" id="rc-stop" disabled>停止</button><button type="button" id="rc-step">1項進む</button><button type="button" id="rc-reset">初期状態に戻す</button></div><div class="rc-initial-control"><label for="rc-initial">初項 \(a_1\)：<output id="rc-initial-val">1.0</output></label><input id="rc-initial" type="range" min="0" max="10" step="0.25" value="1"></div></div>
+<p>それぞれの漸化式について、初項を不動点より小さい値、等しい値、大きい値に変えて作図し、数列の変化を比べてみましょう。</p><div class="rc-visualizer"><div class="rc-mode-grid" role="group" aria-label="漸化式を選択"><button type="button" class="rc-mode-card is-selected" data-rc-mode="affine" data-rc-select="affine" aria-pressed="true" aria-label="漸化式1を選択"><span class="rc-mode-formula">\(a_{n+1}=\dfrac12a_n+3\)</span></button><button type="button" class="rc-mode-card" data-rc-mode="away" data-rc-select="away" aria-pressed="false" aria-label="漸化式2を選択"><span class="rc-mode-formula">\(a_{n+1}=2a_n-3\)</span></button><button type="button" class="rc-mode-card" data-rc-mode="sqrt" data-rc-select="sqrt" aria-pressed="false" aria-label="漸化式3を選択"><span class="rc-mode-formula">\(a_{n+1}=\sqrt{2+a_n}\)</span></button><button type="button" class="rc-mode-card" data-rc-mode="osc" data-rc-select="osc" aria-pressed="false" aria-label="漸化式4を選択"><span class="rc-mode-formula">\(a_{n+1}=\dfrac3{a_n+2}\)</span></button></div>
+<div class="rc-graph-controls"><div class="rc-initial-control"><label for="rc-initial">初項 \(a_1\)：<output id="rc-initial-val">1.0</output></label><input id="rc-initial" type="range" min="0" max="10" step="0.25" value="1"></div><div class="rc-buttons"><button type="button" id="rc-play">作図開始</button><button type="button" id="rc-stop" disabled>停止</button><button type="button" id="rc-step">1項進む</button><button type="button" id="rc-reset">初期状態に戻す</button></div></div>
 <div class="rc-grid rc-graph-pair">
 <div class="rc-plot-card"><h3>漸化式と関数のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=f(x)\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div><svg id="rc-cobweb" viewBox="0 0 450 410" role="img" aria-label="関数のグラフと直線y=xを用いた漸化式の作図"></svg></div>
 <div class="rc-plot-card"><h3>数列の各項のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(a_n\)</span><span><i class="rc-line-red"></i>不動点の値</span></div><svg id="rc-sequence" viewBox="0 0 450 410" role="img" aria-label="漸化式で定まる数列の各項のグラフ"></svg></div></div>
@@ -249,7 +258,7 @@ const modes={
  osc:{f:x=>3/(x+2),fixed:1,lo:0,hi:3,ticks:[0,.5,1,1.5,2,2.5,3],initial:2.5,min:0,max:3,step:.1},
  away:{f:x=>2*x-3,fixed:3,lo:-9,hi:15,ticks:[-9,-6,-3,0,3,6,9,12,15],initial:4,min:2,max:4,step:.1}
 };
-const modeCards=Array.from(document.querySelectorAll("[data-rc-mode]")),modeButtons=Array.from(document.querySelectorAll("[data-rc-play]")),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
+const modeCards=Array.from(document.querySelectorAll("[data-rc-mode]")),modeButtons=Array.from(document.querySelectorAll("[data-rc-select]")),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
 const svg1=$("rc-cobweb"),svg2=$("rc-sequence"),status=$("rc-status"),values=$("rc-values");
 const blue="#176ba6",red="#bf444b",orange="#dc832c",axis="#526b7d";
 const maxN=12;
@@ -338,7 +347,7 @@ function fmt(x){return Number.isFinite(x)?(Math.abs(x)<1e-10?"0":String(Math.rou
 function render(){
  graph();sequence();
  for(const card of modeCards)card.classList.toggle("is-selected",card.dataset.rcMode===modeKey);
- for(const btn of modeButtons)btn.setAttribute("aria-pressed",String(btn.dataset.rcPlay===modeKey));
+ for(const btn of modeButtons)btn.setAttribute("aria-pressed",String(btn.dataset.rcSelect===modeKey));
  $("rc-initial-note").textContent=initialNote();
  $("rc-initial-val").textContent=fmt(terms[0]);
  $("rc-term-index-label").textContent=terms.length;
@@ -365,7 +374,7 @@ function setInitial(useDefault){
  terms=[Number(slider.value)];render();
 }
 function startPlay(){if(timer!==null||finished)return;message="";timer=setInterval(advance,650);render();}
-for(const btn of modeButtons)btn.addEventListener("click",()=>{const key=btn.dataset.rcPlay;if(key!==modeKey){modeKey=key;mode=modes[key];setInitial(true);}else setInitial(false);startPlay();});
+for(const btn of modeButtons)btn.addEventListener("click",()=>{const key=btn.dataset.rcSelect;if(key!==modeKey){modeKey=key;mode=modes[key];setInitial(true);}else setInitial(false);});
 slider.addEventListener("input",()=>setInitial(false));
 play.addEventListener("click",startPlay);
 stopButton.addEventListener("click",()=>{clear();message="停止中";render();});
