@@ -323,6 +323,12 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .geom-general-results .geom-general-c{background:#f0f7ff;color:#194a70}
 .geom-general-results .geom-general-d{background:#fff4f4;color:#943d44}
 @media(max-width:740px){.geom-general-cases{grid-template-columns:1fr;gap:6px}.geom-general-cases>div:nth-child(even){border-left:0;padding-left:0}.geom-general-summary{padding:10px}}
+</style>
+<style id="geom-convergence-style">
+#md3-main .geom-convergence-condition{border-top:1px solid #9dc4e4;margin-top:15px;padding:13px 5px 0;color:#19334e}
+#md3-main .geom-convergence-condition h4{color:#174c7b;font-size:17px;margin:0 0 8px;font-weight:700}
+#md3-main .geom-convergence-condition p{margin:5px 0}
+.geom-convergence-formula{padding:6px 0 6px 1em;line-height:1.9;overflow-x:auto;overflow-y:hidden}
 </style></head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限等比数列</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限等比数列の収束と発散の理解</h2><p>初項と公比から数列の一般項を表し、公比の値と収束・発散の関係をグラフで確かめます。<br/>公比の値に応じて、無限等比数列の極限を正しく求められるようにします。</p></section>
@@ -468,7 +474,15 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <tr><th scope="row">\(r=1\)</th><td colspan="2" class="geom-general-c">\(\displaystyle\lim_{n\to\infty}ar^{n-1}=a\)</td></tr>
 <tr><th scope="row">\(|r|&lt;1\)</th><td colspan="2" class="geom-general-c">\(\displaystyle\lim_{n\to\infty}ar^{n-1}=0\)</td></tr>
 <tr><th scope="row">\(r\leqq-1\)</th><td colspan="2" class="geom-general-d">振動して発散（極限なし）</td></tr>
-</tbody></table></div></div>
+</tbody></table></div>
+<div class="geom-convergence-condition">
+<h4>無限等比数列の収束条件</h4>
+<p>初項 \(a\ne0\) のとき、無限等比数列 \(\{ar^{n-1}\}\) が収束するための必要十分条件は</p>
+<div class="geom-convergence-formula">\(\displaystyle -1&lt;r\leqq1\)</div>
+<p>です。その極限値は</p>
+<div class="geom-convergence-formula">\(\displaystyle\lim_{n\to\infty}ar^{n-1}=\begin{cases}0&amp;(-1&lt;r&lt;1)\\a&amp;(r=1)\end{cases}\)</div>
+<p>となります。ただし、\(a=0\) のときは、公比 \(r\) の値によらず \(0\) に収束します。</p>
+</div></div>
 </section>
 <section class="paper"><span class="pill">動く図形</span><h2>3．グラフで収束・発散を観察する</h2>
 <p>初項 \(a=1\) とし、公比 \(r\) と項数を変更しましょう。<strong>青い点</strong>が数列の各項を表します。初期状態でもグラフが表示されるSVG方式です。</p>
