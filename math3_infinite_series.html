@@ -366,7 +366,56 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <p>よって、この無限級数は<strong>収束</strong>します。</p>
 </div></div>
 </section>
-<section class="paper"><h2 id="hs-practice">5．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
+<section class="paper"><h2>5．偶数番目と奇数番目の部分和</h2>
+<p>無限級数の収束・発散を調べるために、部分和の数列 \(\{S_n\}\) を偶数番目の数列 \(\{S_{2n}\}\) と奇数番目の数列 \(\{S_{2n-1}\}\) に分けて考えます。</p>
+<div class="series-geometric-grid">
+<div>
+<div class="series-key"><h4>部分和の収束条件</h4>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_{2n}=\lim_{n\to\infty}S_{2n-1}=S\)</div>
+<p>が成り立つとき、\(\displaystyle\lim_{n\to\infty}S_n=S\) となり、無限級数は収束します。</p>
+<p>逆に、無限級数が収束するならば、偶数番目と奇数番目の部分和は同じ極限値に収束します。</p>
+</div>
+<p>すべての部分和は偶数番目か奇数番目のどちらかであるため、両方が同じ値に近づけば、部分和全体もその値に近づきます。</p>
+</div>
+<div>
+<table class="series-table series-geometric-table"><thead><tr><th scope="col">偶数番目と奇数番目の部分和</th><th scope="col">無限級数</th></tr></thead><tbody>
+<tr><td>同じ有限の極限値に収束する</td><td>収束</td></tr>
+<tr><td>異なる極限値に収束する</td><td>発散</td></tr>
+<tr><td>少なくとも一方が発散する</td><td>発散</td></tr>
+</tbody></table>
+<p>ここで調べているのは一般項 \(\{a_n\}\) ではなく、<strong>部分和 \(\{S_n\}\)</strong> の極限です。</p>
+</div></div>
+<div class="series-geometric-grid">
+<div class="series-example">
+<p class="series-example-question"><strong>例題13</strong>　次の無限級数の収束・発散を調べ、収束するときはその和を求めなさい。</p>
+<div class="series-math">\(\displaystyle 1-\dfrac12+\dfrac14-\dfrac18+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>部分和を順に書き出すと、</p>
+<div class="series-math">\(\displaystyle S_1=1,\quad S_2=\dfrac12,\quad S_3=\dfrac34,\quad S_4=\dfrac58,\quad\cdots\)</div>
+<p>初項 \(1\)、公比 \(-\dfrac12\) の等比数列の和より、</p>
+<div class="series-math">\(\displaystyle S_n=\dfrac{1-\left(-\dfrac12\right)^n}{1+\dfrac12}=\dfrac23\left\{1-\left(-\dfrac12\right)^n\right\}\)</div>
+<p>偶数番目の部分和は、</p>
+<div class="series-math">\(\displaystyle S_{2n}=\dfrac23\left\{1-\left(\dfrac12\right)^{2n}\right\}\longrightarrow\dfrac23\)</div>
+<p>奇数番目の部分和は、</p>
+<div class="series-math">\(\displaystyle S_{2n-1}=\dfrac23\left\{1+\left(\dfrac12\right)^{2n-1}\right\}\longrightarrow\dfrac23\)</div>
+<p>したがって、\(n\to\infty\) のとき両方の極限値が一致するので、無限級数は<strong>収束</strong>し、その和は \(\dfrac23\) です。</p>
+</div>
+<div class="series-example">
+<p class="series-example-question"><strong>例題14</strong>　次の無限級数の収束・発散を調べなさい。</p>
+<div class="series-math">\(\displaystyle 1-1+1-1+\cdots\)</div>
+<p class="series-answer"><strong>解答</strong></p>
+<p>部分和を順に書き出すと、</p>
+<div class="series-math">\(\displaystyle S_1=1,\quad S_2=0,\quad S_3=1,\quad S_4=0,\quad\cdots\)</div>
+<p>偶数番目の部分和は、</p>
+<div class="series-math">\(\displaystyle S_{2n}=0\)</div>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_{2n}=0\)</div>
+<p>奇数番目の部分和は、</p>
+<div class="series-math">\(\displaystyle S_{2n-1}=1\)</div>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_{2n-1}=1\)</div>
+<p>したがって、偶数番目と奇数番目の部分和の極限値が異なるので、部分和全体の極限は存在しません。この無限級数は<strong>発散</strong>します。</p>
+</div></div>
+</section>
+<section class="paper"><h2 id="hs-practice">6．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
 <nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
 <h2>まとめ</h2>
