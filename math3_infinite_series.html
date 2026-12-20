@@ -322,9 +322,26 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 </div></div>
 <h3>（2）逆は成り立つか</h3>
 <p>一般項が \(0\) に収束するからといって、無限級数が収束するとは限りません。</p>
-<p>例えば、調和級数</p>
-<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1n=1+\dfrac12+\dfrac13+\cdots\)</div>
-<p>では \(\displaystyle\lim_{n\to\infty}\dfrac1n=0\) ですが、無限級数は発散します。</p>
+<p>例えば、次の無限級数を考えます。</p>
+<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}(\sqrt{n+1}-\sqrt n)\)</div>
+<div class="series-geometric-grid">
+<div>
+<h4>一般項の極限</h4>
+<p>一般項を有理化すると、</p>
+<div class="series-math">\(\displaystyle a_n=\sqrt{n+1}-\sqrt n=\dfrac{1}{\sqrt{n+1}+\sqrt n}\)</div>
+<p>したがって、</p>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}a_n=0\)</div>
+<p>となります。</p>
+</div>
+<div>
+<h4>部分和の極限</h4>
+<p>第 \(n\) 項までの部分和は、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}S_n&amp;=(\sqrt2-1)+(\sqrt3-\sqrt2)+\cdots\\&amp;\quad+(\sqrt{n+1}-\sqrt n)\\&amp;=\sqrt{n+1}-1\end{aligned}\)</div>
+<p>したがって、</p>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_n=+\infty\)</div>
+<p>となり、無限級数は発散します。</p>
+</div></div>
+<p>このように、一般項が \(0\) に収束しても、部分和は発散することがあります。</p>
 <p>したがって、\(\displaystyle\lim_{n\to\infty}a_n=0\) は無限級数が収束するための<strong>必要条件</strong>ですが、<strong>十分条件ではありません</strong>。</p>
 </section>
 <section class="paper"><h2 id="hs-practice">5．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
