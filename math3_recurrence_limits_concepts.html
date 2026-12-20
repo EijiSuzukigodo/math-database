@@ -80,16 +80,16 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 .rc-svg-math{font-family:Georgia,"Times New Roman",serif;fill:#34465a;font-size:15px}
 @media(max-width:720px){.rc-grid{grid-template-columns:1fr}.rc-graph-controls{grid-template-columns:1fr}.rc-plot-card{max-width:560px;margin:auto;width:100%}}
 @media(max-width:580px){.rc-rule,.rc-card{padding:12px}.rc-table th,.rc-table td{padding:7px}}
-.rc-initial-table{min-width:700px}.rc-initial-table th,.rc-initial-table td{line-height:1.9;vertical-align:middle}.rc-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0}.rc-mode-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid #d4e3f0;border-radius:8px;background:#fff;min-height:62px;box-sizing:border-box}.rc-mode-card.is-selected{border:2px solid #176ba6;background:#e9f4ff;padding:9px 13px}.rc-mode-formula{min-width:0;font-size:17px}.rc-mode-play,.rc-view-buttons button{white-space:nowrap;border:1px solid #a9c6df;background:#fff;color:#175988;padding:8px 12px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}.rc-mode-card.is-selected .rc-mode-play,.rc-view-buttons button[aria-pressed=true]{background:#176ba6;color:#fff;border-color:#176ba6}.rc-view-buttons{display:flex;flex-wrap:wrap;gap:8px}.rc-note#rc-view-note{margin:0 0 8px;min-height:24px}#rc-initial-note{color:#174c7b;font-weight:600;margin-top:4px;min-height:24px}@media(max-width:640px){.rc-mode-grid{grid-template-columns:1fr}.rc-mode-card{min-height:56px}.rc-mode-formula{font-size:16px}}</style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
+.rc-zoom-level{font-size:14px;color:#174c7b;text-align:center;font-variant-numeric:tabular-nums;min-height:23px;margin:0 0 3px}.rc-initial-table{min-width:700px}.rc-initial-table th,.rc-initial-table td{line-height:1.9;vertical-align:middle}.rc-mode-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin:14px 0}.rc-mode-card{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border:1px solid #d4e3f0;border-radius:8px;background:#fff;min-height:62px;box-sizing:border-box}.rc-mode-card.is-selected{border:2px solid #176ba6;background:#e9f4ff;padding:9px 13px}.rc-mode-formula{min-width:0;font-size:17px}.rc-mode-play,.rc-view-buttons button{white-space:nowrap;border:1px solid #a9c6df;background:#fff;color:#175988;padding:8px 12px;border-radius:7px;font:inherit;font-weight:700;cursor:pointer;min-height:42px}.rc-mode-card.is-selected .rc-mode-play,.rc-view-buttons button[aria-pressed=true]{background:#176ba6;color:#fff;border-color:#176ba6}.rc-view-buttons{display:flex;flex-wrap:wrap;gap:8px}.rc-note#rc-view-note{margin:0 0 8px;min-height:24px}#rc-initial-note{color:#174c7b;font-weight:600;margin-top:4px;min-height:24px}@media(max-width:640px){.rc-mode-grid{grid-template-columns:1fr}.rc-mode-card{min-height:56px}.rc-mode-formula{font-size:16px}}</style></head><body><header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>漸化式と極限の考え方</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header>
 <main class="wrap" id="md3-main" data-hs-lesson=""><section aria-label="授業のねらい" class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">漸化式が収束する仕組みと特性方程式の意味</h2><p>漸化式とグラフの関係を調べ、不動点や特性方程式がどのような意味をもつのか理解します。<br/>一般項を求めなくても、単調性・有界性や不動点との差の評価を利用して、収束を示し極限値を求められるようにします。</p></section><section class="paper"><h2 id="hs-explanation">1．漸化式をグラフで考える</h2>
 <p>初項 \(a_1\) と関数 \(f(x)\) によって定められる漸化式</p><div class="rc-center">\(\displaystyle a_{n+1}=f(a_n)\)</div>
 <p>を考えます。グラフ \(y=f(x)\) で \(x=a_n\) のときの \(y\) の値 \(a_{n+1}\) を読み取り、直線 \(y=x\) を利用してその値を次の \(x\) 座標に移します。この操作を繰り返すと、数列の各項を作図できます。</p>
 <p>それぞれの漸化式について、初項を不動点より小さい値、等しい値、大きい値に変えて作図し、数列の変化を比べてみましょう。</p><div class="rc-mode-grid" role="group" aria-label="漸化式を選んで作図"><div class="rc-mode-card is-selected" data-rc-mode="sqrt"><span class="rc-mode-formula">\(a_{n+1}=\sqrt{2+a_n}\)</span><button type="button" class="rc-mode-play" data-rc-play="sqrt" aria-label="漸化式1の作図開始" aria-pressed="true">▶ 再生</button></div><div class="rc-mode-card" data-rc-mode="affine"><span class="rc-mode-formula">\(a_{n+1}=\dfrac12a_n+3\)</span><button type="button" class="rc-mode-play" data-rc-play="affine" aria-label="漸化式2の作図開始" aria-pressed="false">▶ 再生</button></div><div class="rc-mode-card" data-rc-mode="osc"><span class="rc-mode-formula">\(a_{n+1}=\dfrac3{a_n+2}\)</span><button type="button" class="rc-mode-play" data-rc-play="osc" aria-label="漸化式3の作図開始" aria-pressed="false">▶ 再生</button></div><div class="rc-mode-card" data-rc-mode="away"><span class="rc-mode-formula">\(a_{n+1}=2a_n-3\)</span><button type="button" class="rc-mode-play" data-rc-play="away" aria-label="漸化式4の作図開始" aria-pressed="false">▶ 再生</button></div></div>
-<div class="rc-graph-controls"><div><label for="rc-initial">初項 \(a_1\)：<output id="rc-initial-val">1.0</output></label><input id="rc-initial" type="range" min="0" max="4" step="0.1" value="1"></div><div><label>グラフの表示範囲</label><div class="rc-view-buttons" role="group" aria-label="グラフの表示範囲"><button type="button" id="rc-common" aria-pressed="true">共通スケール</button><button type="button" id="rc-focus" aria-pressed="false">不動点付近を拡大</button></div></div></div>
+<div class="rc-graph-controls"><div><label for="rc-initial">初項 \(a_1\)：<output id="rc-initial-val">1.0</output></label><input id="rc-initial" type="range" min="0" max="4" step="0.1" value="1"></div><div><label>グラフの表示範囲</label><div class="rc-view-buttons" role="group" aria-label="グラフの表示範囲"><button type="button" id="rc-common" aria-pressed="true">共通スケール</button><button type="button" id="rc-focus" aria-pressed="false">不動点付近を拡大</button><button type="button" id="rc-autozoom" aria-pressed="false">自動拡大（左図）</button></div></div></div>
 <div class="rc-buttons"><button type="button" id="rc-play">作図開始</button><button type="button" id="rc-stop" disabled>停止</button><button type="button" id="rc-step">1項進む</button><button type="button" id="rc-reset">初期状態に戻す</button></div>
 <p class="rc-note" id="rc-view-note">4つの漸化式を同じ目盛りで比較できます。</p><div class="rc-grid">
-<div class="rc-plot-card"><h3>漸化式と関数のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=f(x)\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div><svg id="rc-cobweb" viewBox="0 0 450 410" role="img" aria-label="関数のグラフと直線y=xを用いた漸化式の作図"></svg></div>
-<div class="rc-plot-card"><h3>数列の各項のグラフ</h3><div class="rc-legend"><span><i class="rc-line-blue"></i>\(a_n\)</span><span><i class="rc-line-red"></i>不動点の値</span></div><svg id="rc-sequence" viewBox="0 0 450 410" role="img" aria-label="漸化式で定まる数列の各項のグラフ"></svg></div></div>
+<div class="rc-plot-card"><h3>漸化式と関数のグラフ</h3><div id="rc-zoom-level" class="rc-zoom-level" aria-live="off">共通スケール</div><div class="rc-legend"><span><i class="rc-line-blue"></i>\(y=f(x)\)</span><span><i class="rc-line-red"></i>\(y=x\)</span><span><i class="rc-line-orange"></i>項の移動</span></div><svg id="rc-cobweb" viewBox="0 0 450 410" role="img" aria-label="関数のグラフと直線y=xを用いた漸化式の作図"></svg></div>
+<div class="rc-plot-card"><h3>数列の各項のグラフ</h3><div id="rc-seq-level" class="rc-zoom-level">共通スケール</div><div class="rc-legend"><span><i class="rc-line-blue"></i>\(a_n\)</span><span><i class="rc-line-red"></i>不動点の値</span></div><svg id="rc-sequence" viewBox="0 0 450 410" role="img" aria-label="漸化式で定まる数列の各項のグラフ"></svg></div></div>
 <div class="rc-live" aria-live="polite"><div class="rc-live-values" id="rc-values">第1項：a₁ = 1</div><div id="rc-status">作図開始、または1項進むを押してください。</div><div id="rc-initial-note"></div></div>
 <p>青い曲線と赤い直線の交点は \(f(x)=x\) を満たす点です。その \(x\) 座標を<strong>不動点</strong>（固定点）といいます。グラフから近づくように見える場合も、数学的に収束を確かめることが大切です。</p><div class="rc-rule"><h3>初項による数列の変化のまとめ</h3>
 <p>初項を不動点より小さい値、等しい値、大きい値に変えたとき、数列の変化と極限は次のようになります。</p>
@@ -163,14 +163,52 @@ const modes={
  osc:{f:x=>3/(x+2),fixed:1,lo:0,hi:3,ticks:[0,1,2,3],initial:2.5,min:0,max:3,step:.1},
  away:{f:x=>2*x-3,fixed:3,lo:-3,hi:12,ticks:[-3,0,3,6,9,12],initial:4,min:2,max:4,step:.1}
 };
-const modeCards=Array.from(document.querySelectorAll("[data-rc-mode]")),modeButtons=Array.from(document.querySelectorAll("[data-rc-play]")),commonButton=$("rc-common"),focusButton=$("rc-focus"),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
+const modeCards=Array.from(document.querySelectorAll("[data-rc-mode]")),modeButtons=Array.from(document.querySelectorAll("[data-rc-play]")),commonButton=$("rc-common"),focusButton=$("rc-focus"),autoButton=$("rc-autozoom"),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
 const svg1=$("rc-cobweb"),svg2=$("rc-sequence"),status=$("rc-status"),values=$("rc-values");
 const blue="#176ba6",red="#bf444b",orange="#dc832c",axis="#526b7d";
 const maxN=12;
-let modeKey="sqrt",mode=modes.sqrt,terms=[1],timer=null,finished=false,message="",focused=false;
+let modeKey="sqrt",mode=modes.sqrt,terms=[1],timer=null,finished=false,message="",focused=false,autoZoom=false,zoomRadius=8,zoomStart=8,zoomFrame=null;
 const commonView={lo:-4,hi:12,ticks:[-4,-2,0,2,4,6,8,10,12]};
 const focusViews={sqrt:{lo:0,hi:4,ticks:[0,1,2,3,4]},affine:{lo:4,hi:8,ticks:[4,5,6,7,8]},osc:{lo:0,hi:2,ticks:[0,.5,1,1.5,2]},away:{lo:1,hi:5,ticks:[1,2,3,4,5]}};
 const view=()=>focused?focusViews[modeKey]:commonView;
+const zoomEnabled=()=>autoZoom&&modeKey!=="away";
+function zoomTarget(){
+ const a=mode.fixed;
+ if(Math.abs(terms[0]-a)<1e-12)return 1;
+ const k=terms.length-1,err=Math.max(Math.abs(terms[k]-a),Math.abs(terms[Math.max(0,k-1)]-a));
+ return Math.max(1e-6,err*1.65);
+}
+function zoomTick(radius){
+ const desired=radius/2,base=10**Math.floor(Math.log10(desired));
+ return [1,2,5,10].map(v=>v*base).find(v=>v>=desired);
+}
+function leftView(){
+ if(!zoomEnabled())return view();
+ const a=mode.fixed,r=zoomRadius,step=zoomTick(r),ticks=[];
+ for(let i=-2;i<=2;i++)if(Math.abs(i*step)<=r*1.000001)ticks.push(Number((a+i*step).toPrecision(12)));
+ return {lo:a-r,hi:a+r,ticks};
+}
+function stopZoom(){if(zoomFrame!==null){cancelAnimationFrame(zoomFrame);zoomFrame=null;}}
+function resetZoom(){stopZoom();zoomStart=zoomRadius=Math.max(1,zoomTarget());}
+function zoomLabel(){
+ $("rc-zoom-level").textContent=zoomEnabled()?"自動拡大："+(zoomStart/zoomRadius).toLocaleString("ja-JP",{maximumFractionDigits:1})+" 倍":focused?"不動点付近（固定）":"共通スケール";
+ $("rc-seq-level").textContent=focused?"不動点付近（固定）":"共通スケール（固定）";
+}
+function animateZoom(){
+ if(!zoomEnabled())return;
+ stopZoom();
+ const target=Math.min(zoomRadius,zoomTarget()),from=zoomRadius;
+ if(target>=from*.999999)return;
+ const start=performance.now();
+ function frame(now){
+  const t=Math.min(1,(now-start)/300);
+  const smooth=t*t*(3-2*t);
+  zoomRadius=from*Math.pow(target/from,smooth);
+  graph();zoomLabel();
+  if(t<1)zoomFrame=requestAnimationFrame(frame);else zoomFrame=null;
+ }
+ zoomFrame=requestAnimationFrame(frame);
+}
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function initialNote(){const a=terms[0],d=a-mode.fixed;if(Math.abs(d)<1e-9)return "初項が不動点なので、すべての項が同じ値の定数列です。";if(modeKey==="away")return d>0?"不動点より上から始まり、正の無限大に発散します。":"不動点より下から始まり、負の無限大に発散します。";if(modeKey==="osc")return (d>0?"不動点より上":"不動点より下")+"から始まり、上下を交互に移りながら収束します。";return d>0?"不動点より上から始まり、単調に減少して収束します。":"不動点より下から始まり、単調に増加して収束します。";}
 function E(parent,name,attrs={},txt){
@@ -188,17 +226,20 @@ function label(parent,x,y,val,anchor="middle",color="#34465a",size=14){
 function dot(parent,x,y,fill=blue,r=3.8){return E(parent,"circle",{cx:x,cy:y,r,fill,stroke:"white","stroke-width":.7});}
 function clip(svg,id,x,y,w,h){const defs=E(svg,"defs"),cp=E(defs,"clipPath",{id});E(cp,"rect",{x,y,width:w,height:h});return E(svg,"g",{"clip-path":"url(#"+id+")"});}
 function graph(){
- svg1.replaceChildren();const vRange=view();
- const L=52,T=20,S=352,R=L+S,B=T+S,X=x=>L+S*(x-vRange.lo)/(vRange.hi-vRange.lo),Y=y=>B-S*(y-vRange.lo)/(vRange.hi-vRange.lo);
+ svg1.replaceChildren();const vRange=leftView();
+ const L=zoomEnabled()?82:52,T=20,S=zoomEnabled()?322:352,R=L+S,B=T+S,X=x=>L+S*(x-vRange.lo)/(vRange.hi-vRange.lo),Y=y=>B-S*(y-vRange.lo)/(vRange.hi-vRange.lo);
  const x0=clamp(X(0),L,R),y0=clamp(Y(0),T,B),g=clip(svg1,"rc-cobweb-clip",L,T,S,S);
  E(svg1,"rect",{x:L,y:T,width:S,height:S,fill:"none",stroke:"#dbe5ee","stroke-width":1});
- line(svg1,L,y0,R+10,y0,axis,1.3);line(svg1,x0,B,x0,T-8,axis,1.3);
- E(svg1,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});E(svg1,"path",{d:"M "+x0+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
- for(const v of vRange.ticks){
-  if(v!==0){line(svg1,X(v),y0-3,X(v),y0+3);label(svg1,X(v),y0+18,v);}
-  if(v!==0){line(svg1,x0-3,Y(v),x0+3,Y(v));label(svg1,x0-8,Y(v)+4,v,"end");}
+ const hasZero=vRange.lo<=0&&vRange.hi>=0,axisY=hasZero?y0:B,axisX=hasZero?x0:L;
+ if(hasZero){
+  line(svg1,L,y0,R+10,y0,axis,1.3);line(svg1,x0,B,x0,T-8,axis,1.3);
+  E(svg1,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});E(svg1,"path",{d:"M "+x0+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
  }
- if(vRange.lo<=0&&vRange.hi>=0)label(svg1,x0-8,y0+16,"O","end");label(svg1,R+15,y0+5,"x","start",axis,16);label(svg1,x0+10,T-5,"y","start",axis,16);
+ for(const v of vRange.ticks){
+  if(!hasZero||v!==0){const txt=Number(v.toPrecision(10));line(svg1,X(v),axisY-3,X(v),axisY+3,axis);label(svg1,X(v),axisY+18,txt,"middle",axis,zoomEnabled()?11.5:14);
+   line(svg1,axisX-3,Y(v),axisX+3,Y(v),axis);label(svg1,axisX-8,Y(v)+4,txt,"end",axis,zoomEnabled()?11.5:14);}
+ }
+ if(hasZero)label(svg1,x0-8,y0+16,"O","end");label(svg1,R+15,axisY+5,"x","start",axis,16);label(svg1,axisX+10,T-5,"y","start",axis,16);
  line(g,X(vRange.lo),Y(vRange.lo),X(vRange.hi),Y(vRange.hi),red,1.8,"6 5");
  let d="",pen=false;
  for(let i=0;i<=400;i++){
@@ -237,14 +278,14 @@ function sequence(){
 }
 function fmt(x){return Number.isFinite(x)?(Math.abs(x)<1e-10?"0":String(Math.round(x*10000)/10000)):"—";}
 function render(){
- graph();sequence();
+ graph();sequence();zoomLabel();
  for(const card of modeCards)card.classList.toggle("is-selected",card.dataset.rcMode===modeKey);
  for(const btn of modeButtons)btn.setAttribute("aria-pressed",String(btn.dataset.rcPlay===modeKey));
- commonButton.setAttribute("aria-pressed",String(!focused));focusButton.setAttribute("aria-pressed",String(focused));
+ commonButton.setAttribute("aria-pressed",String(!focused&&!autoZoom));focusButton.setAttribute("aria-pressed",String(focused));autoButton.setAttribute("aria-pressed",String(autoZoom));
  $("rc-initial-note").textContent=initialNote();
- const range=view();$("rc-view-note").textContent=(focused?"不動点付近を拡大しています。":"すべて同じ目盛りで比較できます。")+"（"+range.lo+" ～ "+range.hi+"）"+((modeKey==="sqrt"||modeKey==="osc")?" 曲線は x ≥ 0 の範囲を表示します。":"");
+ const range=view();$("rc-view-note").textContent=autoZoom?(modeKey==="away"?"発散する場合は不動点から離れるため、自動拡大せず共通スケールで表示します。":"左図は不動点を中心に自動拡大し、右図は共通スケールのまま表示します。"):(focused?"不動点付近を拡大しています。":"すべて同じ目盛りで比較できます。")+"（"+range.lo+" ～ "+range.hi+"）"+((modeKey==="sqrt"||modeKey==="osc")?" 曲線は x ≥ 0 の範囲を表示します。":"");
  $("rc-initial-val").textContent=fmt(terms[0]);
- values.textContent="第"+terms.length+"項：aₙ = "+fmt(terms[terms.length-1])+"　／　不動点 α = "+mode.fixed;
+ values.textContent="第"+terms.length+"項：aₙ = "+(zoomEnabled()?Number(terms[terms.length-1].toPrecision(10)).toString():fmt(terms[terms.length-1]))+"　／　不動点 α = "+mode.fixed;
  status.textContent=(terms[terms.length-1]<view().lo||terms[terms.length-1]>view().hi?"現在の項はグラフの表示範囲外です。 ":"")+(message||(timer!==null?"作図中です。":terms.length===1?"作図開始、または1項進むを押してください。":"停止中です。"));
  play.disabled=timer!==null||finished;stopButton.disabled=timer===null;stepButton.disabled=timer!==null||finished;
 }
@@ -256,23 +297,23 @@ function advance(){
  terms.push(next);
  if(terms.length>=maxN){finished=true;message="第"+maxN+"項まで作図しました。";clear();}
  else {message="";}
- render();
+ render();animateZoom();
 }
 function setInitial(useDefault){
  clear();finished=false;message="";
  if(useDefault){slider.min=String(mode.min);slider.max=String(mode.max);slider.step=String(mode.step);slider.value=String(mode.initial);}
- terms=[Number(slider.value)];render();
+ terms=[Number(slider.value)];resetZoom();render();
 }
 function startPlay(){if(timer!==null||finished)return;message="";timer=setInterval(advance,650);render();}
 for(const btn of modeButtons)btn.addEventListener("click",()=>{const key=btn.dataset.rcPlay;if(key!==modeKey){modeKey=key;mode=modes[key];setInitial(true);}else setInitial(false);startPlay();});
-commonButton.addEventListener("click",()=>{focused=false;render();});focusButton.addEventListener("click",()=>{focused=true;render();});
+commonButton.addEventListener("click",()=>{stopZoom();autoZoom=false;focused=false;render();});focusButton.addEventListener("click",()=>{stopZoom();autoZoom=false;focused=true;render();});autoButton.addEventListener("click",()=>{autoZoom=true;focused=false;resetZoom();render();});
 slider.addEventListener("input",()=>setInitial(false));
 play.addEventListener("click",startPlay);
-stopButton.addEventListener("click",()=>{clear();message="停止しました。";render();});
+stopButton.addEventListener("click",()=>{clear();stopZoom();message="停止しました。";render();});
 stepButton.addEventListener("click",advance);
 resetButton.addEventListener("click",()=>setInitial(true));
-window.addEventListener("pagehide",clear);
-window.addEventListener("pageshow",e=>{if(e.persisted){clear();message="";render();}});
+window.addEventListener("pagehide",()=>{clear();stopZoom();});
+window.addEventListener("pageshow",e=>{if(e.persisted){clear();stopZoom();message="";render();}});
 setInitial(true);
 })();
 </script><footer id="md3-footer"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
