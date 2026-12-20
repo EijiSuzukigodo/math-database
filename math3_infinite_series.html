@@ -71,6 +71,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 <style>.series-applied-example{margin-top:14px}.series-applied-example>.series-example-question{min-height:0}.series-applied-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.series-applied-grid>div{min-width:0}.series-applied-figure{margin-top:6px}.series-applied-diagram{position:relative;container-type:inline-size;background:#fff;border:1px solid #d6e5f0;border-radius:8px;line-height:1;width:100%;padding:0}.series-applied-diagram svg{display:block;width:100%;height:auto}.series-diagram-label{position:absolute;transform:translate(-50%,-50%);font-size:14px;font-size:clamp(11px,3.6cqw,16px);white-space:nowrap;line-height:1}.series-label-start{transform:translate(0,-50%)}.series-label-end{transform:translate(-100%,-50%)}.series-diagram-caption{text-align:center;font-size:14px;color:#526a80;margin:5px 0 0}@media(max-width:720px){.series-applied-grid{grid-template-columns:1fr;gap:8px}}</style>
 <style>.series-linearity-grid{margin:5px 0 0}.series-linearity-grid .series-key{max-width:none;margin:8px 0}.series-linearity-grid .series-example-question{min-height:0}.series-linearity-grid .series-example{margin:0}</style>
 <style>.series-necessary-grid .series-necessary-rule{max-width:none;margin:0 0 8px;padding:8px 13px}.series-necessary-rule h4{margin:4px 0 5px}.series-necessary-rule h4:not(:first-child){margin-top:12px}.series-necessary-rule p:last-child{margin-bottom:5px}.series-proof-title{color:#174c7b}</style>
+<style>.series-parity-table{min-width:0;margin-top:0;line-height:1.45}.series-parity-table th:nth-child(1){width:auto}.series-parity-table th,.series-parity-table td{padding:4px 7px}.series-parity-table th:last-child,.series-parity-table td:last-child{text-align:center;white-space:nowrap}</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
@@ -378,7 +379,7 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <p>すべての部分和は偶数番目か奇数番目のどちらかであるため、両方が同じ値に近づけば、部分和全体もその値に近づきます。</p>
 </div>
 <div>
-<table class="series-table series-geometric-table"><thead><tr><th scope="col">偶数番目と奇数番目の部分和</th><th scope="col">無限級数</th></tr></thead><tbody>
+<table class="series-table series-geometric-table series-parity-table"><colgroup><col style="width:78%"><col style="width:22%"></colgroup><thead><tr><th scope="col">偶数番目と奇数番目の部分和</th><th scope="col">無限級数</th></tr></thead><tbody>
 <tr><td>同じ有限の極限値に収束する</td><td>収束</td></tr>
 <tr><td>異なる極限値に収束する</td><td>発散</td></tr>
 <tr><td>少なくとも一方が発散する</td><td>発散</td></tr>
