@@ -246,6 +246,28 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 </div>
 <div class="series-applied-figure"><div class="series-applied-diagram"><svg viewBox="0 0 450 242" role="img" aria-label="一辺4、2、1、二分の一と次々に小さくなる正三角形を横に並べた図"><line x1="12" y1="205" x2="430" y2="205" stroke="#526b7d" stroke-width="1.2"/><polygon points="20,205 120,31.794919243112275 220,205" fill="#d4eaff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="220,205 270,118.39745962155614 320,205" fill="#e8f4ff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="320,205 345,161.69872981077808 370,205" fill="#d4eaff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="370,205 382.5,183.34936490538902 395,205" fill="#e8f4ff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="395,205 401.25,194.17468245269453 407.5,205" fill="#d4eaff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="407.5,205 410.625,199.58734122634726 413.75,205" fill="#e8f4ff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><polygon points="413.75,205 415.3125,202.29367061317362 416.875,205" fill="#d4eaff" stroke="#176ba6" stroke-width="1.6" stroke-linejoin="round"/><line x1="420" y1="166" x2="420" y2="213" stroke="#bf444b" stroke-width="1.3" stroke-dasharray="4 4"/><circle cx="420" cy="205" r="3" fill="#bf444b"/></svg><span aria-hidden="true" class="series-diagram-label series-label-center" style="left:26.6667%;top:91.7355%;color:#34465a">\(4\)</span><span aria-hidden="true" class="series-diagram-label series-label-center" style="left:60.0000%;top:91.7355%;color:#34465a">\(2\)</span><span aria-hidden="true" class="series-diagram-label series-label-center" style="left:76.6667%;top:91.7355%;color:#34465a">\(1\)</span><span aria-hidden="true" class="series-diagram-label series-label-center" style="left:85.0000%;top:91.7355%;color:#34465a">\(\dfrac12\)</span><span aria-hidden="true" class="series-diagram-label series-label-center" style="left:93.3333%;top:94.2149%;color:#bf444b">\(8\)</span></div><p class="series-diagram-caption">一辺の長さは \(\dfrac12\) 倍、面積は \(\dfrac14\) 倍ずつになります。</p></div>
 </div></div>
+<div class="series-example series-double-example">
+<p class="series-example-question"><strong>例題9</strong>　次の循環小数を分数で表しなさい。</p>
+<div class="series-math">\(\displaystyle 0.\dot2\dot7=0.272727\cdots\)</div>
+<div class="series-example-grid">
+<div class="series-example-column">
+<p class="series-answer"><strong>解答1　小数点を移動して引く方法（数学Ⅰ）</strong></p>
+<p>\(x=0.272727\cdots\) とおくと、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}100x&amp;=27.272727\cdots\\x&amp;=0.272727\cdots\end{aligned}\)</div>
+<p>第 \(1\) 式から第 \(2\) 式を引くと、</p>
+<div class="series-math">\(\displaystyle 99x=27\)</div>
+<p>したがって、</p>
+<div class="series-math">\(\displaystyle x=\dfrac{27}{99}=\dfrac3{11}\)</div>
+</div>
+<div class="series-example-column">
+<p class="series-answer"><strong>解答2　無限等比級数を利用する方法（数学Ⅲ）</strong></p>
+<p>循環小数を無限級数で表すと、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}0.272727\cdots&amp;=0.27+0.0027+0.000027+\cdots\\
+&amp;=\dfrac{27}{100}+\dfrac{27}{100^2}+\dfrac{27}{100^3}+\cdots\end{aligned}\)</div>
+<p>これは初項 \(\dfrac{27}{100}\)、公比 \(\dfrac1{100}\) の無限等比級数です。</p>
+<p>\(\left|\dfrac1{100}\right|&lt;1\) なので収束し、和は</p>
+<div class="series-math">\(\displaystyle \dfrac{\dfrac{27}{100}}{1-\dfrac1{100}}=\dfrac{27}{99}=\dfrac3{11}\)</div>
+</div></div></div>
 </section>
 <section class="paper"><h2>3．無限級数の収束・発散</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section>
 <section class="paper"><h2 id="hs-practice">4．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div></section>
