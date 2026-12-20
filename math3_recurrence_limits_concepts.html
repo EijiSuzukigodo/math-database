@@ -253,9 +253,9 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 "use strict";
 const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
 const modes={
- sqrt:{f:x=>Math.sqrt(2+x),fixed:2,lo:0,hi:4,ticks:[0,1,2,3,4],initial:1,min:0,max:4,step:.1},
+ sqrt:{f:x=>Math.sqrt(2+x),fixed:2,lo:-2,hi:4,ticks:[-2,-1,0,1,2,3,4],initial:1,min:0,max:4,step:.1},
  affine:{f:x=>.5*x+3,fixed:6,lo:0,hi:10,ticks:[0,2,4,6,8,10],initial:1,min:0,max:10,step:.25},
- osc:{f:x=>3/(x+2),fixed:1,lo:0,hi:3,ticks:[0,.5,1,1.5,2,2.5,3],initial:2.5,min:0,max:3,step:.1},
+ osc:{f:x=>3/(x+2),fixed:1,lo:-1,hi:3,ticks:[-1,-.5,0,.5,1,1.5,2,2.5,3],initial:2.5,min:0,max:3,step:.1},
  away:{f:x=>2*x-3,fixed:3,lo:-9,hi:15,ticks:[-9,-6,-3,0,3,6,9,12,15],initial:4,min:2,max:4,step:.1}
 };
 const modeCards=Array.from(document.querySelectorAll("[data-rc-mode]")),modeButtons=Array.from(document.querySelectorAll("[data-rc-select]")),slider=$("rc-initial"),play=$("rc-play"),stopButton=$("rc-stop"),stepButton=$("rc-step"),resetButton=$("rc-reset");
@@ -303,7 +303,7 @@ function graph(){
   E(svg1,"path",{d:"M "+(R+10)+" "+y0+" l -7 -3.3 v 6.6 z",fill:axis});E(svg1,"path",{d:"M "+x0+" "+(T-8)+" l -3.3 7 h 6.6 z",fill:axis});
  }
  for(const v of vRange.ticks){
-  if(!hasZero||v!==0){const txt=Number(v.toPrecision(10));line(svg1,X(v),axisY-3,X(v),axisY+3,axis);label(svg1,X(v),axisY+18,txt,"middle",axis,14);
+  if(!hasZero||v!==0){const txt=Number(v.toPrecision(10)),isFixed=Math.abs(v-mode.fixed)<1e-10;line(svg1,X(v),axisY-3,X(v),axisY+3,isFixed?red:axis);label(svg1,X(v),axisY+18,isFixed?"α="+txt:txt,"middle",isFixed?red:axis,14);
    line(svg1,axisX-3,Y(v),axisX+3,Y(v),axis);label(svg1,axisX-8,Y(v)+4,txt,"end",axis,14);}
  }
  if(hasZero)label(svg1,x0-8,y0+16,"O","end");label(svg1,R+15,axisY+5,"x","start",axis,16);label(svg1,axisX+10,T-5,"y","start",axis,16);
@@ -311,12 +311,12 @@ function graph(){
  let d="",pen=false;
  for(let i=0;i<=400;i++){
   const x=vRange.lo+(vRange.hi-vRange.lo)*i/400,y=mode.f(x);
-  if(!Number.isFinite(y)||((modeKey==="sqrt"||modeKey==="osc")&&x<0)){pen=false;continue;}
+  if(!Number.isFinite(y)){pen=false;continue;}
   d+=(pen?" L ":" M ")+X(x).toFixed(2)+" "+Y(y).toFixed(2);pen=true;
  }
  E(g,"path",{d,fill:"none",stroke:blue,"stroke-width":2.4,"stroke-linejoin":"round","stroke-linecap":"round"});
+ line(g,X(mode.fixed),Y(mode.fixed),X(mode.fixed),y0,red,1.25,"3 4");
  dot(g,X(mode.fixed),Y(mode.fixed),red,4.8);
- label(svg1,X(mode.fixed)+10,Y(mode.fixed)-10,"α="+mode.fixed,"start",red,14);
  for(let k=0;k<terms.length-1;k++){
   const v=terms[k],next=terms[k+1];
   const sx=X(v),sy=k===0?Y(0):Y(v),ny=Y(next),nx=X(next);
