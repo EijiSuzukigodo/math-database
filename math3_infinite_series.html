@@ -63,9 +63,11 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .series-key{background:#edf6ff;border:2px solid #4388bb;border-radius:9px;padding:4px 13px;max-width:580px;margin:10px 0 13px}
 @media(max-width:640px){#md3-main > section.paper{padding-top:17px!important}}
 </style>
+<style>.series-intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}.series-intro-grid>div{min-width:0}.series-intro-grid>div>p:first-child{margin-top:0}.series-intro-grid .series-math{padding-left:.5em}.series-intro-grid .series-key{padding:4px 9px}@media(max-width:720px){.series-intro-grid{grid-template-columns:1fr;gap:8px}}</style>
 </head><body>
 <header id="md3-header"><div class="md3-common-width"><div class="site-parent-link"><a href="math_subject_3.html">数学Ⅲの授業一覧に戻る</a></div><div class="md3-common-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅲ</div><h1>無限級数</h1><p class="md3-common-bottom">数学Ⅲ ／ 極限</p></div></header><main class="wrap" id="md3-main" data-hs-lesson=""><section class="md3-standard-goal" id="md3-goal"><span class="md3-goal-tag">授業のねらい</span><h2 class="md3-goal-title">無限級数の収束と和</h2><p>部分和の極限を利用して、無限級数が収束するかどうかを判断し、収束する場合にはその和を求められるようにします。</p></section>
 <section class="paper"><h2 id="hs-explanation">1．無限級数と部分和</h2>
+<div class="series-intro-grid"><div>
 <p>無限数列 \(\{a_n\}\) の初項から第 \(n\) 項までの和を \(S_n\) とすると、数列 \(\{S_n\}\) は次のようになります。</p>
 <div class="series-math">\(\displaystyle \begin{aligned}
 S_1&amp;=a_1\\
@@ -77,14 +79,16 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 \end{aligned}\)</div>
 <p>無限数列 \(\{a_n\}\) のすべての項を足し合わせた式</p>
 <div class="series-math">\(\displaystyle a_1+a_2+a_3+\cdots\)</div>
-<p>を<strong>無限級数</strong>といいます。この無限級数の初項から第 \(n\) 項までの和</p>
+<p>を<strong>無限級数</strong>といいます。</p></div>
+<div><p>この無限級数の初項から第 \(n\) 項までの和</p>
 <div class="series-math">\(\displaystyle S_n=\sum_{k=1}^{n}a_k=a_1+a_2+a_3+\cdots+a_n\)</div>
-<p>を第 \(n\) <strong>部分和</strong>といいます。</p>
+<p>を<strong>部分和</strong>といいます。</p>
 <p>部分和が作る無限数列 \(\{S_n\}\) が収束し、その極限値が \(S\) であるとき、</p>
 <div class="series-math">\(\displaystyle \lim_{n\to\infty}S_n=\lim_{n\to\infty}\sum_{k=1}^{n}a_k=S\)</div>
 <p>となります。このとき無限級数は<strong>収束する</strong>といい、\(S\) を<strong>無限級数の和</strong>といいます。これを次のように表します。</p>
 <div class="series-key"><div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}a_n=a_1+a_2+a_3+\cdots=S\)</div></div>
 <p>部分和の数列 \(\{S_n\}\) が発散するとき、無限級数も<strong>発散する</strong>といいます。</p>
+</div></div>
 </section><section class="paper"><h2>2．無限等比級数</h2><div class="formula">\[a+ar+ar^2+\cdots=\frac{a}{1-r}\qquad (|r|&lt;1)\]</div><p>\(r\ne1\) のとき、\(S_n=\frac{a(1-r^n)}{1-r}\)。\(|r|&lt;1\) なら \(r^n\to0\) であることから公式が得られます。\(a\ne0\) かつ \(|r|\geqq1\) の場合は収束しません。</p></section><section class="paper"><h2>3．動く部分和</h2><p>公比 \(0\leqq r&lt;1\) を動かし、部分和が \(\frac1{1-r}\) に近づく様子を観察します（初項は1）。</p><div class="controls"><label>公比 r <input id="r" max="0.95" min="0" step="0.05" type="range" value="0.5"/><output id="rv">0.50</output></label></div><canvas aria-label="部分和の収束を表すグラフ" height="300" id="graph" width="760"></canvas><script>(()=>{let r=document.getElementById('r'),o=document.getElementById('rv'),c=document.getElementById('graph'),ctx=c.getContext('2d');function draw(){let v=+r.value;o.textContent=v.toFixed(2);let lim=1/(1-v);ctx.clearRect(0,0,760,300);ctx.strokeStyle='#b3c3d3';ctx.beginPath();ctx.moveTo(35,265);ctx.lineTo(735,265);ctx.stroke();ctx.strokeStyle='#ca8530';ctx.setLineDash([7,5]);ctx.beginPath();ctx.moveTo(35,255-lim*220/(lim+1));ctx.lineTo(735,255-lim*220/(lim+1));ctx.stroke();ctx.setLineDash([]);ctx.strokeStyle='#176cae';ctx.lineWidth=3;ctx.beginPath();for(let i=1;i<=15;i++){let s=(1-Math.pow(v,i))/(1-v),x=35+i*44,y=255-s*220/(lim+1);i===1?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();ctx.lineWidth=1;ctx.fillStyle='#17365d';ctx.font='14px sans-serif';ctx.fillText('部分和 Sₙ（青）と極限（点線）',12,23)}r.addEventListener('input',draw);draw()})()</script></section><section class="paper"><h2 id="hs-examples">4．例題</h2><div class="example"><strong>例題1</strong>　\(1+\frac13+\frac19+\cdots\) の和を求めなさい。<p><strong>解答</strong>　初項1、公比 \(\frac13\) より \(S=\frac1{1-1/3}=\frac32\)。</p></div><div class="example"><strong>例題2</strong>　\(\sum_{n=1}^{\infty}\frac1{n(n+1)}\) の和を求めなさい。<p><strong>解答</strong>　\(\frac1{n(n+1)}=\frac1n-\frac1{n+1}\) より \(S_N=1-\frac1{N+1}\to1\)。</p></div><h2 id="hs-practice">5．練習問題</h2><div class="exercise">① \(2+1+\frac12+\cdots\)　② \(1-1+1-1+\cdots\) は収束するか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>① 4　② 部分和が1と0を繰り返すため発散</p></details></div><h2>6．発展</h2><p>一般に \(\sum a_n\) が収束するならば \(a_n\to0\) です。ただし逆は成立しません。例えば \(\sum_{n=1}^\infty\frac1n\) は発散します。</p></section><nav id="md3-bottom-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
 <h2>まとめ</h2>
