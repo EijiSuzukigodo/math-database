@@ -98,13 +98,13 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <p class="series-answer"><strong>解答</strong></p>
 <p>部分分数分解をすると、</p>
 <div class="series-math">\(\displaystyle \dfrac1{n(n+1)}=\dfrac1n-\dfrac1{n+1}\)</div>
-<p>部分和を \(S_N\) とすると、</p>
-<div class="series-math">\(\displaystyle \begin{aligned}S_N&amp;=\sum_{n=1}^N\left(\dfrac1n-\dfrac1{n+1}\right)\\
+<p>部分和を \(S_n\) とすると、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}S_n&amp;=\sum_{k=1}^n\left(\dfrac1k-\dfrac1{k+1}\right)\\
 &amp;=\left(1-\dfrac12\right)+\left(\dfrac12-\dfrac13\right)\\
-&amp;\quad+\cdots+\left(\dfrac1N-\dfrac1{N+1}\right)\\
-&amp;=1-\dfrac1{N+1}\end{aligned}\)</div>
+&amp;\quad+\cdots+\left(\dfrac1n-\dfrac1{n+1}\right)\\
+&amp;=1-\dfrac1{n+1}\end{aligned}\)</div>
 <p>したがって、</p>
-<div class="series-math">\(\displaystyle \sum_{n=1}^{\infty}\dfrac1{n(n+1)}=\lim_{N\to\infty}S_N=1\)</div>
+<div class="series-math">\(\displaystyle \begin{aligned}\sum_{k=1}^{\infty}\dfrac1{k(k+1)}&amp;=\lim_{n\to\infty}\sum_{k=1}^{n}\dfrac1{k(k+1)}\\&amp;=\lim_{n\to\infty}\left(1-\dfrac1{n+1}\right)\\&amp;=1\end{aligned}\)</div>
 </div>
 <div class="series-example">
 <p class="series-example-question"><strong>例題2</strong>　次の無限級数の和を求めなさい。</p>
@@ -114,12 +114,12 @@ S_n&amp;=a_1+a_2+a_3+\cdots+a_n\\
 <div class="series-math">\(\displaystyle \begin{aligned}&amp;\dfrac1{\sqrt{n(n+1)}(\sqrt{n+1}+\sqrt n)}\\
 &amp;=\dfrac{\sqrt{n+1}-\sqrt n}{\sqrt{n(n+1)}}\\
 &amp;=\dfrac1{\sqrt n}-\dfrac1{\sqrt{n+1}}\end{aligned}\)</div>
-<p>部分和を \(S_N\) とすると、</p>
-<div class="series-math">\(\displaystyle \begin{aligned}S_N&amp;=\left(1-\dfrac1{\sqrt2}\right)+\left(\dfrac1{\sqrt2}-\dfrac1{\sqrt3}\right)\\
-&amp;\quad+\cdots+\left(\dfrac1{\sqrt N}-\dfrac1{\sqrt{N+1}}\right)\\
-&amp;=1-\dfrac1{\sqrt{N+1}}\end{aligned}\)</div>
+<p>部分和を \(S_n\) とすると、</p>
+<div class="series-math">\(\displaystyle \begin{aligned}S_n&amp;=\left(1-\dfrac1{\sqrt2}\right)+\left(\dfrac1{\sqrt2}-\dfrac1{\sqrt3}\right)\\
+&amp;\quad+\cdots+\left(\dfrac1{\sqrt n}-\dfrac1{\sqrt{n+1}}\right)\\
+&amp;=1-\dfrac1{\sqrt{n+1}}\end{aligned}\)</div>
 <p>したがって、</p>
-<div class="series-math">\(\displaystyle \lim_{N\to\infty}S_N=1\)</div>
+<div class="series-math">\(\displaystyle \lim_{n\to\infty}S_n=\lim_{n\to\infty}\left(1-\dfrac1{\sqrt{n+1}}\right)=1\)</div>
 </div></div>
 </section><section class="paper"><h2>2．無限等比級数</h2>
 <h3>（1）無限等比級数の定義</h3>
