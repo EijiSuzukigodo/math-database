@@ -236,7 +236,7 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <tr><th scope="row">\(p&gt;1\)</th><td>不動点から離れて、正または負の無限大に発散します。</td></tr>
 <tr><th scope="row">\(p\leqq-1\)</th><td>振動して発散します。</td></tr>
 </tbody></table></div>
-<div class="rc-rule"><h3>不動点と極限値の関係</h3><p>漸化式 \(a_{n+1}=f(a_n)\) で、数列が \(\alpha\) に収束し、\(f\) が \(\alpha\) で連続ならば、</p><div class="rc-center">\(\displaystyle \alpha=f(\alpha)\)</div><p>が成り立ちます。しかし、この方程式に解があるだけでは、数列がその解に収束するとは限りません。</p></div>
+<div class="rc-rule"><h3>不動点と極限値の関係</h3><p>漸化式 \(a_{n+1}=f(a_n)\) で、数列が \(\alpha\) に収束し、\(f\) が \(\alpha\) で連続ならば、</p><div class="rc-center">\(\displaystyle \alpha=f(\alpha)\)</div><p>が成り立ちます。しかし、この方程式に解があるだけでは、数列がその解に収束するとは限りません。逆に、有限な極限値が存在し、関数がその点で連続であれば、極限値は不動点以外にはありません。つまり、<strong>不動点の方程式は極限値の候補を求める方程式</strong>です。</p></div>
 </div><div class="rc-p-visualizer">
 <h4>\(p\) の値によるグラフの変化</h4>
 <div class="rc-p-equation">\(\displaystyle a_1=0,\quad a_{n+1}=pa_n+3\)</div>
@@ -253,7 +253,8 @@ summary{color:#145e95;font-weight:700;cursor:pointer}button,select,input{font:in
 <tr><th scope="row">\(\displaystyle a_{n+1}=\dfrac3{a_n+2}\)</th><td>\(\displaystyle \alpha=\dfrac3{\alpha+2}\)</td><td>\(\alpha=1,-3\)</td></tr>
 </tbody></table></div>
 <p>平方根型では、両辺を \(2\) 乗して得られる解のうち、\(\alpha=-1\) は元の方程式を満たさないので除きます。分数型では、\(2\) つの不動点がありますが、第 \(1\) 節では初項が \(0\) 以上の場合を考えているので、\(\alpha=1\) に注目します。</p>
-<p>いずれも、不動点の方程式を解いただけでは、数列がその値に収束するとは限りません。収束することを示す方法は第 \(4\) 節、第 \(5\) 節で学びます。</p></section><section class="paper"><h2>3．隣接三項間の特性方程式と一般項の形</h2>
+<p>いずれも、不動点の方程式を解いただけでは、数列がその値に収束するとは限りません。単調増加で上に有界、または単調減少で下に有界であることを示せば、収束することが保証されます。その後、不動点の方程式を解き、必要に応じて数列の値の範囲などから極限値を決定します。</p>
+<p><strong>単調性と有界性は極限値の存在を保証し、不動点の方程式は極限値の候補を求める役割をもちます。</strong>具体的な証明方法は第 \(4\) 節、第 \(5\) 節で学びます。</p></section><section class="paper"><h2>3．隣接三項間の特性方程式と一般項の形</h2>
 <p>隣接三項間の漸化式</p><div class="rc-center">\(\displaystyle a_{n+2}-pa_{n+1}+qa_n=0\)</div><p>を考えます。今度は、漸化式を満たす等比数列 \(a_n=x^{n-1}\)（\(x\ne0\)）を探します。代入すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}x^{n+1}-px^n+qx^{n-1}&amp;=0\\x^{n-1}(x^2-px+q)&amp;=0\end{aligned}\)</div><p>となるので、</p><div class="rc-center">\(\displaystyle x^2-px+q=0\)</div><p>が得られます。つまり、隣接三項間の特性方程式の解は、<strong>漸化式を満たす等比数列の公比</strong>を表しています。</p>
 <div class="rc-grid"><div><h3>（1）異なる \(2\) つの実数解</h3><p>\(\alpha,\beta\) を異なる \(0\) でない解とすると、\(\alpha^{n-1}\) と \(\beta^{n-1}\) はそれぞれ漸化式を満たします。</p><p>元の漸化式は各項について一次式なので、これらを定数倍して加えた数列</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=A\alpha^{n-1}+B\beta^{n-1}\)</div></div><p>も漸化式を満たします。</p><div class="rc-math">\(\displaystyle \begin{cases}A+B=a_1\\ \alpha A+\beta B=a_2\end{cases}\)</div><p>\(\alpha\ne\beta\) なので、初期条件から \(A,B\) が一意に決まります。初めの \(2\) 項が同じなら、その後の項も漸化式によって順に決まるので、この形が求める一般項です。</p><p>解の一方が \(0\) の場合は、その等比数列の第 \(2\) 項以降を \(0\) として扱います。</p></div>
 <div><h3>（2）重解をもつ場合</h3><p>特性方程式が重解 \(\alpha\ne0\) をもつとき、漸化式は</p><div class="rc-math">\(\displaystyle a_{n+2}-2\alpha a_{n+1}+\alpha^2a_n=0\)</div><p>です。両辺を \(\alpha^{n+1}\) で割って整理すると、</p><div class="rc-math">\(\displaystyle \begin{aligned}&amp;\dfrac{a_{n+2}}{\alpha^{n+1}}-\dfrac{a_{n+1}}{\alpha^n}\\&amp;=\dfrac{a_{n+1}}{\alpha^n}-\dfrac{a_n}{\alpha^{n-1}}\end{aligned}\)</div><p>となり、数列 \(\left\{\dfrac{a_n}{\alpha^{n-1}}\right\}\) は等差数列です。その一般項は \(A+B(n-1)\) と表されるので、</p><div class="rc-rule"><h3>一般項の形</h3><div class="rc-center">\(\displaystyle a_n=\{A+B(n-1)\}\alpha^{n-1}\)</div></div><p>となります。定数を取り直せば \((C+Dn)\alpha^{n-1}\) と書いても同じです。重解が \(0\) のときは、第 \(3\) 項以降は \(0\) です。</p></div></div>
