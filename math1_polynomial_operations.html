@@ -93,7 +93,11 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 </style>
 <style id="polynomial-operations-addition-style">
 .pol-op-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
-.pol-op-pair .example{min-width:0;margin:10px 0 16px;background:#f0f7ff;border-left-color:#2585bd}
+.pol-op-example{background:#edf6ff;border:1px solid #cbdfee;border-radius:10px;padding:14px 16px;margin:8px 0 16px}
+.pol-op-example>p{margin:6px 0}
+.pol-op-pair .example{min-width:0;margin:8px 0 0;background:transparent;border:0;border-radius:0;padding:6px 0}
+.pol-op-pair .example+.example{border-left:1px solid #cbdfee;padding-left:16px}
+@media(max-width:700px){.pol-op-pair .example+.example{border-left:0;border-top:1px solid #cbdfee;padding-left:0;padding-top:12px}}
 .pol-op-pair .example p{margin:6px 0}
 .pol-op-calculation mjx-container[display="true"]{text-align:left!important;margin:.65em 0!important}
 .pol-op-given mjx-container[display="true"]{margin:.6em 0!important}
@@ -101,17 +105,10 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 </style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の加法・減法・乗法</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の加法・減法・乗法の計算</h2><p>多項式の加法・減法では同類項をまとめ、符号に注意して計算します。<br>乗法では指数法則と分配法則を利用して、多項式を展開します。</p></section>
-<section class="sheet" id="definition"><h2 id="hs-explanation">1．加法・減法</h2><div class="hs-table"><table><caption>同類項の加法・減法</caption>
-<thead><tr><th scope="col">計算</th><th scope="col">例</th></tr></thead>
-<tbody>
-<tr><th scope="row">加法</th><td>\(3x+2x=5x\)</td></tr>
-<tr><th scope="row">減法</th><td>\(3x-2x=x\)</td></tr>
-</tbody></table></div>
-
-<p>次の \(x\) の \(3\) 次式 \(A,B\) の加法と減法を考えます。</p>
+<section class="sheet" id="definition"><h2 id="hs-explanation">1．加法・減法</h2><div class="pol-op-example"><strong>例題1</strong><p>次の \(x\) の \(3\) 次式 \(A,B\) について、\(A+B\) と \(A-B\) を計算しなさい。</p>
 <div class="pol-op-given math">\[A=3x^3-2x^2+4x-5,\qquad B=2x^3+5x^2-7x+3\]</div>
 <div class="pol-op-pair">
-<div class="example"><strong>例題　多項式の加法</strong><p>\(A+B\) を計算しなさい。</p><div class="math pol-op-calculation">\[\begin{aligned}
+<div class="example"><strong>(1)　加法 \(A+B\)</strong><div class="math pol-op-calculation">\[\begin{aligned}
 &A+B\\
 &=(3x^3-2x^2+4x-5)\\
 &\qquad +(2x^3+5x^2-7x+3)\\
@@ -119,7 +116,7 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 &\qquad +(4-7)x+(-5+3)\\
 &=5x^3+3x^2-3x-2
 \end{aligned}\]</div><p>同類項の係数を加えます。</p></div>
-<div class="example"><strong>例題　多項式の減法</strong><p>\(A-B\) を計算しなさい。</p><div class="math pol-op-calculation">\[\begin{aligned}
+<div class="example"><strong>(2)　減法 \(A-B\)</strong><div class="math pol-op-calculation">\[\begin{aligned}
 &A-B\\
 &=(3x^3-2x^2+4x-5)\\
 &\qquad -(2x^3+5x^2-7x+3)\\
@@ -129,7 +126,7 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 &\qquad +(4+7)x+(-5-3)\\
 &=x^3-7x^2+11x-8
 \end{aligned}\]</div><p>引く方の多項式の各項の符号を変えて、同類項をまとめます。</p></div>
-</div>
+</div></div>
 <h2>2．単項式の乗法と指数法則</h2><p>指数は「同じ文字を何個掛けるか」を表します。</p><div class="formula">\[ a^m a^n=a^{m+n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^n b^n \]</div><p class="small">ここでは \(m,n\) は正の整数とします。</p><div class="example"><strong>例　単項式の積</strong><div class="math">\[ (2x^2y)(-3xy^3)=2(-3)x^{2+1}y^{1+3}=-6x^3y^4\]</div></div><h2>3．分配法則と展開</h2><div class="formula">\[ a(b+c)=ab+ac \]</div><div class="proof"><strong>なぜ4つの項になるのか</strong><p>2つの和の積では、左のかっこの各項に、右のかっこの各項を掛けます。</p>\[(a+b)(c+d)=a(c+d)+b(c+d)=ac+ad+bc+bd\]</div><div class="formula">\[ (a+b)(c+d)=ac+ad+bc+bd \]</div><h3>よく使う展開公式</h3><div class="formula">\[(a+b)^2=a^2+2ab+b^2\]\[(a-b)^2=a^2-2ab+b^2\]\[(a+b)(a-b)=a^2-b^2\]\[(x+a)(x+b)=x^2+(a+b)x+ab\]</div><p>平方の式は \((a+b)^2=(a+b)(a+b)\) を分配法則で展開すると証明できます。真ん中の \(ab\) が2回出てくることが大切です。</p></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1　展開の基本</strong><p>\((2x-3)(x+4)\) を展開しなさい。</p><div class="proof">\[(2x-3)(x+4)=2x^2+8x-3x-12\]\[=2x^2+5x-12\]</div><p>4つの積を作り、最後に同類項をまとめます。</p></div><div class="example"><strong>例題2　公式の活用</strong><p>\((3x-2)^2\) を展開しなさい。</p><div class="proof">\[(3x-2)^2=(3x)^2-2\cdot3x\cdot2+2^2\]\[=9x^2-12x+4\]</div></div><div class="example"><strong>例題3　工夫して計算</strong><p>\((x+y+z)^2\) を展開しなさい。</p><div class="proof">\[(x+y+z)^2=((x+y)+z)^2\]\[=(x+y)^2+2(x+y)z+z^2\]\[=x^2+y^2+z^2+2xy+2yz+2zx\]</div></div><div class="demo"><strong>展開結果の値を確かめよう</strong><p>\((x+2)(x+3)=x^2+5x+6\)</p><label for="xval">\(x\) の値：<output id="xnum">1</output></label><p><input id="xval" max="6" min="-6" step="1" type="range" value="1"/></p><div class="grid"><div class="mini">左辺の値：<strong id="left">12</strong></div><div class="mini">右辺の値：<strong id="right">12</strong></div></div><p aria-live="polite" class="small" id="same">両辺は一致します。</p></div></section>
 <section class="sheet" id="practice"><h2 id="hs-practice">5．練習問題</h2><p>答えを開く前に、ノートで計算してみましょう。</p><p class="hs-exercise-question">練習1　\((4x^2+3x-2)-(x^2-5x+6)\)</p>
