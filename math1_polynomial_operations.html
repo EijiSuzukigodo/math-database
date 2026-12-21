@@ -103,6 +103,21 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 .pol-op-given mjx-container[display="true"]{margin:.6em 0!important}
 @media(max-width:700px){.pol-op-pair{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
+<style id="polynomial-exponents-style">
+#exponent-laws h3{margin:14px 0 8px}
+#exponent-laws h4{color:#174b78;font-size:1rem;margin:0 0 6px}
+.pol-exp-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:20px;margin:10px 0}
+.pol-exp-note{padding:10px 14px;border:1px solid #d7e5f1;border-radius:8px;background:#f6faff}
+.pol-exp-note p{margin:5px 0}
+.pol-exp-steps mjx-container[display="true"],.pol-exp-work mjx-container[display="true"]{text-align:left!important;margin:.6em 0!important}
+.pol-exp-row{margin:14px 0;padding:10px 0;border-bottom:1px solid #dbe5ef}
+.pol-exp-row p{margin:6px 0}
+.pol-exp-rule{background:#eef7ff;border:2px solid #4388bd;border-radius:9px;padding:12px 16px;margin:16px 0}
+.pol-exp-rule p{margin:4px 0}
+.pol-exp-formulas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pol-exp-formulas .math{min-width:0}
+@media(max-width:640px){.pol-exp-intro,.pol-exp-formulas{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の加法・減法・乗法</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の加法・減法・乗法の計算</h2><p>多項式の加法・減法では同類項をまとめ、符号に注意して計算します。<br>乗法では指数法則と分配法則を利用して、多項式を展開します。</p></section>
 <section class="sheet" id="definition"><h2 id="hs-explanation">1．加法・減法</h2><div class="pol-op-example"><strong>例題1</strong><p>次の \(x\) の \(3\) 次式 \(A,B\) について、\(A+B\) と \(A-B\) を計算しなさい。</p>
@@ -143,7 +158,40 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 <p>先に \(A,B,C\) の係数をまとめてから代入すると、計算が簡単になります。</p>
 </div></div>
 </section>
-<section class="sheet" id="exponent-laws"><h2>2．指数法則</h2><p>指数は「同じ文字を何個掛けるか」を表します。</p><div class="formula">\[ a^m a^n=a^{m+n},\qquad (a^m)^n=a^{mn},\qquad (ab)^n=a^n b^n \]</div><p class="small">ここでは \(m,n\) は正の整数とします。</p><div class="example"><strong>例　単項式の積</strong><div class="math">\[ (2x^2y)(-3xy^3)=2(-3)x^{2+1}y^{1+3}=-6x^3y^4\]</div></div></section>
+<section class="sheet" id="exponent-laws"><h2>2．指数法則</h2>
+<h3>(1)　累乗と指数</h3>
+<p>同じ数や文字を繰り返し掛けたものを<strong>累乗</strong>といいます。\(a\) を \(n\) 個掛け合わせたものを \(a\) の \(n\) 乗といい、\(a^n\) と書きます。\(a\) を<strong>底</strong>、\(n\) を<strong>指数</strong>といいます。</p>
+<div class="pol-exp-intro">
+<div class="pol-exp-steps math">\[\begin{aligned}
+a^1&=a\\
+a^2&=a\times a\\
+a^3&=a\times a\times a\\
+&\ \vdots\\
+a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
+\end{aligned}\]</div>
+<div class="pol-exp-note"><div class="math">\[a^n\qquad a\text{：底},\quad n\text{：指数}\]</div><p>\(a^n\) を「\(a\) の \(n\) 乗」と読みます。</p><p>ここでは \(n\) を正の整数とします。</p></div>
+</div>
+<h3>(2)　指数法則</h3>
+<p>累乗を実際の掛け算に直して、指数の計算の仕方を考えます。</p>
+<div class="pol-exp-row"><h4>① 同じ底の累乗の積</h4><div class="pol-exp-work math">\[\begin{aligned}
+a^2\times a^3&=(a\times a)\times(a\times a\times a)\\
+&=a\times a\times a\times a\times a\\
+&=a^{2+3}=a^5
+\end{aligned}\]</div><p>同じ底の累乗を掛けるときは、指数を加えます。</p></div>
+<div class="pol-exp-row"><h4>② 累乗の累乗</h4><div class="pol-exp-work math">\[\begin{aligned}
+(a^2)^3&=(a\times a)\times(a\times a)\times(a\times a)\\
+&=a\times a\times a\times a\times a\times a\\
+&=a^{2\times3}=a^6
+\end{aligned}\]</div><p>累乗をさらに累乗するときは、指数を掛けます。</p></div>
+<div class="pol-exp-row"><h4>③ 積の累乗</h4><div class="pol-exp-work math">\[\begin{aligned}
+(ab)^3&=(ab)(ab)(ab)\\
+&=(a\times a\times a)(b\times b\times b)\\
+&=a^3b^3
+\end{aligned}\]</div><p>積の累乗では、それぞれの因数を同じ指数で累乗します。</p></div>
+<div class="pol-exp-rule"><h4>指数法則</h4><p>\(m,n\) を正の整数とします。</p><div class="pol-exp-formulas">
+<div class="math">\[a^m a^n=a^{m+n}\]</div><div class="math">\[(a^m)^n=a^{mn}\]</div><div class="math">\[(ab)^n=a^n b^n\]</div>
+</div></div>
+<div class="example"><strong>例　単項式の積</strong><div class="math">\[(2x^2y)(-3xy^3)=2(-3)x^{2+1}y^{1+3}=-6x^3y^4\]</div></div></section>
 <section class="sheet" id="multiplication"><h2>3．多項式の乗法</h2><div class="formula">\[ a(b+c)=ab+ac \]</div><div class="proof"><strong>なぜ4つの項になるのか</strong><p>2つの和の積では、左のかっこの各項に、右のかっこの各項を掛けます。</p>\[(a+b)(c+d)=a(c+d)+b(c+d)=ac+ad+bc+bd\]</div><div class="formula">\[ (a+b)(c+d)=ac+ad+bc+bd \]</div><h3>よく使う展開公式</h3><div class="formula">\[(a+b)^2=a^2+2ab+b^2\]\[(a-b)^2=a^2-2ab+b^2\]\[(a+b)(a-b)=a^2-b^2\]\[(x+a)(x+b)=x^2+(a+b)x+ab\]</div><p>平方の式は \((a+b)^2=(a+b)(a+b)\) を分配法則で展開すると証明できます。真ん中の \(ab\) が2回出てくることが大切です。</p></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1　展開の基本</strong><p>\((2x-3)(x+4)\) を展開しなさい。</p><div class="proof">\[(2x-3)(x+4)=2x^2+8x-3x-12\]\[=2x^2+5x-12\]</div><p>4つの積を作り、最後に同類項をまとめます。</p></div><div class="example"><strong>例題2　公式の活用</strong><p>\((3x-2)^2\) を展開しなさい。</p><div class="proof">\[(3x-2)^2=(3x)^2-2\cdot3x\cdot2+2^2\]\[=9x^2-12x+4\]</div></div><div class="example"><strong>例題3　工夫して計算</strong><p>\((x+y+z)^2\) を展開しなさい。</p><div class="proof">\[(x+y+z)^2=((x+y)+z)^2\]\[=(x+y)^2+2(x+y)z+z^2\]\[=x^2+y^2+z^2+2xy+2yz+2zx\]</div></div><div class="demo"><strong>展開結果の値を確かめよう</strong><p>\((x+2)(x+3)=x^2+5x+6\)</p><label for="xval">\(x\) の値：<output id="xnum">1</output></label><p><input id="xval" max="6" min="-6" step="1" type="range" value="1"/></p><div class="grid"><div class="mini">左辺の値：<strong id="left">12</strong></div><div class="mini">右辺の値：<strong id="right">12</strong></div></div><p aria-live="polite" class="small" id="same">両辺は一致します。</p></div></section>
 <section class="sheet" id="practice"><h2 id="hs-practice">5．練習問題</h2><p>答えを開く前に、ノートで計算してみましょう。</p><p class="hs-exercise-question">練習1　\((4x^2+3x-2)-(x^2-5x+6)\)</p>
