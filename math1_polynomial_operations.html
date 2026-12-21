@@ -143,6 +143,14 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 #multiplication .pol-operation-law-extension p{margin:0}
 #multiplication .pol-operation-law-extension mjx-container[display="true"]{margin:.55em 0!important}
 </style>
+<style id="polynomial-expansion-formulas-style">
+#md-standard-main .pol-expansion-pair{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:18px;margin:16px 0 4px}
+#md-standard-main .pol-expansion-pair .pol-exp-rule{margin:0}
+#md-standard-main .pol-expansion-formulas mjx-container[display="true"]{text-align:left!important;margin:.7em 0!important}
+#md-standard-main .pol-expansion-proof{min-width:0;padding:12px 0}
+#md-standard-main .pol-expansion-proof p{margin:7px 0}
+@media(max-width:700px){#md-standard-main .pol-expansion-pair{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の加法・減法・乗法</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の加法・減法・乗法の計算</h2><p>多項式の加法・減法では同類項をまとめ、符号に注意して計算します。<br>乗法では指数法則と分配法則を利用して、多項式を展開します。</p></section>
 <section class="sheet" id="definition"><h2 id="hs-explanation">1．加法・減法</h2><div class="pol-op-example"><strong>例題1</strong><p>次の \(x\) の \(3\) 次式 \(A,B\) について、\(A+B\) と \(A-B\) を計算しなさい。</p>
@@ -306,7 +314,22 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &\qquad+6x^2y-2xy^2+4y^3\\
 &=3x^3+5x^2y+4y^3
 \end{aligned}\]</div></div></div>
-<h3>よく使う展開公式</h3><div class="formula">\[(a+b)^2=a^2+2ab+b^2\]\[(a-b)^2=a^2-2ab+b^2\]\[(a+b)(a-b)=a^2-b^2\]\[(x+a)(x+b)=x^2+(a+b)x+ab\]</div><p>平方の式は \((a+b)^2=(a+b)(a+b)\) を分配法則で展開すると証明できます。真ん中の \(ab\) が2回出てくることが大切です。</p></section>
+<div class="pol-op-pair pol-expansion-pair">
+<div class="pol-exp-rule"><h4>展開の公式</h4><div class="math pol-expansion-formulas">\[\begin{aligned}
+(a+b)^2&=a^2+2ab+b^2\\
+(a-b)^2&=a^2-2ab+b^2\\
+(a+b)(a-b)&=a^2-b^2\\
+(x+a)(x+b)&=x^2+(a+b)x+ab\\
+(ax+b)(cx+d)&=acx^2+(ad+bc)x+bd
+\end{aligned}\]</div></div>
+<div class="pol-expansion-proof"><h4>\((ax+b)(cx+d)\) の展開公式の導出</h4><p>分配法則で展開し、同類項をまとめます。</p>
+<div class="math pol-op-calculation">\[\begin{aligned}
+&(ax+b)(cx+d)\\
+&=acx^2+adx+bcx+bd\\
+&=acx^2+(ad+bc)x+bd
+\end{aligned}\]</div>
+<p>この公式を逆に用いると、たすき掛けによる因数分解につながります。</p></div>
+</div></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1　展開の基本</strong><p>\((2x-3)(x+4)\) を展開しなさい。</p><div class="proof">\[(2x-3)(x+4)=2x^2+8x-3x-12\]\[=2x^2+5x-12\]</div><p>4つの積を作り、最後に同類項をまとめます。</p></div><div class="example"><strong>例題2　公式の活用</strong><p>\((3x-2)^2\) を展開しなさい。</p><div class="proof">\[(3x-2)^2=(3x)^2-2\cdot3x\cdot2+2^2\]\[=9x^2-12x+4\]</div></div><div class="example"><strong>例題3　工夫して計算</strong><p>\((x+y+z)^2\) を展開しなさい。</p><div class="proof">\[(x+y+z)^2=((x+y)+z)^2\]\[=(x+y)^2+2(x+y)z+z^2\]\[=x^2+y^2+z^2+2xy+2yz+2zx\]</div></div><div class="demo"><strong>展開結果の値を確かめよう</strong><p>\((x+2)(x+3)=x^2+5x+6\)</p><label for="xval">\(x\) の値：<output id="xnum">1</output></label><p><input id="xval" max="6" min="-6" step="1" type="range" value="1"/></p><div class="grid"><div class="mini">左辺の値：<strong id="left">12</strong></div><div class="mini">右辺の値：<strong id="right">12</strong></div></div><p aria-live="polite" class="small" id="same">両辺は一致します。</p></div></section>
 <section class="sheet" id="practice"><h2 id="hs-practice">5．練習問題</h2><p>答えを開く前に、ノートで計算してみましょう。</p><p class="hs-exercise-question">練習1　\((4x^2+3x-2)-(x^2-5x+6)\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="inside">\[4x^2+3x-2-x^2+5x-6=3x^2+8x-8\]</div></details><p class="hs-exercise-question">練習2　\((-2a^2b)(3ab^3)\)</p>
