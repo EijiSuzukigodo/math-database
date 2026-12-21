@@ -86,10 +86,11 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 mjx-container{font-size:100%!important;max-width:100%!important}
 body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
-#md-standard-main #definition{padding-top:16px}
-#md-standard-main #hs-explanation{margin-top:0}
+#md-standard-main :is(#definition,#exponent-laws,#multiplication){padding-top:16px}
+#md-standard-main :is(#definition,#exponent-laws){margin-bottom:14px}
+#md-standard-main :is(#definition,#exponent-laws,#multiplication)>h2:first-child{margin-top:0}
 #md-standard-main .formula,#md-standard-main .proof{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:2px 0!important;margin:8px 0!important;overflow-x:auto}
-@media(max-width:600px){#md-standard-main #definition{padding-top:12px}}
+@media(max-width:600px){#md-standard-main :is(#definition,#exponent-laws,#multiplication){padding-top:12px}}
 </style>
 <style id="polynomial-operations-addition-style">
 .pol-op-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
