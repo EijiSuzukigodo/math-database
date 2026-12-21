@@ -134,11 +134,11 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 @media(max-width:700px){#md-standard-main .pol-distributive-rule .pol-exp-columns{grid-template-columns:minmax(0,1fr)}}
 </style>
 <style id="polynomial-operation-laws-style">
-#definition .pol-operation-rules h4{font-size:1rem;color:#174b78;margin:0 0 6px}
-#definition .pol-operation-law-columns>div{min-width:0;padding:6px 0}
-#definition .pol-operation-law-columns>div+div{border-left:1px solid #cbdfee;padding-left:12px}
-#definition .pol-operation-law-columns mjx-container[display="true"]{margin:.65em 0!important}
-@media(max-width:700px){#definition .pol-operation-law-columns>div+div{border-left:0;border-top:1px solid #cbdfee;padding-left:0;padding-top:10px}}
+#multiplication .pol-operation-rules h4{font-size:1rem;color:#174b78;margin:0 0 6px}
+#multiplication .pol-operation-law-columns>div{min-width:0;padding:6px 0}
+#multiplication .pol-operation-law-columns>div+div{border-left:1px solid #cbdfee;padding-left:12px}
+#multiplication .pol-operation-law-columns mjx-container[display="true"]{margin:.65em 0!important}
+@media(max-width:700px){#multiplication .pol-operation-law-columns>div+div{border-left:0;border-top:1px solid #cbdfee;padding-left:0;padding-top:10px}}
 </style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の加法・減法・乗法</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の加法・減法・乗法の計算</h2><p>多項式の加法・減法では同類項をまとめ、符号に注意して計算します。<br>乗法では指数法則と分配法則を利用して、多項式を展開します。</p></section>
@@ -158,33 +158,6 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 &=(3-2)x^3+(-2-5)x^2+(4+7)x+(-5-3)\\
 &=x^3-7x^2+11x-8
 \end{aligned}\]</div><p>引く方の多項式の各項の符号を変えて、同類項をまとめます。</p></div>
-</div></div>
-<div class="pol-exp-rule pol-operation-rules"><h4>多項式の計算法則</h4><p>多項式 \(A,B,C\) について、次の法則が成り立ちます。</p>
-<div class="pol-exp-columns pol-operation-law-columns">
-<div><h4>交換法則</h4><div class="math">\[\begin{aligned}A+B&=B+A\\AB&=BA\end{aligned}\]</div></div>
-<div><h4>結合法則</h4><div class="math">\[\begin{aligned}(A+B)+C&=A+(B+C)\\(AB)C&=A(BC)\end{aligned}\]</div></div>
-<div><h4>分配法則</h4><div class="math">\[\begin{aligned}A(B+C)&=AB+AC\\(A+B)C&=AC+BC\end{aligned}\]</div></div>
-</div></div>
-<p>これらの法則を使うと、多項式を代入する前に、\(A,B,C\) の式を整理することができます。</p>
-<div class="pol-op-example"><strong>例題2</strong><p>次の多項式 \(A,B,C\) について、\(2(A+B)-3(B-C)-A\) を計算しなさい。</p>
-<div class="pol-op-given math">\[A=2x^2+3xy-y^2,\quad B=x^2-2xy+4y^2,\quad C=3x^2+xy-2y^2\]</div>
-<div class="pol-op-calculation">
-<p><strong>解答</strong></p>
-<p>はじめに、\(A,B,C\) の式を代入せずに、文字のまま整理します。</p>
-<div class="math">\[\begin{aligned}
-&2(A+B)-3(B-C)-A\\
-&=2A+2B-3B+3C-A\\
-&=A-B+3C
-\end{aligned}\]</div>
-<p>ここで \(A,B,C\) を代入します。</p>
-<div class="math">\[\begin{aligned}
-&A-B+3C\\
-&=(2x^2+3xy-y^2)-(x^2-2xy+4y^2)+3(3x^2+xy-2y^2)\\
-&=2x^2+3xy-y^2-x^2+2xy-4y^2+9x^2+3xy-6y^2\\
-&=(2-1+9)x^2+(3+2+3)xy+(-1-4-6)y^2\\
-&=10x^2+8xy-11y^2
-\end{aligned}\]</div>
-<p>先に \(A,B,C\) の係数をまとめてから代入すると、計算が簡単になります。</p>
 </div></div>
 </section>
 <section class="sheet" id="exponent-laws"><h2>2．指数法則</h2>
@@ -243,6 +216,34 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=72x^7y^{11}
 \end{aligned}\]</div></div></div></div></section>
 <section class="sheet" id="multiplication"><h2>3．多項式の乗法</h2>
+<div class="pol-exp-rule pol-operation-rules"><h4>多項式の計算法則</h4><p>多項式 \(A,B,C\) について、次の法則が成り立ちます。</p>
+<div class="pol-exp-columns pol-operation-law-columns">
+<div><h4>交換法則</h4><div class="math">\[\begin{aligned}A+B&=B+A\\AB&=BA\end{aligned}\]</div></div>
+<div><h4>結合法則</h4><div class="math">\[\begin{aligned}(A+B)+C&=A+(B+C)\\(AB)C&=A(BC)\end{aligned}\]</div></div>
+<div><h4>分配法則</h4><div class="math">\[\begin{aligned}A(B+C)&=AB+AC\\(A+B)C&=AC+BC\end{aligned}\]</div></div>
+</div></div>
+<p>これらの法則を使うと、多項式を代入する前に、\(A,B,C\) の式を整理することができます。</p>
+<div class="pol-op-example"><strong>例題3</strong><p>次の多項式 \(A,B,C\) について、\(2(A+B)-3(B-C)-A\) を計算しなさい。</p>
+<div class="pol-op-given math">\[A=2x^2+3xy-y^2,\quad B=x^2-2xy+4y^2,\quad C=3x^2+xy-2y^2\]</div>
+<div class="pol-op-calculation">
+<p><strong>解答</strong></p>
+<p>はじめに、\(A,B,C\) の式を代入せずに、文字のまま整理します。</p>
+<div class="math">\[\begin{aligned}
+&2(A+B)-3(B-C)-A\\
+&=2A+2B-3B+3C-A\\
+&=A-B+3C
+\end{aligned}\]</div>
+<p>ここで \(A,B,C\) を代入します。</p>
+<div class="math">\[\begin{aligned}
+&A-B+3C\\
+&=(2x^2+3xy-y^2)-(x^2-2xy+4y^2)+3(3x^2+xy-2y^2)\\
+&=2x^2+3xy-y^2-x^2+2xy-4y^2+9x^2+3xy-6y^2\\
+&=(2-1+9)x^2+(3+2+3)xy+(-1-4-6)y^2\\
+&=10x^2+8xy-11y^2
+\end{aligned}\]</div>
+<p>先に \(A,B,C\) の係数をまとめてから代入すると、計算が簡単になります。</p>
+</div></div>
+
 <p>多項式の乗法では、分配法則を使い、括弧の中の各項を掛け合わせます。その後で、同類項をまとめます。</p>
 <div class="pol-exp-rule pol-distributive-rule"><h4>分配法則</h4><div class="pol-exp-columns pol-exp-formulas">
 <div class="math">①　\(a(b+c)=ab+ac\)</div>
@@ -254,7 +255,7 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 (a+b)(c+d)&=a(c+d)+b(c+d)\\
 &=ac+ad+bc+bd
 \end{aligned}\]</div>
-<div class="pol-op-example pol-multiplication-example"><strong>例題3　多項式の乗法</strong><p>次の計算をしなさい。</p>
+<div class="pol-op-example pol-multiplication-example"><strong>例題4　多項式の乗法</strong><p>次の計算をしなさい。</p>
 <h4>単項式 × 多項式</h4>
 <div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation">(1)　\(3x(2x^2-x+4)\)
 \[\begin{aligned}
