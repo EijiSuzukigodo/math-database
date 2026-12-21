@@ -135,13 +135,10 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 </style>
 <style id="polynomial-operation-laws-style">
 #multiplication .pol-operation-rules h4{font-size:1rem;color:#174b78;margin:0 0 6px}
-#multiplication .pol-operation-law-table{margin:8px 0 0}
-#multiplication .pol-operation-law-table table{table-layout:auto;min-width:510px}
-#multiplication .pol-operation-law-table th{width:19%;font-weight:700;vertical-align:middle;text-align:left;color:#174b78;background:transparent;border:0;border-bottom:1px solid #cbdfee}
-#multiplication .pol-operation-law-table td{width:40.5%;vertical-align:middle;text-align:center;border:0;border-bottom:1px solid #cbdfee;border-left:1px solid #cbdfee;padding:9px 7px}
-#multiplication .pol-operation-law-table tr:last-child :is(th,td){border-bottom:0}
-#multiplication .pol-operation-law-table .math{white-space:nowrap}
-#multiplication .pol-law-label{font-weight:400;display:block;margin-bottom:3px;color:#445d72}
+#multiplication .pol-operation-law-columns>div{min-width:0;padding:6px 0}
+#multiplication .pol-operation-law-columns>div+div{border-left:1px solid #cbdfee;padding-left:12px}
+#multiplication .pol-operation-law-columns mjx-container[display="true"]{margin:.65em 0!important}
+@media(max-width:700px){#multiplication .pol-operation-law-columns>div+div{border-left:0;border-top:1px solid #cbdfee;padding-left:0;padding-top:10px}}
 #multiplication .pol-operation-law-extension{border-top:1px solid #cbdfee;margin:8px 6px 0;padding:8px 0 0}
 #multiplication .pol-operation-law-extension p{margin:0}
 #multiplication .pol-operation-law-extension mjx-container[display="true"]{margin:.55em 0!important}
@@ -223,11 +220,11 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 \end{aligned}\]</div></div></div></div></section>
 <section class="sheet" id="multiplication"><h2>3．多項式の乗法</h2>
 <div class="pol-exp-rule pol-operation-rules"><h4>多項式の計算法則</h4><p>多項式 \(A,B,C,D\) について、次の法則が成り立ちます。</p>
-<div class="hs-table pol-operation-law-table"><table><tbody>
-<tr><th scope="row">交換法則</th><td><span class="pol-law-label">足し算</span><div class="math">\(A+B=B+A\)</div></td><td><span class="pol-law-label">掛け算</span><div class="math">\(AB=BA\)</div></td></tr>
-<tr><th scope="row">結合法則</th><td><span class="pol-law-label">足し算</span><div class="math">\((A+B)+C=A+(B+C)\)</div></td><td><span class="pol-law-label">掛け算</span><div class="math">\((AB)C=A(BC)\)</div></td></tr>
-<tr><th scope="row">分配法則</th><td><div class="math">\(A(B+C)=AB+AC\)</div></td><td><div class="math">\((A+B)C=AC+BC\)</div></td></tr>
-</tbody></table></div>
+<div class="pol-exp-columns pol-operation-law-columns">
+<div><h4>交換法則</h4><div class="math">\[\begin{aligned}A+B&=B+A\\AB&=BA\end{aligned}\]</div></div>
+<div><h4>結合法則</h4><div class="math">\[\begin{aligned}(A+B)+C&=A+(B+C)\\(AB)C&=A(BC)\end{aligned}\]</div></div>
+<div><h4>分配法則</h4><div class="math">\[\begin{aligned}A(B+C)&=AB+AC\\(A+B)C&=AC+BC\end{aligned}\]</div></div>
+</div>
 <div class="pol-operation-law-extension"><p>分配法則を繰り返し用いると、次の式が得られます。</p><div class="math">\[\begin{aligned}
 (A+B)(C+D)&=A(C+D)+B(C+D)\\
 &=AC+AD+BC+BD
