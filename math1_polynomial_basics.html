@@ -120,6 +120,15 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #definition #pol-basic-table tr>:first-child{border-right:2px solid #7895ad}
 #definition #pol-basic-table thead th{border-bottom:2px solid #7895ad}
 #definition #pol-variable-table thead tr:last-child>th,#definition #pol-variable-table thead th[rowspan]{border-bottom:2px solid #7895ad}
+
+#definition .pol-inner-heading{font-size:1rem;color:#174b78;margin:15px 0 6px}
+#definition .pol-like-terms-grid{gap:15px;margin:10px 0 14px}
+#definition .pol-like-terms-case{border:1px solid #d7e5f1;border-radius:9px;padding:12px 14px;min-width:0}
+#definition .pol-like-terms-case h4,#definition .pol-like-terms-note h4{font-size:1rem;color:#174b78;margin:0 0 5px}
+#definition .pol-like-terms-case p,#definition .pol-like-terms-note p{margin:6px 0}
+#definition .pol-like-terms-note{background:#f3f8ff;border:1px solid #cbdfee;border-radius:9px;padding:12px 14px;margin:12px 0 15px}
+#definition .pol-aligned{min-width:0}
+#definition .pol-aligned mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important}
 </style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の基礎</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の基本と項の読み取り</h2><p>多項式は、単項式の和として表されます。<br>式を計算する前に、どこが一つの項か、どの文字に着目するかを確認します。</p></section>
@@ -161,7 +170,24 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </ul>
 <p>着目する文字が含まれない \(0\) でない単項式は、その文字について \(0\) 次です。</p>
 </div></div>
-<h3 class="pol-subheading">(2)　多項式</h3><p><strong>多項式とは</strong>、単項式の和として表される式です。</p><div class="math">\(2x^2+3x-4\)</div><p>多項式を構成する単項式を<strong>項</strong>と呼びます。数だけの項は<strong>定数項</strong>です。</p><div class="example"><strong>着目する文字が変わると？</strong><div class="math">\[ 3x^2y-5xy^3+2y \]</div><p>全体としての次数は4です。<strong>xに着目</strong>すると2次式、<strong>yに着目</strong>すると3次式になります。</p></div><h3>同類項</h3><p>文字の種類と、それぞれの指数が同じ項が同類項です。</p><div class="formula">\[ 5x^2+3x-2x^2+7x=(5-2)x^2+(3+7)x=3x^2+10x \]</div><p>\(x^2\) と \(x\) は同類項ではありません。</p></section>
+<h3 class="pol-subheading">(2)　多項式</h3>
+<h4 class="pol-inner-heading">① 多項式の意味</h4>
+<p><strong>多項式とは</strong>、単項式の和として表される式です。</p><div class="math">\(2x^2+3x-4\)</div><p>多項式を構成する単項式を<strong>項</strong>と呼びます。数だけの項は<strong>定数項</strong>です。</p>
+<h4 class="pol-inner-heading">② 同類項の簡約</h4>
+<p>文字の種類と、それぞれの文字の指数が同じ項を<strong>同類項</strong>といいます。同類項は、文字の部分をそのままにして、係数を加えたり引いたりすることで一つの項にまとめることができます。</p>
+<div class="pol-split pol-like-terms-grid">
+<div class="pol-like-terms-case"><h4>文字が \(1\) 種類の場合</h4>
+<div class="pol-aligned math">\[\begin{aligned} &5x^2+3x-2x^2+7x\\ &\quad=(5-2)x^2+(3+7)x\\ &\quad=3x^2+10x \end{aligned}\]</div>
+<p>\(5x^2\) と \(-2x^2\)、\(3x\) と \(7x\) がそれぞれ同類項です。</p><p>\(x^2\) と \(x\) は指数が異なるので、同類項ではありません。</p></div>
+<div class="pol-like-terms-case"><h4>文字が \(2\) 種類の場合</h4>
+<div class="pol-aligned math">\[\begin{aligned} &3x^2y+4xy^2-5x^2y+2xy^2\\ &\quad=(3-5)x^2y+(4+2)xy^2\\ &\quad=-2x^2y+6xy^2 \end{aligned}\]</div>
+<p>\(3x^2y\) と \(-5x^2y\)、\(4xy^2\) と \(2xy^2\) がそれぞれ同類項です。</p><p>\(x^2y\) と \(xy^2\) は各文字の指数が異なるので、同類項ではありません。</p></div>
+</div>
+<div class="pol-like-terms-note"><h4>同類項をまとめると項が消える場合</h4>
+<div class="pol-split"><div class="pol-aligned math">\[\begin{aligned} &3x^3+2x^2-3x^3+5x\\ &\quad=(3-3)x^3+2x^2+5x\\ &\quad=2x^2+5x \end{aligned}\]</div><p>\(x^3\) の係数が \(0\) になるため、\(x^3\) の項は消えます。はじめは \(3\) 次の項が含まれていても、簡約した結果は \(2\) 次式になります。<strong>多項式の次数は、同類項をまとめてから考えます。</strong></p></div>
+</div>
+<h4 class="pol-inner-heading">③ 多項式の次数</h4>
+<div class="example"><strong>着目する文字が変わると？</strong><div class="math">\[ 3x^2y-5xy^3+2y \]</div><p>全体としての次数は4です。<strong>xに着目</strong>すると2次式、<strong>yに着目</strong>すると3次式になります。</p></div></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">2　例題と解説</h2><div class="example"><strong>例題1　項・係数・次数</strong><p>\( -4x^3y^2 \) の係数と次数を求めなさい。</p><ol class="steps"><li>数の部分は \(-4\)。</li><li>文字の指数は \(3\) と \(2\)。</li><li>したがって次数は \(3+2=5\)。</li></ol><div class="answer">答え：係数 \(-4\)、次数 \(5\)</div></div><div class="example"><strong>例題2　式の整理</strong><p>\( 7a-2b+5b-3a+4 \) を整理しなさい。</p><div class="proof">\[ (7-3)a+(-2+5)b+4=4a+3b+4 \]</div><p>同じ文字の項同士でまとめます。定数項はそのまま残します。</p></div><div class="demo"><strong>自分で係数を変えてみよう</strong><p>\( ax^2+3x^2=(a+3)x^2 \) の \(a\) を動かします。</p><label for="coef">係数 \(a\)： <output id="coefval">2</output></label><p><input id="coef" max="6" min="-6" step="1" type="range" value="2"/></p><div aria-live="polite" id="coefresult"><strong>2x² + 3x² = 5x²</strong></div><p class="small">係数は変わっても、\(x^2\) の形は変わりません。</p></div></section>
 <section class="sheet" id="practice"><h2 id="hs-practice">3　練習問題</h2><p>まず自分で解いてから、答えを開いて確認してください。</p><p class="hs-exercise-question">練習1　\(8x^2y^3\) の係数と次数</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="inside">係数は \(8\)、次数は \(2+3=5\)。</div></details><p class="hs-exercise-question">練習2　\(2x^2-5x+1+3x^2+4x\) を整理する</p>
