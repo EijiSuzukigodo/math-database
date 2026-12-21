@@ -130,9 +130,9 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #definition .pol-aligned{min-width:0}
 #definition .pol-aligned mjx-container[display="true"]{text-align:left!important;margin:.55em 0!important}
 
-#definition #pol-degree-table{border:2px solid #7895ad;table-layout:auto;min-width:385px}
+#definition #pol-degree-table{border:2px solid #7895ad;table-layout:auto;min-width:430px}
 #definition #pol-degree-table th,#definition #pol-degree-table td{padding:6px 4px;white-space:nowrap}
-#definition #pol-degree-table tbody th:first-child,#definition #pol-degree-table thead tr:first-child th:first-child,#definition #pol-degree-table tbody td:nth-child(2),#definition #pol-degree-table thead th:nth-child(2)[rowspan]{border-right:2px solid #7895ad}
+#definition #pol-degree-table tbody th:first-child,#definition #pol-degree-table thead tr:first-child th:first-child,#definition #pol-degree-table tbody td:nth-child(3),#definition #pol-degree-table thead th:nth-child(3)[rowspan]{border-right:2px solid #7895ad}
 #definition #pol-degree-table thead th[rowspan],#definition #pol-degree-table thead tr:last-child th{border-bottom:2px solid #7895ad}
 </style>
 </head><body>
@@ -194,13 +194,13 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <h4 class="pol-inner-heading">③ 多項式の次数</h4>
 <div class="pol-exercise pol-split pol-variable-split">
 <div class="pol-table-side"><h4>多項式の次数と着目する文字</h4><div class="hs-table"><table id="pol-degree-table" class="pol-coefficient-table">
-<thead><tr><th scope="col" rowspan="2">多項式</th><th scope="col" rowspan="2">全体の<br>次数</th><th scope="colgroup" colspan="3">着目する文字ごとの次数</th></tr><tr><th scope="col">\(x\)</th><th scope="col">\(y\)</th><th scope="col">\(x\) と \(y\)</th></tr></thead><tbody>
-<tr><th scope="row">\(2x^2+3x-4\)</th><td>\(2\)</td><td>\(2\)</td><td>\(0\)</td><td>\(2\)</td></tr>
-<tr><th scope="row">\(3x^2y+2xy^3\)</th><td>\(4\)</td><td>\(2\)</td><td>\(3\)</td><td>\(4\)</td></tr>
-<tr><th scope="row">\(x^3+y^4+2xy\)</th><td>\(4\)</td><td>\(3\)</td><td>\(4\)</td><td>\(4\)</td></tr>
-<tr><th scope="row">\(5y^2+2y+1\)</th><td>\(2\)</td><td>\(0\)</td><td>\(2\)</td><td>\(2\)</td></tr>
-<tr><th scope="row">\(7\)</th><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
-<tr><th scope="row">\(3x^2yz^3+2xy\)</th><td>\(6\)</td><td>\(2\)</td><td>\(1\)</td><td>\(3\)</td></tr>
+<thead><tr><th scope="col" rowspan="2">多項式</th><th scope="col" rowspan="2">定数項</th><th scope="col" rowspan="2">全体の<br>次数</th><th scope="colgroup" colspan="3">着目する文字ごとの次数</th></tr><tr><th scope="col">\(x\)</th><th scope="col">\(y\)</th><th scope="col">\(x\) と \(y\)</th></tr></thead><tbody>
+<tr><th scope="row">\(2x^2+3x-4\)</th><td>\(-4\)</td><td>\(2\)</td><td>\(2\)</td><td>\(0\)</td><td>\(2\)</td></tr>
+<tr><th scope="row">\(3x^2y+2xy^3\)</th><td>\(0\)</td><td>\(4\)</td><td>\(2\)</td><td>\(3\)</td><td>\(4\)</td></tr>
+<tr><th scope="row">\(x^3+y^4+2xy\)</th><td>\(0\)</td><td>\(4\)</td><td>\(3\)</td><td>\(4\)</td><td>\(4\)</td></tr>
+<tr><th scope="row">\(5y^2+2y+1\)</th><td>\(1\)</td><td>\(2\)</td><td>\(0\)</td><td>\(2\)</td><td>\(2\)</td></tr>
+<tr><th scope="row">\(7\)</th><td>\(7\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td><td>\(0\)</td></tr>
+<tr><th scope="row">\(3x^2yz^3+2xy\)</th><td>\(0\)</td><td>\(6\)</td><td>\(2\)</td><td>\(1\)</td><td>\(3\)</td></tr>
 </tbody></table></div></div>
 <div class="pol-definition-side">
 <p><strong>多項式の次数とは</strong><br>同類項をまとめた後、各項の次数のうち、最も大きいものを多項式の次数といいます。</p>
@@ -211,7 +211,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <li>\(y\) に着目すると \(1\) 次と \(3\) 次のうち大きい \(3\) 次です。</li>
 <li>\(x\) と \(y\) に着目すると \(3\) 次と \(4\) 次のうち大きい \(4\) 次です。</li>
 </ul>
-<p>\(0\) でない定数は \(0\) 次です。多項式そのものが \(0\) のとき、ここでは次数を定めません。</p>
+<p>\(0\) でない定数は \(0\) 次です。多項式そのものが \(0\) のとき、ここでは次数を定めません。</p><p><strong>定数項</strong>は、すべての文字を含まない項です。表では定数項がない場合は \(0\) とします。特定の文字に着目した場合は、その文字を含まない項が定数項になります。</p>
 <p>多項式にはふつう複数の係数があります。例えば \(x\) に着目すると、\(3x^2y+2xy^3\) の \(x^2\) の係数は \(3y\)、\(x\) の係数は \(2y^3\) です。</p>
 </div></div></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">2　例題と解説</h2><div class="example"><strong>例題1　項・係数・次数</strong><p>\( -4x^3y^2 \) の係数と次数を求めなさい。</p><ol class="steps"><li>数の部分は \(-4\)。</li><li>文字の指数は \(3\) と \(2\)。</li><li>したがって次数は \(3+2=5\)。</li></ol><div class="answer">答え：係数 \(-4\)、次数 \(5\)</div></div><div class="example"><strong>例題2　式の整理</strong><p>\( 7a-2b+5b-3a+4 \) を整理しなさい。</p><div class="proof">\[ (7-3)a+(-2+5)b+4=4a+3b+4 \]</div><p>同じ文字の項同士でまとめます。定数項はそのまま残します。</p></div><div class="demo"><strong>自分で係数を変えてみよう</strong><p>\( ax^2+3x^2=(a+3)x^2 \) の \(a\) を動かします。</p><label for="coef">係数 \(a\)： <output id="coefval">2</output></label><p><input id="coef" max="6" min="-6" step="1" type="range" value="2"/></p><div aria-live="polite" id="coefresult"><strong>2x² + 3x² = 5x²</strong></div><p class="small">係数は変わっても、\(x^2\) の形は変わりません。</p></div></section>
