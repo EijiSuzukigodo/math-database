@@ -100,6 +100,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .factor-common-examples{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:16px;align-items:start}
 #md-standard-main .factor-common-examples>div{min-width:0;padding:8px 0}
 #md-standard-main .factor-common-examples>div+div{border-left:1px solid #cbdfee;padding-left:16px}
+#md-standard-main .factor-common-problem+.factor-common-problem{border-top:1px solid #cbdfee;padding-top:10px;margin-top:12px}
 #md-standard-main .factor-common-examples .math{overflow-x:auto}
 @media(max-width:700px){#md-standard-main .factor-common-examples{grid-template-columns:minmax(0,1fr);gap:8px}#md-standard-main .factor-common-examples>div+div{border-left:0;border-top:1px solid #cbdfee;padding-left:0;padding-top:12px}}
 </style></head><body>
@@ -108,22 +109,38 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <p>多項式をいくつかの因数の積の形に表すことを<strong>因数分解</strong>といいます。因数分解は展開の逆の操作です。展開の公式を逆向きに使うと、因数分解の公式になります。</p>
 <h3>(1)　共通因数のくくり出し</h3>
 <p>各項に共通する因数を<strong>共通因数</strong>といいます。共通因数をくくり出すときには、分配法則を逆向きに利用します。</p>
-<div class="factor-common-rule"><div class="math">\[AB+AC=A(B+C)\]</div></div>
+<div class="factor-comparison"><div class="factor-compare-title">因数分解の公式</div><div class="factor-compare-title">分配法則</div>
+<div class="factor-compare-cell">\(\displaystyle AB+AC=A(B+C)\)</div><div class="factor-compare-cell">\(\displaystyle A(B+C)=AB+AC\)</div></div>
 <p>共通因数 \(A\) は、単項式の場合も多項式の場合もあります。</p>
 <div class="example"><strong>例題1　共通因数のくくり出し</strong><p>次の式を因数分解しなさい。</p>
 <div class="factor-common-examples">
-<div><strong>(1)　単項式でくくり出す場合</strong><div class="math">\[6x^2-9x\]</div><strong>解答</strong><p>共通因数は \(3x\) です。</p>
+<div><strong>(1)　単項式でくくり出す場合</strong>
+<div class="factor-common-problem"><p>①　\(6x^2-9x\)</p><strong>解答</strong><p>共通因数は \(3x\) です。</p>
 <div class="math">\[\begin{aligned}
 &6x^2-9x\\
 &=3x\cdot 2x-3x\cdot 3\\
 &=3x(2x-3)
 \end{aligned}\]</div></div>
-<div><strong>(2)　多項式でくくり出す場合</strong><div class="math">\[(x+2)(2x-1)+(x+2)(x+3)\]</div><strong>解答</strong><p>共通因数は \(x+2\) です。これを一つの式とみなします。</p>
+<div class="factor-common-problem"><p>②　\(12x^2yz-18xy^2z+6xyz^2\)</p><strong>解答</strong><p>共通因数は \(6xyz\) です。</p>
+<div class="math">\[\begin{aligned}
+&12x^2yz-18xy^2z+6xyz^2\\
+&=6xyz\cdot 2x-6xyz\cdot 3y\\
+&\qquad+6xyz\cdot z\\
+&=6xyz(2x-3y+z)
+\end{aligned}\]</div></div></div>
+<div><strong>(2)　多項式でくくり出す場合</strong>
+<div class="factor-common-problem"><p>①　\((x+2)(2x-1)+(x+2)(x+3)\)</p><strong>解答</strong><p>共通因数は \(x+2\) です。これを一つの式とみなします。</p>
 <div class="math">\[\begin{aligned}
 &(x+2)(2x-1)+(x+2)(x+3)\\
 &=(x+2)\{(2x-1)+(x+3)\}\\
 &=(x+2)(3x+2)
 \end{aligned}\]</div></div>
+<div class="factor-common-problem"><p>②　\(3x(x-y)+2y(y-x)\)</p><strong>解答</strong><p>\(y-x=-(x-y)\) と変形すると、共通因数 \(x-y\) が現れます。</p>
+<div class="math">\[\begin{aligned}
+&3x(x-y)+2y(y-x)\\
+&=3x(x-y)-2y(x-y)\\
+&=(x-y)(3x-2y)
+\end{aligned}\]</div></div></div>
 </div></div>
 <h3>(2)　展開の公式を逆に利用した因数分解</h3>
 <div class="factor-comparison"><div class="factor-compare-title">因数分解の公式</div><div class="factor-compare-title">展開の公式（復習）</div>
