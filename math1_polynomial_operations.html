@@ -146,6 +146,7 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 <style id="polynomial-expansion-formulas-style">
 #md-standard-main .pol-expansion-pair{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:18px;margin:16px 0 4px}
 #md-standard-main .pol-expansion-pair .pol-exp-rule{margin:0}
+#md-standard-main .pol-expansion-formulas{padding-left:1em;box-sizing:border-box}
 #md-standard-main .pol-expansion-formulas mjx-container[display="true"]{text-align:left!important;margin:.7em 0!important}
 #md-standard-main .pol-expansion-proof{min-width:0;padding:12px 0}
 #md-standard-main .pol-expansion-proof p{margin:7px 0}
@@ -316,11 +317,11 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 \end{aligned}\]</div></div></div>
 <div class="pol-op-pair pol-expansion-pair">
 <div class="pol-exp-rule"><h4>展開の公式</h4><div class="math pol-expansion-formulas">\[\begin{aligned}
-(a+b)^2&=a^2+2ab+b^2\\
-(a-b)^2&=a^2-2ab+b^2\\
-(a+b)(a-b)&=a^2-b^2\\
-(x+a)(x+b)&=x^2+(a+b)x+ab\\
-(ax+b)(cx+d)&=acx^2+(ad+bc)x+bd
+&(a+b)^2=a^2+2ab+b^2\\
+&(a-b)^2=a^2-2ab+b^2\\
+&(a+b)(a-b)=a^2-b^2\\
+&(x+a)(x+b)=x^2+(a+b)x+ab\\
+&(ax+b)(cx+d)=acx^2+(ad+bc)x+bd
 \end{aligned}\]</div></div>
 <div class="pol-expansion-proof"><h4>\((ax+b)(cx+d)\) の展開公式の導出</h4><p>分配法則で展開し、同類項をまとめます。</p>
 <div class="math pol-op-calculation">\[\begin{aligned}
@@ -329,7 +330,40 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=acx^2+(ad+bc)x+bd
 \end{aligned}\]</div>
 <p>この公式を逆に用いると、たすき掛けによる因数分解につながります。</p></div>
-</div></section>
+</div><div class="pol-op-example pol-expansion-examples"><strong>例題5　展開の公式</strong><p>次の式を展開しなさい。</p>
+<div class="pol-op-pair pol-multiplication-pair">
+<div class="math pol-op-calculation">(1)　\((x+3)^2\)
+\[\begin{aligned}
+&=x^2+2\cdot x\cdot3+3^2\\
+&=x^2+6x+9
+\end{aligned}\]</div>
+<div class="math pol-op-calculation">(2)　\((2x-5)^2\)
+\[\begin{aligned}
+&=(2x)^2-2\cdot 2x\cdot5+5^2\\
+&=4x^2-20x+25
+\end{aligned}\]</div></div>
+<div class="pol-op-pair pol-multiplication-pair">
+<div class="math pol-op-calculation">(3)　\((3x+2y)(3x-2y)\)
+\[\begin{aligned}
+&=(3x)^2-(2y)^2\\
+&=9x^2-4y^2
+\end{aligned}\]</div>
+<div class="math pol-op-calculation">(4)　\((x-4)(x+6)\)
+\[\begin{aligned}
+&=x^2+(-4+6)x+(-4)\cdot6\\
+&=x^2+2x-24
+\end{aligned}\]</div></div>
+<div class="pol-op-pair pol-multiplication-pair">
+<div class="math pol-op-calculation">(5)　\((2x+3)(3x-5)\)
+\[\begin{aligned}
+&=2\cdot3x^2+(2\cdot(-5)+3\cdot3)x+3\cdot(-5)\\
+&=6x^2-x-15
+\end{aligned}\]</div>
+<div class="math pol-op-calculation">(6)　\((3x-2)(4x-5)\)
+\[\begin{aligned}
+&=3\cdot4x^2+(3\cdot(-5)+(-2)\cdot4)x+(-2)(-5)\\
+&=12x^2-23x+10
+\end{aligned}\]</div></div></div></section>
 <section class="sheet" id="examples"><h2 id="hs-examples">4．例題と解説</h2><div class="example"><strong>例題1　展開の基本</strong><p>\((2x-3)(x+4)\) を展開しなさい。</p><div class="proof">\[(2x-3)(x+4)=2x^2+8x-3x-12\]\[=2x^2+5x-12\]</div><p>4つの積を作り、最後に同類項をまとめます。</p></div><div class="example"><strong>例題2　公式の活用</strong><p>\((3x-2)^2\) を展開しなさい。</p><div class="proof">\[(3x-2)^2=(3x)^2-2\cdot3x\cdot2+2^2\]\[=9x^2-12x+4\]</div></div><div class="example"><strong>例題3　工夫して計算</strong><p>\((x+y+z)^2\) を展開しなさい。</p><div class="proof">\[(x+y+z)^2=((x+y)+z)^2\]\[=(x+y)^2+2(x+y)z+z^2\]\[=x^2+y^2+z^2+2xy+2yz+2zx\]</div></div><div class="demo"><strong>展開結果の値を確かめよう</strong><p>\((x+2)(x+3)=x^2+5x+6\)</p><label for="xval">\(x\) の値：<output id="xnum">1</output></label><p><input id="xval" max="6" min="-6" step="1" type="range" value="1"/></p><div class="grid"><div class="mini">左辺の値：<strong id="left">12</strong></div><div class="mini">右辺の値：<strong id="right">12</strong></div></div><p aria-live="polite" class="small" id="same">両辺は一致します。</p></div></section>
 <section class="sheet" id="practice"><h2 id="hs-practice">5．練習問題</h2><p>答えを開く前に、ノートで計算してみましょう。</p><p class="hs-exercise-question">練習1　\((4x^2+3x-2)-(x^2-5x+6)\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="inside">\[4x^2+3x-2-x^2+5x-6=3x^2+8x-8\]</div></details><p class="hs-exercise-question">練習2　\((-2a^2b)(3ab^3)\)</p>
