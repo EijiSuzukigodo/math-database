@@ -223,27 +223,42 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 <div><h4>分配法則</h4><div class="math">\[\begin{aligned}A(B+C)&=AB+AC\\(A+B)C&=AC+BC\end{aligned}\]</div></div>
 </div></div>
 <p>これらの法則を使うと、多項式を代入する前に、\(A,B,C\) の式を整理することができます。</p>
-<div class="pol-op-example"><strong>例題3</strong><p>次の多項式 \(A,B,C\) について、\(2(A+B)-3(B-C)-A\) を計算しなさい。</p>
+<div class="pol-op-example pol-abc-example"><strong>例題3</strong><p>次の多項式 \(A,B,C\) について、(1)、(2) を計算しなさい。</p>
 <div class="pol-op-given math">\[A=2x^2+3xy-y^2,\quad B=x^2-2xy+4y^2,\quad C=3x^2+xy-2y^2\]</div>
-<div class="pol-op-calculation">
-<p><strong>解答</strong></p>
-<p>はじめに、\(A,B,C\) の式を代入せずに、文字のまま整理します。</p>
-<div class="math">\[\begin{aligned}
+<p>はじめに \(A,B,C\) の式を代入せずに文字のまま整理し、その後で代入します。</p>
+<div class="pol-op-pair">
+<div class="example"><span>(1)　\((A+B)-(B+C)\)</span>
+<div class="math pol-op-calculation">\[\begin{aligned}
+&(A+B)-(B+C)\\
+&=A+B-B-C\\
+&=A-C
+\end{aligned}\]</div>
+<p>ここで \(A,C\) を代入します。</p>
+<div class="math pol-op-calculation">\[\begin{aligned}
+&A-C\\
+&=(2x^2+3xy-y^2)-(3x^2+xy-2y^2)\\
+&=(2-3)x^2+(3-1)xy+(-1+2)y^2\\
+&=-x^2+2xy+y^2
+\end{aligned}\]</div></div>
+<div class="example"><span>(2)　\(2(A+B)-3(B-C)-A\)</span>
+<div class="math pol-op-calculation">\[\begin{aligned}
 &2(A+B)-3(B-C)-A\\
 &=2A+2B-3B+3C-A\\
 &=A-B+3C
 \end{aligned}\]</div>
 <p>ここで \(A,B,C\) を代入します。</p>
-<div class="math">\[\begin{aligned}
+<div class="math pol-op-calculation">\[\begin{aligned}
 &A-B+3C\\
-&=(2x^2+3xy-y^2)-(x^2-2xy+4y^2)+3(3x^2+xy-2y^2)\\
-&=2x^2+3xy-y^2-x^2+2xy-4y^2+9x^2+3xy-6y^2\\
-&=(2-1+9)x^2+(3+2+3)xy+(-1-4-6)y^2\\
+&=(2x^2+3xy-y^2)-(x^2-2xy+4y^2)\\
+&\qquad+3(3x^2+xy-2y^2)\\
+&=2x^2+3xy-y^2-x^2+2xy-4y^2\\
+&\qquad+9x^2+3xy-6y^2\\
+&=(2-1+9)x^2+(3+2+3)xy\\
+&\qquad+(-1-4-6)y^2\\
 &=10x^2+8xy-11y^2
-\end{aligned}\]</div>
+\end{aligned}\]</div></div></div>
 <p>先に \(A,B,C\) の係数をまとめてから代入すると、計算が簡単になります。</p>
-</div></div>
-
+</div>
 <p>多項式の乗法では、分配法則を使い、括弧の中の各項を掛け合わせます。その後で、同類項をまとめます。</p>
 <div class="pol-exp-rule pol-distributive-rule"><h4>分配法則</h4><div class="pol-exp-columns pol-exp-formulas">
 <div class="math">①　\(a(b+c)=ab+ac\)</div>
