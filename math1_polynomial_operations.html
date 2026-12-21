@@ -400,6 +400,42 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
  <div class="tasuki-line"></div>
  <div class="tasuki-number" style="grid-area:4 / 1">\(12\)</div><div class="tasuki-number" style="grid-area:4 / 3">\(10\)</div><div class="tasuki-number" style="grid-area:4 / 5">\(-23\)</div>
  </div></div></div><p class="tasuki-caption">左下と中央下は縦に掛けた積、右下は斜めに掛けた二つの積の和です。この考え方が、たすき掛けによる因数分解につながります。</p></div>
+<div class="pol-exp-rule pol-three-square-formula"><h4>3項の平方の展開の公式</h4><div class="math pol-expansion-formulas">\[(A+B+C)^2=A^2+B^2+C^2+2AB+2BC+2CA\]</div></div>
+<div class="pol-op-pair pol-three-square-proofs">
+<div class="pol-expansion-proof"><h4>方法1　分配法則を使って展開します</h4>
+<div class="math pol-op-calculation">\[\begin{aligned}
+&(A+B+C)^2\\
+&=(A+B+C)(A+B+C)\\
+&=A(A+B+C)+B(A+B+C)\\
+&\qquad+C(A+B+C)\\
+&=A^2+AB+AC\\
+&\qquad+BA+B^2+BC\\
+&\qquad+CA+CB+C^2\\
+&=A^2+B^2+C^2+2AB+2BC+2CA
+\end{aligned}\]</div>
+<p>\(9\) つの積を作り、同類項をまとめます。</p></div>
+<div class="pol-expansion-proof"><h4>方法2　\(A+B\) を一つのまとまりとみなします</h4>
+<div class="math pol-op-calculation">\[\begin{aligned}
+&(A+B+C)^2\\
+&=\{(A+B)+C\}^2\\
+&=(A+B)^2+2(A+B)C+C^2\\
+&=A^2+2AB+B^2+2AC+2BC+C^2\\
+&=A^2+B^2+C^2+2AB+2BC+2CA
+\end{aligned}\]</div>
+<p>\(2\) 項の平方の公式を \(2\) 回用います。</p></div></div>
+<div class="pol-op-pair pol-three-square-examples">
+<div class="pol-op-example"><strong>例題6　3項の平方</strong><p>\((x+y+z)^2\) を展開しなさい。</p>
+<strong>解答</strong><div class="math pol-op-calculation">\[\begin{aligned}
+&(x+y+z)^2\\
+&=x^2+y^2+z^2+2xy+2yz+2zx
+\end{aligned}\]</div></div>
+<div class="pol-op-example"><strong>例題7　負の項を含む3項の平方</strong><p>\((2x-3y+z)^2\) を展開しなさい。</p>
+<strong>解答</strong><div class="math pol-op-calculation">\[\begin{aligned}
+&(2x-3y+z)^2\\
+&=(2x)^2+(-3y)^2+z^2\\
+&\qquad+2(2x)(-3y)+2(-3y)z+2z(2x)\\
+&=4x^2+9y^2+z^2-12xy-6yz+4zx
+\end{aligned}\]</div></div></div>
 <div class="pol-exp-rule pol-cubic-formulas"><h4>三次式の展開の公式</h4>
 <div class="math pol-expansion-formulas">\[\begin{aligned}
 &(A+B)^3=A^3+3A^2B+3AB^2+B^3\\
@@ -452,7 +488,7 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=A^3+B^3+C^3-3ABC
 \end{aligned}\]</div>
 <p>特に、\(A+B+C=0\) のとき、\(A^3+B^3+C^3=3ABC\) が成り立ちます。この関係は因数分解や対称式の変形に利用できます。</p></div>
-<div class="pol-op-example pol-expansion-examples"><strong>例題6　三次式の展開の公式</strong><p>次の式を展開しなさい。</p>
+<div class="pol-op-example pol-expansion-examples"><strong>例題8　三次式の展開の公式</strong><p>次の式を展開しなさい。</p>
 <div class="pol-op-pair pol-multiplication-pair">
 <div class="math pol-op-calculation">(1)　\((2x+3)^3\)
 \[\begin{aligned}
@@ -476,43 +512,6 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=(2x-5)\{(2x)^2+2x\cdot5+5^2\}\\
 &=(2x)^3-5^3\\
 &=8x^3-125
-\end{aligned}\]</div></div></div>
-<h3>3項の平方</h3>
-<div class="pol-exp-rule pol-three-square-formula"><h4>展開の公式</h4><div class="math pol-expansion-formulas">\[(A+B+C)^2=A^2+B^2+C^2+2AB+2BC+2CA\]</div></div>
-<div class="pol-op-pair pol-three-square-proofs">
-<div class="pol-expansion-proof"><h4>方法1　分配法則を使って展開します</h4>
-<div class="math pol-op-calculation">\[\begin{aligned}
-&(A+B+C)^2\\
-&=(A+B+C)(A+B+C)\\
-&=A(A+B+C)+B(A+B+C)\\
-&\qquad+C(A+B+C)\\
-&=A^2+AB+AC\\
-&\qquad+BA+B^2+BC\\
-&\qquad+CA+CB+C^2\\
-&=A^2+B^2+C^2+2AB+2BC+2CA
-\end{aligned}\]</div>
-<p>\(9\) つの積を作り、同類項をまとめます。</p></div>
-<div class="pol-expansion-proof"><h4>方法2　\(A+B\) を一つのまとまりとみなします</h4>
-<div class="math pol-op-calculation">\[\begin{aligned}
-&(A+B+C)^2\\
-&=\{(A+B)+C\}^2\\
-&=(A+B)^2+2(A+B)C+C^2\\
-&=A^2+2AB+B^2+2AC+2BC+C^2\\
-&=A^2+B^2+C^2+2AB+2BC+2CA
-\end{aligned}\]</div>
-<p>\(2\) 項の平方の公式を \(2\) 回用います。</p></div></div>
-<div class="pol-op-pair pol-three-square-examples">
-<div class="pol-op-example"><strong>例題7　3項の平方</strong><p>\((x+y+z)^2\) を展開しなさい。</p>
-<strong>解答</strong><div class="math pol-op-calculation">\[\begin{aligned}
-&(x+y+z)^2\\
-&=x^2+y^2+z^2+2xy+2yz+2zx
-\end{aligned}\]</div></div>
-<div class="pol-op-example"><strong>例題8　負の項を含む3項の平方</strong><p>\((2x-3y+z)^2\) を展開しなさい。</p>
-<strong>解答</strong><div class="math pol-op-calculation">\[\begin{aligned}
-&(2x-3y+z)^2\\
-&=(2x)^2+(-3y)^2+z^2\\
-&\qquad+2(2x)(-3y)+2(-3y)z+2z(2x)\\
-&=4x^2+9y^2+z^2-12xy-6yz+4zx
 \end{aligned}\]</div></div></div>
 </section>
 <section class="sheet" id="examples"><h2 id="hs-examples">4．工夫した展開</h2>
