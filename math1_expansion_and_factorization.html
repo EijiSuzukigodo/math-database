@@ -120,6 +120,9 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-table tr.tasuki-correct td{background:#e8f5ec;color:#1b633a;font-weight:600}
 #md-standard-main .tasuki-sub{color:#1e5687;margin:14px 0 6px;font-weight:700}
 @media(max-width:480px){#md-standard-main .tasuki-grid{font-size:.96rem;grid-template-columns:minmax(30px,1fr) minmax(22px,.65fr) minmax(30px,1fr) 20px minmax(72px,1.7fr) 14px}#md-standard-main .tasuki-table th,#md-standard-main .tasuki-table td{padding:7px 8px}}
+#md-standard-main p.tasuki-condition-intro{margin-bottom:0!important}
+#md-standard-main .tasuki-condition-equations{margin-top:0!important;padding-top:0!important}
+#md-standard-main .tasuki-condition-equations mjx-container[display="true"]{margin-top:0!important;margin-bottom:.4em!important}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -224,19 +227,19 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <div class="factor-common-examples" style="border-top:1px solid #cbdfee;margin-top:8px;padding-top:8px"><div><div class="factor-common-problem"><p>(3)　\(x^2+2x-15\)</p><strong>解答</strong><p>足して \(2\)、掛けて \(-15\) になる2つの数を考えます。</p><div class="math">\[\begin{aligned}5+(-3)&=2\\5\cdot(-3)&=-15\end{aligned}\]</div><div class="math">\[\begin{aligned}&x^2+2x-15\\&=(x+5)(x-3)\end{aligned}\]</div></div></div><div><div class="factor-common-problem"><p>(4)　\(x^2-2x-15\)</p><strong>解答</strong><p>足して \(-2\)、掛けて \(-15\) になる2つの数を考えます。</p><div class="math">\[\begin{aligned}3+(-5)&=-2\\3\cdot(-5)&=-15\end{aligned}\]</div><div class="math">\[\begin{aligned}&x^2-2x-15\\&=(x+3)(x-5)\end{aligned}\]</div></div></div></div>
 <div class="factor-common-examples" style="border-top:1px solid #cbdfee;margin-top:8px;padding-top:8px"><div><div class="factor-common-problem"><p>(5)　\(x^2+5xy+6y^2\)</p><strong>解答</strong><p>足して \(5y\)、掛けて \(6y^2\) になる2つの式を考えます。</p><div class="math">\[\begin{aligned}2y+3y&=5y\\2y\cdot3y&=6y^2\end{aligned}\]</div><div class="math">\[\begin{aligned}&x^2+5xy+6y^2\\&=(x+2y)(x+3y)\end{aligned}\]</div></div></div><div><div class="factor-common-problem"><p>(6)　\(x^2-3xy-10y^2\)</p><strong>解答</strong><p>足して \(-3y\)、掛けて \(-10y^2\) になる2つの式を考えます。</p><div class="math">\[\begin{aligned}2y+(-5y)&=-3y\\2y\cdot(-5y)&=-10y^2\end{aligned}\]</div><div class="math">\[\begin{aligned}&x^2-3xy-10y^2\\&=(x+2y)(x-5y)\end{aligned}\]</div></div></div></div></div>
 <h3>(4)　たすき掛けによる因数分解</h3>
-<p>\(x^2\) の係数が \(1\) でない2次式では、たすき掛けを利用すると、因数分解するための組合せを見つけやすくなります。</p>
+<p>\(x^2\) の係数が \(1\) でない \(2\) 次式では、たすき掛けを利用すると、因数分解するための組合せを見つけやすくなります。</p>
 <div class="factor-comparison"><div class="factor-compare-title">因数分解の公式</div><div class="factor-compare-title">展開の公式（復習）</div>
-<div class="factor-compare-cell">\(\displaystyle acx^2+(ad+bc)x+bd\)<br>\(\displaystyle =(ax+b)(cx+d)\)</div><div class="factor-compare-cell">\(\displaystyle (ax+b)(cx+d)\)<br>\(\displaystyle =acx^2+(ad+bc)x+bd\)</div></div>
+<div class="factor-compare-cell">\(\displaystyle acx^2+(ad+bc)x+bd=(ax+b)(cx+d)\)</div><div class="factor-compare-cell">\(\displaystyle (ax+b)(cx+d)=acx^2+(ad+bc)x+bd\)</div></div>
 <div class="factor-common-examples"><div>
-<p>2次式 \(Ax^2+Bx+C\) を \((ax+b)(cx+d)\) の形に因数分解するためには、次の3つの条件を満たす \(a,b,c,d\) を探します。</p>
-<div class="math">\[\begin{aligned}ac&=A\\bd&=C\\ad+bc&=B\end{aligned}\]</div>
-<p>縦に掛けた積が \(x^2\) の係数と定数項になり、斜めに掛けた2つの積の和が \(x\) の係数になります。</p>
+<p class="tasuki-condition-intro">\(2\) 次式 \(Ax^2+Bx+C\) を \((ax+b)(cx+d)\) の形に因数分解するためには、次の \(3\) つの条件を満たす \(a,b,c,d\) を探します。</p>
+<div class="math tasuki-condition-equations">\[\begin{aligned}ac&=A\\bd&=C\\ad+bc&=B\end{aligned}\]</div>
+<p>縦に掛けた積が \(x^2\) の係数と定数項になり、斜めに掛けた \(2\) つの積の和が \(x\) の係数になります。</p>
 </div><div>
 <div class="tasuki-figure"><div class="tasuki-grid" role="img" aria-label="たすき掛け：縦の積と斜めの積の和を確認する図">
 <span class="tg-a">\(a\)</span><span class="tg-b">\(b\)</span><span class="tg-c">\(c\)</span><span class="tg-d">\(d\)</span>
 <svg class="tg-cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2L98 98" fill="none" stroke="#bd493e" stroke-width="2" vector-effect="non-scaling-stroke"/><path d="M2 98L98 2" fill="none" stroke="#2866a5" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
 <span class="tg-arrow1 tg-blue">→</span><span class="tg-arrow2 tg-red">→</span><span class="tg-bc tg-blue">\(bc\)</span><span class="tg-ad tg-red">\(ad\)</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac">\(ac\)</span><span class="tg-bd">\(bd\)</span><span class="tg-sum">\(ad+bc\)</span></div></div>
-<p>青線は \(\color{#2866a5}{bc}\)、赤線は \(\color{#bd493e}{ad}\) を表します。この2つを足したものが \(x\) の係数です。</p>
+<p>青線は \(\color{#2866a5}{bc}\)、赤線は \(\color{#bd493e}{ad}\) を表します。この \(2\) つを足したものが \(x\) の係数です。</p>
 </div></div>
 <div class="example"><strong>具体例　\(6x^2+11x+3\) の因数分解</strong>
 <p class="tasuki-sub">①　\(ac=6\) となる組合せを考える</p>
