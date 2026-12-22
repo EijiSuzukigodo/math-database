@@ -96,15 +96,28 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </style>
 <script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){return document.fonts?document.fonts.ready:undefined;}).then(window.revealMathPage,window.revealMathPage);}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js" onerror="window.revealMathPage()"></script>
+<style id="radical-definition-frame-style">
+#md-standard-main .radical-definition-frame{border:2px solid #4388bd;border-radius:9px;padding:12px 16px;background:#fff;margin:12px 0 16px}
+#md-standard-main .radical-definition+.radical-definition{margin-top:12px;padding-top:12px;border-top:1px solid #dbe6f1}
+#md-standard-main .radical-definition p{margin:0 0 5px;line-height:1.9}
+@media(max-width:600px){#md-standard-main .radical-definition-frame{padding:10px 12px}}
+</style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>根号を含む式の計算</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平方根の性質と根号を含む式の計算</h2><p>平方根の意味を理解し、根号の積・商・和・差の計算を学びます。さらに、分母の有理化、式の値の求め方、二重根号の外し方を学びます。</p></section>
-<section class="card" id="root"><h2 id="hs-explanation">1．平方根と根号</h2><div class="hs-table"><table><caption>根号を簡単にする順序</caption>
+<section class="card" id="root"><h2 id="hs-explanation">1．平方根と根号</h2>
+<div class="radical-definition-frame">
+<div class="radical-definition"><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> 乗すると <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> になる実数を、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の<strong>平方根</strong>といいます。</p></div>
+<div class="radical-definition"><p>正の数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の平方根は、正の数と負の数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> つあります。正の平方根を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mi>a</mi></msqrt></mrow></math>、負の平方根を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><msqrt><mi>a</mi></msqrt></mrow></math> と表します。</p></div>
+<div class="radical-definition"><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> の平方根は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> だけです。すなわち、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>0</mn></msqrt><mo>=</mo><mn>0</mn></mrow></math> です。</p></div>
+<div class="radical-definition"><p>記号 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false">√</mo></mrow></math> を<strong>根号</strong>といい、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mi>a</mi></msqrt></mrow></math> を「ルート <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math>」と読みます。</p></div>
+</div>
+<div class="hs-table"><table><caption>根号を簡単にする順序</caption>
 <thead><tr><th scope="col">着目点</th><th scope="col">例</th></tr></thead>
 <tbody>
 <tr><th scope="row">平方因数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>12</mn></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math></td></tr>
 <tr><th scope="row">同じ根号</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>+</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></math></td></tr>
 </tbody></table></div>
-<p>2乗して <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> になる実数を、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の<strong>平方根</strong>といいます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>&gt;</mo><mn>0</mn></mrow></math> なら正と負の平方根があり、正の平方根を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow></math> と表します。</p>
+
 <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mi>a</mi><mspace width="1em"></mspace><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo>|</mo><mi>a</mi><mo>|</mo></mrow></math></div>
 <div class="proof"><strong>なぜ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo>|</mo><mi>a</mi><mo>|</mo></mrow></math> なのか</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt></mrow></math> は非負の数です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≧</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>-</mo><mi>a</mi></mrow></math> がそれに当たります。これは絶対値の定義と一致します。</p></div>
 <div class="example"><strong id="hs-examples">例題 1</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>49</mn></mrow></msqrt><mo>=</mo><mn>7</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mo>(</mo><mo>-</mo><mn>6</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>6</mn></mrow></math>。ここで後者を−6にしないことが大切です。</p></div>
