@@ -132,6 +132,30 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .real-conversion-math mjx-container[display="true"]{text-align:left!important;margin:.8em 0!important}
 #md-standard-main .real-rational-conclusion{border:2px solid #4388bd;border-radius:9px;background:#eef7ff;margin:16px 0;padding:12px 15px}
 #md-standard-main .real-rational-conclusion p{margin:5px 0 0}
+</style><style id="real-long-division-style">
+#real-long-division{margin:12px 0 18px}
+#real-long-division .div-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+#real-long-division .div-visual{background:#fff;border:1px solid #c8dbea;border-radius:10px;padding:12px 9px}
+#real-long-division .div-controls{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-start;margin:0 0 8px}
+#real-long-division button{font:inherit;font-size:14px;font-weight:700;color:#175987;background:#e7f2fd;border:1px solid #b7d4e9;border-radius:7px;padding:7px 10px;cursor:pointer;line-height:1.5}
+#real-long-division button[data-div-action="play"]{background:#24689c;color:white;border-color:#24689c}
+#real-long-division button:disabled{opacity:.46;cursor:default}
+#real-long-division button:focus-visible{outline:2px solid #174b78;outline-offset:2px}
+#real-long-division .div-paper{display:block;width:100%;max-width:360px;height:auto;margin:4px auto 0}
+#real-long-division .div-paper text{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;font-size:20px;dominant-baseline:alphabetic}
+#real-long-division .div-paper .div-note{font-family:inherit;font-size:12px}
+#real-long-division .div-explanation{min-width:0}
+#real-long-division .div-flow{display:flex;gap:3px;flex-wrap:wrap;align-items:center;margin:10px 0;min-height:38px}
+#real-long-division .div-flow>span{display:inline-flex;align-items:center;gap:3px;font-family:"STIX Two Math","Cambria Math","Times New Roman",serif;font-size:20px}
+#real-long-division .div-rem{border:1px solid #adc8df;border-radius:50%;width:29px;height:29px;display:inline-flex;align-items:center;justify-content:center;background:#f0f7fe;line-height:1}
+#real-long-division .div-repeat .div-rem{border-color:#bb3838;background:#fff1ef;color:#ad2929;font-weight:700}
+#real-long-division .div-arrow{color:#52697e;font-size:16px}
+#real-long-division .div-status{min-height:4.2em;color:#174b78;margin:9px 0;font-weight:600}
+#real-long-division .div-result{color:#174b78;margin:12px 0}
+#real-long-division [hidden]{display:none!important}
+#real-long-division .div-invisible{visibility:hidden}
+@media(max-width:660px){#real-long-division .div-grid{grid-template-columns:minmax(0,1fr);gap:8px}#real-long-division .div-visual{max-width:440px;width:100%;margin:auto}}
+@media print{#real-long-division .div-controls,#real-long-division .div-status{display:none!important}#real-long-division .div-invisible{visibility:visible!important}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>実数</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実数の分類と数直線・絶対値の理解</h2><p>数を有理数と無理数に分類し、小数の性質や数直線との関係を学びます。さらに、絶対値が「距離」を表すことを理解します。</p></section>
 <section class="card" id="rational"><h2 id="hs-explanation">1．有理数</h2><div class="real-definition-frame">
@@ -156,7 +180,30 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div>
 <div class="real-rational-conversion">
 <h3>有理数と有限小数・循環小数の関係</h3>
-<p>有理数を小数に直すときは、分子を分母で割ります（負の数では符号を別に考え、分母は正とします）。割り算の余りが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> になれば有限小数になります。余りが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> にならない場合でも、余りとして現れる整数は有限個なので、必ず同じ余りが再び現れます。その後は同じ数字の並びが繰り返されるので、循環小数になります。</p>
+<p>有理数を小数に直すときは、分子を分母で割ります（負の数では符号を別に考え、分母は正とします）。例えば、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>22</mn><mn>7</mn></mfrac></mstyle></mrow></math> を小数に直してみましょう。</p>
+<div id="real-long-division">
+<div class="div-grid">
+<div class="div-visual">
+<div class="div-controls" aria-label="筆算の操作"><button type="button" data-div-action="play">計算開始</button><button type="button" data-div-action="pause">停止</button><button type="button" data-div-action="step">1桁進む</button><button type="button" data-div-action="reset">初期状態に戻す</button></div>
+<svg class="div-paper" viewBox="0 0 300 416" role="img" aria-label="22を7で割る筆算。余り1,3,2,6,4,5,1が現れます。">
+<g text-anchor="middle" fill="#213448">
+<text x="15" y="48" >7</text><text x="44" y="48" >2</text><text x="66" y="48" >2</text><path d="M28 56 Q36 46 33 26 H251" fill="none" stroke="#334155" stroke-width="1.4"/>
+<g data-div-step="1"> <text x="66" y="19" >3</text><text x="79" y="19" >.</text><text x="44" y="69" >2</text><text x="66" y="69" >1</text><path d="M33 74H76" stroke="#334155" stroke-width="1.2" fill="none"/><text x="66" y="95" >1</text><circle cx="66" cy="89" r="12" fill="none" stroke="#bb3838" stroke-width="1.8"/></g><g data-div-step="2"><text x="92" y="48" >0</text><text x="92" y="95" >0</text> <text x="92" y="19" fill="#175b92">1</text><text x="92" y="112" >7</text><path d="M55 117H102" stroke="#334155" stroke-width="1.2" fill="none"/><text x="92" y="138" >3</text></g><g data-div-step="3"><text x="114" y="48" >0</text><text x="114" y="138" >0</text> <text x="114" y="19" fill="#175b92">4</text><text x="92" y="155" >2</text><text x="114" y="155" >8</text><path d="M81 160H124" stroke="#334155" stroke-width="1.2" fill="none"/><text x="114" y="181" >2</text></g><g data-div-step="4"><text x="136" y="48" >0</text><text x="136" y="181" >0</text> <text x="136" y="19" fill="#175b92">2</text><text x="114" y="198" >1</text><text x="136" y="198" >4</text><path d="M103 203H146" stroke="#334155" stroke-width="1.2" fill="none"/><text x="136" y="224" >6</text></g><g data-div-step="5"><text x="158" y="48" >0</text><text x="158" y="224" >0</text> <text x="158" y="19" fill="#175b92">8</text><text x="136" y="241" >5</text><text x="158" y="241" >6</text><path d="M125 246H168" stroke="#334155" stroke-width="1.2" fill="none"/><text x="158" y="267" >4</text></g><g data-div-step="6"><text x="180" y="48" >0</text><text x="180" y="267" >0</text> <text x="180" y="19" fill="#175b92">5</text><text x="158" y="284" >3</text><text x="180" y="284" >5</text><path d="M147 289H190" stroke="#334155" stroke-width="1.2" fill="none"/><text x="180" y="310" >5</text></g><g data-div-step="7"><text x="202" y="48" >0</text><text x="202" y="310" >0</text> <text x="202" y="19" fill="#175b92">7</text><text x="180" y="327" >4</text><text x="202" y="327" >9</text><path d="M169 332H212" stroke="#334155" stroke-width="1.2" fill="none"/><text x="202" y="353" >1</text><circle cx="202" cy="347" r="12" fill="none" stroke="#bb3838" stroke-width="1.8"/></g><g data-div-step="8"><text x="224" y="48" >0</text><text x="224" y="353" >0</text> <text x="224" y="19" fill="#175b92">1</text><text x="224" y="370" >7</text><path d="M191 375H234" stroke="#334155" stroke-width="1.2" fill="none"/><text x="224" y="396" >3</text></g>
+<g data-div-step="7"><path d="M54 89 H25 V347 H196" stroke="#bb3838" stroke-width="1.4" fill="none" stroke-dasharray="4 3"/><text class="div-note" x="12" y="211" transform="rotate(-90 12 211)" fill="#bb3838">同じ余り</text></g>
+</g></svg>
+</div>
+<div class="div-explanation">
+<p>整数部分を求めたときの余りは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> です。余りに <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> を掛け、もう一度 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn></mrow></math> で割るという計算を繰り返します。</p>
+<p><strong>余りの変化</strong>（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn></mrow></math> で割る場合）</p>
+<div class="div-flow" aria-label="余りの変化"><span data-div-flow="1" class="div-repeat"><span class="div-rem">1</span></span><span data-div-flow="2" class=""><span class='div-arrow'>→</span><span class="div-rem">3</span></span><span data-div-flow="3" class=""><span class='div-arrow'>→</span><span class="div-rem">2</span></span><span data-div-flow="4" class=""><span class='div-arrow'>→</span><span class="div-rem">6</span></span><span data-div-flow="5" class=""><span class='div-arrow'>→</span><span class="div-rem">4</span></span><span data-div-flow="6" class=""><span class='div-arrow'>→</span><span class="div-rem">5</span></span><span data-div-flow="7" class="div-repeat"><span class='div-arrow'>→</span><span class="div-rem">1</span></span><span data-div-flow="8" class=""><span class='div-arrow'>→</span><span class="div-rem">3</span></span></div>
+<p class="div-status" aria-live="polite" data-div-status>余りが再び 1 になるので、同じ計算を繰り返します。</p>
+<p>小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>6</mn></mrow></math> 位まで計算すると、余りが最初と同じ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> に戻ります。その次はまた <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>7</mn></mrow></math> で割ることになるので、同じ計算が繰り返されます。</p>
+<div class="div-result" data-div-complete><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>22</mn><mn>7</mn></mfrac></mstyle><mo>=</mo><mn>3.142857142857</mn><mo>⋯</mo></mrow></math><br><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mspace width="2em"/><mo>=</mo><mn>3.</mn><mover accent="true"><mn>1</mn><mo>˙</mo></mover><mn>4285</mn><mover accent="true"><mn>7</mn><mo>˙</mo></mover></mrow></math></div>
+</div>
+</div>
+</div>
+<p>一般に、正の整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> で割ったとき、余りとして現れる可能性があるのは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>⋯</mo><mo>,</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></math> の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 種類だけです。</p>
+<ul><li>余りが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> になる場合：割り算は終了し、整数または有限小数になります。</li><li>余りが <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> にならない場合：余りの種類は有限個なので、計算を続けると必ず以前と同じ余りが現れます。その後は同じ計算を繰り返すので、循環小数になります。</li></ul>
 <p>逆に、整数・有限小数・循環小数は、必ず分数で表せることを確認します。</p>
 <h4>(1)　整数・有限小数を分数に直す方法</h4>
 <p>整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>m</mi></mrow><mrow><mn>1</mn></mrow></mfrac></mstyle></mrow></math> と表せるので、有理数です。有限小数も、小数点以下の桁数に応じて分母を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>1000</mn><mo>,</mo><mo>⋯</mo></mrow></math> とすれば、分数で表すことができます。</p>
@@ -250,4 +297,26 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <h2>まとめ</h2>
 <p>有理数は整数の比で表せます。小数で見ると有限または循環小数になり、循環しない無限小数は無理数です。</p>
 </section>
-</main><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+</main><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script id="real-long-division-script">
+(function(){
+  var root=document.getElementById('real-long-division');
+  if(!root)return;
+  var step=0,timer=null,max=8;
+  var messages=["「計算開始」または「1桁進む」を押してください。","22 ÷ 7 = 3 余り 1","10 ÷ 7 = 1 余り 3","30 ÷ 7 = 4 余り 2","20 ÷ 7 = 2 余り 6","60 ÷ 7 = 8 余り 4","40 ÷ 7 = 5 余り 5","50 ÷ 7 = 7 余り 1。最初の余りと同じになりました。","10 ÷ 7 = 1 余り 3。同じ計算が再び始まりました。"];
+  var play=root.querySelector('[data-div-action="play"]'),pause=root.querySelector('[data-div-action="pause"]'),next=root.querySelector('[data-div-action="step"]'),reset=root.querySelector('[data-div-action="reset"]');
+  function render(){
+    root.querySelectorAll('[data-div-step]').forEach(function(el){el.classList.toggle('div-invisible',Number(el.getAttribute('data-div-step'))>step);});
+    root.querySelectorAll('[data-div-flow]').forEach(function(el){el.classList.toggle('div-invisible',Number(el.getAttribute('data-div-flow'))>step);});
+    root.querySelector('[data-div-status]').textContent=messages[step];
+    root.querySelector('[data-div-complete]').classList.toggle('div-invisible',step<7);
+    play.disabled=timer!==null||step===max;pause.disabled=timer===null;next.disabled=timer!==null||step===max;
+  }
+  function stop(){if(timer!==null){clearInterval(timer);timer=null;}render();}
+  function advance(){if(step<max)step++;if(step===max)stop();else render();}
+  play.addEventListener('click',function(){if(timer!==null||step===max)return;advance();if(step<max){timer=setInterval(advance,1200);render();}});
+  pause.addEventListener('click',stop);
+  next.addEventListener('click',advance);
+  reset.addEventListener('click',function(){stop();step=0;render();});
+  render();
+})();
+</script></body></html>
