@@ -179,18 +179,21 @@ body main#md-standard-main>.lesson-standard-goal>h2{font-weight:700!important}
 #md-standard-main .pol-cubic-proofs>div:nth-child(n+3){border-top:1px solid #cbdfee;padding-top:10px}
 #md-standard-main .pol-cubic-proofs .math{overflow-x:auto}
 @media(max-width:700px){#md-standard-main .pol-cubic-proofs>div:nth-child(even){border-left:0;padding-left:0}#md-standard-main .pol-cubic-proofs>div+div{border-top:1px solid #cbdfee;padding-top:10px}}
-</style><style id="polynomial-symmetric-cubic-style">#md-standard-main .pol-symmetric-cubic-proof{border-top:1px solid #cbdfee;margin:6px 0 12px;padding-top:12px}#md-standard-main .pol-symmetric-cubic-proof .math{overflow-x:auto}</style></head><body>
+</style><style id="polynomial-symmetric-cubic-style">#md-standard-main .pol-symmetric-cubic-proof{border-top:1px solid #cbdfee;margin:6px 0 12px;padding-top:12px}#md-standard-main .pol-symmetric-cubic-proof .math{overflow-x:auto}</style><style id="pol-op-subnumber-style">
+.pol-op-subnumber,.pol-op-subnumber mjx-container{font-weight:400!important;font-size:100%!important;color:inherit!important}
+</style>
+</head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>多項式の加法・減法・乗法</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>多項式の計算と展開の工夫</h2><p>多項式の加法・減法では、同類項をまとめ、符号に注意して計算します。<br>指数法則と分配法則を理解し、展開公式を利用して正確に計算します。<br>式の組み合わせや共通する部分に着目し、工夫して展開できるようにします。</p></section>
 <section class="sheet" id="definition"><h2 id="hs-explanation">1．多項式の加法・減法</h2><div class="pol-op-example"><strong>例題1</strong><p>次の \(x\) の \(3\) 次式 \(A,B\) について、\(A+B\) と \(A-B\) を計算しなさい。</p>
 <div class="pol-op-given math">\[A=3x^3-2x^2+4x-5,\qquad B=2x^3+5x^2-7x+3\]</div>
 <div class="pol-op-pair">
-<div class="example"><span>(1)　加法 \(A+B\)</span><div class="math pol-op-calculation">\[\begin{aligned}
+<div class="example"><span><span class="pol-op-subnumber">\((1)\)</span>　加法 \(A+B\)</span><div class="math pol-op-calculation">\[\begin{aligned}
 &A+B\\
 &=(3x^3-2x^2+4x-5)+(2x^3+5x^2-7x+3)\\
 &=(3+2)x^3+(-2+5)x^2+(4-7)x+(-5+3)\\
 &=5x^3+3x^2-3x-2
 \end{aligned}\]</div><p>同類項の係数を加えます。</p></div>
-<div class="example"><span>(2)　減法 \(A-B\)</span><div class="math pol-op-calculation">\[\begin{aligned}
+<div class="example"><span><span class="pol-op-subnumber">\((2)\)</span>　減法 \(A-B\)</span><div class="math pol-op-calculation">\[\begin{aligned}
 &A-B\\
 &=(3x^3-2x^2+4x-5)-(2x^3+5x^2-7x+3)\\
 &=3x^3-2x^2+4x-5-2x^3-5x^2+7x-3\\
@@ -239,17 +242,17 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 </div></div>
 <div class="pol-op-example pol-exp-example"><strong>例題2　単項式の積</strong><p>次の計算をしなさい。</p>
 <div class="pol-exp-columns pol-exp-problems">
-<div class="pol-exp-problem">(1)　\((2x^2y)(-3xy^3)\)
+<div class="pol-exp-problem"><span class="pol-op-subnumber">\((1)\)</span>　\((2x^2y)(-3xy^3)\)
 <div class="math pol-op-calculation">\[\begin{aligned}
 &=2(-3)x^{2+1}y^{1+3}\\
 &=-6x^3y^4
 \end{aligned}\]</div></div>
-<div class="pol-exp-problem">(2)　\((-2x^3y^2)(-4xy)^2\)
+<div class="pol-exp-problem"><span class="pol-op-subnumber">\((2)\)</span>　\((-2x^3y^2)(-4xy)^2\)
 <div class="math pol-op-calculation">\[\begin{aligned}
 &=(-2x^3y^2)(16x^2y^2)\\
 &=-32x^5y^4
 \end{aligned}\]</div></div>
-<div class="pol-exp-problem">(3)　\((-3x^2y)^2(2xy^3)^3\)
+<div class="pol-exp-problem"><span class="pol-op-subnumber">\((3)\)</span>　\((-3x^2y)^2(2xy^3)^3\)
 <div class="math pol-op-calculation">\[\begin{aligned}
 &=9x^4y^2\cdot 8x^3y^9\\
 &=72x^7y^{11}
@@ -266,11 +269,11 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=AC+AD+BC+BD
 \end{aligned}\]</div></div></div>
 <p>これらの法則を使うと、多項式を代入する前に、\(A,B,C\) の式を整理することができます。</p>
-<div class="pol-op-example pol-abc-example"><strong>例題3</strong><p>次の多項式 \(A,B,C\) について、(1)、(2) を計算しなさい。</p>
+<div class="pol-op-example pol-abc-example"><strong>例題3</strong><p>次の多項式 \(A,B,C\) について、<span class="pol-op-subnumber">\((1)\)</span>、<span class="pol-op-subnumber">\((2)\)</span> を計算しなさい。</p>
 <div class="pol-op-given math">\[A=2x^2+3xy-y^2,\quad B=x^2-2xy+4y^2,\quad C=3x^2+xy-2y^2\]</div>
 <p>はじめに \(A,B,C\) の式を代入せずに文字のまま整理し、その後で代入します。</p>
 <div class="pol-op-pair">
-<div class="example"><span>(1)　\((A+B)-(B+C)\)</span>
+<div class="example"><span><span class="pol-op-subnumber">\((1)\)</span>　\((A+B)-(B+C)\)</span>
 <div class="math pol-op-calculation">\[\begin{aligned}
 &(A+B)-(B+C)\\
 &=A+B-B-C\\
@@ -283,7 +286,7 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 &=(2-3)x^2+(3-1)xy+(-1+2)y^2\\
 &=-x^2+2xy+y^2
 \end{aligned}\]</div></div>
-<div class="example"><span>(2)　\(2(A+B)-3(B-C)-A\)</span>
+<div class="example"><span><span class="pol-op-subnumber">\((2)\)</span>　\(2(A+B)-3(B-C)-A\)</span>
 <div class="math pol-op-calculation">\[\begin{aligned}
 &2(A+B)-3(B-C)-A\\
 &=2A+2B-3B+3C-A\\
@@ -304,35 +307,35 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 </div>
 <div class="pol-op-example pol-multiplication-example"><strong>例題4　多項式の乗法</strong><p>次の計算をしなさい。</p>
 <h4>単項式 × 多項式</h4>
-<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation">(1)　\(3x(2x^2-x+4)\)
+<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation"><span class="pol-op-subnumber">\((1)\)</span>　\(3x(2x^2-x+4)\)
 \[\begin{aligned}
 &=3x\cdot 2x^2+3x\cdot(-x)+3x\cdot4\\
 &=6x^3-3x^2+12x
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(2)　\(-2xy(3x^2-4xy+y^2)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((2)\)</span>　\(-2xy(3x^2-4xy+y^2)\)
 \[\begin{aligned}
 &=(-2xy)\cdot3x^2+(-2xy)\cdot(-4xy)+(-2xy)\cdot y^2\\
 &=-6x^3y+8x^2y^2-2xy^3
 \end{aligned}\]</div></div>
 <h4>多項式 × 単項式</h4>
-<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation">(3)　\((2x^2-3x+1)(-2x)\)
+<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation"><span class="pol-op-subnumber">\((3)\)</span>　\((2x^2-3x+1)(-2x)\)
 \[\begin{aligned}
 &=2x^2\cdot(-2x)+(-3x)\cdot(-2x)+1\cdot(-2x)\\
 &=-4x^3+6x^2-2x
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(4)　\((x^2+2xy-3y^2)(3y)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((4)\)</span>　\((x^2+2xy-3y^2)(3y)\)
 \[\begin{aligned}
 &=x^2\cdot3y+2xy\cdot3y+(-3y^2)\cdot3y\\
 &=3x^2y+6xy^2-9y^3
 \end{aligned}\]</div></div>
 <h4>多項式 × 多項式</h4>
-<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation">(5)　\((2x+3)(x-4)\)
+<div class="pol-op-pair pol-multiplication-pair"><div class="math pol-op-calculation"><span class="pol-op-subnumber">\((5)\)</span>　\((2x+3)(x-4)\)
 \[\begin{aligned}
 &=2x(x-4)+3(x-4)\\
 &=2x^2-8x+3x-12\\
 &=2x^2-5x-12
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(6)　\((x+2y)(3x^2-xy+2y^2)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((6)\)</span>　\((x+2y)(3x^2-xy+2y^2)\)
 \[\begin{aligned}
 &=x(3x^2-xy+2y^2)+2y(3x^2-xy+2y^2)\\
 &=3x^3-x^2y+2xy^2+6x^2y-2xy^2+4y^3\\
@@ -355,29 +358,29 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 </div>
 </div><div class="pol-op-example pol-expansion-examples"><strong>例題5　展開の公式</strong><p>次の式を展開しなさい。</p>
 <div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(1)　\((x+3)^2\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((1)\)</span>　\((x+3)^2\)
 \[\begin{aligned}
 &=x^2+2\cdot x\cdot3+3^2\\
 &=x^2+6x+9
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(2)　\((2x-5)^2\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((2)\)</span>　\((2x-5)^2\)
 \[\begin{aligned}
 &=(2x)^2-2\cdot 2x\cdot5+5^2\\
 &=4x^2-20x+25
 \end{aligned}\]</div></div>
 <div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(3)　\((3x+2y)(3x-2y)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((3)\)</span>　\((3x+2y)(3x-2y)\)
 \[\begin{aligned}
 &=(3x)^2-(2y)^2\\
 &=9x^2-4y^2
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(4)　\((x-4)(x+6)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((4)\)</span>　\((x-4)(x+6)\)
 \[\begin{aligned}
 &=x^2+(-4+6)x+(-4)\cdot6\\
 &=x^2+2x-24
 \end{aligned}\]</div></div>
 <div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(5)　\((2x+3)(3x-5)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((5)\)</span>　\((2x+3)(3x-5)\)
 \[\begin{aligned}
 &=2\cdot3x^2+(2\cdot(-5)+3\cdot3)x+3\cdot(-5)\\
 &=6x^2-x-15
@@ -388,7 +391,7 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
  <div class="tasuki-line"></div>
  <div class="tasuki-number" style="grid-area:4 / 1">\(6\)</div><div class="tasuki-number" style="grid-area:4 / 3">\(-15\)</div><div class="tasuki-number" style="grid-area:4 / 5">\(-1\)</div>
  </div></div>
-<div class="math pol-op-calculation">(6)　\((3x-2)(4x-5)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((6)\)</span>　\((3x-2)(4x-5)\)
 \[\begin{aligned}
 &=3\cdot4x^2+(3\cdot(-5)+(-2)\cdot4)x+(-2)(-5)\\
 &=12x^2-23x+10
@@ -484,37 +487,37 @@ a^n&=\underbrace{a\times a\times\cdots\times a}_{n\text{ 個}}
 <p>特に、\(A+B+C=0\) のとき、\(A^3+B^3+C^3=3ABC\) が成り立ちます。この関係は因数分解や対称式の変形に利用できます。</p></div>
 <div class="pol-op-example pol-expansion-examples"><strong>例題8　三次式の展開の公式</strong><p>次の式を展開しなさい。</p>
 <div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(1)　\((2x+3)^3\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((1)\)</span>　\((2x+3)^3\)
 \[\begin{aligned}
 &=(2x)^3+3(2x)^2\cdot3+3\cdot2x\cdot3^2+3^3\\
 &=8x^3+36x^2+54x+27
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(2)　\((3x-2y)^3\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((2)\)</span>　\((3x-2y)^3\)
 \[\begin{aligned}
 &=(3x)^3-3(3x)^2\cdot2y+3\cdot3x\cdot(2y)^2-(2y)^3\\
 &=27x^3-54x^2y+36xy^2-8y^3
 \end{aligned}\]</div></div>
 <div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(3)　\((x+2y)(x^2-2xy+4y^2)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((3)\)</span>　\((x+2y)(x^2-2xy+4y^2)\)
 \[\begin{aligned}
 &=(x+2y)\{x^2-x\cdot2y+(2y)^2\}\\
 &=x^3+(2y)^3\\
 &=x^3+8y^3
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(4)　\((2x-5)(4x^2+10x+25)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((4)\)</span>　\((2x-5)(4x^2+10x+25)\)
 \[\begin{aligned}
 &=(2x-5)\{(2x)^2+2x\cdot5+5^2\}\\
 &=(2x)^3-5^3\\
 &=8x^3-125
 \end{aligned}\]</div></div><div class="pol-op-pair pol-multiplication-pair">
-<div class="math pol-op-calculation">(5)　\((x+y+2)(x^2+y^2+4-xy-2y-2x)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((5)\)</span>　\((x+y+2)(x^2+y^2+4-xy-2y-2x)\)
 <p>\(A=x,\ B=y,\ C=2\) とみなします。</p>
 \[\begin{aligned}
 &(x+y+2)(x^2+y^2+4-xy-2y-2x)\\
 &=x^3+y^3+2^3-3xy\cdot2\\
 &=x^3+y^3+8-6xy
 \end{aligned}\]</div>
-<div class="math pol-op-calculation">(6)　\((2x-y+z)(4x^2+y^2+z^2+2xy+yz-2zx)\)
+<div class="math pol-op-calculation"><span class="pol-op-subnumber">\((6)\)</span>　\((2x-y+z)(4x^2+y^2+z^2+2xy+yz-2zx)\)
 <p>\(A=2x,\ B=-y,\ C=z\) とみなします。</p>
 \[\begin{aligned}
 &(2x-y+z)(4x^2+y^2+z^2+2xy+yz-2zx)\\
