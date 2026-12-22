@@ -128,6 +128,10 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-application-figure{max-width:640px;overflow-x:auto;padding:14px}
 #md-standard-main .tasuki-application-grid{min-width:380px;max-width:600px;grid-template-columns:minmax(36px,.7fr) minmax(24px,.5fr) minmax(130px,2fr) 26px minmax(84px,1.5fr) 18px}
 #md-standard-main .tasuki-application-grid .tg-arrow1,#md-standard-main .tasuki-application-grid .tg-arrow2{transform:translateY(2mm)}
+#md-standard-main #tasuki-application-examples .tasuki-application-figure{width:100%;max-width:320px;padding:6px;margin:8px auto}
+#md-standard-main #tasuki-application-examples .tasuki-application-grid{min-width:0;max-width:310px;font-size:.8rem;grid-template-columns:20px minmax(15px,.5fr) minmax(104px,2fr) 18px minmax(58px,1.3fr) 12px;grid-template-rows:28px 28px 2px 31px}
+#md-standard-main #tasuki-application-examples .tg-cross{height:28px}
+#md-standard-main #tasuki-application-examples .tg-arrow1,#md-standard-main #tasuki-application-examples .tg-arrow2{transform:translateY(1mm)}
 </style><style id="tasuki-simulator-css">
 #md-standard-main #tasuki-simulator .tasuki-sim-pairs{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0}
 #md-standard-main .tasuki-sim-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -455,7 +459,9 @@ y(2y+1)&=2y^2+y
 </div></div></div>
 <h3>(4)　たすき掛けを利用する方法</h3>
 <p>\(x\) について整理したとき、\(x^2\) の係数が \(1\) でない場合は、まず定数項を因数分解し、\(y\) を含む式を使ってたすき掛けを行います。</p>
-<div class="example"><strong>例題10　たすき掛けを利用する因数分解</strong><p>\(2x^2+7xy+6y^2+5x+7y-3\) を因数分解しなさい。</p>
+<div class="example" id="tasuki-application-examples"><strong>例題10　たすき掛けを利用する因数分解</strong><p>次の式を因数分解しなさい。</p>
+<div class="factor-common-examples"><div>
+<p>(1)　\(2x^2+7xy+6y^2+5x+7y-3\)</p>
 <strong>解答</strong>
 <p>①　\(x\) について降べきの順に整理します。</p>
 <div class="math">\[2x^2+(7y+5)x+(6y^2+7y-3)\]</div>
@@ -473,7 +479,26 @@ y(2y+1)&=2y^2+y
 &=2x^2+(7y+5)x+(2y+3)(3y-1)\\
 &=(x+2y+3)(2x+3y-1)
 \end{aligned}\]</div>
-</div>
+</div><div>
+<p>(2)　\(6x^2+8xy-x+2y^2-3y-2\)</p>
+<strong>解答</strong>
+<p>①　\(x\) について降べきの順に整理します。</p>
+<div class="math">\[6x^2+(8y-1)x+(2y^2-3y-2)\]</div>
+<p>②　\(x\) についての定数項 \(2y^2-3y-2\) を因数分解します。</p>
+<div class="math">\[2y^2-3y-2=(y-2)(2y+1)\]</div>
+<p>③　\(x^2\) の係数が \(6\)、\(x\) の係数が \(8y-1\) になるように、たすき掛けを行います。</p>
+<div class="tasuki-figure tasuki-application-figure"><div class="tasuki-grid tasuki-application-grid" role="img" aria-label="たすき掛け：縦の積と斜めの積の和を確認する図">
+<span class="tg-a">\(3\)</span><span class="tg-b">\(y-2\)</span><span class="tg-c">\(2\)</span><span class="tg-d">\(2y+1\)</span>
+<svg class="tg-cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2L98 98" fill="none" stroke="#bd493e" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M2 98L98 2" fill="none" stroke="#2866a5" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<span class="tg-arrow1 tg-blue"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-arrow2 tg-red"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-bc tg-blue">\(2y-4\)</span><span class="tg-ad tg-red">\(6y+3\)</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac">\(6\)</span><span class="tg-bd">\((y-2)(2y+1)\)</span><span class="tg-sum">\(8y-1\)</span></div></div>
+<p>斜めの積の和は、\(2y-4+6y+3=8y-1\) となり、\(x\) の係数と一致します。</p>
+<p>したがって、</p>
+<div class="math">\[\begin{aligned}
+&6x^2+8xy-x+2y^2-3y-2\\
+&=6x^2+(8y-1)x+(y-2)(2y+1)\\
+&=(3x+y-2)(2x+2y+1)
+\end{aligned}\]</div>
+</div></div></div>
 </section>
 <section class="sheet"><h2>4．発展：3次式の因数分解</h2>
 <div class="formula-box">
