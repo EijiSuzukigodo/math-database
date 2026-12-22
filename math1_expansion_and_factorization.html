@@ -733,7 +733,41 @@ y(2y+1)&=2y^2+y
 <p>例題17のような \(3\) つの文字の差に加え、\(A+B+C\) も因数として現れました。</p>
 </div>
 </section>
-<section class="sheet"><h2 id="hs-practice">7．練習問題</h2>
+<section class="sheet"><h2>7．対称式の因数分解（発展）</h2>
+<p>複数の文字を含む多項式で、任意の \(2\) つの文字を入れ替えても式全体が変わらないものを対称式といいます。交代式では符号が変わりますが、対称式では符号も変わりません。</p>
+<p>\(a^3+b^3+c^3-3abc\) は \(a,b,c\) のどの \(2\) つを入れ替えても変わらない、\(3\) 変数の対称式です。</p>
+<div class="factor-common-rule"><strong>3変数の対称式の因数分解の公式</strong>
+<div class="math">\[\begin{aligned}
+&a^3+b^3+c^3-3abc\\
+&=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)
+\end{aligned}\]</div>
+</div>
+<strong>公式の導出</strong>
+<p>\((a+b)^3=a^3+3a^2b+3ab^2+b^3\) を利用し、\(a^3+b^3=(a+b)^3-3ab(a+b)\) と変形します。</p>
+<div class="math">\[\begin{aligned}
+&a^3+b^3+c^3-3abc\\
+&=(a+b)^3-3ab(a+b)+c^3-3abc\\
+&=(a+b)^3+c^3-3ab(a+b+c)\\
+&=(a+b+c)\{(a+b)^2-(a+b)c+c^2\}-3ab(a+b+c)\\
+&=(a+b+c)\{(a+b)^2-(a+b)c+c^2-3ab\}\\
+&=(a+b+c)(a^2+b^2+c^2-ab-bc-ca)
+\end{aligned}\]</div>
+<p>立方の和の公式を利用して、共通因数 \(a+b+c\) をくくり出しました。</p>
+<div class="example"><strong>例題20　対称式の公式の利用</strong>
+<p>\(8x^3+y^3+z^3-6xyz\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>\(a=2x\)、\(b=y\)、\(c=z\) とみなします。</p>
+<div class="math">\[\begin{aligned}
+&8x^3+y^3+z^3-6xyz\\
+&=(2x)^3+y^3+z^3-3\cdot2x\cdot y\cdot z\\
+&=(2x+y+z)(4x^2+y^2+z^2-2xy-yz-2xz)
+\end{aligned}\]</div>
+</div>
+<p>この公式から、\(a+b+c=0\) のときに成り立つ次の関係式も得られます。</p>
+<div class="factor-common-rule"><div class="math">\[a+b+c=0\quad\Longrightarrow\quad a^3+b^3+c^3=3abc\]</div></div>
+<p>これは式の値を求める問題や等式の証明などに利用できます。</p>
+</section>
+<section class="sheet"><h2 id="hs-practice">8．練習問題</h2>
 <div class="practice">
 <ol>
 <li>\(x^{2}-10x+25\) を因数分解しなさい。</li>
