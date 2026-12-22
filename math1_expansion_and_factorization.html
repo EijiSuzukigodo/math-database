@@ -162,7 +162,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:5;min-height:160px;padding:0 0 0 12px;align-self:stretch}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-factor-expression{font-size:1.06rem}
 @media(max-width:650px){#md-standard-main .tasuki-sim-three-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1/-1;max-width:400px;justify-self:center}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{grid-column:1}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:2;min-height:130px;padding-left:9px}}
-#md-standard-main #tasuki-simulator .tg-arrow1,#md-standard-main #tasuki-simulator .tg-arrow2{transform:translateY(1mm)}
+#md-standard-main #tasuki-simulator .tg-arrow1,#md-standard-main #tasuki-simulator .tg-arrow2{transform:translateY(0)}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -325,7 +325,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <div class="tasuki-sim-check"><p>斜めの積の和</p>
 <div class="tasuki-sim-equation"><span class="tasuki-sim-equation-label"><i>ad</i>+<i>bc</i>=</span><span class="tasuki-sim-num" id="tasuki-sum-expression">3 + 6 = 9</span></div>
 <div class="tasuki-sim-status" id="tasuki-status" role="status">× 成り立たない</div>
-<p id="tasuki-explain">目標の数値 11 と一致しません。</p></div>
+<p id="tasuki-explain">目標の数値 \(11\) と<span id="tasuki-match-text">一致しません。</span></p></div>
 <div class="tasuki-sim-answer-slot">
 <div id="tasuki-success-factors" hidden><p>横の数を組にすると、</p><div class="tasuki-sim-factor-expression"><span data-tasuki-factor="2,3;3,1" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></span><span data-tasuki-factor="3,2;1,3" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></math></span></div><p>です。</p></div>
 </div></div>
@@ -427,7 +427,7 @@ root.querySelectorAll("[data-tasuki-value]").forEach(function(el){el.textContent
 var good=sum===11;
 root.querySelector("#tasuki-sum-expression").textContent=num(ad)+" + "+term(bc)+" = "+num(sum);
 var status=root.querySelector("#tasuki-status");status.textContent=good?"○ 成り立つ":"× 成り立たない";status.classList.toggle("is-correct",good);
-root.querySelector("#tasuki-explain").textContent=good?"目標の数値 11 と一致します。":"目標の数値 11 と一致しません。";
+root.querySelector("#tasuki-match-text").textContent=good?"一致します。":"一致しません。";
 root.querySelector("#tasuki-success-factors").hidden=!good;
 root.querySelectorAll("[data-tasuki-factor]").forEach(function(el){el.hidden=!good||el.dataset.tasukiFactor!==ac.value+";"+bd.value;});
 root.querySelector(".tasuki-grid").setAttribute("aria-label","たすき掛け：a="+a+", b="+b+", c="+c+", d="+d+"、斜めの積の和は"+sum);
