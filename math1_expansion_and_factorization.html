@@ -126,10 +126,10 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </style><style id="tasuki-simulator-css">
 #md-standard-main #tasuki-simulator .tasuki-sim-pairs{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0}
 #md-standard-main .tasuki-sim-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#md-standard-main .tasuki-pair-control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:3px;height:38px;width:76px;min-width:76px;border:1px solid #8cabc4;border-radius:6px;background:#fff;padding:0 4px;color:#19334e}
-#md-standard-main .tasuki-pair-value{position:absolute;left:0;right:0;text-align:center;pointer-events:none;font-family:"Times New Roman",serif!important;font-size:1rem;line-height:1.2;white-space:nowrap;color:#19334e}
-#md-standard-main .tasuki-pair-chevron{position:absolute;right:3px;pointer-events:none;font-family:system-ui,sans-serif;font-size:.8rem;color:#326798;line-height:1}
-#md-standard-main .tasuki-sim-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;text-align:center;text-align-last:center;font-family:system-ui,sans-serif!important;font-size:16px;color:#19334e;background:#fff}
+#md-standard-main .tasuki-pair-control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:3px;height:38px;width:calc(76px + 0.5cm);min-width:calc(76px + 0.5cm);border:1px solid #8cabc4;border-radius:6px;background:#fff;padding:0 4px;color:#19334e}
+#md-standard-main .tasuki-pair-value{position:static;text-align:left;pointer-events:none;font-family:"Times New Roman",serif!important;font-size:1rem;line-height:1.2;white-space:nowrap;color:#19334e}
+#md-standard-main .tasuki-pair-chevron{position:static;pointer-events:none;font-family:system-ui,sans-serif;font-size:.8rem;color:#326798;line-height:1}
+#md-standard-main .tasuki-sim-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-family:system-ui,sans-serif!important;font-size:16px;color:#19334e;background:#fff}
 #md-standard-main .tasuki-pair-control:focus-within{outline:2px solid #247caf;outline-offset:2px}
 #md-standard-main .tasuki-sim-controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 5px}
 #md-standard-main .tasuki-sim-controls button{font:inherit;font-size:.9rem;padding:6px 12px;min-height:38px;color:#174d7e;background:#fff;border:1px solid #9bbbd6;border-radius:6px;cursor:pointer}
@@ -148,7 +148,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-sim-status{display:inline-block;font-weight:700;color:#9d342c;background:#fff1ef;border:1px solid #e1b9b4;padding:3px 14px;border-radius:6px;margin:5px 0}
 #md-standard-main .tasuki-sim-status.is-correct{color:#216a40;background:#e9f7ed;border-color:#9bc8a6}
 #md-standard-main .tasuki-sim-help{margin-bottom:0!important}
-#md-standard-main .tasuki-sim-select option{font-family:system-ui,sans-serif;color:#19334e;text-align:center}
+#md-standard-main .tasuki-sim-select option{font-family:system-ui,sans-serif;color:#19334e}
 #md-standard-main #tasuki-success-factors[hidden],#md-standard-main #tasuki-success-factors [hidden]{display:none!important}
 #md-standard-main .tasuki-sim-factor-expression{font-size:1.13rem;white-space:nowrap;overflow-x:auto;line-height:1.8;margin-top:3px}#md-standard-main .tasuki-sim-factor-expression math{font-size:1em;math-style:normal}
 
@@ -162,6 +162,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:5;min-height:160px;padding:0 0 0 12px;align-self:stretch}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-factor-expression{font-size:1.06rem}
 @media(max-width:650px){#md-standard-main .tasuki-sim-three-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1/-1;max-width:400px;justify-self:center}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{grid-column:1}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:2;min-height:130px;padding-left:9px}}
+#md-standard-main #tasuki-simulator .tg-arrow1,#md-standard-main #tasuki-simulator .tg-arrow2{transform:translateY(1mm)}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -329,7 +330,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <div id="tasuki-success-factors" hidden><p>横の数を組にすると、</p><div class="tasuki-sim-factor-expression"><span data-tasuki-factor="2,3;3,1" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></span><span data-tasuki-factor="3,2;1,3" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></math></span></div><p>です。</p></div>
 </div></div>
 </div>
-<p class="tasuki-sim-help">左側の正の組合せを1つずつ選び、右側の正・正、負・負の組合せをすべて試します。具体例では省略できる組合せも、ここでは確認できます。「自動」は最初に成り立つ組合せで停止します。</p>
+<p class="tasuki-sim-help">左側の正の組合せを \(1\) つずつ選び、右側の正・正、負・負の組合せをすべて試します。具体例では省略できる組合せも、ここでは確認できます。「自動」は最初に成り立つ組合せで停止します。</p>
 </div>
 <p>整数の組合せを探すときは、積が正なら同符号、積が負なら異符号であることに注意します。最後に、斜めの積の和が \(x\) の係数に一致するかを確認します。</p>
 
