@@ -124,6 +124,10 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-condition-equations{margin-top:0!important;padding-top:0!important}
 #md-standard-main .tasuki-condition-equations mjx-container[display="true"]{margin-top:0!important;margin-bottom:.4em!important}
 #md-standard-main #tasuki-worked-examples .tg-arrow1,#md-standard-main #tasuki-worked-examples .tg-arrow2{transform:translateY(2mm)}
+
+#md-standard-main .tasuki-application-figure{max-width:640px;overflow-x:auto;padding:14px}
+#md-standard-main .tasuki-application-grid{min-width:380px;max-width:600px;grid-template-columns:minmax(36px,.7fr) minmax(24px,.5fr) minmax(130px,2fr) 26px minmax(84px,1.5fr) 18px}
+#md-standard-main .tasuki-application-grid .tg-arrow1,#md-standard-main .tasuki-application-grid .tg-arrow2{transform:translateY(2mm)}
 </style><style id="tasuki-simulator-css">
 #md-standard-main #tasuki-simulator .tasuki-sim-pairs{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0}
 #md-standard-main .tasuki-sim-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -353,21 +357,76 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div>
 
 </section>
-<section class="sheet"><h2>3．式の特徴に着目した工夫</h2>
-<p>そのままでは公式が見えなくても、<strong>順序を入れ替える</strong>、<strong>1つの文字について整理する</strong> と因数分解できることがあります。</p>
-<div class="example">
-<strong>例題7</strong>
-<p>\(x^{2}-y^{2}-2y-1\) を因数分解しなさい。</p>
-<p>\(y^{2}+2y+1=(y+1)^{2}\) に注目します。</p>
-<div class="math">\[x^{2}-y^{2}-2y-1=x^{2}-(y+1)^{2}=(x+y+1)(x-y-1)\]</div>
+<section class="sheet"><h2>3．因数分解の応用</h2>
+<p>\(x,y\) の \(2\) 変数を含む式は、式を整理して基本の因数分解の形に直します。</p>
+<h3>(1)　平方の差の形に変形する方法</h3>
+<p>項をまとめ、式全体を \(X^2-Y^2\) の形に変形できないか考えます。\(X,Y\) は、単項式だけでなく多項式でもかまいません。</p>
+<div class="factor-comparison"><div class="factor-compare-title">因数分解の公式</div><div class="factor-compare-title">展開の公式（復習）</div>
+<div class="factor-compare-cell">\(\displaystyle X^2-Y^2=(X+Y)(X-Y)\)</div><div class="factor-compare-cell">\(\displaystyle (X+Y)(X-Y)=X^2-Y^2\)</div></div>
+<div class="example"><strong>例題7　平方の差の形に変形する因数分解</strong><p>\(x^2-y^2-2y-1\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>\(y\) を含む項と定数項をまとめると、\(y^2+2y+1=(y+1)^2\) となります。</p>
+<div class="math">\[\begin{aligned}
+&x^2-y^2-2y-1\\
+&=x^2-(y^2+2y+1)\\
+&=x^2-(y+1)^2\\
+&=\{x+(y+1)\}\{x-(y+1)\}\\
+&=(x+y+1)(x-y-1)
+\end{aligned}\]</div>
 </div>
-<div class="example">
-<strong>例題8</strong>
-<p>\(2x^{2}+7xy+6y^{2}+5x+7y-3\) を因数分解しなさい。</p>
-<p>\(x\) について整理すると 2次式になります。</p>
-<div class="math">\[2x^{2}+(7y+5)x+(6y^{2}+7y-3)\]</div>
-<p>これを因数分解すると</p>
-<div class="math">\[2x^{2}+7xy+6y^{2}+5x+7y-3=(x+2y+3)(2x+3y-1)\]</div>
+<h3>(2)　次数の低い文字について降べきの順に整理する方法</h3>
+<p>複数の文字を含む式では、それぞれの文字の次数を調べます。次数の低い文字について降べきの順に整理すると、共通因数が見つかることがあります。</p>
+<div class="example"><strong>例題8　次数の低い文字について整理する因数分解</strong><p>\(x^3+x^2y-x-y\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>\(x\) については \(3\) 次式、\(y\) については \(1\) 次式です。そこで、次数の低い \(y\) について整理します。</p>
+<div class="math">\[\begin{aligned}
+&x^3+x^2y-x-y\\
+&=(x^2-1)y+(x^3-x)\\
+&=(x^2-1)y+x(x^2-1)\\
+&=(x^2-1)(y+x)\\
+&=(x-1)(x+1)(x+y)
+\end{aligned}\]</div>
+<p>共通因数 \(x^2-1\) をくくり出し、さらに平方の差の公式で因数分解します。</p>
+</div>
+<h3>(3)　和と積を利用する方法</h3>
+<p>\(x\) について整理したとき、\(x^2\) の係数が \(1\) ならば、\(x\) の係数が和になり、定数項が積になる \(2\) つの式を探します。\(y\) を含む式も、基本の因数分解と同様に扱えます。</p>
+<div class="example"><strong>例題9　和と積を利用する因数分解</strong><p>\(x^2+3xy+x+2y^2+y\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>\(x\) について降べきの順に整理します。</p>
+<div class="math">\[x^2+(3y+1)x+(2y^2+y)\]</div>
+<p>定数項を因数分解すると、\(2y^2+y=y(2y+1)\) です。</p>
+<p>足して \(3y+1\)、掛けて \(y(2y+1)\) になる \(2\) つの式を考えます。</p>
+<div class="math">\[\begin{aligned}
+y+(2y+1)&=3y+1\\
+y(2y+1)&=2y^2+y
+\end{aligned}\]</div>
+<p>したがって、</p>
+<div class="math">\[\begin{aligned}
+&x^2+3xy+x+2y^2+y\\
+&=x^2+(3y+1)x+y(2y+1)\\
+&=(x+y)(x+2y+1)
+\end{aligned}\]</div>
+</div>
+<h3>(4)　たすき掛けを利用する方法</h3>
+<p>\(x\) について整理したとき、\(x^2\) の係数が \(1\) でない場合は、まず定数項を因数分解し、\(y\) を含む式を使ってたすき掛けを行います。</p>
+<div class="example"><strong>例題10　たすき掛けを利用する因数分解</strong><p>\(2x^2+7xy+6y^2+5x+7y-3\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>①　\(x\) について降べきの順に整理します。</p>
+<div class="math">\[2x^2+(7y+5)x+(6y^2+7y-3)\]</div>
+<p>②　\(x\) についての定数項 \(6y^2+7y-3\) を因数分解します。</p>
+<div class="math">\[6y^2+7y-3=(2y+3)(3y-1)\]</div>
+<p>③　\(x^2\) の係数が \(2\)、\(x\) の係数が \(7y+5\) になるように、たすき掛けを行います。</p>
+<div class="tasuki-figure tasuki-application-figure"><div class="tasuki-grid tasuki-application-grid" role="img" aria-label="たすき掛け：縦の積と斜めの積の和を確認する図">
+<span class="tg-a">\(1\)</span><span class="tg-b">\(2y+3\)</span><span class="tg-c">\(2\)</span><span class="tg-d">\(3y-1\)</span>
+<svg class="tg-cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2L98 98" fill="none" stroke="#bd493e" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M2 98L98 2" fill="none" stroke="#2866a5" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
+<span class="tg-arrow1 tg-blue"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-arrow2 tg-red"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-bc tg-blue">\(4y+6\)</span><span class="tg-ad tg-red">\(3y-1\)</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac">\(2\)</span><span class="tg-bd">\((2y+3)(3y-1)\)</span><span class="tg-sum">\(7y+5\)</span></div></div>
+<p>斜めの積の和は、\(4y+6+3y-1=7y+5\) となり、\(x\) の係数と一致します。</p>
+<p>したがって、</p>
+<div class="math">\[\begin{aligned}
+&2x^2+7xy+6y^2+5x+7y-3\\
+&=2x^2+(7y+5)x+(2y+3)(3y-1)\\
+&=(x+2y+3)(2x+3y-1)
+\end{aligned}\]</div>
 </div>
 </section>
 <section class="sheet"><h2>4．発展：3次式の因数分解</h2>
@@ -376,23 +435,23 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div>
 <div class="grid">
 <div class="step">
-<strong>例10</strong>
+<strong>例12</strong>
 <div class="math">\[x^{3}+3x^{2}+3x+1=(x+1)^{3}\]</div>
 </div>
 <div class="step">
-<strong>例11</strong>
+<strong>例13</strong>
 <div class="math">\[x^{3}+27=(x+3)(x^{2}-3x+9)\]</div>
 </div>
 <div class="step">
-<strong>例12</strong>
+<strong>例14</strong>
 <div class="math">\[8x^{3}-y^{3}=(2x-y)(4x^{2}+2xy+y^{2})\]</div>
 </div>
 <div class="step">
-<strong>例13</strong>
+<strong>例15</strong>
 <div class="math">\[8x^{3}-36x^{2}y+54xy^{2}-27y^{3}=(2x-3y)^{3}\]</div>
 </div>
 </div>
-<div class="example"><strong>例題9　立方の和</strong><p>\(x^3+8\) を因数分解しなさい。</p><div class="math">\[\begin{aligned}&x^3+8\\&=x^3+2^3\\&=(x+2)(x^2-2x+4)\end{aligned}\]</div><p>前の教材で学んだ立方の和の展開公式を逆向きに利用します。</p></div>
+<div class="example"><strong>例題11　立方の和</strong><p>\(x^3+8\) を因数分解しなさい。</p><div class="math">\[\begin{aligned}&x^3+8\\&=x^3+2^3\\&=(x+2)(x^2-2x+4)\end{aligned}\]</div><p>前の教材で学んだ立方の和の展開公式を逆向きに利用します。</p></div>
 </section>
 <section class="sheet"><h2 id="hs-practice">5．練習問題</h2>
 <div class="practice">
