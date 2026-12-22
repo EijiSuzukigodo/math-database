@@ -500,29 +500,65 @@ y(2y+1)&=2y^2+y
 \end{aligned}\]</div>
 </div></div></div>
 </section>
-<section class="sheet"><h2>4．発展：3次式の因数分解</h2>
-<div class="formula-box">
-<div class="math">\[\begin{aligned}A^{3}+3A^{2}B+3AB^{2}+B^{3}&=(A+B)^{3}\\A^{3}-3A^{2}B+3AB^{2}-B^{3}&=(A-B)^{3}\\A^{3}+B^{3}&=(A+B)(A^{2}-AB+B^{2})\\A^{3}-B^{3}&=(A-B)(A^{2}+AB+B^{2})\end{aligned}\]</div>
+<section class="sheet"><h2>4．3次式の因数分解</h2>
+<p>前の教材で学んだ展開公式を逆向きに利用します。</p>
+<div class="factor-common-rule">
+<strong>3次式の因数分解の公式</strong>
+<div class="math">\[A^3+B^3=(A+B)(A^2-AB+B^2)\]</div>
+<div class="math">\[A^3-B^3=(A-B)(A^2+AB+B^2)\]</div>
+<div class="math">\[A^3+3A^2B+3AB^2+B^3=(A+B)^3\]</div>
+<div class="math">\[A^3-3A^2B+3AB^2-B^3=(A-B)^3\]</div>
 </div>
-<div class="grid">
-<div class="step">
-<strong>例12</strong>
-<div class="math">\[x^{3}+3x^{2}+3x+1=(x+1)^{3}\]</div>
+<div class="example"><strong>例題11　立方の和と差</strong><p>次の式を因数分解しなさい。</p>
+<div class="factor-common-examples">
+<div><p>(1)　\(x^3+8\)</p><strong>解答</strong><p>\(A=x\)、\(B=2\) とみなして、立方の和の公式を利用します。</p>
+<div class="math">\[\begin{aligned}&x^3+8\\&=x^3+2^3\\&=(x+2)(x^2-2x+4)\end{aligned}\]</div>
 </div>
-<div class="step">
-<strong>例13</strong>
-<div class="math">\[x^{3}+27=(x+3)(x^{2}-3x+9)\]</div>
-</div>
-<div class="step">
-<strong>例14</strong>
-<div class="math">\[8x^{3}-y^{3}=(2x-y)(4x^{2}+2xy+y^{2})\]</div>
-</div>
-<div class="step">
-<strong>例15</strong>
-<div class="math">\[8x^{3}-36x^{2}y+54xy^{2}-27y^{3}=(2x-3y)^{3}\]</div>
-</div>
-</div>
-<div class="example"><strong>例題11　立方の和</strong><p>\(x^3+8\) を因数分解しなさい。</p><div class="math">\[\begin{aligned}&x^3+8\\&=x^3+2^3\\&=(x+2)(x^2-2x+4)\end{aligned}\]</div><p>前の教材で学んだ立方の和の展開公式を逆向きに利用します。</p></div>
+<div><p>(2)　\(8x^3-y^3\)</p><strong>解答</strong><p>\(A=2x\)、\(B=y\) とみなして、立方の差の公式を利用します。</p>
+<div class="math">\[\begin{aligned}&8x^3-y^3\\&=(2x)^3-y^3\\&=(2x-y)(4x^2+2xy+y^2)\end{aligned}\]</div>
+</div></div></div>
+<p>立方の公式の形にすぐ気づかない場合には、立方の和または差になる項どうしと、残りの項どうしを組にします。共通因数をくくり出すことで因数分解できます。</p>
+<div class="example"><strong>例題12　和の立方</strong><p>\(x^3+3x^2+3x+1\) を因数分解しなさい。</p>
+<div class="factor-common-examples">
+<div><strong>(1)　公式を利用する方法</strong>
+<p>\(A=x\)、\(B=1\) とみなします。</p>
+<div class="math">\[\begin{aligned}
+&x^3+3x^2+3x+1\\
+&=x^3+3x^2\cdot1+3x\cdot1^2+1^3\\
+&=(x+1)^3
+\end{aligned}\]</div></div>
+<div><strong>(2)　項を組にして因数分解する方法</strong>
+<p>\(x^3+1\) と \(3x^2+3x\) の組に分けます。</p>
+<div class="math">\[\begin{aligned}
+&x^3+3x^2+3x+1\\
+&=(x^3+1)+(3x^2+3x)\\
+&=(x+1)(x^2-x+1)+3x(x+1)\\
+&=(x+1)(x^2-x+1+3x)\\
+&=(x+1)(x^2+2x+1)\\
+&=(x+1)(x+1)^2\\
+&=(x+1)^3
+\end{aligned}\]</div>
+<p>共通因数 \(x+1\) をくくり出し、残った \(2\) 次式を平方の公式で因数分解します。</p></div></div></div>
+<div class="example"><strong>例題13　差の立方</strong><p>\(8x^3-36x^2y+54xy^2-27y^3\) を因数分解しなさい。</p>
+<div class="factor-common-examples">
+<div><strong>(1)　公式を利用する方法</strong><p>\(A=2x\)、\(B=3y\) とみなします。</p>
+<div class="math">\[\begin{aligned}
+&8x^3-36x^2y+54xy^2-27y^3\\
+&=(2x)^3-3(2x)^2(3y)\\
+&\quad+3(2x)(3y)^2-(3y)^3\\
+&=(2x-3y)^3
+\end{aligned}\]</div></div>
+<div><strong>(2)　項を組にして因数分解する方法</strong><p>\(8x^3-27y^3\) と \(-36x^2y+54xy^2\) の組に分けます。</p>
+<div class="math">\[\begin{aligned}
+&8x^3-36x^2y+54xy^2-27y^3\\
+&=(8x^3-27y^3)+(-36x^2y+54xy^2)\\
+&=(2x-3y)(4x^2+6xy+9y^2)\\
+&\quad-18xy(2x-3y)\\
+&=(2x-3y)(4x^2-12xy+9y^2)\\
+&=(2x-3y)(2x-3y)^2\\
+&=(2x-3y)^3
+\end{aligned}\]</div><p>共通因数 \(2x-3y\) をくくり出し、残った \(2\) 次式を平方の公式で因数分解します。</p></div>
+</div></div>
 </section>
 <section class="sheet"><h2 id="hs-practice">5．練習問題</h2>
 <div class="practice">
