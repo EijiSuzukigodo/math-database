@@ -389,7 +389,9 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div></div></div>
 <h3>(2)　次数の低い文字について降べきの順に整理する方法</h3>
 <p>複数の文字を含む式では、それぞれの文字の次数を調べます。次数の低い文字について降べきの順に整理すると、共通因数が見つかることがあります。</p>
-<div class="example"><strong>例題8　次数の低い文字について整理する因数分解</strong><p>\(x^3+x^2y-x-y\) を因数分解しなさい。</p>
+<div class="example"><strong>例題8　次数の低い文字について整理する因数分解</strong><p>次の式を因数分解しなさい。</p>
+<div class="factor-common-examples"><div>
+<p>(1)　\(x^3+x^2y-x-y\)</p>
 <strong>解答</strong>
 <p>\(x\) については \(3\) 次式、\(y\) については \(1\) 次式です。そこで、次数の低い \(y\) について整理します。</p>
 <div class="math">\[\begin{aligned}
@@ -400,7 +402,19 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 &=(x-1)(x+1)(x+y)
 \end{aligned}\]</div>
 <p>共通因数 \(x^2-1\) をくくり出し、さらに平方の差の公式で因数分解します。</p>
-</div>
+</div><div>
+<p>(2)　\(x^3+x^2z-xy^2-y^2z\)</p>
+<strong>解答</strong>
+<p>\(x\) については \(3\) 次式、\(y\) については \(2\) 次式、\(z\) については \(1\) 次式です。そこで、次数が最も低い \(z\) について整理します。</p>
+<div class="math">\[\begin{aligned}
+&x^3+x^2z-xy^2-y^2z\\
+&=(x^2-y^2)z+(x^3-xy^2)\\
+&=(x^2-y^2)z+x(x^2-y^2)\\
+&=(x^2-y^2)(z+x)\\
+&=(x-y)(x+y)(x+z)
+\end{aligned}\]</div>
+<p>共通因数 \(x^2-y^2\) をくくり出し、さらに平方の差の公式で因数分解します。</p>
+</div></div></div>
 <h3>(3)　和と積を利用する方法</h3>
 <p>\(x\) について整理したとき、\(x^2\) の係数が \(1\) ならば、\(x\) の係数が和になり、定数項が積になる \(2\) つの式を探します。\(y\) を含む式も、基本の因数分解と同様に扱えます。</p>
 <div class="example"><strong>例題9　和と積を利用する因数分解</strong><p>\(x^2+3xy+x+2y^2+y\) を因数分解しなさい。</p>
