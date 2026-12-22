@@ -126,22 +126,31 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </style><style id="tasuki-simulator-css">
 #md-standard-main #tasuki-simulator .tasuki-sim-pairs{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0}
 #md-standard-main .tasuki-sim-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#md-standard-main .tasuki-sim-select select{font-family:MJXTEX,"Cambria Math","STIX Two Math","Times New Roman",serif;font-size:1.05rem;background:#fff;color:#19334e;border:1px solid #8cabc4;border-radius:6px;padding:5px 12px;height:54px;min-height:54px;line-height:normal;min-width:112px;-webkit-text-fill-color:#19334e}
+#md-standard-main .tasuki-pair-control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:38px;min-width:112px;border:1px solid #8cabc4;border-radius:6px;background:#fff;padding:0 10px;color:#19334e}
+#md-standard-main .tasuki-pair-value{font-family:"Times New Roman",serif!important;font-size:1.08rem;line-height:1.2;white-space:nowrap;color:#19334e}
+#md-standard-main .tasuki-pair-chevron{font-family:system-ui,sans-serif;font-size:1rem;color:#326798;line-height:1}
+#md-standard-main .tasuki-sim-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-family:system-ui,sans-serif!important;font-size:16px;color:#19334e;background:#fff}
+#md-standard-main .tasuki-pair-control:focus-within{outline:2px solid #247caf;outline-offset:2px}
 #md-standard-main .tasuki-sim-controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 5px}
 #md-standard-main .tasuki-sim-controls button{font:inherit;font-size:.9rem;padding:6px 12px;min-height:38px;color:#174d7e;background:#fff;border:1px solid #9bbbd6;border-radius:6px;cursor:pointer}
 #md-standard-main .tasuki-sim-controls button[data-action="play"]{background:#23679e;color:#fff}
 #md-standard-main .tasuki-sim-controls button:disabled{opacity:.45;cursor:default}
 #md-standard-main .tasuki-sim-progress{margin:2px 0!important;color:#4d6983}
-#md-standard-main .tasuki-sim-num{font-family:MJXTEX,"Cambria Math","STIX Two Math","Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums}
+#md-standard-main .tasuki-sim-num{font-family:"Times New Roman",serif;font-weight:400;font-variant-numeric:lining-nums}
 #md-standard-main .tasuki-sim-equation{font-size:1.15rem;line-height:1.8;overflow-wrap:anywhere}
-#md-standard-main .tasuki-sim-check{align-self:center;text-align:center}
+#md-standard-main .tasuki-sim-diagram{max-width:440px;margin:0 auto}
+#md-standard-main .tasuki-sim-results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin-top:8px}
+#md-standard-main .tasuki-sim-check{min-width:0;text-align:left;padding:0 4px}
+#md-standard-main .tasuki-sim-answer-slot{min-width:0;min-height:130px;border-left:1px solid #cbdfee;padding:0 10px 0 18px}
+#md-standard-main .tasuki-sim-answer-slot p{margin:4px 0}
+@media(max-width:500px){#md-standard-main .tasuki-sim-results{gap:7px}#md-standard-main .tasuki-sim-answer-slot{padding-left:8px;padding-right:0;min-height:136px}#md-standard-main .tasuki-sim-equation{font-size:1rem}#md-standard-main .tasuki-sim-factor-expression{font-size:1rem}}
 #md-standard-main .tasuki-sim-check p{margin:4px 0}
 #md-standard-main .tasuki-sim-status{display:inline-block;font-weight:700;color:#9d342c;background:#fff1ef;border:1px solid #e1b9b4;padding:3px 14px;border-radius:6px;margin:5px 0}
 #md-standard-main .tasuki-sim-status.is-correct{color:#216a40;background:#e9f7ed;border-color:#9bc8a6}
 #md-standard-main .tasuki-sim-help{margin-bottom:0!important}
-#md-standard-main .tasuki-sim-select option{font-family:MJXTEX,"Cambria Math","STIX Two Math","Times New Roman",serif}
+#md-standard-main .tasuki-sim-select option{font-family:system-ui,sans-serif;color:#19334e}
 #md-standard-main #tasuki-success-factors[hidden],#md-standard-main #tasuki-success-factors [hidden]{display:none!important}
-#md-standard-main .tasuki-sim-factor-expression{font-size:1.06rem;white-space:nowrap;overflow-x:auto;line-height:1.8;margin-top:3px}
+#md-standard-main .tasuki-sim-factor-expression{font-size:1.13rem;white-space:nowrap;overflow-x:auto;line-height:1.8;margin-top:3px}#md-standard-main .tasuki-sim-factor-expression math{font-size:1em;math-style:normal}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -292,18 +301,20 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <div class="example" id="tasuki-simulator">
 <strong>たすき掛けのシミュレーション</strong>
 <p>\(6x^2+11x+3\) を因数分解するために、組合せを変えて \(ad+bc=11\) になるかを確かめましょう。</p>
-<div class="tasuki-sim-pairs"><label class="tasuki-sim-select" for="tasuki-ac">\(ac=6\) となる \((a,c)\)<select id="tasuki-ac"><option value="1,6">(1, 6)</option><option value="2,3">(2, 3)</option><option value="3,2">(3, 2)</option><option value="6,1">(6, 1)</option><option value="-1,-6">(−1, −6)</option><option value="-2,-3">(−2, −3)</option><option value="-3,-2">(−3, −2)</option><option value="-6,-1">(−6, −1)</option></select></label><label class="tasuki-sim-select" for="tasuki-bd">\(bd=3\) となる \((b,d)\)<select id="tasuki-bd"><option value="1,3">(1, 3)</option><option value="3,1">(3, 1)</option><option value="-1,-3">(−1, −3)</option><option value="-3,-1">(−3, −1)</option></select></label></div>
+<div class="tasuki-sim-pairs"><label class="tasuki-sim-select" for="tasuki-ac">\(ac=6\) となる \((a,c)\)<span class="tasuki-pair-control"><span class="tasuki-pair-value" id="tasuki-visible-ac" aria-hidden="true">(1, 6)</span><span class="tasuki-pair-chevron" aria-hidden="true">⌄</span><select id="tasuki-ac"><option value="1,6">(1, 6)</option><option value="2,3">(2, 3)</option><option value="3,2">(3, 2)</option><option value="6,1">(6, 1)</option><option value="-1,-6">(−1, −6)</option><option value="-2,-3">(−2, −3)</option><option value="-3,-2">(−3, −2)</option><option value="-6,-1">(−6, −1)</option></select></span></label><label class="tasuki-sim-select" for="tasuki-bd">\(bd=3\) となる \((b,d)\)<span class="tasuki-pair-control"><span class="tasuki-pair-value" id="tasuki-visible-bd" aria-hidden="true">(1, 3)</span><span class="tasuki-pair-chevron" aria-hidden="true">⌄</span><select id="tasuki-bd"><option value="1,3">(1, 3)</option><option value="3,1">(3, 1)</option><option value="-1,-3">(−1, −3)</option><option value="-3,-1">(−3, −1)</option></select></span></label></div>
 <div class="tasuki-sim-controls"><button type="button" data-action="previous">← 前の組合せ</button><button type="button" data-action="next">次の組合せ →</button><button type="button" data-action="play">自動</button><button type="button" data-action="stop" disabled>停止</button><button type="button" data-action="reset">初期状態に戻す</button></div>
 <p class="tasuki-sim-progress" id="tasuki-progress" aria-live="polite">組合せ 1 / 4</p>
-<div class="factor-common-examples tasuki-sim-columns"><div><div class="tasuki-figure"><div class="tasuki-grid" role="img" aria-label="たすき掛け：縦の積と斜めの積の和を確認する図">
+<div class="tasuki-sim-diagram"><div class="tasuki-figure"><div class="tasuki-grid" role="img" aria-label="たすき掛け：縦の積と斜めの積の和を確認する図">
 <span class="tg-a tasuki-sim-num" data-tasuki-value="a">1</span><span class="tg-b tasuki-sim-num" data-tasuki-value="b">1</span><span class="tg-c tasuki-sim-num" data-tasuki-value="c">6</span><span class="tg-d tasuki-sim-num" data-tasuki-value="d">3</span>
 <svg class="tg-cross" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M2 2L98 98" fill="none" stroke="#bd493e" stroke-width="1" vector-effect="non-scaling-stroke"/><path d="M2 98L98 2" fill="none" stroke="#2866a5" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>
-<span class="tg-arrow1 tg-blue"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-arrow2 tg-red"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-bc tg-blue tasuki-sim-num" data-tasuki-value="bc">6</span><span class="tg-ad tg-red tasuki-sim-num" data-tasuki-value="ad">3</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac tasuki-sim-num" data-tasuki-value="ac">6</span><span class="tg-bd tasuki-sim-num" data-tasuki-value="bd">3</span><span class="tg-sum tasuki-sim-num" data-tasuki-value="sum">9</span></div></div></div><div class="tasuki-sim-check">
-<p>斜めの積の和</p>
+<span class="tg-arrow1 tg-blue"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-arrow2 tg-red"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-bc tg-blue tasuki-sim-num" data-tasuki-value="bc">6</span><span class="tg-ad tg-red tasuki-sim-num" data-tasuki-value="ad">3</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac tasuki-sim-num" data-tasuki-value="ac">6</span><span class="tg-bd tasuki-sim-num" data-tasuki-value="bd">3</span><span class="tg-sum tasuki-sim-num" data-tasuki-value="sum">9</span></div></div></div>
+<div class="tasuki-sim-results">
+<div class="tasuki-sim-check"><p>斜めの積の和</p>
 <div class="tasuki-sim-equation">\(ad+bc=\) <span class="tasuki-sim-num" id="tasuki-sum-expression">3 + 6 = 9</span></div>
 <div class="tasuki-sim-status" id="tasuki-status" role="status">× 成り立たない</div>
-<p id="tasuki-explain">目標の \(x\) の係数と一致しません。</p>
-<div id="tasuki-success-factors" hidden><p>横の数を組にすると、</p><div class="tasuki-sim-factor-expression"><span data-tasuki-factor="2,3;3,1" hidden>\((2x+3)(3x+1)\)</span><span data-tasuki-factor="3,2;1,3" hidden>\((3x+1)(2x+3)\)</span><span data-tasuki-factor="-2,-3;-3,-1" hidden>\((-2x-3)(-3x-1)\)</span><span data-tasuki-factor="-3,-2;-1,-3" hidden>\((-3x-1)(-2x-3)\)</span><span> です。</span></div></div>
+<p id="tasuki-explain">目標の数値 11 と一致しません。</p></div>
+<div class="tasuki-sim-answer-slot">
+<div id="tasuki-success-factors" hidden><p>横の数を組にすると、</p><div class="tasuki-sim-factor-expression"><span data-tasuki-factor="2,3;3,1" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></math></span><span data-tasuki-factor="3,2;1,3" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></math></span><span data-tasuki-factor="-2,-3;-3,-1" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>−2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo><mo>(</mo><mn>−3</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></math></span><span data-tasuki-factor="-3,-2;-1,-3" hidden><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>−3</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo><mo>(</mo><mn>−2</mn><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></math></span></div><p>です。</p></div>
 </div></div>
 <p class="tasuki-sim-help">「次の組合せ」や「自動」で③の表の候補を順に調べます。上の選択欄からは、負の数を含む組合せも自由に試すことができます。</p>
 </div>
@@ -395,12 +406,14 @@ function term(n){return n<0?"("+num(n)+")":num(n);}
 function render(){
 var acv=ac.value.split(",").map(Number),bdv=bd.value.split(",").map(Number);
 var a=acv[0],c=acv[1],b=bdv[0],d=bdv[1],ad=a*d,bc=b*c,sum=ad+bc;
+root.querySelector("#tasuki-visible-ac").textContent="("+num(a)+", "+num(c)+")";
+root.querySelector("#tasuki-visible-bd").textContent="("+num(b)+", "+num(d)+")";
 var values={a:a,b:b,c:c,d:d,ad:ad,bc:bc,ac:a*c,bd:b*d,sum:sum};
 root.querySelectorAll("[data-tasuki-value]").forEach(function(el){el.textContent=num(values[el.dataset.tasukiValue]);});
 var good=sum===11;
 root.querySelector("#tasuki-sum-expression").textContent=num(ad)+" + "+term(bc)+" = "+num(sum);
 var status=root.querySelector("#tasuki-status");status.textContent=good?"○ 成り立つ":"× 成り立たない";status.classList.toggle("is-correct",good);
-root.querySelector("#tasuki-explain").textContent=good?"目標の係数と一致します。":"目標の係数と一致しません。";
+root.querySelector("#tasuki-explain").textContent=good?"目標の数値 11 と一致します。":"目標の数値 11 と一致しません。";
 root.querySelector("#tasuki-success-factors").hidden=!good;
 root.querySelectorAll("[data-tasuki-factor]").forEach(function(el){el.hidden=!good||el.dataset.tasukiFactor!==ac.value+";"+bd.value;});
 root.querySelector(".tasuki-grid").setAttribute("aria-label","たすき掛け：a="+a+", b="+b+", c="+c+", d="+d+"、斜めの積の和は"+sum);
