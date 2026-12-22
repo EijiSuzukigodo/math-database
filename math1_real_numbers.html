@@ -191,6 +191,10 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .real-example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0}
 #md-standard-main .real-example-pair .example{min-width:0;margin:0}
 @media(max-width:620px){#md-standard-main .real-example-pair{grid-template-columns:minmax(0,1fr)}}
+</style><style id="real-irrational-definition-style">
+#md-standard-main .real-irrational-examples{display:flex;align-items:center;flex-wrap:wrap;gap:8px 2em;margin:10px 0 14px}
+#md-standard-main .real-irrational-examples math{max-width:100%}
+#md-standard-main .real-classification-note{margin:-7px 0 10px;font-size:14px;color:#52697e}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>実数</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実数の分類と数直線・絶対値の理解</h2><p>数を有理数と無理数に分類し、小数の性質や数直線との関係を学びます。さらに、絶対値が「距離」を表すことを理解します。</p></section>
 <section class="card" id="rational"><h2 id="hs-explanation">1．有理数</h2><div class="real-definition-frame">
@@ -279,55 +283,65 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div>
 </div>
 </section>
-<section class="card" id="irrational"><h2>2．無理数</h2><p>有理数でない実数を<strong>無理数</strong>といいます。たとえば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> や <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>π</mo></mrow></math> は無理数です。無理数の小数表示は、無限に続き、一定の数字の並びを周期的に繰り返しません。</p>
-<p class="real-number-list"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≒</mo><mn>1.41421356</mn><mo>⋯</mo><mo>,</mo><mspace width="2em"></mspace><mo>π</mo><mo>≒</mo><mn>3.14159265</mn><mo>⋯</mo></mrow></math></p>
-<p>有理数と無理数を合わせた数を<strong>実数</strong>といいます。これらの数の分類と包含関係は、次の図のようになります。</p>
+<section class="card" id="irrational"><h2>2．実数</h2>
+<div class="real-definition-frame">
+<div class="real-definition"><p>整数、有限小数、無限小数で表される数を<strong>実数</strong>といいます。</p></div>
+<div class="real-definition"><p>実数のうち、有理数でないものを<strong>無理数</strong>といいます。</p></div>
+</div>
+<p>無理数の例として、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>2</mn></msqrt></mrow></math> や円周率 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math> があります。これらは循環しない無限小数で表されます。</p>
+<div class="real-irrational-examples"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>2</mn></msqrt><mo>≒</mo><mn>1.414213562373095</mn></mrow></math><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>≒</mo><mn>3.141592653589793</mn></mrow></math></div>
+<p>実数は有理数と無理数に分けられます。数の分類と包含関係を図で表すと、次のようになります。</p>
 <div class="real-number-diagrams">
 <figure class="real-number-diagram">
 <figcaption>数の分類</figcaption>
 <svg viewBox="0 0 420 270" role="img" aria-labelledby="real-tree-title">
 <title id="real-tree-title">実数は有理数と無理数。有理数は整数と整数以外の有限小数と循環小数。整数は自然数とゼロと負の整数。</title>
-<g fill="none" stroke="#476c8d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
-<path d="M 73 120 C 62 120 62 130 62 140 L 62 158 Q 62 176 48 176 Q 62 176 62 194 L 62 212 C 62 222 62 232 73 232"/>
-<path d="M 165 60 C 154 60 154 70 154 80 L 154 102 Q 154 120 140 120 Q 154 120 154 138 L 154 160 C 154 170 154 180 165 180"/>
-<path d="M 243 30 C 232 30 232 37 232 45 L 232 49 Q 232 60 219 60 Q 232 60 232 71 L 232 75 C 232 83 232 90 243 90"/>
-<path d="M 139 232 H 166"/>
+<g fill="none" stroke="#334e65" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M73 108 C64 108 64 116 64 126 V147 Q64 164 53 164 Q64 164 64 181 V202 Q64 220 73 220"/>
+<path d="M167 57 C158 57 158 65 158 75 V91 Q158 108 147 108 Q158 108 158 125 V141 Q158 159 167 159"/>
+<path d="M245 26 C236 26 236 33 236 39 V44 Q236 57 225 57 Q236 57 236 70 V75 Q236 88 245 88"/>
 </g>
-<g font-family="inherit" font-size="17" fill="#19334e" dominant-baseline="middle">
-<text x="8" y="176">実数</text>
-<text x="80" y="120">有理数</text>
-<text x="171" y="60">整数</text>
-<text x="251" y="30">自然数</text>
-<text x="251" y="60" font-family="STIX Two Math, Times New Roman, serif">0</text>
-<text x="251" y="90">負の整数</text>
-<text x="171" y="120">有限小数（整数以外）</text>
-<text x="171" y="180">循環小数（無限小数）</text>
-<text x="80" y="232">無理数</text>
-<text x="171" y="232">循環しない無限小数</text>
+<g fill="#19334e" font-family="inherit" font-size="17" dominant-baseline="middle">
+<rect x="77" y="96" width="59" height="24" fill="#fce7e5" rx="2"/>
+<rect x="77" y="208" width="59" height="24" fill="#e3f2ff" rx="2"/>
+<text x="8" y="164">実数</text>
+<text x="80" y="108">有理数</text>
+<text x="173" y="57">整数</text>
+<text x="252" y="26">自然数</text>
+<text x="252" y="57" font-family="STIX Two Math, Times New Roman, serif">0</text>
+<text x="252" y="88">負の整数</text>
+<text x="173" y="108">有限小数</text>
+<text x="173" y="159">循環小数</text>
+<text x="80" y="220">無理数</text>
+<text x="145" y="220">…</text>
+<text x="169" y="220">循環しない無限小数</text>
 </g>
 </svg>
 </figure>
 <figure class="real-number-diagram">
 <figcaption>数の包含関係（ベン図）</figcaption>
 <svg viewBox="0 0 420 270" role="img" aria-labelledby="real-venn-title">
-<title id="real-venn-title">実数全体を囲む枠内で、青い有理数の領域に整数と自然数が含まれ、有理数以外の黄色の領域が無理数であることを示すベン図</title>
-<rect x="9" y="24" width="402" height="237" rx="14" fill="#fff3d9" stroke="#a8813e" stroke-width="1.6"/>
-<g stroke-width="1.5">
-<ellipse cx="153" cy="144" rx="130" ry="103" fill="#e5f1ff" stroke="#608cb2"/>
-<ellipse cx="145" cy="155" rx="85" ry="65" fill="#e5f4e9" stroke="#6b9b7c"/>
-<ellipse cx="145" cy="166" rx="48" ry="28" fill="#fff" stroke="#6b9b7c"/>
+<title id="real-venn-title">実数全体の長方形を左右に分け、左側は有理数、右側は無理数。有理数の中に整数、整数の中に自然数を示す長方形があります。</title>
+<rect x="12" y="28" width="198" height="224" fill="#fce7e5"/>
+<rect x="210" y="28" width="198" height="224" fill="#e3f2ff"/>
+<g fill="none" stroke="#47677e" stroke-width="1.5">
+<rect x="12" y="28" width="396" height="224" rx="0"/>
+<path d="M210 28V252"/>
+<rect x="34" y="110" width="154" height="122" rx="8" fill="#fff4f2"/>
+<rect x="64" y="161" width="94" height="52" rx="7" fill="#fff"/>
 </g>
+<rect x="186" y="15" width="48" height="25" fill="#fff"/>
 <g font-family="inherit" font-size="17" fill="#19334e" text-anchor="middle" dominant-baseline="middle">
-<text x="15" y="12" text-anchor="start">実数（枠内全体）</text>
-<text x="153" y="64">有理数</text>
-<text x="145" y="112">整数</text>
-<text x="145" y="166">自然数</text>
-<text x="342" y="138" fill="#765927">無理数</text>
-<text x="342" y="161" fill="#765927">（有理数以外）</text>
+<text x="210" y="27">実数</text>
+<text x="111" y="69">有理数</text>
+<text x="309" y="140">無理数</text>
+<text x="111" y="135">整数</text>
+<text x="111" y="187">自然数</text>
 </g>
 </svg>
 </figure>
 </div>
+<p class="real-classification-note">数の分類では、整数と整数以外の有限小数を分けて示しています。</p>
 <div class="proof"><strong>なぜ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> は無理数なのか（背理法）</strong><p>もし <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>=</mo><mfrac><mrow><mi>p</mi></mrow><mrow><mi>q</mi></mrow></mfrac></mrow></math>（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math> は互いに素な整数、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi><mo>≠</mo><mn>0</mn></mrow></math>）と書けたとすると、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>p</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>q</mi><mn>2</mn></msup></mrow></math> です。したがって <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi></mrow></math> は偶数です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>p</mi><mo>=</mo><mn>2</mn><mi>k</mi></mrow></math> とおくと、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mi>q</mi><mn>2</mn></msup><mo>=</mo><mn>2</mn><msup><mi>k</mi><mn>2</mn></msup></mrow></math> なので <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>q</mi></mrow></math> も偶数となります。これは互いに素であることに矛盾します。ゆえに <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> は無理数です。</p></div>
 </section>
 <section class="card" id="numberline"><h2>3．実数と数直線</h2><p><strong>実数</strong>は、有理数と無理数を合わせた数の集まりです。数直線上の各点にはちょうど1つの実数が対応し、逆に各実数は数直線上の点に対応します。</p>
