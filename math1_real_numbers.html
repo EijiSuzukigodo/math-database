@@ -97,6 +97,11 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){return document.fonts?document.fonts.ready:undefined;}).then(window.revealMathPage,window.revealMathPage);}}};</script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js" onerror="window.revealMathPage()"></script>
 <style id="real-number-diagram-style">
+#md-standard-main .real-number-list{background:#fff;border:0;padding:0;margin:10px 0;line-height:2.2}
+#md-standard-main .real-decimal-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;margin:8px 0 16px;padding:0}
+#md-standard-main .real-decimal-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px;line-height:2;min-width:0}
+@media(max-width:600px){#md-standard-main .real-decimal-check{grid-template-columns:1fr}}
+
 #md-standard-main .real-number-diagrams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px 0 18px}
 #md-standard-main .real-number-diagram{min-width:0;margin:0;background:#fff;border:1px solid #d6e3ef;border-radius:10px;padding:10px 8px}
 #md-standard-main .real-number-diagram figcaption{font-size:1rem;font-weight:700;color:#174b78;margin:0 0 8px;text-align:center}
@@ -107,48 +112,55 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>実数</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実数の分類と数直線・絶対値の理解</h2><p>数を有理数と無理数に分類し、小数の性質や数直線との関係を学びます。さらに、絶対値が「距離」を表すことを理解します。</p></section>
 <section class="card" id="rational"><h2 id="hs-explanation">1 有理数と無理数</h2><h3>A 自然数</h3><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mo>…</mo></mrow></math> のように、ものの個数を数えるときに用いる数を<strong>自然数</strong>といいます。ここでは <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> は自然数に含めません。</p>
 <h3>B 整数</h3><p>正の整数（自然数）、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math>、負の整数を合わせた数を<strong>整数</strong>といいます。</p><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>…</mo><mo>,</mo><mo>−</mo><mn>3</mn><mo>,</mo><mo>−</mo><mn>2</mn><mo>,</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mo>…</mo></mrow></math></p>
-<h3>C 有理数</h3><p><strong>有理数</strong>とは、整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> でない整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> を用いて分数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mi>m</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mrow></math> で表せる数です。</p>
-<div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>-</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>3</mn><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>0</mn><mo>=</mo><mfrac><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></mfrac></mrow></math></div>
-<p>小数表示すると、有理数は<strong>有限小数</strong>または<strong>循環小数</strong>になります。</p>
+<h3>C 有理数</h3><p><strong>有理数</strong>とは、整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> でない整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> を用いて分数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>m</mi></mrow><mrow><mi>n</mi></mrow></mfrac></mstyle></mrow></math> で表せる数です。</p>
+<p class="real-number-list"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mo>−</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>3</mn><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>,</mo><mspace width="1em"></mspace><mn>0</mn><mo>=</mo><mfrac><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></mfrac></mrow></math></p>
+<p>小数表示すると、有理数は<strong>有限小数</strong>または<strong>循環小数</strong>になります。上の数をそれぞれ小数で表すと、次のようになります。</p>
+<div class="real-decimal-check"><div class="real-decimal-row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><mn>2</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>0.666</mn><mo>…</mo></mrow></math><span class="real-decimal-kind">（循環小数）</span></div><div class="real-decimal-row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mfrac><mrow><mn>7</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mo>−</mo><mn>1.75</mn></mrow></math><span class="real-decimal-kind">（有限小数）</span></div><div class="real-decimal-row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>=</mo><mfrac><mrow><mn>3</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>3.0</mn></mrow></math><span class="real-decimal-kind">（有限小数）</span></div><div class="real-decimal-row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn><mo>=</mo><mfrac><mrow><mn>0</mn></mrow><mrow><mn>1</mn></mrow></mfrac><mo>=</mo><mn>0.0</mn></mrow></math><span class="real-decimal-kind">（有限小数）</span></div></div>
 <h3>D 無理数</h3><p>有理数でない実数を<strong>無理数</strong>といいます。たとえば <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> や <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>π</mo></mrow></math> は無理数です。無理数の小数表示は、無限に続き、一定の数字の並びを周期的に繰り返しません。</p>
-<div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≈</mo><mn>1.41421356</mn><mo>…</mo><mo>,</mo><mspace width="2em"></mspace><mo>π</mo><mo>≈</mo><mn>3.14159265</mn><mo>…</mo></mrow></math></div>
+<p class="real-number-list"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt><mo>≒</mo><mn>1.41421356</mn><mo>…</mo><mo>,</mo><mspace width="2em"></mspace><mo>π</mo><mo>≒</mo><mn>3.14159265</mn><mo>…</mo></mrow></math></p>
 <p>有理数と無理数を合わせた数を<strong>実数</strong>といいます。これらの数の分類と包含関係は、次の図のようになります。</p>
 <div class="real-number-diagrams">
 <figure class="real-number-diagram">
 <figcaption>数の分類</figcaption>
-<svg viewBox="0 0 420 306" role="img" aria-labelledby="real-tree-title">
-<title id="real-tree-title">実数を有理数と無理数に分類し、有理数を整数・整数以外の有限小数・循環小数に分類した図</title>
-<g fill="none" stroke="#476c8d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-<path d="M 102 95 C 91 95 91 106 91 119 L 91 147 C 91 158 87 166 76 166 C 87 166 91 174 91 185 L 91 221 C 91 234 91 245 102 245"/>
-<path d="M 204 40 C 193 40 193 50 193 60 L 193 78 C 193 87 189 95 179 95 C 189 95 193 103 193 112 L 193 130 C 193 140 193 150 204 150"/>
+<svg viewBox="0 0 420 270" role="img" aria-labelledby="real-tree-title">
+<title id="real-tree-title">実数は有理数と無理数。有理数は整数と整数以外の有限小数と循環小数。整数は自然数とゼロと負の整数。</title>
+<g fill="none" stroke="#476c8d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M 73 120 C 62 120 62 130 62 140 L 62 158 Q 62 176 48 176 Q 62 176 62 194 L 62 212 C 62 222 62 232 73 232"/>
+<path d="M 165 60 C 154 60 154 70 154 80 L 154 102 Q 154 120 140 120 Q 154 120 154 138 L 154 160 C 154 170 154 180 165 180"/>
+<path d="M 243 30 C 232 30 232 37 232 45 L 232 49 Q 232 60 219 60 Q 232 60 232 71 L 232 75 C 232 83 232 90 243 90"/>
+<path d="M 139 232 H 166"/>
 </g>
-<g font-family="inherit" font-size="20" fill="#19334e" dominant-baseline="middle">
-<text x="16" y="166" font-weight="700">実数</text>
-<text x="110" y="95" font-weight="600">有理数</text>
-<text x="216" y="40">整数</text>
-<text x="216" y="88">有限小数</text><text x="216" y="110" font-size="13">（整数以外）</text>
-<text x="216" y="145">循環小数</text><text x="216" y="167" font-size="13">（無限小数）</text>
-<text x="110" y="245" font-weight="600">無理数</text>
-<text x="216" y="245" font-size="16">循環しない無限小数</text>
-</g><path d="M 177 245 H 207" fill="none" stroke="#476c8d" stroke-width="1.4"/>
+<g font-family="inherit" font-size="17" fill="#19334e" dominant-baseline="middle">
+<text x="8" y="176">実数</text>
+<text x="80" y="120">有理数</text>
+<text x="171" y="60">整数</text>
+<text x="251" y="30">自然数</text>
+<text x="251" y="60" font-family="STIX Two Math, Times New Roman, serif">0</text>
+<text x="251" y="90">負の整数</text>
+<text x="171" y="120">有限小数（整数以外）</text>
+<text x="171" y="180">循環小数（無限小数）</text>
+<text x="80" y="232">無理数</text>
+<text x="171" y="232">循環しない無限小数</text>
+</g>
 </svg>
 </figure>
 <figure class="real-number-diagram">
 <figcaption>数の包含関係（ベン図）</figcaption>
-<svg viewBox="0 0 420 306" role="img" aria-labelledby="real-venn-title">
-<title id="real-venn-title">実数の中に有理数、有理数の中に整数、整数の中に自然数があり、実数のうち有理数以外の部分が無理数となるベン図</title>
-<g stroke-width="1.6">
-<ellipse cx="210" cy="153" rx="194" ry="145" fill="#fff4df" stroke="#ae8b47"/>
-<ellipse cx="210" cy="153" rx="151" ry="106" fill="#e8f3ff" stroke="#608cb2"/>
-<ellipse cx="210" cy="153" rx="106" ry="68" fill="#e5f4e9" stroke="#6b9b7c"/>
-<ellipse cx="210" cy="153" rx="59" ry="30" fill="#fff" stroke="#6b9b7c"/>
+<svg viewBox="0 0 420 270" role="img" aria-labelledby="real-venn-title">
+<title id="real-venn-title">実数全体を囲む枠内で、青い有理数の領域に整数と自然数が含まれ、有理数以外の黄色の領域が無理数であることを示すベン図</title>
+<rect x="9" y="24" width="402" height="237" rx="14" fill="#fff3d9" stroke="#a8813e" stroke-width="1.6"/>
+<g stroke-width="1.5">
+<ellipse cx="153" cy="144" rx="130" ry="103" fill="#e5f1ff" stroke="#608cb2"/>
+<ellipse cx="145" cy="155" rx="85" ry="65" fill="#e5f4e9" stroke="#6b9b7c"/>
+<ellipse cx="145" cy="166" rx="48" ry="28" fill="#fff" stroke="#6b9b7c"/>
 </g>
-<g font-family="inherit" font-size="19" font-weight="600" fill="#19334e" text-anchor="middle" dominant-baseline="middle">
-<text x="210" y="28">実数</text>
-<text x="210" y="66">有理数</text>
-<text x="210" y="104">整数</text>
-<text x="210" y="153">自然数</text>
-<text x="210" y="279" fill="#765927">無理数</text>
+<g font-family="inherit" font-size="17" fill="#19334e" text-anchor="middle" dominant-baseline="middle">
+<text x="15" y="12" text-anchor="start">実数（枠内全体）</text>
+<text x="153" y="64">有理数</text>
+<text x="145" y="112">整数</text>
+<text x="145" y="166">自然数</text>
+<text x="342" y="138" fill="#765927">無理数</text>
+<text x="342" y="161" fill="#765927">（有理数以外）</text>
 </g>
 </svg>
 </figure>
