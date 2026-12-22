@@ -126,9 +126,9 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </style><style id="tasuki-simulator-css">
 #md-standard-main #tasuki-simulator .tasuki-sim-pairs{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0}
 #md-standard-main .tasuki-sim-select{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#md-standard-main .tasuki-pair-control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:10px;height:38px;min-width:112px;border:1px solid #8cabc4;border-radius:6px;background:#fff;padding:0 10px;color:#19334e}
-#md-standard-main .tasuki-pair-value{font-family:"Times New Roman",serif!important;font-size:1.08rem;line-height:1.2;white-space:nowrap;color:#19334e}
-#md-standard-main .tasuki-pair-chevron{font-family:system-ui,sans-serif;font-size:1rem;color:#326798;line-height:1}
+#md-standard-main .tasuki-pair-control{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:3px;height:38px;width:76px;min-width:76px;border:1px solid #8cabc4;border-radius:6px;background:#fff;padding:0 4px;color:#19334e}
+#md-standard-main .tasuki-pair-value{font-family:"Times New Roman",serif!important;font-size:1rem;line-height:1.2;white-space:nowrap;color:#19334e}
+#md-standard-main .tasuki-pair-chevron{font-family:system-ui,sans-serif;font-size:.8rem;color:#326798;line-height:1}
 #md-standard-main .tasuki-sim-select select{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-family:system-ui,sans-serif!important;font-size:16px;color:#19334e;background:#fff}
 #md-standard-main .tasuki-pair-control:focus-within{outline:2px solid #247caf;outline-offset:2px}
 #md-standard-main .tasuki-sim-controls{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 5px}
@@ -152,16 +152,16 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main #tasuki-success-factors[hidden],#md-standard-main #tasuki-success-factors [hidden]{display:none!important}
 #md-standard-main .tasuki-sim-factor-expression{font-size:1.13rem;white-space:nowrap;overflow-x:auto;line-height:1.8;margin-top:3px}#md-standard-main .tasuki-sim-factor-expression math{font-size:1em;math-style:normal}
 
-#md-standard-main .tasuki-sim-three-columns{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr) minmax(0,1.05fr);gap:12px;align-items:start;margin:8px 0 12px}
-#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{width:100%;max-width:none;min-width:0;margin:0}
+#md-standard-main .tasuki-sim-three-columns{display:grid;grid-template-columns:minmax(0,1.45fr) 1cm minmax(0,1.05fr) 12px minmax(0,1.05fr);gap:0;align-items:start;margin:8px 0 12px}
+#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1;width:100%;max-width:none;min-width:0;margin:0}
 #md-standard-main .tasuki-sim-three-columns .tasuki-figure{width:100%;margin:0;padding:8px}
 #md-standard-main .tasuki-sim-three-columns .tasuki-grid{grid-template-columns:minmax(26px,1fr) minmax(18px,.65fr) minmax(26px,1fr) 20px minmax(48px,1.35fr) 12px}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-results{display:contents}
-#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{padding:0 2px;align-self:start}
-#md-standard-main .tasuki-sim-three-columns .tasuki-sim-equation{font-size:1.04rem;line-height:1.8}
-#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{min-height:160px;padding:0 0 0 12px;align-self:stretch}
+#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{grid-column:3;padding:0 2px;align-self:start;min-width:0;overflow:visible}
+#md-standard-main .tasuki-sim-three-columns .tasuki-sim-equation{font-family:"Times New Roman",serif;font-size:1.04rem;line-height:1.8;display:flex;flex-wrap:wrap;gap:0 4px;align-items:baseline;color:#19334e;overflow:visible;min-width:0;white-space:normal}#md-standard-main .tasuki-sim-equation-label{white-space:nowrap;display:inline-block}#md-standard-main #tasuki-sum-expression{white-space:normal;display:inline-block;visibility:visible;opacity:1;min-width:0;overflow:visible;max-width:100%;color:#19334e;font-family:"Times New Roman",serif!important}
+#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:5;min-height:160px;padding:0 0 0 12px;align-self:stretch}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-factor-expression{font-size:1.06rem}
-@media(max-width:650px){#md-standard-main .tasuki-sim-three-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1/-1;max-width:400px;justify-self:center}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{min-height:130px;padding-left:9px}}
+@media(max-width:650px){#md-standard-main .tasuki-sim-three-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1/-1;max-width:400px;justify-self:center}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{grid-column:1}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:2;min-height:130px;padding-left:9px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -322,7 +322,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <span class="tg-arrow1 tg-blue"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-arrow2 tg-red"><svg viewBox="0 0 24 16" width="24" height="16" aria-hidden="true" style="display:block;width:100%;height:16px"><path d="M2 8H21M16 3L21 8L16 13" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></span><span class="tg-bc tg-blue tasuki-sim-num" data-tasuki-value="bc">6</span><span class="tg-ad tg-red tasuki-sim-num" data-tasuki-value="ad">3</span><span class="tg-plus">＋</span><span class="tg-rule"></span><span class="tg-ac tasuki-sim-num" data-tasuki-value="ac">6</span><span class="tg-bd tasuki-sim-num" data-tasuki-value="bd">3</span><span class="tg-sum tasuki-sim-num" data-tasuki-value="sum">9</span></div></div></div>
 <div class="tasuki-sim-results">
 <div class="tasuki-sim-check"><p>斜めの積の和</p>
-<div class="tasuki-sim-equation">\(ad+bc=\) <span class="tasuki-sim-num" id="tasuki-sum-expression">3 + 6 = 9</span></div>
+<div class="tasuki-sim-equation"><span class="tasuki-sim-equation-label"><i>ad</i>+<i>bc</i>=</span><span class="tasuki-sim-num" id="tasuki-sum-expression">3 + 6 = 9</span></div>
 <div class="tasuki-sim-status" id="tasuki-status" role="status">× 成り立たない</div>
 <p id="tasuki-explain">目標の数値 11 と一致しません。</p></div>
 <div class="tasuki-sim-answer-slot">
