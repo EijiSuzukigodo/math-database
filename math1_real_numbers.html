@@ -91,7 +91,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 mjx-container{font-size:100%!important;max-width:100%!important}
 body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main #rational{margin-top:0;padding-top:16px}
-#md-standard-main #rational>h2:first-child,#md-standard-main #irrational>h2:first-child,#md-standard-main #closure>h2:first-child{margin-top:0}
+#md-standard-main #rational>h2:first-child,#md-standard-main #irrational>h2:first-child,#md-standard-main #closure>h2:first-child,#md-standard-main #numberline>h2:first-child{margin-top:0}
 @media(max-width:600px){#md-standard-main #rational{padding-top:12px}}
 </style>
 <script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){return document.fonts?document.fonts.ready:undefined;}).then(window.revealMathPage,window.revealMathPage);}}};</script>
@@ -209,6 +209,15 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .closure-legend{font-size:15px;margin:6px 0}
 #md-standard-main .closure-explain{margin:10px 0;padding-left:1.5em}
 #md-standard-main .closure-explain li{margin:4px 0}
+</style><style id="real-coordinate-style">
+#md-standard-main .real-coordinate-figure{margin:8px 0 12px}
+#md-standard-main .real-coordinate-figure svg{display:block;width:100%;max-width:740px;margin:0 auto}
+#md-standard-main .real-part-table-wrap{overflow-x:auto;margin:8px 0 12px}
+#md-standard-main .real-part-table{width:100%;min-width:460px;table-layout:fixed;border-collapse:collapse;border:2px solid #527c9d;background:white}
+#md-standard-main .real-part-table th,#md-standard-main .real-part-table td{padding:11px 7px;text-align:center;vertical-align:middle;border:1px solid #91afc6}
+#md-standard-main .real-part-table thead th{background:#e5f2fc;color:#174b78;border-bottom:2px solid #527c9d}
+#md-standard-main .real-part-table tbody th{background:#f4f9fd;color:#213448;font-weight:400}
+#md-standard-main .real-part-table thead th:nth-child(2),#md-standard-main .real-part-table tbody td:first-of-type{border-right:2px solid #527c9d}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>実数</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実数の分類と数直線・絶対値の理解</h2><p>数を有理数と無理数に分類し、小数の性質や数直線との関係を学びます。さらに、絶対値が「距離」を表すことを理解します。</p></section>
 <section class="card" id="rational"><h2 id="hs-explanation">1．有理数</h2><div class="real-definition-frame">
@@ -371,10 +380,34 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <p>※ 除法では、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> で割る場合を除きます。</p>
 <ul class="closure-explain"><li>自然数の範囲では、加法・乗法について閉じていますが、減法・除法については閉じていません。</li><li>整数まで数の範囲を広げると、減法についても閉じます。</li><li>有理数まで数の範囲を広げると、除法（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> で割る場合を除く）についても閉じます。</li><li>実数の範囲でも、四則計算の結果はすべて実数になります（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> で割る場合を除く）。</li></ul>
 </section>
-<section class="card" id="numberline"><h2>4．実数と数直線</h2><p><strong>実数</strong>は、有理数と無理数を合わせた数の集まりです。数直線上の各点にはちょうど1つの実数が対応し、逆に各実数は数直線上の点に対応します。</p>
-<figure><svg aria-label="数直線に0、1、平方根2、2を表示した図" role="img" viewbox="0 0 740 135"><line stroke="#244c70" stroke-width="3" x1="40" x2="706" y1="76" y2="76"></line><path d="M706 76 L694 70 L694 82 Z" fill="#244c70"></path><g fill="#1b527d" font-family="serif" font-size="17" text-anchor="middle"><text x="220" y="110">0</text><text x="370" y="110">1</text><text x="432" y="45">√2</text><text x="520" y="110">2</text></g><g stroke="#244c70" stroke-width="2"><line x1="220" x2="220" y1="68" y2="84"></line><line x1="370" x2="370" y1="68" y2="84"></line><line x1="520" x2="520" y1="68" y2="84"></line></g><circle cx="432" cy="76" fill="#dd9140" r="6"></circle><line stroke="#dd9140" stroke-width="2" x1="432" x2="432" y1="53" y2="72"></line></svg><figcaption><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>2</mn></mrow></msqrt></mrow></math> は1と2の間の点を表します（概念図）。</figcaption></figure>
-
-<div class="example"><strong>例題 3　実数の整数部分・小数部分</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt></mrow></math> の整数部分と小数部分を求めます。</p><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>&lt;</mo><mn>3</mn><mo>&lt;</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></math> より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>&lt;</mo><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>&lt;</mo><mn>2</mn></mrow></math>。したがって、整数部分は1、小数部分は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>3</mn></mrow></msqrt><mo>-</mo><mn>1</mn></mrow></math> です。</p></div>
+<section class="card" id="numberline"><h2>4．実数と数直線</h2>
+<div class="real-definition-frame">
+<div class="real-definition"><p>直線上に基準となる点を定め、その点を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math>、右の向きを正の向きとし、長さ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> を単位として数を対応させた直線を<strong>数直線</strong>といいます。</p></div>
+<div class="real-definition"><p>数直線上で <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> を表す点を<strong>原点</strong>といい、ふつう <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>O</mi></mrow></math> と表します。また、数直線上の点に対応する数を、その点の<strong>座標</strong>といいます。</p></div>
+<div class="real-definition"><p>点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math> の座標が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> のとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math> と表します。</p></div>
+</div>
+<figure class="real-coordinate-figure"><svg viewBox="0 0 740 114" role="img" aria-label="負の数、原点 O、平方根2、座標aの点Pを示す数直線">
+<path d="M34 67 H700 M700 67 l-13 -6 m13 6 l-13 6" fill="none" stroke="#244c70" stroke-width="1.8" stroke-linecap="round"/>
+<g stroke="#244c70" stroke-width="1.5" text-anchor="middle" font-family="STIX Two Math, Times New Roman, serif" font-size="19"><line x1="90" y1="61" x2="90" y2="73"/><text x="90" y="94" stroke="none" fill="#213448">−2</text><line x1="180" y1="61" x2="180" y2="73"/><text x="180" y="94" stroke="none" fill="#213448">−1</text><line x1="270" y1="61" x2="270" y2="73"/><text x="270" y="94" stroke="none" fill="#213448">0</text><line x1="360" y1="61" x2="360" y2="73"/><text x="360" y="94" stroke="none" fill="#213448">1</text><line x1="450" y1="61" x2="450" y2="73"/><text x="450" y="94" stroke="none" fill="#213448">2</text><line x1="540" y1="61" x2="540" y2="73"/><text x="540" y="94" stroke="none" fill="#213448">3</text><line x1="630" y1="61" x2="630" y2="73"/><text x="630" y="94" stroke="none" fill="#213448">4</text></g>
+<g text-anchor="middle" font-family="STIX Two Math, Times New Roman, serif" font-size="19" fill="#213448">
+<circle cx="270" cy="67" r="3.6"/><text x="270" y="48" font-style="italic">O</text>
+<circle cx="397.27922061357856" cy="67" r="4" fill="#247bb6"/><text x="397.27922061357856" y="48" fill="#17669e">√2</text>
+<circle cx="578.7" cy="67" r="4" fill="#247bb6"/><text x="578.7" y="48" font-style="italic" fill="#17669e">P</text><text x="578.7" y="94" font-style="italic" fill="#17669e">a</text>
+</g></svg><figcaption>点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi></mrow></math> の座標が <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> のとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>P</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math> と表します。</figcaption></figure>
+<p>数直線上の各点にはただ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> つの実数が対応し、逆に各実数は数直線上のただ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> つの点に対応します。</p>
+<h3>整数部分と小数部分</h3>
+<p>実数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> に対して、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi><mo>≤</mo><mi>x</mi><mo>&lt;</mo><mi>n</mi><mo>+</mo><mn>1</mn></mrow></math> を満たす整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> の<strong>整数部分</strong>といいます。また、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>−</mo><mi>n</mi></mrow></math> を<strong>小数部分</strong>といいます。</p>
+<div class="example"><strong>例題 3　実数の整数部分・小数部分</strong>
+<p>次の数の整数部分と小数部分を求めなさい。</p>
+<div class="real-part-table-wrap"><table class="real-part-table"><thead><tr><th scope="col">数の種類</th><th scope="col">実数</th><th scope="col">整数部分</th><th scope="col">小数部分</th></tr></thead><tbody>
+<tr><th scope="row">有限小数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2.375</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.375</mn></mrow></math></td></tr>
+<tr><th scope="row">循環小数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3.</mn><mover accent="true"><mn>2</mn><mo>˙</mo></mover><mover accent="true"><mn>7</mn><mo>˙</mo></mover></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.</mn><mover accent="true"><mn>2</mn><mo>˙</mo></mover><mover accent="true"><mn>7</mn><mo>˙</mo></mover></mrow></math></td></tr>
+<tr><th scope="row">無理数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>3</mn></msqrt></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math></td></tr>
+<tr><th scope="row">無理数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>−</mo><mn>3</mn></mrow></math></td></tr>
+</tbody></table></div>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mn>1</mn><mn>2</mn></msup><mo>&lt;</mo><mn>3</mn><mo>&lt;</mo><msup><mn>2</mn><mn>2</mn></msup></mrow></math> より <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn><mo>&lt;</mo><msqrt><mn>3</mn></msqrt><mo>&lt;</mo><mn>2</mn></mrow></math> なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>3</mn></msqrt></mrow></math> の整数部分は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math>、小数部分は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>3</mn></msqrt><mo>−</mo><mn>1</mn></mrow></math> です。</p>
+<p>また、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>&lt;</mo><mi>π</mi><mo>&lt;</mo><mn>4</mn></mrow></math> なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi></mrow></math> の整数部分は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math>、小数部分は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>π</mi><mo>−</mo><mn>3</mn></mrow></math> です。</p>
+</div>
 </section>
 <section class="card" id="absolute"><h2>5．絶対値</h2><p>実数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の<strong>絶対値</strong> <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>a</mi><mo>|</mo></mrow></math> は、数直線上で原点0から点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> までの距離です。</p>
 <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>a</mi><mo>|</mo><mo>=</mo><mi>a</mi><mspace width="1em"></mspace><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><mo>|</mo><mi>a</mi><mo>|</mo><mo>=</mo><mo>-</mo><mi>a</mi><mspace width="1em"></mspace><mo>(</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn><mo>)</mo></mrow></math></div>
