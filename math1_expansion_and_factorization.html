@@ -184,8 +184,17 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .permutation-swap>span{min-width:0;overflow-wrap:anywhere}
 #md-standard-main .permutation-definition mjx-container[display="true"]{text-align:left!important;margin:.5em 0!important}
 @media(max-width:600px){#md-standard-main .permutation-definition{padding:10px 12px}#md-standard-main .permutation-swap{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style><style id="factor-practice-review-style">
+#md-standard-main .factor-practice-review .factor-practice-group{margin:12px 0}
+#md-standard-main .factor-practice-review .factor-practice-group h3{margin:10px 0 5px;font-size:1rem}
+#md-standard-main .factor-practice-review .factor-practice-group ol{margin:4px 0 8px;padding-left:2.3em}
+#md-standard-main .factor-practice-review .factor-practice-group li{padding:3px 0;overflow-wrap:anywhere}
+#md-standard-main .factor-practice-review .factor-practice-group+.factor-practice-group{border-top:1px solid #d4e2ed;padding-top:6px}
+#md-standard-main .factor-practice-review .factor-practice-hint{margin:0 0 5px;color:#415b72}
+#md-standard-main .factor-practice-review .factor-practice-answer{overflow-x:auto;white-space:nowrap}
+#md-standard-main .factor-practice-review details{padding:0 12px 10px}
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と式の特徴に着目した工夫</h2><p>展開の逆の操作として因数分解を理解し、共通因数、因数分解の公式、たすき掛けを使い分けられるようにします。<br>式の特徴に着目して整理・置き換え・項の組み合わせを工夫し、複数の文字を含む式や高次式を因数分解できるようにします。発展として交代式・対称式の性質にも触れます。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
 <p>多項式をいくつかの因数の積の形に表すことを<strong>因数分解</strong>といいます。因数分解は展開の逆の操作です。展開の公式を逆向きに使うと、因数分解の公式になります。</p>
 <h3>(1)　共通因数のくくり出し</h3>
@@ -821,33 +830,24 @@ y(2y+1)&=2y^2+y
 <p>これは式の値を求める問題や等式の証明などに利用できます。</p>
 </section>
 <section class="sheet"><h2 id="hs-practice">8．練習問題</h2>
-<div class="practice">
-<ol>
-<li>\(x^{2}-10x+25\) を因数分解しなさい。</li>
-<li>\(4x^{2}-9\) を因数分解しなさい。</li>
-<li>\(x^{2}+8x+16\) を因数分解しなさい。</li>
-<li>\(2x^{2}-5x-3\) を因数分解しなさい。</li>
-<li>\(a^{3}-64\) を因数分解しなさい。</li>
-</ol>
+<p>次の式を因数分解しなさい。整数係数の範囲で、これ以上因数分解できない形まで求めましょう。</p>
+<div class="practice factor-practice-review">
+<div class="factor-practice-group"><h3>基本：共通因数と因数分解の公式</h3><ol start="1"><li>\(12x^2y-18xy^2\)</li><li>\(3x(x-2)-(x-2)(x+1)\)</li><li>\(x^2-10x+25\)</li><li>\(9x^2+24xy+16y^2\)</li><li>\(16x^2-25y^2\)</li><li>\(x^2-x-12\)</li><li>\(x^2+xy-12y^2\)</li><li>\(2x^2-5x-3\)</li><li>\(6x^2-7xy+2y^2\)</li></ol></div><div class="factor-practice-group"><h3>応用：式の整理</h3><ol start="10"><li>\(x^2+2x+1-4y^2\)</li><li>\(x^3+x^2y-4x-4y\)</li><li>\(x^2+3xy+x+2y^2+3y-2\)</li><li>\(6x^2+7xy-x+2y^2-y-1\)</li></ol></div><div class="factor-practice-group"><h3>3次式の因数分解</h3><ol start="14"><li>\(8x^3+27y^3\)</li><li>\(a^3-64\)</li><li>\(8x^3+12x^2y+6xy^2+y^3\)</li><li>\(27x^3-27x^2y+9xy^2-y^3\)</li><li>\(x^3+4x^2+4x+1\)</li></ol></div><div class="factor-practice-group"><h3>高次式の因数分解の工夫</h3><ol start="19"><li>\(x^4-13x^2+36\)</li><li>\(x(x+1)(x+2)(x+3)-24\)</li><li>\(x^4+4y^4\)</li><li>\(x^6-28x^3+27\)</li><li>\(x^6-y^6\)</li></ol></div><div class="factor-practice-group"><h3>発展：交代式・対称式</h3><ol start="24"><li>\(x^2y+y^2z+z^2x-xy^2-yz^2-zx^2\)</li><li>\(a^3b+b^3c+c^3a-a^3c-b^3a-c^3b\)</li><li>\(x^3-9xy+y^3+27\)</li></ol></div>
 <details>
 <summary class="hs-answer-toggle">解答・解説を表示</summary>
-<ol>
-<li>\((x-5)^{2}\)</li>
-<li>\((2x-3)(2x+3)\)</li>
-<li>\((x+4)^{2}\)</li>
-<li>\((2x+1)(x-3)\)</li>
-<li>\((a-4)(a^{2}+4a+16)\)</li>
-</ol>
+<div class="factor-practice-group"><h3>基本：共通因数と因数分解の公式</h3><ol start="1"><li><div class="math factor-practice-answer">\(6xy(2x-3y)\)</div><p class="factor-practice-hint">共通因数をくくり出します。</p></li><li><div class="math factor-practice-answer">\((x-2)(2x-1)\)</div><p class="factor-practice-hint">共通する多項式でくくります。</p></li><li><div class="math factor-practice-answer">\((x-5)^2\)</div><p class="factor-practice-hint">差の平方の公式です。</p></li><li><div class="math factor-practice-answer">\((3x+4y)^2\)</div><p class="factor-practice-hint">和の平方の公式です。</p></li><li><div class="math factor-practice-answer">\((4x+5y)(4x-5y)\)</div><p class="factor-practice-hint">平方の差の公式です。</p></li><li><div class="math factor-practice-answer">\((x-4)(x+3)\)</div><p class="factor-practice-hint">和が \(-1\)、積が \(-12\) となる組を探します。</p></li><li><div class="math factor-practice-answer">\((x+4y)(x-3y)\)</div><p class="factor-practice-hint">和が \(y\)、積が \(-12y^2\) となる組を探します。</p></li><li><div class="math factor-practice-answer">\((2x+1)(x-3)\)</div><p class="factor-practice-hint">たすき掛けを利用します。</p></li><li><div class="math factor-practice-answer">\((3x-2y)(2x-y)\)</div><p class="factor-practice-hint">\(y\) を含む式でたすき掛けを行います。</p></li></ol></div><div class="factor-practice-group"><h3>応用：式の整理</h3><ol start="10"><li><div class="math factor-practice-answer">\((x+1+2y)(x+1-2y)\)</div><p class="factor-practice-hint">\((x+1)^2-(2y)^2\) と変形します。</p></li><li><div class="math factor-practice-answer">\((x-2)(x+2)(x+y)\)</div><p class="factor-practice-hint">\(y\) について整理し、共通因数 \(x^2-4\) をくくります。</p></li><li><div class="math factor-practice-answer">\((x+y+2)(x+2y-1)\)</div><p class="factor-practice-hint">定数項を \((y+2)(2y-1)\) と因数分解します。</p></li><li><div class="math factor-practice-answer">\((2x+y-1)(3x+2y+1)\)</div><p class="factor-practice-hint">定数項を \((y-1)(2y+1)\) と因数分解して、たすき掛けを行います。</p></li></ol></div><div class="factor-practice-group"><h3>3次式の因数分解</h3><ol start="14"><li><div class="math factor-practice-answer">\((2x+3y)(4x^2-6xy+9y^2)\)</div><p class="factor-practice-hint">立方の和の公式です。</p></li><li><div class="math factor-practice-answer">\((a-4)(a^2+4a+16)\)</div><p class="factor-practice-hint">立方の差の公式です。</p></li><li><div class="math factor-practice-answer">\((2x+y)^3\)</div><p class="factor-practice-hint">和の立方の公式です。</p></li><li><div class="math factor-practice-answer">\((3x-y)^3\)</div><p class="factor-practice-hint">差の立方の公式です。</p></li><li><div class="math factor-practice-answer">\((x+1)(x^2+3x+1)\)</div><p class="factor-practice-hint">\(x^3+1\) と \(4x^2+4x\) を組にします。</p></li></ol></div><div class="factor-practice-group"><h3>高次式の因数分解の工夫</h3><ol start="19"><li><div class="math factor-practice-answer">\((x-2)(x+2)(x-3)(x+3)\)</div><p class="factor-practice-hint">\(x^2=t\) と置き、元の文字に戻してさらに因数分解します。</p></li><li><div class="math factor-practice-answer">\((x-1)(x+4)(x^2+3x+6)\)</div><p class="factor-practice-hint">外側と内側で組にし、\(x^2+3x=t\) と置きます。</p></li><li><div class="math factor-practice-answer">\((x^2+2xy+2y^2)(x^2-2xy+2y^2)\)</div><p class="factor-practice-hint">\((x^2+2y^2)^2-(2xy)^2\) と変形します。</p></li><li><div class="math factor-practice-answer">\((x-1)(x^2+x+1)(x-3)(x^2+3x+9)\)</div><p class="factor-practice-hint">\(x^3=t\) と置き、元に戻して立方の差の公式を使います。</p></li><li><div class="math factor-practice-answer">\((x+y)(x^2-xy+y^2)(x-y)(x^2+xy+y^2)\)</div><p class="factor-practice-hint">\(x^3,y^3\) をひとまとまりにして平方の差を作り、立方の和・差の公式を使います。</p></li></ol></div><div class="factor-practice-group"><h3>発展：交代式・対称式</h3><ol start="24"><li><div class="math factor-practice-answer">\((x-y)(x-z)(y-z)\)</div><p class="factor-practice-hint">\(x\) について整理し、\(y-z\) をくくります。</p></li><li><div class="math factor-practice-answer">\((a-b)(a-c)(b-c)(a+b+c)\)</div><p class="factor-practice-hint">\(a\) について整理し、\(b-c\) をくくり出して \(a+b+c\) の共通因数を作ります。</p></li><li><div class="math factor-practice-answer">\((x+y+3)(x^2+y^2+9-xy-3y-3x)\)</div><p class="factor-practice-hint">\(a=x,b=y,c=3\) とみなして、対称式の公式を利用します。</p></li></ol></div>
 </details>
-</div>
-</section>
+</div></section>
 <section class="sheet"><h2 id="hs-summary">学習のまとめ</h2>
 <ul class="summary-list">
-<li>展開は、積の形を和の形へ直す操作。</li>
-<li>因数分解は、その逆に和の形を積の形へ直す操作。</li>
-<li>因数分解では、まず共通因数、次に公式を確認する。</li>
-<li>式を整理したり見方を変えたりすると、因数分解できることがある。</li>
-<li>3次式でも、公式を使うと見通しよく計算できる。</li>
+<li>因数分解は、展開とは逆に、多項式を因数の積の形に表すことです。</li>
+<li>まず共通因数を探し、くくり出してから式の形に合う公式を利用します。</li>
+<li>\(2\) 次式は、平方の公式、和と積、たすき掛けを使い分けます。たすき掛けでは縦の積と斜めの積の和を確認します。</li>
+<li>複数の文字を含む式では、次数の低い文字について降べきの順に整理したり、\(x\) についての定数項を因数分解したりします。</li>
+<li>\(3\) 次式では立方の和・差や立方の公式を利用し、公式の形が見えないときは項を組にして共通因数を探します。</li>
+<li>高次式では、ひとまとまりの式を別の文字に置き換えたり、平方の差の形を作ったりすると、因数分解できることがあります。</li>
+<li>発展として、複数の文字の入れ替えによる交代式・対称式の性質と、それらの因数分解を学びました。</li>
+<li>因数分解した後は、さらに因数分解できるものがないか確認し、展開して元の式に戻ることを確かめます。</li>
 </ul>
 </section>
 </main>
