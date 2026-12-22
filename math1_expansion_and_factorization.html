@@ -559,10 +559,11 @@ y(2y+1)&=2y^2+y
 </div></div>
 </section>
 <section class="sheet"><h2>5．高次式の因数分解の工夫</h2>
-<h3>(1)　複\(2\) 次式の因数分解</h3>
+<h3>(1)　複\(2\) 次式などの因数分解</h3>
 <p>\(ax^4+bx^2+c\) の形の式を複\(2\) 次式といいます。\(x^2=t\) と置くと、\(x^4=t^2\) となるので、\(t\) についての \(2\) 次式 \(at^2+bt+c\) として因数分解できます。</p>
-<div class="example"><strong>例題14　文字を置き換える因数分解</strong><p>\(x^4-5x^2+4\) を因数分解しなさい。</p>
-<strong>解答</strong>
+<div class="example"><strong>例題14　文字を置き換える因数分解</strong><p>次の式を因数分解しなさい。</p>
+<div class="factor-common-examples"><div>
+<p>(1)　\(x^4-5x^2+4\)</p><strong>解答</strong>
 <p>\(x^2=t\) と置くと、与えられた式は \(t^2-5t+4\) となります。</p>
 <div class="math">\[\begin{aligned}
 &t^2-5t+4\\
@@ -575,7 +576,27 @@ y(2y+1)&=2y^2+y
 &=(x+1)(x-1)(x+2)(x-2)
 \end{aligned}\]</div>
 <p>元の文字に戻した後、さらに因数分解できる式がないか確認します。</p>
-</div>
+</div><div>
+<p>(2)　\((x+1)(x+2)(x+3)(x+4)-24\)</p>
+<strong>解答</strong>
+<p>\(x\) の係数が等しくなるように、外側の \(2\) つの式と内側の \(2\) つの式を組にします。</p>
+<div class="math">\[\begin{aligned}
+&(x+1)(x+2)(x+3)(x+4)-24\\
+&=\{(x+1)(x+4)\}\{(x+2)(x+3)\}-24\\
+&=(x^2+5x+4)(x^2+5x+6)-24
+\end{aligned}\]</div>
+<p>共通する部分に着目し、\(x^2+5x=t\) と置くと、</p>
+<div class="math">\[\begin{aligned}
+&(t+4)(t+6)-24\\
+&=t^2+10t\\
+&=t(t+10)
+\end{aligned}\]</div>
+<p>\(t=x^2+5x\) を代入すると、</p>
+<div class="math">\[\begin{aligned}
+&=(x^2+5x)(x^2+5x+10)\\
+&=x(x+5)(x^2+5x+10)
+\end{aligned}\]</div>
+</div></div></div>
 <h3>(2)　平方の差の形を作る方法</h3>
 <p>そのままでは \(x^2=t\) と置いても整数係数で因数分解できない場合でも、同じ式を加えて引くことで平方の差の形を作れることがあります。</p>
 <div class="example"><strong>例題15　平方の差の形を作る因数分解</strong><p>次の式を因数分解しなさい。</p>
