@@ -111,6 +111,13 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .radical-compare-table :is(th,td):first-child{border-right:2px solid #527c9d}
 @media(max-width:520px){#md-standard-main .radical-compare-table th,#md-standard-main .radical-compare-table td{padding:8px 5px}}
 </style>
+<style id="radical-property-style">
+#md-standard-main .radical-property-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start;margin:12px 0 16px}
+#md-standard-main .radical-property-layout .radical-property-formula{margin:0;min-width:0}
+#md-standard-main .radical-property-formula p{margin:8px 0;line-height:1.9;text-align:left;overflow-x:auto}
+#md-standard-main .radical-property-reason p{margin:4px 0 8px}
+@media(max-width:620px){#md-standard-main .radical-property-layout{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>根号を含む式の計算</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平方根の性質と根号を含む式の計算</h2><p>平方根の意味を理解し、根号の積・商・和・差の計算を学びます。さらに、分母の有理化、式の値の求め方、二重根号の外し方を学びます。</p></section>
 <section class="card" id="root"><h2 id="hs-explanation">1．平方根と根号</h2>
@@ -127,18 +134,45 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></mrow></math> の平方根は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle></msqrt><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle></mrow></math></td></tr>
 <tr><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> の平方根は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math></td><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>0</mn></msqrt><mo>=</mo><mn>0</mn></mrow></math></td></tr>
 </tbody></table><p>正の数の平方根は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> つありますが、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>9</mn></msqrt></mrow></math> は正の平方根 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math> だけを表します。負の平方根は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><msqrt><mn>9</mn></msqrt><mo>=</mo><mo>−</mo><mn>3</mn></mrow></math> です。</p></div>
+
+
+<h3>平方根の定義からわかること</h3>
+<div class="radical-property-layout">
+<div class="radical-definition-frame radical-property-formula">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></math>　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≧</mo><mn>0</mn></mrow></math> のとき</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mi>a</mi></mrow></math></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt><mo>≧</mo><mn>0</mn></mrow></math></p>
+</div>
+<div class="radical-property-reason">
+<p><strong>理由</strong></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の平方根なので、どちらを <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> 乗しても <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> になります。また、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow></math> は負でない平方根を表します。</p>
+<p>例　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mo>(</mo><mo>−</mo><msqrt><mrow><mn>5</mn></mrow></msqrt><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><mn>5</mn></mrow></math></p>
+</div></div>
+<div class="radical-property-layout">
+<div class="radical-definition-frame radical-property-formula">
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><mn>2</mn><mo>)</mo></mrow></math>　実数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> に対して</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo stretchy="true" fence="true">{</mo><mtable columnalign="left left" columnspacing="1.2em" rowspacing=".45em"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mi>a</mi></mrow></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr></mtable></mrow></math></p>
+<p>すなわち、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo stretchy="false" fence="true">|</mo><mi>a</mi><mo stretchy="false" fence="true">|</mo></mrow></math> です。</p>
+</div>
+<div class="radical-property-reason">
+<p><strong>理由</strong></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></msqrt></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></math> の負でない平方根です。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≧</mo><mn>0</mn></mrow></math> のとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> は負でなく、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></math> の平方根なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mi>a</mi></mrow></math> です。</p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math> のとき、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mi>a</mi></mrow></math> は正であり、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mo>(</mo><mo>−</mo><mi>a</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></math> なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mi>a</mi></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo>−</mo><mi>a</mi></mrow></math> です。</p>
+<p>例　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mn>3</mn></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mn>3</mn></mrow></math></p>
+<p>　　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><msqrt><mrow><mn>9</mn></mrow></msqrt><mo>=</mo><mn>3</mn></mrow></math></p>
+</div></div>
+
+<div class="example"><strong>例題 2</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>49</mn></mrow></msqrt><mo>=</mo><mn>7</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mrow><mo>(</mo><mo>−</mo><mn>6</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>6</mn></mrow></math>。ここで後者を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>−</mo><mn>6</mn></mrow></math> にしないことが大切です。</p></div>
+</section>
+<section class="card" id="calculate"><h2>2．根号を含む式の計算</h2>
 <div class="hs-table"><table><caption>根号を簡単にする順序</caption>
 <thead><tr><th scope="col">着目点</th><th scope="col">例</th></tr></thead>
 <tbody>
 <tr><th scope="row">平方因数</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mn>12</mn></msqrt><mo>=</mo><mn>2</mn><msqrt><mn>3</mn></msqrt></mrow></math></td></tr>
 <tr><th scope="row">同じ根号</th><td><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><msqrt><mn>3</mn></msqrt><mo>+</mo><msqrt><mn>3</mn></msqrt><mo>=</mo><mn>3</mn><msqrt><mn>3</mn></msqrt></mrow></math></td></tr>
 </tbody></table></div>
-
-<div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><msqrt><mrow><mi>a</mi></mrow></msqrt><msup><mo>)</mo><mn>2</mn></msup><mo>=</mo><mi>a</mi><mspace width="1em"></mspace><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo><mo>,</mo><mspace width="2em"></mspace><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo>|</mo><mi>a</mi><mo>|</mo></mrow></math></div>
-<div class="proof"><strong>なぜ <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mo>|</mo><mi>a</mi><mo>|</mo></mrow></math> なのか</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mi>a</mi><mn>2</mn></msup></mrow></msqrt></mrow></math> は非負の数です。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≧</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>&lt;</mo><mn>0</mn></mrow></math> なら <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>-</mo><mi>a</mi></mrow></math> がそれに当たります。これは絶対値の定義と一致します。</p></div>
-<div class="example"><strong>例題 2</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mn>49</mn></mrow></msqrt><mo>=</mo><mn>7</mn></mrow></math>、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mo>(</mo><mo>-</mo><mn>6</mn><msup><mo>)</mo><mn>2</mn></msup></mrow></msqrt><mo>=</mo><mn>6</mn></mrow></math>。ここで後者を−6にしないことが大切です。</p></div>
-</section>
-<section class="card" id="calculate"><h2>2．根号を含む式の計算</h2><h3>A 積と商</h3>
+<h3>A 積と商</h3>
 <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt><msqrt><mrow><mi>b</mi></mrow></msqrt><mo>=</mo><msqrt><mrow><mi>a</mi><mi>b</mi></mrow></msqrt><mspace width="1em"></mspace><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>≧</mo><mn>0</mn><mo>)</mo></mrow></math><p style="text-align:center"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mfrac><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt></mrow><mrow><msqrt><mrow><mi>b</mi></mrow></msqrt></mrow></mfrac><mo>=</mo><msqrt><mrow><mfrac><mrow><mi>a</mi></mrow><mrow><mi>b</mi></mrow></mfrac></mrow></msqrt></mrow></math> （<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mo>≧</mo><mn>0</mn><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow></math>）</p></div>
 <div class="proof"><strong>積の公式の説明</strong><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><mi>a</mi></mrow></msqrt><msqrt><mrow><mi>b</mi></mrow></msqrt></mrow></math> は非負です。また、その2乗は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>b</mi></mrow></math> です。したがって、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi><mi>b</mi></mrow></math> の非負の平方根に一致します。</p></div>
 <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msqrt><mrow><msup><mi>k</mi><mn>2</mn></msup><mi>a</mi></mrow></msqrt><mo>=</mo><mi>k</mi><msqrt><mrow><mi>a</mi></mrow></msqrt><mspace width="1em"></mspace><mo>(</mo><mi>k</mi><mo>≧</mo><mn>0</mn><mo>,</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo></mrow></math></div>
