@@ -654,7 +654,49 @@ y(2y+1)&=2y^2+y
 \end{aligned}\]</div>
 </div></div></div>
 </section>
-<section class="sheet"><h2 id="hs-practice">6．練習問題</h2>
+<section class="sheet"><h2>6．交代式の因数分解（発展）</h2>
+<p>複数の文字を含む多項式で、任意の \(2\) つの文字を入れ替えると式全体の符号が変わるものを交代式といいます。</p>
+<h3>(1)　\(3\) 次の交代式の因数分解</h3>
+<div class="example"><strong>例題17　\(3\) 次の交代式</strong>
+<p>\(x^2(y-z)+y^2(z-x)+z^2(x-y)\) を因数分解しなさい。</p>
+<strong>解答</strong><p>\(x\) について降べきの順に整理します。</p>
+<div class="math">\[\begin{aligned}
+&x^2(y-z)+y^2(z-x)+z^2(x-y)\\
+&=(y-z)x^2-(y^2-z^2)x+yz(y-z)\\
+&=(y-z)x^2-(y-z)(y+z)x+yz(y-z)\\
+&=(y-z)\{x^2-(y+z)x+yz\}\\
+&=(y-z)(x-y)(x-z)\\
+&=(x-y)(x-z)(y-z)
+\end{aligned}\]</div>
+<p>最後は、和が \(-(y+z)\)、積が \(yz\) になる \(-y,-z\) を用いて因数分解しました。</p></div>
+<p>例えば \(x\) と \(y\) を入れ替えると、</p>
+<div class="math">\[\begin{aligned}
+&(y-x)(y-z)(x-z)\\
+&=-(x-y)(x-z)(y-z)
+\end{aligned}\]</div>
+<p>となります。交代式では、どの \(2\) つの文字を入れ替えても符号が変わります。そのため、\(x=y\)、\(y=z\)、\(z=x\) のいずれの場合も式の値は \(0\) になります。</p>
+<h3>(2)　\(A+B+C\) を因数に持つ \(4\) 次の交代式</h3>
+<div class="example"><strong>例題18　\(4\) 次の交代式</strong>
+<p>\(A^3(B-C)+B^3(C-A)+C^3(A-B)\) を因数分解しなさい。</p>
+<strong>解答</strong>
+<p>まず \(A\) について降べきの順に整理し、立方の差と平方の差の公式を利用します。</p>
+<div class="math">\[\begin{aligned}
+&A^3(B-C)+B^3(C-A)+C^3(A-B)\\
+&=(B-C)A^3-(B^3-C^3)A+BC(B^2-C^2)\\
+&=(B-C)\{A^3-(B^2+BC+C^2)A+BC(B+C)\}
+\end{aligned}\]</div>
+<p>ここで、\(B^2+BC+C^2=(B+C)^2-BC\) に着目して、\(A+B+C\) を共通因数とする形に変形します。</p>
+<div class="math">\[\begin{aligned}
+&=(B-C)\{A^3-A(B+C)^2+ABC+BC(B+C)\}\\
+&=(B-C)\{A(A-B-C)(A+B+C)+BC(A+B+C)\}\\
+&=(B-C)(A+B+C)\{A^2-(B+C)A+BC\}\\
+&=(B-C)(A+B+C)(A-B)(A-C)\\
+&=(A-B)(A-C)(B-C)(A+B+C)
+\end{aligned}\]</div>
+<p>例題17のような \(3\) つの文字の差に加え、\(A+B+C\) も因数として現れました。</p>
+</div>
+</section>
+<section class="sheet"><h2 id="hs-practice">7．練習問題</h2>
 <div class="practice">
 <ol>
 <li>\(x^{2}-10x+25\) を因数分解しなさい。</li>
