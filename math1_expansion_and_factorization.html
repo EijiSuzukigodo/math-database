@@ -172,6 +172,18 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .tasuki-sim-three-columns .tasuki-sim-factor-expression{font-size:1.06rem}
 @media(max-width:650px){#md-standard-main .tasuki-sim-three-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-diagram{grid-column:1/-1;max-width:400px;justify-self:center}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-check{grid-column:1}#md-standard-main .tasuki-sim-three-columns .tasuki-sim-answer-slot{grid-column:2;min-height:130px;padding-left:9px}}
 #md-standard-main #tasuki-simulator .tg-arrow1,#md-standard-main #tasuki-simulator .tg-arrow2{transform:translateY(0)}
+</style><style id="permutation-definition-style">
+#md-standard-main .permutation-definition{border:1.5px solid;border-radius:9px;padding:12px 18px;margin:12px 0 16px}
+#md-standard-main .permutation-alternating{background:#fff7e9;border-color:#cfb47f}
+#md-standard-main .permutation-symmetric{background:#edf7f0;border-color:#93bca3}
+#md-standard-main .permutation-definition p{margin:6px 0}
+#md-standard-main .permutation-heading{font-size:1.05em}
+#md-standard-main .permutation-subheading{margin-top:13px!important}
+#md-standard-main .permutation-divider{border-top:1px solid #b6c8c1;margin:12px 0}
+#md-standard-main .permutation-swap{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:8px;align-items:baseline;margin:7px 0}
+#md-standard-main .permutation-swap>span{min-width:0;overflow-wrap:anywhere}
+#md-standard-main .permutation-definition mjx-container[display="true"]{text-align:left!important;margin:.5em 0!important}
+@media(max-width:600px){#md-standard-main .permutation-definition{padding:10px 12px}#md-standard-main .permutation-swap{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>因数分解</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>因数分解の基本と計算の工夫</h2><p>展開の公式を逆向きに利用して、多項式を因数分解します。<br>共通因数や式の特徴に着目し、適切な公式を用いて因数分解できるようにします。</p></section>
 <section class="sheet" id="factor-formulas"><h2 id="hs-explanation">1．因数分解の公式</h2>
@@ -680,7 +692,22 @@ y(2y+1)&=2y^2+y
 </div></div></div>
 </section>
 <section class="sheet"><h2>6．交代式の因数分解（発展）</h2>
-<p>複数の文字を含む多項式で、任意の \(2\) つの文字を入れ替えると式全体の符号が変わるものを交代式といいます。</p>
+<div class="permutation-definition permutation-alternating">
+<p class="permutation-heading"><strong>交代式とは</strong></p>
+<p>どの \(2\) つの文字を入れ替えても、式全体の符号が変わる式を交代式といいます。</p>
+<p class="permutation-subheading"><strong>①　\(2\) 変数の交代式</strong></p>
+<p>例えば、\(x-y\) において \(x\) と \(y\) を入れ替えると、</p>
+<div class="math">\[y-x=-(x-y)\]</div>
+<p>となり、元の式の符号が変わります。このような式を \(2\) 変数の交代式といいます。</p>
+<p>このほかにも、\(x^2-y^2\)、\(xy(x-y)\) などがあります。</p>
+<div class="permutation-divider"></div>
+<p class="permutation-subheading"><strong>②　\(3\) 変数の交代式</strong></p>
+<p>例えば、\(P=(x-y)(y-z)(z-x)\) とします。文字を入れ替えた式を調べます。</p>
+<div class="permutation-swap"><span>\(x\) と \(y\) を入れ替えると</span><span>\((y-x)(x-z)(z-y)=-P\)</span></div>
+<div class="permutation-swap"><span>\(y\) と \(z\) を入れ替えると</span><span>\((x-z)(z-y)(y-x)=-P\)</span></div>
+<div class="permutation-swap"><span>\(x\) と \(z\) を入れ替えると</span><span>\((z-y)(y-x)(x-z)=-P\)</span></div>
+<p>どの \(2\) つの文字を入れ替えても、元の式の符号が変わります。このような式を \(3\) 変数の交代式といいます。</p>
+</div>
 <h3>(1)　\(3\) 次の交代式の因数分解</h3>
 <div class="example"><strong>例題18　\(3\) 次の交代式</strong>
 <p>\(x^2(y-z)+y^2(z-x)+z^2(x-y)\) を因数分解しなさい。</p>
@@ -734,8 +761,26 @@ y(2y+1)&=2y^2+y
 </div>
 </section>
 <section class="sheet"><h2>7．対称式の因数分解（発展）</h2>
-<p>複数の文字を含む多項式で、任意の \(2\) つの文字を入れ替えても式全体が変わらないものを対称式といいます。交代式では符号が変わりますが、対称式では符号も変わりません。</p>
-<p>\(a^3+b^3+c^3-3abc\) は \(a,b,c\) のどの \(2\) つを入れ替えても変わらない、\(3\) 変数の対称式です。</p>
+<div class="permutation-definition permutation-symmetric">
+<p class="permutation-heading"><strong>対称式とは</strong></p>
+<p>どの \(2\) つの文字を入れ替えても、式が変わらないものを対称式といいます。</p>
+<p class="permutation-subheading"><strong>①　\(2\) 変数の対称式</strong></p>
+<p>例えば、\(x^2+y^2\) において \(x\) と \(y\) を入れ替えると、</p>
+<div class="math">\[y^2+x^2=x^2+y^2\]</div>
+<p>となります。項の順序が変わるだけで、式は等しくなります。このような式を \(2\) 変数の対称式といいます。</p>
+<p>最も基本となる対称式は、次の \(2\) つです。これらを<strong>基本対称式</strong>といいます。</p>
+<div class="math">\[x+y,\qquad xy\]</div>
+<p>対称式には、このほかにも \(x^3+y^3\)、\(x^2y+xy^2\)、\(x^2y^2\) などがあります。</p>
+<div class="permutation-divider"></div>
+<p class="permutation-subheading"><strong>②　\(3\) 変数の対称式</strong></p>
+<p>例えば、\(x^3+y^3+z^3\) の文字を入れ替えてみます。</p>
+<div class="permutation-swap"><span>\(x\) と \(y\) を入れ替えると</span><span>\(y^3+x^3+z^3\)</span></div>
+<div class="permutation-swap"><span>\(y\) と \(z\) を入れ替えると</span><span>\(x^3+z^3+y^3\)</span></div>
+<div class="permutation-swap"><span>\(x\) と \(z\) を入れ替えると</span><span>\(z^3+y^3+x^3\)</span></div>
+<p>いずれの式も元の式 \(x^3+y^3+z^3\) と等しく、どの \(2\) つの文字を入れ替えても変わりません。このような式を \(3\) 変数の対称式といいます。</p>
+<p>このほかにも、\(x+y+z\)、\(xyz\)、\(xy+yz+zx\) などがあります。</p>
+</div>
+<p>\(a^3+b^3+c^3-3abc\) も、\(3\) 変数の対称式です。</p>
 <div class="factor-common-rule"><strong>3変数の対称式の因数分解の公式</strong>
 <div class="math">\[\begin{aligned}
 &a^3+b^3+c^3-3abc\\
