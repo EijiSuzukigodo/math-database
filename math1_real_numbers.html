@@ -137,9 +137,10 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #real-long-division .div-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
 #real-long-division .div-visual{background:#fff;border:1px solid #c8dbea;border-radius:10px;padding:12px 14px;min-width:0}
 #real-long-division .div-visual h4{font-size:17px;margin:0 0 4px!important;line-height:1.8;color:#174b78}
-#real-long-division .div-kind{font-family:inherit;font-weight:400;font-size:1em;margin:0 0 10px;color:inherit}
-#real-long-division .div-kind math{font-size:1em;font-weight:400;color:inherit}
-#real-long-division .div-controls{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+#real-long-division .div-kind{font-weight:700;margin:0 0 10px;color:#213448}
+#real-long-division [data-div-case="cycle"] .div-kind{color:#ad2929}
+#real-long-division .div-controls{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+#real-long-division .div-instruction{font-size:14px;color:#213448;margin-left:4px}
 #real-long-division button{font:inherit;font-size:14px;font-weight:700;color:#175987;background:#e7f2fd;border:1px solid #b7d4e9;border-radius:7px;padding:7px 10px;cursor:pointer;line-height:1.5}
 #real-long-division button[data-div-action="play"]{background:#24689c;color:white;border-color:#24689c}
 #real-long-division button:disabled{opacity:.46;cursor:default}
@@ -185,7 +186,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <h3>有理数と有限小数・循環小数の関係</h3>
 <p>有理数を小数に直すときは、分子を分母で割ります（負の数では符号を別に考え、分母は正とします）。例えば、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>22</mn><mn>8</mn></mfrac></mstyle></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>22</mn><mn>7</mn></mfrac></mstyle></mrow></math> を小数に直して比べてみましょう。</p>
 <div id="real-long-division">
-<div class="div-controls" aria-label="2つの筆算の操作"><button type="button" data-div-action="play">計算開始</button><button type="button" data-div-action="pause">停止</button><button type="button" data-div-action="step">1桁進む</button><button type="button" data-div-action="reset">初期状態に戻す</button></div>
+<div class="div-controls" aria-label="2つの筆算の操作"><button type="button" data-div-action="play">計算開始</button><button type="button" data-div-action="pause">停止</button><button type="button" data-div-action="step">1桁進む</button><button type="button" data-div-action="reset">初期状態に戻す</button><span class="div-instruction">「計算開始」または「1桁進む」を押してください。</span></div>
 <div class="div-grid">
 <div class="div-visual" data-div-case="finite">
 <h4>有限小数になる場合　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mn>22</mn><mn>8</mn></mfrac></mstyle></mrow></math></h4>
@@ -304,7 +305,7 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 (function(){
 var root=document.getElementById('real-long-division');if(!root)return;
 var step=0,timer=null,max=8;
-var cases=[{el:root.querySelector('[data-div-case="finite"]'),max:3,message:["「計算開始」または「1桁進む」を押してください。","22 ÷ 8 = 2 余り 6","60 ÷ 8 = 7 余り 4","40 ÷ 8 = 5 余り 0。余りが 0 になったので終了です。"],complete:3},{el:root.querySelector('[data-div-case="cycle"]'),max:8,message:["「計算開始」または「1桁進む」を押してください。","22 ÷ 7 = 3 余り 1","10 ÷ 7 = 1 余り 3","30 ÷ 7 = 4 余り 2","20 ÷ 7 = 2 余り 6","60 ÷ 7 = 8 余り 4","40 ÷ 7 = 5 余り 5","50 ÷ 7 = 7 余り 1。最初と同じ余りになりました。","10 ÷ 7 = 1 余り 3。同じ計算が再び始まりました。"],complete:7}];
+var cases=[{el:root.querySelector('[data-div-case="finite"]'),max:3,message:["","22 ÷ 8 = 2 余り 6","60 ÷ 8 = 7 余り 4","40 ÷ 8 = 5 余り 0。余りが 0 になったので終了です。"],complete:3},{el:root.querySelector('[data-div-case="cycle"]'),max:8,message:["","22 ÷ 7 = 3 余り 1","10 ÷ 7 = 1 余り 3","30 ÷ 7 = 4 余り 2","20 ÷ 7 = 2 余り 6","60 ÷ 7 = 8 余り 4","40 ÷ 7 = 5 余り 5","50 ÷ 7 = 7 余り 1。最初と同じ余りになりました。","10 ÷ 7 = 1 余り 3。同じ計算が再び始まりました。"],complete:7}];
 var play=root.querySelector('[data-div-action="play"]'),pause=root.querySelector('[data-div-action="pause"]'),next=root.querySelector('[data-div-action="step"]'),reset=root.querySelector('[data-div-action="reset"]');
 function render(){cases.forEach(function(c){var s=Math.min(step,c.max);c.el.querySelectorAll('[data-div-step]').forEach(function(e){e.classList.toggle('div-invisible',Number(e.getAttribute('data-div-step'))>s);});c.el.querySelectorAll('[data-div-flow]').forEach(function(e){e.classList.toggle('div-invisible',Number(e.getAttribute('data-div-flow'))>s);});c.el.querySelector('[data-div-status]').textContent=c.message[s];c.el.querySelector('[data-div-complete]').classList.toggle('div-invisible',s<c.complete);});play.disabled=timer!==null||step===max;pause.disabled=timer===null;next.disabled=timer!==null||step===max;}
 function stop(){if(timer!==null){clearInterval(timer);timer=null;}render();}
