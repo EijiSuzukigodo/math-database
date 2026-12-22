@@ -659,7 +659,7 @@ y(2y+1)&=2y^2+y
 <h3>(1)　\(3\) 次の交代式の因数分解</h3>
 <div class="example"><strong>例題17　\(3\) 次の交代式</strong>
 <p>\(x^2(y-z)+y^2(z-x)+z^2(x-y)\) を因数分解しなさい。</p>
-<strong>解答</strong><p>\(x\) について降べきの順に整理します。</p>
+<div class="factor-common-examples"><div><strong>解答　和と積を利用する方法</strong><p>\(x\) について降べきの順に整理します。</p>
 <div class="math">\[\begin{aligned}
 &x^2(y-z)+y^2(z-x)+z^2(x-y)\\
 &=(y-z)x^2-(y^2-z^2)x+yz(y-z)\\
@@ -669,6 +669,18 @@ y(2y+1)&=2y^2+y
 &=(x-y)(x-z)(y-z)
 \end{aligned}\]</div>
 <p>最後は、和が \(-(y+z)\)、積が \(yz\) になる \(-y,-z\) を用いて因数分解しました。</p></div>
+<div><strong>別解　次数の低い文字について整理する方法</strong>
+<p>左の解答で \(y-z\) をくくり出した後、中括弧の中は \(x\) について \(2\) 次、\(y,z\) について \(1\) 次です。そこで、\(y\) について降べきの順に整理します。</p>
+<div class="math">\[\begin{aligned}
+&(y-z)\{x^2-(y+z)x+yz\}\\
+&=(y-z)\{x^2-xy-xz+yz\}\\
+&=(y-z)\{(z-x)y+x(x-z)\}\\
+&=(y-z)\{-(x-z)y+x(x-z)\}\\
+&=(y-z)(x-z)(-y+x)\\
+&=(x-y)(x-z)(y-z)
+\end{aligned}\]</div>
+<p>中括弧の中の共通因数 \(x-z\) をくくり出すと、因数分解できます。</p>
+</div></div></div>
 <p>例えば \(x\) と \(y\) を入れ替えると、</p>
 <div class="math">\[\begin{aligned}
 &(y-x)(y-z)(x-z)\\
