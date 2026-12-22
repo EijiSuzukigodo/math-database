@@ -163,7 +163,14 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </style><style id="real-conversion-columns-style">
 #md-standard-main .real-conversion-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin:12px 0 16px}
 #md-standard-main .real-conversion-case{min-width:0;border:1px solid #c8dbea;border-radius:9px;padding:10px 11px;background:#fff}
-#md-standard-main .real-conversion-case h4{font-size:17px;line-height:1.55;margin:0 0 6px!important;padding:0 0 6px;border-bottom:1px solid #d6e4f1}
+#md-standard-main .real-conversion-case h4{font-size:17px;line-height:1.55;text-align:center;margin:0 0 6px!important;padding:0 0 6px;border-bottom:1px solid #d6e4f1}
+#md-standard-main .real-conversion-general-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch;margin:0 0 16px}
+#md-standard-main .real-conversion-general{min-width:0;border:1px solid #c8dbea;border-radius:9px;padding:10px 11px;background:#fff}
+#md-standard-main .real-conversion-general-cycle{grid-column:span 2}
+#md-standard-main .real-conversion-general h4{font-size:17px;line-height:1.55;text-align:center;margin:0 0 6px!important;padding:0 0 6px;border-bottom:1px solid #d6e4f1}
+#md-standard-main .real-conversion-general p{margin:6px 0;overflow-wrap:anywhere}
+#md-standard-main .real-conversion-general .real-conversion-math{padding:0;min-width:0;max-width:100%;overflow-x:auto}
+@media(max-width:660px){#md-standard-main .real-conversion-general-grid{grid-template-columns:minmax(0,1fr)}#md-standard-main .real-conversion-general-cycle{grid-column:auto}}
 #md-standard-main .real-conversion-case p{margin:6px 0;overflow-wrap:anywhere}
 #md-standard-main .real-conversion-case .real-conversion-math{padding:0;min-width:0;max-width:100%;overflow-x:auto}
 #md-standard-main .real-conversion-case .real-conversion-math math[display="block"]{margin:6px 0}
@@ -227,28 +234,34 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 <p>逆に、整数・有限小数・循環小数は、必ず分数で表せることを確認します。</p>
 <div class="real-conversion-columns">
 <div class="real-conversion-case">
-<h4>(1)　整数・有限小数を分数に直す方法</h4>
+<h4>整数・有限小数を分数に直す方法</h4>
 <p>整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>m</mi></mrow><mrow><mn>1</mn></mrow></mfrac></mstyle></mrow></math> と表せるので、有理数です。有限小数も、小数点以下の桁数に応じて分母を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn><mo>,</mo><mn>100</mn><mo>,</mo><mn>1000</mn><mo>,</mo><mo>⋯</mo></mrow></math> とすれば、分数で表すことができます。</p>
 <div class="real-conversion-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0.375</mn><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>375</mn></mrow><mrow><mn>1000</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>3</mn></mrow><mrow><mn>8</mn></mrow></mfrac></mstyle></mrow></math></div>
-<p>一般に、小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 位までで終わる有限小数は、ある整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> を用いて <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>m</mi></mrow><mrow><msup><mrow><mn>10</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></mstyle></mrow></math> と表すことができます。したがって、有限小数は有理数です。</p>
+
 </div>
 <div class="real-conversion-case">
-<h4>(2)　小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> 位から循環する場合</h4>
+<h4>小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> 位から循環する場合</h4>
 <p>例えば、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>0.</mn><mover accent="true"><mn>1</mn><mo>˙</mo></mover><mover accent="true"><mn>8</mn><mo>˙</mo></mover></mrow></math> とおきます。循環節は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> 桁なので、両辺を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>100</mn></mrow></math> 倍し、元の式を引きます。</p>
 <div class="real-conversion-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable columnalign="right left" columnspacing="0.15em" rowspacing="0.45em" rowlines="none solid none"><mtr><mtd><mn>100</mn><mi>x</mi></mtd><mtd><mo>=</mo><mn>18.181818</mn><mo>⋯</mo></mtd></mtr><mtr><mtd><mi>x</mi></mtd><mtd><mo>=</mo><mn>0.181818</mn><mo>⋯</mo></mtd></mtr><mtr><mtd><mn>99</mn><mi>x</mi></mtd><mtd><mo>=</mo><mn>18</mn></mtd></mtr><mtr><mtd><mi>x</mi></mtd><mtd><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>18</mn></mrow><mrow><mn>99</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>2</mn></mrow><mrow><mn>11</mn></mrow></mfrac></mstyle></mtd></mtr></mtable></mrow></math></div>
 <p>小数部分が同じになるため、その差をとると循環部分が消え、分数で表すことができます。</p>
 </div>
 <div class="real-conversion-case">
-<h4>(3)　小数の途中から循環する場合</h4>
+<h4>小数の途中から循環する場合</h4>
 <p>例えば、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mn>0.1</mn><mover accent="true"><mn>6</mn><mo>˙</mo></mover></mrow></math> とおきます。<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> 倍と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>100</mn></mrow></math> 倍をすると小数部分が同じになるので、引き算をします。</p>
 <div class="real-conversion-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mtable columnalign="right left" columnspacing="0.15em" rowspacing="0.45em" rowlines="none solid none"><mtr><mtd><mn>100</mn><mi>x</mi></mtd><mtd><mo>=</mo><mn>16.6666</mn><mo>⋯</mo></mtd></mtr><mtr><mtd><mn>10</mn><mi>x</mi></mtd><mtd><mo>=</mo><mn>1.6666</mn><mo>⋯</mo></mtd></mtr><mtr><mtd><mn>90</mn><mi>x</mi></mtd><mtd><mo>=</mo><mn>15</mn></mtd></mtr><mtr><mtd><mi>x</mi></mtd><mtd><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>15</mn></mrow><mrow><mn>90</mn></mrow></mfrac></mstyle><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mn>1</mn></mrow><mrow><mn>6</mn></mrow></mfrac></mstyle></mtd></mtr></mtable></mrow></math></div>
 </div>
 </div>
-<div class="real-conversion-general">
+<div class="real-conversion-general-grid">
+<div class="real-conversion-general real-conversion-general-finite">
+<h4>有限小数の一般の場合</h4>
+<p>一般に、小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>n</mi></mrow></math> 位までで終わる有限小数は、ある整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>m</mi></mrow></math> を用いて <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>m</mi></mrow><mrow><msup><mrow><mn>10</mn></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></mstyle></mrow></math> と表すことができます。したがって、有限小数は有理数です。</p>
+</div>
+<div class="real-conversion-general real-conversion-general-cycle">
 <h4>循環小数の一般の場合</h4>
 <p>一般に、循環が始まる前の桁数を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi></mrow></math>、循環節の桁数を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>k</mi></mrow></math> とすると、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi><mo>+</mo><mi>k</mi></mrow></msup><mi>x</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi></mrow></msup><mi>x</mi></mrow></math> の小数部分を同じにできます。差をとると、ある整数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>N</mi></mrow></math> を用いて次のように表せます。</p>
 <div class="real-conversion-math"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>(</mo><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi><mo>+</mo><mi>k</mi></mrow></msup><mo>−</mo><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi></mrow></msup><mo>)</mo><mi>x</mi><mo>=</mo><mi>N</mi></mrow></math><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>N</mi></mrow><mrow><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi><mo>+</mo><mi>k</mi></mrow></msup><mo>−</mo><msup><mrow><mn>10</mn></mrow><mrow><mi>r</mi></mrow></msup></mrow></mfrac></mstyle></mrow></math></div>
 <p>したがって、循環小数も必ず有理数です。この考え方は、小数第 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>1</mn></mrow></math> 位から循環する場合（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>r</mi><mo>=</mo><mn>0</mn></mrow></math>）にも当てはまります。</p>
+</div>
 </div>
 <div class="real-rational-conclusion"><strong>有理数であることと、有限小数または循環小数で表されることは同値です。</strong><p>整数は有限小数として表すことができます。</p></div>
 </div>
