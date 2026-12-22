@@ -225,7 +225,13 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main #absolute .real-absolute-figure svg{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
 #md-standard-main #absolute .real-absolute-example{margin:8px 0 0}
 #md-standard-main #absolute .real-absolute-example .real-absolute-figure{background:white;border-radius:6px;padding:6px}
-#md-standard-main #absolute .real-absolute-properties math[display="block"]{margin:10px auto}
+#md-standard-main #absolute .real-absolute-property-pair{align-items:stretch}
+#md-standard-main #absolute .real-absolute-properties{display:flex;flex-direction:column;justify-content:center;text-align:left;min-width:0}
+#md-standard-main #absolute .real-absolute-properties p{margin:6px 0;text-align:left;overflow-x:auto;line-height:1.9}
+#md-standard-main #absolute .real-absolute-properties mjx-container{margin:0!important}
+#md-standard-main #absolute .real-absolute-calculation{margin:0;min-width:0;padding:12px 16px;text-align:left}
+#md-standard-main #absolute .real-absolute-calculation p{margin:6px 0;line-height:1.9;overflow-x:auto}
+#md-standard-main #absolute .real-absolute-calculation .real-absolute-reason{margin-top:0}
 @media(max-width:620px){#md-standard-main #absolute .real-absolute-pair{grid-template-columns:minmax(0,1fr);gap:10px}}
 </style>
 </head><body>
@@ -434,10 +440,17 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div></div>
 <h3>絶対値の性質</h3>
 <p>絶対値は原点からの距離なので、常に <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>0</mn></mrow></math> 以上です。また、実数 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>a</mi></mrow></math> の符号によって、絶対値の記号を次のように外すことができます。</p>
+<div class="real-absolute-pair real-absolute-property-pair">
 <div class="real-definition-frame real-absolute-properties">
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>a</mi><mo>|</mo><mo>≧</mo><mn>0</mn></mrow></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>a</mi><mo>|</mo><mo>=</mo><mo stretchy="true" fence="true">{</mo><mtable columnalign="left left" columnspacing="1.2em" rowspacing=".45em"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mi>a</mi></mrow></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr></mtable></mrow></math>
-<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>|</mo><mi>a</mi><mo>|</mo><mo>=</mo><mo>|</mo><mo>−</mo><mi>a</mi><mo>|</mo></mrow></math>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mi>a</mi><mo stretchy="false" fence="true">|</mo><mo>≧</mo><mn>0</mn></mrow></math></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mi>a</mi><mo stretchy="false" fence="true">|</mo><mo>=</mo><mo stretchy="true" fence="true">{</mo><mtable columnalign="left left" columnspacing="1.2em" rowspacing=".45em"><mtr><mtd><mi>a</mi></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>≧</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr><mtr><mtd><mrow><mo>−</mo><mi>a</mi></mrow></mtd><mtd><mrow><mo>(</mo><mi>a</mi><mo>&lt;</mo><mn>0</mn><mo>)</mo></mrow></mtd></mtr></mtable></mrow></math></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mi>a</mi><mo stretchy="false" fence="true">|</mo><mo>=</mo><mo stretchy="false" fence="true">|</mo><mo>−</mo><mi>a</mi><mo stretchy="false" fence="true">|</mo></mrow></math></p>
+</div>
+<div class="example real-absolute-calculation"><strong>例</strong>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mo>−</mo><mn>5</mn><mo>+</mo><mn>2</mn><mo stretchy="false" fence="true">|</mo><mo>=</mo><mo stretchy="false" fence="true">|</mo><mo>−</mo><mn>3</mn><mo stretchy="false" fence="true">|</mo><mo>=</mo><mn>3</mn></mrow></math></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mo>−</mo><mn>4</mn><mo stretchy="false" fence="true">|</mo><mo>+</mo><mo stretchy="false" fence="true">|</mo><mn>2</mn><mo stretchy="false" fence="true">|</mo><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>6</mn></mrow></math></p>
+<p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo stretchy="false" fence="true">|</mo><mn>3</mn><mo>−</mo><mi>π</mi><mo stretchy="false" fence="true">|</mo><mo>=</mo><mi>π</mi><mo>−</mo><mn>3</mn></mrow></math></p>
+<p class="real-absolute-reason">（<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>&lt;</mo><mi>π</mi></mrow></math> なので、<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>−</mo><mi>π</mi><mo>&lt;</mo><mn>0</mn></mrow></math>）</p></div>
 </div>
 <div class="formula"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mo>|</mo><mi>b</mi><mo>-</mo><mi>a</mi><mo>|</mo></mrow></math></div>
 <p>数直線上の点 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>(</mo><mi>a</mi><mo>)</mo></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi><mo>(</mo><mi>b</mi><mo>)</mo></mrow></math> の間の距離は、座標の差の絶対値で表されます。</p>
