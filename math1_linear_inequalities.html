@@ -3,7 +3,7 @@
 
 <!DOCTYPE html>
 
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>一次不等式｜数学Ⅰ｜みんなの数学データベース</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f6fb;color:#263b50;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#17365c,#24679d);color:white;padding:25px max(18px,calc((100vw - 1040px)/2))}header a{color:#eff7ff}header h1{font-size:clamp(25px,4vw,38px);line-height:1.35;margin:12px 0 5px}header p{color:#e3effa;margin:0}main{max-width:1040px;margin:auto;padding:18px 16px 60px}a{color:#1265a0}.toc{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.toc a{background:white;border:1px solid #ccddeb;border-radius:10px;padding:7px 11px;text-decoration:none;font-size:14px;font-weight:700}.card{background:white;border:1px solid #d8e5f1;border-radius:16px;padding:clamp(17px,3.5vw,28px);margin:18px 0;box-shadow:0 6px 20px #163f6210}h2{color:#1a4d7b;margin:0 0 18px;font-size:clamp(22px,3.5vw,29px)}h3{color:#1b5987;font-size:clamp(19px,3vw,23px);border-bottom:2px solid #dce9f4;padding-bottom:7px;margin:28px 0 12px}h4{color:#1d5d8e;font-size:18px;margin:20px 0 8px}p{margin:10px 0}.tag{display:inline-block;border-radius:999px;background:#e5f1fd;color:#175985;font-weight:700;padding:3px 12px;font-size:13px}.formula{background:#edf5ff;border-left:5px solid #2a83bd;border-radius:9px;padding:15px 18px;margin:15px 0;overflow-x:auto;text-align:center}.example{background:#fff8e9;border-left:5px solid #dca342;border-radius:10px;padding:17px 18px;margin:16px 0}.proof{background:#f3f8fc;border:1px solid #bcd3e7;border-radius:10px;padding:15px 18px;margin:15px 0}.exercise{background:#fbfdff;border:1px solid #cbddeb;border-radius:10px;padding:14px 17px;margin:15px 0}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.columns>*{min-width:0}.check{background:#eaf6ef;border-left:5px solid #37835e;border-radius:10px;padding:12px 16px;margin:14px 0}details{border-top:1px solid #e0e9f2;margin-top:13px;padding-top:10px}summary{color:#086aa9;font-weight:700;cursor:pointer}ol{padding-left:1.5rem}li{margin-bottom:8px}.bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}.bottom a{background:#e4f1fc;padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:700}svg{max-width:100%;height:auto;display:block;margin:10px auto}figure{margin:10px 0;text-align:center}.figure-label{font-size:13px;color:#52687a}footer{background:#173650;color:white;text-align:center;padding:18px;font-size:13px}math{font-size:1.05em}math[display="block"]{font-size:1.1em;max-width:100%;overflow-x:auto;padding:4px 0} @media(max-width:520px){.card{padding:15px}.formula{padding:11px 8px}math[display="block"]{font-size:1em}} .math-render.display{display:block;overflow-x:auto;text-align:center;margin:.4em auto}.math-render.inline{display:inline}.math-render math{font-size:1.12em}</style><style>
+<html lang="ja"><head><meta charset="utf-8"/><style id="math-render-gate">html.math-render-pending{background:#f2f6fa}html.math-render-pending body{visibility:hidden!important}</style><script>(function(){var root=document.documentElement;root.classList.add('math-render-pending');var timer;window.revealMathPage=function(){clearTimeout(timer);root.classList.remove('math-render-pending');};timer=setTimeout(window.revealMathPage,12000);})();</script><meta content="width=device-width,initial-scale=1" name="viewport"/><title>一次不等式｜数学Ⅰ｜みんなの数学データベース</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2f6fb;color:#263b50;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.85}header{background:linear-gradient(125deg,#17365c,#24679d);color:white;padding:25px max(18px,calc((100vw - 1040px)/2))}header a{color:#eff7ff}header h1{font-size:clamp(25px,4vw,38px);line-height:1.35;margin:12px 0 5px}header p{color:#e3effa;margin:0}main{max-width:1040px;margin:auto;padding:18px 16px 60px}a{color:#1265a0}.toc{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}.toc a{background:white;border:1px solid #ccddeb;border-radius:10px;padding:7px 11px;text-decoration:none;font-size:14px;font-weight:700}.card{background:white;border:1px solid #d8e5f1;border-radius:16px;padding:clamp(17px,3.5vw,28px);margin:18px 0;box-shadow:0 6px 20px #163f6210}h2{color:#1a4d7b;margin:0 0 18px;font-size:clamp(22px,3.5vw,29px)}h3{color:#1b5987;font-size:clamp(19px,3vw,23px);border-bottom:2px solid #dce9f4;padding-bottom:7px;margin:28px 0 12px}h4{color:#1d5d8e;font-size:18px;margin:20px 0 8px}p{margin:10px 0}.tag{display:inline-block;border-radius:999px;background:#e5f1fd;color:#175985;font-weight:700;padding:3px 12px;font-size:13px}.formula{background:#edf5ff;border-left:5px solid #2a83bd;border-radius:9px;padding:15px 18px;margin:15px 0;overflow-x:auto;text-align:center}.example{background:#fff8e9;border-left:5px solid #dca342;border-radius:10px;padding:17px 18px;margin:16px 0}.proof{background:#f3f8fc;border:1px solid #bcd3e7;border-radius:10px;padding:15px 18px;margin:15px 0}.exercise{background:#fbfdff;border:1px solid #cbddeb;border-radius:10px;padding:14px 17px;margin:15px 0}.columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.columns>*{min-width:0}.check{background:#eaf6ef;border-left:5px solid #37835e;border-radius:10px;padding:12px 16px;margin:14px 0}details{border-top:1px solid #e0e9f2;margin-top:13px;padding-top:10px}summary{color:#086aa9;font-weight:700;cursor:pointer}ol{padding-left:1.5rem}li{margin-bottom:8px}.bottom{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}.bottom a{background:#e4f1fc;padding:9px 13px;border-radius:9px;text-decoration:none;font-weight:700}svg{max-width:100%;height:auto;display:block;margin:10px auto}figure{margin:10px 0;text-align:center}.figure-label{font-size:13px;color:#52687a}footer{background:#173650;color:white;text-align:center;padding:18px;font-size:13px}math{font-size:1.05em}math[display="block"]{font-size:1.1em;max-width:100%;overflow-x:auto;padding:4px 0} @media(max-width:520px){.card{padding:15px}.formula{padding:11px 8px}math[display="block"]{font-size:1em}} .math-render.display{display:block;overflow-x:auto;text-align:center;margin:.4em auto}.math-render.inline{display:inline}.math-render math{font-size:1.12em}</style><style>
 /* 数学Ⅰ 授業のねらい：統一表示（この領域だけに適用） */
 .lesson-goal-unified{background:#fff;border:1px solid #d9e5ef;border-radius:16px;padding:24px;margin:0 0 30px;box-shadow:0 1px 3px rgba(20,55,80,.04);color:#18314c}
 .lesson-goal-unified .goal-pill-unified{display:inline-block;background:#e8f2fc;color:#19567f;border-radius:30px;padding:4px 13px;font-size:14px;font-weight:700;line-height:1.6}
@@ -81,15 +81,20 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 @media(max-width:640px){body>main.lesson-standard-main>.lesson-standard-goal{padding:17px 15px!important}}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
+<style id="linear-inequality-reading-style">
+/* 実数のページと共通の本文・数式サイズと見出し間隔 */
+#md-standard-main math,#md-standard-main math[display="block"]{font-size:100%!important}
+mjx-container{font-size:100%!important;max-width:100%!important}
+body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
+#md-standard-main #intro{margin-top:0;padding-top:16px}
+#md-standard-main>.card>h2:first-child,#md-standard-main #hs-summary>h2:first-child{margin-top:0}
+@media(max-width:600px){#md-standard-main #intro{padding-top:12px}}
+</style>
+<script>window.MathJax={startup:{pageReady:function(){return MathJax.startup.defaultPageReady().then(function(){return document.fonts?document.fonts.ready:undefined;}).then(window.revealMathPage,window.revealMathPage);}}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/mml-chtml.js" onerror="window.revealMathPage()"></script>
 </head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>一次不等式</h1><p class="lesson-standard-bottom">数学Ⅰ</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>不等号の向きに注意して、解の範囲を求める</h2><p>不等式は、数の大小関係を表す式です。等式と同じように式変形できますが、 負の数を掛けたり割ったりしたときは不等号の向きが逆 になります。数直線で確かめながら学びましょう。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
-
-<section class="card" id="intro"><h2 id="hs-explanation">1 不等式の意味と性質</h2><h3>A 不等式</h3><p>2つの数や式の大小関係を、不等号を使って表した式を<strong>不等式</strong>といいます。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>一次不等式</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>不等式の性質と一次不等式の解法</h2><p>不等式の意味と性質を理解し、不等号の向きに注意しながら一次不等式を解けるようにします。<br>不等式の解を数直線に表し、連立一次不等式の解の範囲を求められるようにします。</p></section>
+<section class="card" id="intro"><h2 id="hs-explanation">1．不等式の意味と性質</h2><h3>A 不等式</h3><p>2つの数や式の大小関係を、不等号を使って表した式を<strong>不等式</strong>といいます。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>a</mi>
 <mo>&lt;</mo>
 <mi>b</mi>
@@ -183,7 +188,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <mo>−</mo>
 <mn>15</mn>
 </math></span> です。数直線では、負の数を掛けると左右の順序が入れ替わるためです。</p><p>なお、両辺を0で割ることはできません。</p></div></section>
-<section class="card" id="solve"><h2>2 一次不等式の解き方</h2><h3>A 移項して解く</h3><p>不等式を成り立たせる文字の値の全体を<strong>不等式の解</strong>といいます。計算の順序は、一次方程式とほぼ同じです。</p><div class="example"><strong id="hs-examples">例題 1</strong><p><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+<section class="card" id="solve"><h2>2．一次不等式の解き方</h2><h3>A 移項して解く</h3><p>不等式を成り立たせる文字の値の全体を<strong>不等式の解</strong>といいます。計算の順序は、一次方程式とほぼ同じです。</p><div class="example"><strong id="hs-examples">例題 1</strong><p><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mn>3</mn>
 <mi>x</mi>
 <mo>+</mo>
@@ -287,7 +292,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <mo>−</mo>
 <mn>8</mn>
 </math></span></div></div></div><div class="check"><strong>計算のポイント</strong>　負の数で割る場合だけでなく、移項するときにも符号を正確に変えましょう。</div></section>
-<section class="card" id="numberline"><h2>3 解を数直線に表す</h2><p>不等式の解は1つの数とは限りません。数直線の範囲で表すと分かりやすくなります。</p><h3>例：<span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+<section class="card" id="numberline"><h2>3．解を数直線に表す</h2><p>不等式の解は1つの数とは限りません。数直線の範囲で表すと分かりやすくなります。</p><h3>例：<span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>x</mi>
 <mo>&lt;</mo>
 <mn>3</mn>
@@ -297,7 +302,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <mo>−</mo>
 <mn>2</mn>
 </math></span> の場合</h3><figure><svg aria-label="数直線上の解の範囲" role="img" viewbox="0 0 660 112"><line stroke="#5b7287" stroke-width="2" x1="20" x2="643" y1="62" y2="62"></line><path d="M643 62 l-10 -6 v12 z" fill="#5b7287"></path><line stroke="#6b7e91" x1="100" x2="100" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="100" y="89">-6</text><line stroke="#6b7e91" x1="172" x2="172" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="172" y="89">-4</text><line stroke="#6b7e91" x1="244" x2="244" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="244" y="89">-2</text><line stroke="#6b7e91" x1="316" x2="316" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="316" y="89">0</text><line stroke="#6b7e91" x1="388" x2="388" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="388" y="89">2</text><line stroke="#6b7e91" x1="460" x2="460" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="460" y="89">4</text><line stroke="#6b7e91" x1="532" x2="532" y1="56" y2="68"></line><text fill="#476174" font-size="17" text-anchor="middle" x="532" y="89">6</text><line opacity=".6" stroke="#dc7a3b" stroke-width="9" x1="244" x2="604" y1="62" y2="62"></line><circle cx="244" cy="62" fill="#dc7a3b" r="8" stroke="#b35b24" stroke-width="2"></circle><text fill="#97420f" font-size="20" text-anchor="middle" x="244" y="37">-2</text></svg><figcaption class="figure-label">オレンジ色が解の範囲。白丸は端を含まず、塗りつぶした丸は端を含みます。</figcaption></figure><p><strong>「&lt;」「&gt;」は端点を含まない</strong>ので白丸、<strong>「≦」「≧」は端点を含む</strong>ので黒丸で表します。</p></section>
-<section class="card" id="system"><h2>4 連立一次不等式</h2><p>複数の不等式を<strong>同時に満たす範囲（共通部分）</strong>を求めます。</p><div class="example"><strong>例題 4</strong><p>次の連立不等式を解きましょう。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<section class="card" id="system"><h2>4．連立一次不等式</h2><p>複数の不等式を<strong>同時に満たす範囲（共通部分）</strong>を求めます。</p><div class="example"><strong>例題 4</strong><p>次の連立不等式を解きましょう。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mrow data-mjx-texclass="INNER">
 <mo data-mjx-texclass="OPEN">{</mo>
 <mtable columnalign="left left" columnspacing="1em" rowspacing=".2em">
@@ -374,7 +379,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <mo>&lt;</mo>
 <mn>3</mn>
 </math></span></div></div><p>3つの項をまとめて計算する場合も、すべての項に同じ操作をします。</p></div><div class="note"><strong>注意</strong>：不等式の向きを取り違えると、共通部分がなくなったり、求める範囲が逆になります。</div></section>
-<section class="card" id="practice"><h2 id="hs-practice">5 練習問題</h2><div class="exercise"><ol><li><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+<section class="card" id="practice"><h2 id="hs-practice">5．練習問題</h2><div class="exercise"><ol><li><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mn>5</mn>
 <mi>x</mi>
 <mo>−</mo>
@@ -519,4 +524,4 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <h2>まとめ</h2>
 <p>両辺に同じ数を足し引きしても不等号の向きはそのままです。負の数を掛けたり割ったりするときは向きを逆にします。</p>
 </section>
-</main><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース｜高校生のための授業</div></footer></body></html>
+</main><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
