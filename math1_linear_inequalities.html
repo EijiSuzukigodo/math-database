@@ -98,6 +98,15 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 #md-standard-main .inequality-definition-frame p:last-child{margin-bottom:0}
 @media(max-width:600px){#md-standard-main .inequality-definition-frame{padding:10px 12px}}
 </style>
+<style id="inequality-expression-table-style">
+#md-standard-main .inequality-expression-table{border-collapse:collapse;table-layout:fixed;width:100%;border:2px solid #527c9d;background:#fff;margin:12px 0 16px}
+#md-standard-main .inequality-expression-table th,#md-standard-main .inequality-expression-table td{width:50%;border:1px solid #91afc6;padding:10px 12px;text-align:left;vertical-align:top}
+#md-standard-main .inequality-expression-table th{background:#e5f2fc;color:#174b78;border-bottom:2px solid #527c9d;text-align:center}
+#md-standard-main .inequality-expression-table :is(th,td):first-child{border-right:2px solid #527c9d}
+#md-standard-main .inequality-expression-table p{margin:3px 0;line-height:1.9}
+#md-standard-main .inequality-expression-table .inequality-expression-equation{text-align:center}
+@media(max-width:520px){#md-standard-main .inequality-expression-table :is(th,td){padding:7px 6px}}
+</style>
 </head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>一次不等式</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>不等式の性質と一次不等式の解法</h2><p>不等式の意味と性質を理解し、不等号の向きに注意しながら一次不等式を解けるようにします。<br>不等式の解を数直線に表し、連立一次不等式の解の範囲を求められるようにします。</p></section>
 <section class="card" id="intro"><h2 id="hs-explanation">1．不等式の意味と性質</h2><h3>等式</h3>
@@ -107,39 +116,16 @@ body main#md-standard-main>.lesson-standard-goal{margin-bottom:14px!important}
 </div>
 <p>例　<math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>8</mn></mrow></math> では、左辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mo>+</mo><mn>5</mn></mrow></math>、右辺は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn></mrow></math> です。</p>
 <h3>不等式</h3>
-<div class="inequality-definition-frame"><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> つの数や式の大小関係を、不等号を使って表した式を<strong>不等式</strong>といいます。</p><p>不等式でも、不等号の左側の式を<strong>左辺</strong>、右側の式を<strong>右辺</strong>といい、左辺と右辺を合わせて<strong>両辺</strong>といいます。</p></div><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-<mi>a</mi>
-<mo>&lt;</mo>
-<mi>b</mi>
-<mo>,</mo>
-<mstyle scriptlevel="0">
-<mspace width="1em"></mspace>
-</mstyle>
-<mi>a</mi>
-<mo>&gt;</mo>
-<mi>b</mi>
-<mo>,</mo>
-<mstyle scriptlevel="0">
-<mspace width="1em"></mspace>
-</mstyle>
-<mi>a</mi>
-<mo>≦</mo>
-<mi>b</mi>
-<mo>,</mo>
-<mstyle scriptlevel="0">
-<mspace width="1em"></mspace>
-</mstyle>
-<mi>a</mi>
-<mo>≧</mo>
-<mi>b</mi>
-</math></span></div><p>たとえば「ある数の3倍から4を引いた数は5より小さい」は、次のように表せます。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
-<mn>3</mn>
-<mi>x</mi>
-<mo>−</mo>
-<mn>4</mn>
-<mo>&lt;</mo>
-<mn>5</mn>
-</math></span></div><h3>不等式の性質</h3><p>実数について、次が成り立ちます。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+<div class="inequality-definition-frame"><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> つの数や式の大小関係を、不等号 <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mo>&gt;</mo><mo>,</mo><mo>≧</mo><mo>,</mo><mo>&lt;</mo><mo>,</mo><mo>≦</mo></mrow></math> を使って表した式を<strong>不等式</strong>といいます。</p><p>不等式でも、不等号の左側の式を<strong>左辺</strong>、右側の式を<strong>右辺</strong>といい、左辺と右辺を合わせて<strong>両辺</strong>といいます。</p></div>
+<h3>文字を使った等式と不等式の表し方</h3>
+<p>「ある数」を <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>x</mi></mrow></math> として、等式と不等式の表し方を比較します。</p>
+<table class="inequality-expression-table"><thead><tr><th scope="col">等式</th><th scope="col">不等式</th></tr></thead><tbody>
+<tr><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math> 倍は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn></mrow></math> です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>=</mo><mn>12</mn></mrow></math></p></td><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math> 倍は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>12</mn></mrow></math> 以上です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>≧</mo><mn>12</mn></mrow></math></p></td></tr>
+<tr><td><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi></mrow></math> の和は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>=</mo><mn>10</mn></mrow></math></p></td><td><p><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi></mrow></math> と <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>B</mi></mrow></math> の和は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>10</mn></mrow></math> より大きいです。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>&gt;</mo><mn>10</mn></mrow></math></p></td></tr>
+<tr><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math> 倍から <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn></mrow></math> を引いた数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn></mrow></math> です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>=</mo><mn>5</mn></mrow></math></p></td><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn></mrow></math> 倍から <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>4</mn></mrow></math> を引いた数は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>5</mn></mrow></math> より小さいです。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>3</mn><mi>x</mi><mo>−</mo><mn>4</mn><mo>&lt;</mo><mn>5</mn></mrow></math></p></td></tr>
+<tr><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> 倍は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn></mrow></math> です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>x</mi><mo>=</mo><mn>8</mn></mrow></math></p></td><td><p>ある数の <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn></mrow></math> 倍は <math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>8</mn></mrow></math> 以下です。</p><p class="inequality-expression-equation"><math xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mn>2</mn><mi>x</mi><mo>≦</mo><mn>8</mn></mrow></math></p></td></tr>
+</tbody></table>
+<h3>不等式の性質</h3><p>実数について、次が成り立ちます。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>a</mi>
 <mo>&lt;</mo>
 <mi>b</mi>
