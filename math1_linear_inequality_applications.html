@@ -78,23 +78,26 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 @media(max-width:640px){body>main.lesson-standard-main>.lesson-standard-goal{padding:17px 15px!important}}
 </style><link href="lesson_common_style.css" rel="stylesheet"/>
 <link href="high_school_lesson_reading.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&amp;display=swap" rel="stylesheet"/><style id="experimental-textbook-font">
-:root{--lesson-textbook:"UD Digi Kyokasho N-R","Klee One","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;--lesson-ui:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
-body>main.lesson-standard-main,body>main.lesson-standard-main :is(p,li,td,th,caption,h2,h3,h4,strong,span,div){font-family:var(--lesson-textbook)!important}
+<style id="lesson-font-style">
+:root{--lesson-ui:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+body>main.lesson-standard-main,body>main.lesson-standard-main :is(p,li,td,th,caption,h2,h3,h4,strong,span,div){font-family:var(--lesson-ui)!important}
 body>main.lesson-standard-main :is(math,math *){font-family:math,"STIX Two Math","Cambria Math",serif!important}
 body>main.lesson-standard-main :is(button,summary,nav,nav *, .lesson-standard-goal-label){font-family:var(--lesson-ui)!important}
 body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(23px,3.5vw,29px)!important;font-weight:700!important}
-main .example{background:#edf6ff!important;border-left-color:#75add7!important}main .formula{background:transparent!important;border:0!important;padding:4px 8px!important}main p,main li{line-height:1.85}
+main .example{background:#edf6ff!important;border-left:0!important}main .formula{background:transparent!important;border:0!important;padding:4px 8px!important}main p,main li{line-height:1.85}
 .hs-study-nav{display:none!important}
+#md-standard-main .math-number{font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif!important;font-variant-numeric:lining-nums}
+#md-standard-main .example{border-left:0!important}
+
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>一次不等式の応用（文章題）</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 数と式</p></div></header><main class="lesson-standard-main" data-hs-lesson="" id="md-standard-main"><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>文章から不等式を立てて問題を解く</h2><p>求める数量を文字で表し、文章の条件を不等式に直します。<br/>解の範囲や整数条件を確認し、問題に合う答えを求めます。</p></section>
-<section class="card" id="story"><h2 id="hs-explanation">1 一次不等式の文章題</h2><div class="hs-table"><table><caption>代金や個数を x として不等式に直す</caption>
+<section class="card" id="story"><h2 id="hs-explanation"><span class="math-number">1</span> 一次不等式の文章題</h2><div class="hs-table"><table><caption>代金や個数を x として不等式に直す</caption>
 <thead><tr><th scope="col">条件</th><th scope="col">式</th></tr></thead>
 <tbody>
-<tr><th scope="row">1000円以内</th><td><math><mi>x</mi><mo>≦</mo><mn>1000</mn></math></td></tr>
-<tr><th scope="row">3個以上</th><td><math><mi>x</mi><mo>≧</mo><mn>3</mn></math></td></tr>
-<tr><th>1000円未満</th><td><math><mi>x</mi><mo>&lt;</mo><mn>1000</mn></math></td></tr><tr><th>1000円以下</th><td><math><mi>x</mi><mo>≦</mo><mn>1000</mn></math></td></tr><tr><th>1000円を超える</th><td><math><mi>x</mi><mo>&gt;</mo><mn>1000</mn></math></td></tr><tr><th>1000円以上</th><td><math><mi>x</mi><mo>≧</mo><mn>1000</mn></math></td></tr></tbody></table></div>
-<h3>A 料金と個数の問題</h3><div class="example"><strong id="hs-examples">例題 1</strong><p>1冊240円のノートを買います。送料が360円かかり、予算は3000円以内です。何冊まで買えますか。</p><p>ノートの冊数を <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+<tr><th scope="row"><span class="math-number">1000</span>円以内</th><td><math><mi>x</mi><mo>≦</mo><mn>1000</mn></math></td></tr>
+<tr><th scope="row"><span class="math-number">3</span>個以上</th><td><math><mi>x</mi><mo>≧</mo><mn>3</mn></math></td></tr>
+<tr><th><span class="math-number">1000</span>円未満</th><td><math><mi>x</mi><mo>&lt;</mo><mn>1000</mn></math></td></tr><tr><th><span class="math-number">1000</span>円以下</th><td><math><mi>x</mi><mo>≦</mo><mn>1000</mn></math></td></tr><tr><th><span class="math-number">1000</span>円を超える</th><td><math><mi>x</mi><mo>&gt;</mo><mn>1000</mn></math></td></tr><tr><th><span class="math-number">1000</span>円以上</th><td><math><mi>x</mi><mo>≧</mo><mn>1000</mn></math></td></tr></tbody></table></div>
+<h3>A 料金と個数の問題</h3><div class="example"><strong id="hs-examples">例題 <span class="math-number">1</span></strong><p><span class="math-number">1</span>冊<span class="math-number">240</span>円のノートを買います。送料が<span class="math-number">360</span>円かかり、予算は<span class="math-number">3000</span>円以内です。何冊まで買えますか。</p><p>ノートの冊数を <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>x</mi>
 </math></span> 冊とすると</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mn>240</mn>
@@ -127,7 +130,7 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 </mtd>
 </mtr>
 </mtable>
-</math></span></div><p>冊数は0以上の整数なので、<strong>最大11冊</strong>です。</p></div><h3>B 距離と速さの問題</h3><div class="example"><strong>例題 2</strong><p>駅までの道のりは1500mです。歩く速さが毎分75mのとき、18分以内に着くには何m以上の地点まで走っておく必要がありますか。ただし走る速さは毎分150mとします。</p><p>走る距離を <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span></div><p>冊数は<span class="math-number">0</span>以上の整数なので、<strong>最大<span class="math-number">11</span>冊</strong>です。</p></div><h3>B 距離と速さの問題</h3><div class="example"><strong>例題 <span class="math-number">2</span></strong><p>駅までの道のりは<span class="math-number">1500</span>mです。歩く速さが毎分<span class="math-number">75</span>mのとき、<span class="math-number">18</span>分以内に着くには何m以上の地点まで走っておく必要がありますか。ただし走る速さは毎分<span class="math-number">150</span>mとします。</p><p>走る距離を <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>x</mi>
 </math></span> mとすると、所要時間は</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mfrac>
@@ -145,7 +148,7 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 </mfrac>
 <mo>≦</mo>
 <mn>18</mn>
-</math></span></div><p>両辺に150を掛けると</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span></div><p>両辺に<span class="math-number">150</span>を掛けると</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mtable columnalign="right left" columnspacing="0em" displaystyle="true" rowspacing="3pt">
 <mtr>
 <mtd>
@@ -187,10 +190,10 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 </mtd>
 </mtr>
 </mtable>
-</math></span></div><p>したがって、<strong>300m以上走る</strong>必要があります。</p></div><h3>C 料金の比較</h3><div class="example"><strong>例題 3</strong><p>Aプランは基本料金500円と1回100円、Bプランは基本料金200円と1回150円です。Aプランの方が安くなるのは何回以上利用するときですか。</p><p>利用回数を <math><mi>x</mi></math> とすると、</p><math display="block"><mn>500</mn><mo>+</mo><mn>100</mn><mi>x</mi><mo>&lt;</mo><mn>200</mn><mo>+</mo><mn>150</mn><mi>x</mi></math><math display="block"><mn>300</mn><mo>&lt;</mo><mn>50</mn><mi>x</mi><mo>　</mo><mi>x</mi><mo>&gt;</mo><mn>6</mn></math><p>利用回数は整数なので、7回以上です。6回では同額になります。</p></div><h3>D 平均値の問題</h3><div class="example"><strong>例題 4</strong><p>3回のテストの得点は68点、72点、75点です。4回の平均を75点以上にするには、4回目に何点以上取ればよいですか。</p><math display="block"><mfrac><mrow><mn>68</mn><mo>+</mo><mn>72</mn><mo>+</mo><mn>75</mn><mo>+</mo><mi>x</mi></mrow><mn>4</mn></mfrac><mo>≧</mo><mn>75</mn></math><math display="block"><mi>x</mi><mo>≧</mo><mn>85</mn></math><p>85点以上です。</p></div><h3>E 濃度の問題</h3><div class="example"><strong>例題 5</strong><p>濃度10%の食塩水200gに水を加え、濃度を8%以下にするには、水を何g以上加えればよいですか。</p><p>加える水を <math><mi>x</mi></math> g とすると、食塩は20gのままです。</p><math display="block"><mfrac><mn>20</mn><mrow><mn>200</mn><mo>+</mo><mi>x</mi></mrow></mfrac><mo>≦</mo><mfrac><mn>8</mn><mn>100</mn></mfrac></math><p>分母は正なので、両辺に100(200+x)をかけると、</p><math display="block"><mn>2000</mn><mo>≦</mo><mn>8</mn><mo>(</mo><mn>200</mn><mo>+</mo><mi>x</mi><mo>)</mo></math><math display="block"><mi>x</mi><mo>≧</mo><mn>50</mn></math><p>50g以上です。</p></div></section>
-<section class="card" id="simultaneous"><h2>2 条件を同時に満たす数</h2><p>文章題では、価格、個数、時間など複数の条件から連立不等式を立てることがあります。整数の条件も忘れないようにしましょう。</p><div class="example"><strong>例題 6</strong><p>ある整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span></div><p>したがって、<strong><span class="math-number">300</span>m以上走る</strong>必要があります。</p></div><h3>C 料金の比較</h3><div class="example"><strong>例題 <span class="math-number">3</span></strong><p>Aプランは基本料金<span class="math-number">500</span>円と<span class="math-number">1</span>回<span class="math-number">100</span>円、Bプランは基本料金<span class="math-number">200</span>円と<span class="math-number">1</span>回<span class="math-number">150</span>円です。Aプランの方が安くなるのは何回以上利用するときですか。</p><p>利用回数を <math><mi>x</mi></math> とすると、</p><math display="block"><mn>500</mn><mo>+</mo><mn>100</mn><mi>x</mi><mo>&lt;</mo><mn>200</mn><mo>+</mo><mn>150</mn><mi>x</mi></math><math display="block"><mn>300</mn><mo>&lt;</mo><mn>50</mn><mi>x</mi><mo>　</mo><mi>x</mi><mo>&gt;</mo><mn>6</mn></math><p>利用回数は整数なので、<span class="math-number">7</span>回以上です。<span class="math-number">6</span>回では同額になります。</p></div><h3>D 平均値の問題</h3><div class="example"><strong>例題 <span class="math-number">4</span></strong><p><span class="math-number">3</span>回のテストの得点は<span class="math-number">68</span>点、<span class="math-number">72</span>点、<span class="math-number">75</span>点です。<span class="math-number">4</span>回の平均を<span class="math-number">75</span>点以上にするには、<span class="math-number">4</span>回目に何点以上取ればよいですか。</p><math display="block"><mfrac><mrow><mn>68</mn><mo>+</mo><mn>72</mn><mo>+</mo><mn>75</mn><mo>+</mo><mi>x</mi></mrow><mn>4</mn></mfrac><mo>≧</mo><mn>75</mn></math><math display="block"><mi>x</mi><mo>≧</mo><mn>85</mn></math><p><span class="math-number">85</span>点以上です。</p></div><h3>E 濃度の問題</h3><div class="example"><strong>例題 <span class="math-number">5</span></strong><p>濃度<span class="math-number">10</span>%の食塩水<span class="math-number">200</span>gに水を加え、濃度を<span class="math-number">8</span>%以下にするには、水を何g以上加えればよいですか。</p><p>加える水を <math><mi>x</mi></math> g とすると、食塩は<span class="math-number">20</span>gのままです。</p><math display="block"><mfrac><mn>20</mn><mrow><mn>200</mn><mo>+</mo><mi>x</mi></mrow></mfrac><mo>≦</mo><mfrac><mn>8</mn><mn>100</mn></mfrac></math><p>分母は正なので、両辺に<span class="math-number">100</span>(<span class="math-number">200</span>+x)をかけると、</p><math display="block"><mn>2000</mn><mo>≦</mo><mn>8</mn><mo>(</mo><mn>200</mn><mo>+</mo><mi>x</mi><mo>)</mo></math><math display="block"><mi>x</mi><mo>≧</mo><mn>50</mn></math><p><span class="math-number">50</span>g以上です。</p></div></section>
+<section class="card" id="simultaneous"><h2><span class="math-number">2</span> 条件を同時に満たす数</h2><p>文章題では、価格、個数、時間など複数の条件から連立不等式を立てることがあります。整数の条件も忘れないようにしましょう。</p><div class="example"><strong>例題 <span class="math-number">6</span></strong><p>ある整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>n</mi>
-</math></span> は、3倍して5を加えると20以上、4倍して2を引くと30未満になります。このような整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span> は、<span class="math-number">3</span>倍して<span class="math-number">5</span>を加えると<span class="math-number">20</span>以上、<span class="math-number">4</span>倍して<span class="math-number">2</span>を引くと<span class="math-number">30</span>未満になります。このような整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>n</mi>
 </math></span> をすべて求めましょう。</p><div class="formula"><span class="math-render display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML">
 <mrow data-mjx-texclass="INNER">
@@ -236,8 +239,8 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 <mi>n</mi>
 <mo>&lt;</mo>
 <mn>8</mn>
-</math></span> を満たす整数は、<strong>5、6、7</strong> です。</p></div></section>
-<section class="card" id="practice"><h2 id="hs-practice">3 練習問題</h2><div class="exercise"><ol><li>1本180円の鉛筆を買い、包装代120円を払います。合計を1200円以内にするには最大何本買えますか。</li><li>整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span> を満たす整数は、<strong><span class="math-number">5</span>、<span class="math-number">6</span>、<span class="math-number">7</span></strong> です。</p></div></section>
+<section class="card" id="practice"><h2 id="hs-practice"><span class="math-number">3</span> 練習問題</h2><div class="exercise"><ol><li><span class="math-number">1</span>本<span class="math-number">180</span>円の鉛筆を買い、包装代<span class="math-number">120</span>円を払います。合計を<span class="math-number">1200</span>円以内にするには最大何本買えますか。</li><li>整数 <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>n</mi>
 </math></span> が <span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mn>2</mn>
@@ -266,7 +269,7 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 <mi>x</mi>
 <mo>≦</mo>
 <mn>6</mn>
-</math></span>。最大 <strong>6本</strong>。</li><li><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
+</math></span>。最大 <strong><span class="math-number">6</span>本</strong>。</li><li><span class="math-render inline"><math xmlns="http://www.w3.org/1998/Math/MathML">
 <mi>n</mi>
 <mo>&gt;</mo>
 <mn>3</mn>
@@ -274,7 +277,7 @@ main .example{background:#edf6ff!important;border-left-color:#75add7!important}m
 <mi>n</mi>
 <mo>≦</mo>
 <mn>6</mn>
-</math></span>。よって <strong>4、5、6</strong>。</li></ol></details></div></section>
+</math></span>。よって <strong><span class="math-number">4</span>、<span class="math-number">5</span>、<span class="math-number">6</span></strong>。</li></ol></details></div></section>
 <nav aria-label="授業一覧に戻る" class="lesson-standard-return"></nav>
 <section class="hs-study-panel" id="hs-summary">
 <h2>学習のまとめ</h2>
