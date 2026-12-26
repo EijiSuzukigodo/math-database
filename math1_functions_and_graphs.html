@@ -191,6 +191,14 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </style><style id="textbook-axis-and-interval-line-style">
 #md-standard-main svg .textbook-axis-arrow{fill:#000!important;stroke:none!important}
 #md-standard-main .interval-extension{fill:none;stroke:#24689c;stroke-width:1.5;stroke-dasharray:3 4;stroke-linecap:round;opacity:.75}
+</style><style id="linear-determination-style">
+#md-standard-main #linear-example7{margin-top:16px!important}
+#md-standard-main .linear-sign-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;align-items:start}
+#md-standard-main .linear-sign-split>div{min-width:0}
+#md-standard-main .linear-sign-split>div+div{border-left:1px dashed #aebfce;padding-left:16px}
+#md-standard-main #linear-example5 .eq,#md-standard-main #linear-example6 .eq,#md-standard-main #linear-example7 .eq{text-align:left!important}
+#md-standard-main #linear-example5 .eq mjx-container[display="true"],#md-standard-main #linear-example6 .eq mjx-container[display="true"],#md-standard-main #linear-example7 .eq mjx-container[display="true"]{text-align:left!important;padding-left:1em}
+@media(max-width:650px){#md-standard-main .linear-sign-split{grid-template-columns:minmax(0,1fr)}#md-standard-main .linear-sign-split>div+div{border-left:0;border-top:1px dashed #aebfce;padding:10px 0 0}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
@@ -343,13 +351,84 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="eq">\[-1\leqq y\leqq3\]</div>
 </div>
 </div>
+<h3 class="coordinate-subheading">1次関数の決定</h3>
+<div class="linear-example-pair">
+<div class="ex linear-lesson-example" id="linear-example5">
+<h3>例題5</h3>
+<p>関数 \(y=ax+b\) が、\(x=1\) のとき \(y=4\)、\(x=3\) のとき \(y=8\) となるように、定数 \(a,\ b\) の値を求めなさい。</p>
+<p><strong>解答</strong></p>
+<p>\(y=ax+b\) にそれぞれの \(x,\ y\) の値を代入すると、</p>
+<div class="eq">\[\begin{cases}
+a+b=4 &amp;\cdots ①\\
+3a+b=8 &amp;\cdots ②
+\end{cases}\]</div>
+<p>②－①より、</p>
+<div class="eq">\[2a=4,\qquad a=2\]</div>
+<p>①に代入すると、\(b=2\) です。</p>
+<p>したがって、</p>
+<div class="eq">\[a=2,\qquad b=2\]</div>
+<p>求める関数は \(y=2x+2\) です。</p>
+</div>
+<div class="ex linear-lesson-example" id="linear-example6">
+<h3>例題6</h3>
+<p>関数 \(y=ax+b\) のグラフが、\(2\) 点 \((-1,5),\ (2,-1)\) を通るように、定数 \(a,\ b\) の値を求めなさい。</p>
+<p><strong>解答</strong></p>
+<p>グラフが \(2\) 点を通るので、それぞれの座標を \(y=ax+b\) に代入すると、</p>
+<div class="eq">\[\begin{cases}
+-a+b=5 &amp;\cdots ①\\
+2a+b=-1 &amp;\cdots ②
+\end{cases}\]</div>
+<p>②－①より、</p>
+<div class="eq">\[3a=-6,\qquad a=-2\]</div>
+<p>①に代入すると、\(b=3\) です。</p>
+<p>したがって、</p>
+<div class="eq">\[a=-2,\qquad b=3\]</div>
+<p>求める直線の方程式は \(y=-2x+3\) です。</p>
+</div>
+</div>
+<div class="ex linear-lesson-example" id="linear-example7">
+<h3>例題7</h3>
+<p>関数 \(y=ax+b\) の定義域が \(-1\leqq x\leqq3\) のとき、値域が \(2\leqq y\leqq10\) となるように、定数 \(a,\ b\) の値を求めなさい。</p>
+<p>（1）\(a&gt;0\) の場合</p>
+<p>（2）\(a\) の符号を指定しない場合</p>
+<p><strong>解答</strong></p>
+<div class="linear-sign-split">
+<div>
+<p>（1）\(a&gt;0\) の場合</p>
+<p>グラフは右上がりなので、\(x=-1\) のとき \(y=2\)、\(x=3\) のとき \(y=10\) です。</p>
+<div class="eq">\[\begin{cases}
+-a+b=2 &amp;\cdots ①\\
+3a+b=10 &amp;\cdots ②
+\end{cases}\]</div>
+<p>②－①より、</p>
+<div class="eq">\[4a=8,\qquad a=2\]</div>
+<p>①に代入すると \(b=4\) です。</p>
+<div class="eq">\[a=2,\qquad b=4\]</div>
+</div>
+<div>
+<p>（2）\(a\) の符号を指定しない場合</p>
+<p>\(a&gt;0\) のときは（1）より、\(a=2,\ b=4\) です。</p>
+<p>\(a&lt;0\) のとき、グラフは右下がりなので、\(x=-1\) のとき \(y=10\)、\(x=3\) のとき \(y=2\) です。</p>
+<div class="eq">\[\begin{cases}
+-a+b=10 &amp;\cdots ①\\
+3a+b=2 &amp;\cdots ②
+\end{cases}\]</div>
+<p>②－①より、</p>
+<div class="eq">\[4a=-8,\qquad a=-2\]</div>
+<p>①に代入すると \(b=8\) です。</p>
+</div>
+</div>
+<p>また、\(a=0\) では \(y=b\) は一定となるため、指定された値域にはなりません。</p>
+<p>よって、（2）の答えは</p>
+<div class="eq">\[(a,b)=(2,4),\qquad (-2,8)\]</div>
+</div>
 </section>
 <section class="paper" id="maximum-minimum">
 <h2>4．最大値・最小値</h2>
 <p>関数の値域の中で、最も大きい値を<strong>最大値</strong>、最も小さい値を<strong>最小値</strong>といいます。</p>
 <p>最大値・最小値は、関数がその値を実際にとる場合に限って存在します。</p>
 <div class="endpoint-key"><span><i class="endpoint-included" aria-hidden="true"></i> 黒丸：その点を含みます。</span><span><i class="endpoint-excluded" aria-hidden="true"></i> 白丸：その点を含みません。</span></div>
-<div class="ex linear-lesson-example" id="max-min-example"><h3>例題5</h3>
+<div class="ex linear-lesson-example" id="max-min-example"><h3>例題8</h3>
 <p>関数 \(y=x+1\) について、定義域が次のとき、グラフをかき、値域、最大値・最小値を求めなさい。ただし、最大値または最小値が存在しない場合は「なし」と答えなさい。</p>
 <div class="maximum-problem-list">
 <div>（1）\(1\leqq x\leqq3\)</div><div>（2）\(1&lt;x\leqq3\)</div><div>（3）\(1\leqq x&lt;3\)</div><div>（4）\(1&lt;x&lt;3\)</div>
