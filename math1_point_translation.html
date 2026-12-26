@@ -112,6 +112,29 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 .pt-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:8px 0}
 .pt-next{display:inline-block;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:700;background:#e5f1fd;color:#175988}
 @media(max-width:640px){#md-standard-main .pt-demo,.pt-example-grid{grid-template-columns:1fr}.pt-controls{padding:12px}}
+</style><style id="point-translation-diagrams">
+#md-standard-main .pt-controls label{gap:12px;margin:12px 0 4px;align-items:center}
+#md-standard-main .pt-controls input{margin:0 0 5px}
+#md-standard-main .pt-controls .pt-inline-math{display:inline-block;margin:0 .12em}
+#md-standard-main .pt-controls output mjx-container,#md-standard-main .pt-current mjx-container{margin:0!important;font-size:100%!important}
+#md-standard-main .pt-controls output{min-width:2ch;text-align:right}
+#md-standard-main #pt-direction{display:block;margin-bottom:5px}
+#md-standard-main .pt-coordinate{white-space:normal}
+.pt-diag-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pt-static-diagram{margin:0;min-width:0}
+.pt-static-plot{position:relative;aspect-ratio:360/225;width:100%;max-width:390px;margin:auto}
+.pt-static-plot svg{display:block;width:100%;height:100%;border:0;background:transparent}
+.pt-diag-axis{stroke:#222;stroke-width:1.1;fill:none}
+.pt-diag-guide{stroke:#8393a0;stroke-width:.9;stroke-dasharray:4 4;fill:none}
+.pt-diag-arrow{stroke:#b76031;stroke-width:1.7;fill:none}
+.pt-diag-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(11px,2vw,15px);line-height:1.1;color:#24384b;pointer-events:none}
+#md-standard-main .pt-diag-label mjx-container{margin:0!important;font-size:100%!important}
+.pt-diag-y{transform:translate(-100%,-50%)}
+.pt-diag-original{color:#205eab}
+.pt-diag-moved{color:#bb3540}
+.pt-diag-motion{color:#a65b29}
+.pt-static-diagram figcaption{text-align:center;margin:5px 0 0;font-size:.9rem}
+@media(max-width:680px){.pt-diag-split{grid-template-columns:1fr;gap:10px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>点の平行移動</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header>
 <main class="lesson-standard-main" id="md-standard-main" data-hs-lesson="">
@@ -124,8 +147,8 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="pt-demo">
 <div class="pt-graph"><svg viewBox="0 0 420 420" role="img" id="pt-svg" aria-label="点Pを平行移動した点Pダッシュ"><defs><marker id="pt-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#bb6731"/></marker></defs><g class="pt-grid"><path d="M21 21V399 M21 399H399"/><path d="M48 21V399 M21 372H399"/><path d="M75 21V399 M21 345H399"/><path d="M102 21V399 M21 318H399"/><path d="M129 21V399 M21 291H399"/><path d="M156 21V399 M21 264H399"/><path d="M183 21V399 M21 237H399"/><path d="M237 21V399 M21 183H399"/><path d="M264 21V399 M21 156H399"/><path d="M291 21V399 M21 129H399"/><path d="M318 21V399 M21 102H399"/><path d="M345 21V399 M21 75H399"/><path d="M372 21V399 M21 48H399"/><path d="M399 21V399 M21 21H399"/></g><path class="pt-axis" d="M13 210H409 M210 409V13"/><path d="M409 210l-7 -3.5v7Z M210 13l-3.5 7h7Z" fill="#222"/><path id="pt-horizontal" stroke="#bb6731" fill="none" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)" d="M237 156H318"/><path id="pt-vertical" stroke="#bb6731" fill="none" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)" d="M318 156V183"/><circle id="pt-original" cx="237" cy="156" r="4" fill="#205eab"/><circle id="pt-moved" cx="318" cy="183" r="4" fill="#bb3540"/></svg><span class="pt-plot-label " style="left:11.428571428571429%;top:53.33333333333333%">\(-6\)</span><span class="pt-plot-label " style="left:24.285714285714285%;top:53.33333333333333%">\(-4\)</span><span class="pt-plot-label " style="left:37.14285714285714%;top:53.33333333333333%">\(-2\)</span><span class="pt-plot-label " style="left:62.857142857142854%;top:53.33333333333333%">\(2\)</span><span class="pt-plot-label " style="left:75.71428571428571%;top:53.33333333333333%">\(4\)</span><span class="pt-plot-label " style="left:88.57142857142857%;top:53.33333333333333%">\(6\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:88.57142857142857%">\(-6\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:75.71428571428571%">\(-4\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:62.857142857142854%">\(-2\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:37.14285714285714%">\(2\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:24.285714285714285%">\(4\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:11.428571428571429%">\(6\)</span><span class="pt-plot-label " style="left:97.14285714285714%;top:53.33333333333333%">\(x\)</span><span class="pt-plot-label " style="left:53.57142857142857%;top:3.333333333333333%">\(y\)</span><span class="pt-plot-label " style="left:47.38095238095238%;top:53.33333333333333%">\(O\)</span><span class="pt-plot-label pt-start" id="pt-start-label" style="left:54.76190476190476%;top:35.476190476190474%">\(P\)</span><span class="pt-plot-label pt-end" id="pt-end-label" style="left:77.61904761904762%;top:45.476190476190474%">\(P'\)</span></div>
 <div class="pt-controls"><p>点 \(P(1,2)\) を平行移動します。<br>スライダーを動かして、移動後の点を確認しましょう。</p>
-<label for="pt-p"><span>\(x\) 軸方向（\(p\)）</span><output id="pt-pv" for="pt-p">3</output></label><input id="pt-p" type="range" min="-5" max="5" step="1" value="3"/>
-<label for="pt-q"><span>\(y\) 軸方向（\(q\)）</span><output id="pt-qv" for="pt-q">−1</output></label><input id="pt-q" type="range" min="-5" max="5" step="1" value="-1"/>
+<label for="pt-p"><span><span class="pt-inline-math">\(x\)</span> 軸方向（<span class="pt-inline-math">\(p\)</span>）</span><output id="pt-pv" for="pt-p">3</output></label><input id="pt-p" type="range" min="-5" max="5" step="1" value="3"/>
+<label for="pt-q"><span><span class="pt-inline-math">\(y\)</span> 軸方向（<span class="pt-inline-math">\(q\)</span>）</span><output id="pt-qv" for="pt-q">−1</output></label><input id="pt-q" type="range" min="-5" max="5" step="1" value="-1"/>
 <div class="pt-current" aria-live="polite"><span id="pt-direction">右へ3、下へ1移動</span><span class="pt-coordinate">\(P(1,2)\)　\(\longrightarrow\)　<output id="pt-result">P′(4, 1)</output></span></div>
 <button type="button" class="pt-reset" id="pt-reset">初期値に戻す</button></div>
 </div>
@@ -134,9 +157,8 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="pt-example-grid"><div>（1）右へ \(3\)、上へ \(2\)</div><div>（2）左へ \(4\)、下へ \(1\)</div></div><p><strong>解答</strong></p><div class="pt-example-grid"><div>（1）\((2+3,-1+2)=(5,1)\)</div><div>（2）\((2-4,-1-1)=(-2,-2)\)</div></div></div>
 </section>
 <section class="paper" id="inverse-translation"><h2>2．平行移動の前の座標</h2>
-<p>点 \(P(a,b)\) を \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動した点の座標を \((A,B)\) とすると、</p>
-<div class="math">\[A=a+p,\qquad B=b+q\]</div><p>したがって、移動前の点の座標は</p><div class="math">\[a=A-p,\qquad b=B-q\]</div><p>となります。</p>
-<div class="example"><h3>例題2</h3><p>点 \(P\) を右へ \(2\)、下へ \(3\) 平行移動すると、点 \(P'(5,-1)\) になりました。点 \(P\) の座標を求めなさい。</p><p><strong>解答</strong></p><div class="math">\[P(5-2,-1+3)=P(3,2)\]</div></div>
+<div class="pt-diag-split"><div><p>点 \(P(a,b)\) を \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動した点を \(P'(A,B)\) とすると、</p><div class="math">\[A=a+p,\qquad B=b+q\]</div><p>したがって、移動前の点の座標は</p><div class="math">\[a=A-p,\qquad b=B-q\]</div><p>となります。</p></div><figure class="pt-static-diagram"><div class="pt-static-plot"><svg viewBox="0 0 360 225" role="img" aria-label="移動前の座標(a,b)と移動後(A,B)の関係。右へp、上へq"><defs><marker id="pt-general-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#b76031"/></marker></defs><path class="pt-diag-axis" d="M15 190H346 M50 218V11"/><path fill="#222" d="M346 190l-6 -3v6Z M50 11l-3 6h6Z"/><path class="pt-diag-guide" d="M50 130H130 V190 M50 42H265 V190"/><path class="pt-diag-arrow" marker-end="url(#pt-general-arrow)" d="M130 130H265"/><path class="pt-diag-arrow" marker-end="url(#pt-general-arrow)" d="M265 130V42"/><circle cx="130" cy="130" r="3.2" fill="#205eab"/><circle cx="265" cy="42" r="3.2" fill="#bb3540"/></svg><span class="pt-diag-label " style="left:95.833%;top:90.222%">\(x\)</span><span class="pt-diag-label " style="left:17.500%;top:5.333%">\(y\)</span><span class="pt-diag-label " style="left:10.556%;top:90.222%">\(O\)</span><span class="pt-diag-label " style="left:36.111%;top:91.111%">\(a\)</span><span class="pt-diag-label " style="left:73.611%;top:91.111%">\(A\)</span><span class="pt-diag-label pt-diag-y" style="left:11.111%;top:57.778%">\(b\)</span><span class="pt-diag-label pt-diag-y" style="left:11.111%;top:18.667%">\(B\)</span><span class="pt-diag-label pt-diag-original" style="left:33.333%;top:51.111%">\(P(a,b)\)</span><span class="pt-diag-label pt-diag-moved" style="left:74.722%;top:11.111%">\(P'(A,B)\)</span><span class="pt-diag-label pt-diag-motion" style="left:54.861%;top:52.000%">\(p\)</span><span class="pt-diag-label pt-diag-motion" style="left:79.167%;top:38.222%">\(q\)</span></div><figcaption>図は \(p>0,\ q>0\) の場合です。</figcaption></figure></div>
+<div class="example"><h3>例題2</h3><div class="pt-diag-split"><div><p>点 \(P\) を右へ \(2\)、下へ \(3\) 平行移動すると、点 \(P'(5,-1)\) になりました。点 \(P\) の座標を求めなさい。</p><p><strong>解答</strong></p><div class="math">\[P(5-2,-1+3)=P(3,2)\]</div></div><figure class="pt-static-diagram"><div class="pt-static-plot"><svg viewBox="0 0 360 225" role="img" aria-label="点(3,2)を右へ2、下へ3移動して(5,-1)にする図"><defs><marker id="pt-example-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" fill="#b76031"/></marker></defs><path class="pt-diag-axis" d="M15 150H346 M50 218V11"/><path fill="#222" d="M346 150l-6 -3v6Z M50 11l-3 6h6Z"/><path class="pt-diag-guide" d="M50 66H176 V150 M50 192H260 V150"/><path class="pt-diag-arrow" marker-end="url(#pt-example-arrow)" d="M176 66H260"/><path class="pt-diag-arrow" marker-end="url(#pt-example-arrow)" d="M260 66V192"/><circle cx="176" cy="66" r="3.2" fill="#205eab"/><circle cx="260" cy="192" r="3.2" fill="#bb3540"/></svg><span class="pt-diag-label " style="left:95.833%;top:72.444%">\(x\)</span><span class="pt-diag-label " style="left:17.500%;top:5.333%">\(y\)</span><span class="pt-diag-label " style="left:10.556%;top:72.444%">\(O\)</span><span class="pt-diag-label " style="left:48.889%;top:73.333%">\(3\)</span><span class="pt-diag-label " style="left:68.889%;top:73.333%">\(5\)</span><span class="pt-diag-label pt-diag-y" style="left:11.111%;top:29.333%">\(2\)</span><span class="pt-diag-label pt-diag-y" style="left:11.111%;top:85.333%">\(-1\)</span><span class="pt-diag-label pt-diag-original" style="left:46.111%;top:22.667%">\(P(3,2)\)</span><span class="pt-diag-label pt-diag-moved" style="left:73.333%;top:92.889%">\(P'(5,-1)\)</span><span class="pt-diag-label pt-diag-motion" style="left:60.556%;top:23.556%">\(+2\)</span><span class="pt-diag-label pt-diag-motion" style="left:77.778%;top:57.333%">\(-3\)</span></div></figure></div></div>
 </section>
 <section class="paper" id="graph-translation"><h2>3．点の平行移動とグラフ</h2>
 <p>関数のグラフは、その関数の式を満たす点の集まりです。グラフ上のすべての点を同じ方向に同じ距離だけ移動すると、グラフ全体が平行移動します。</p>
@@ -158,12 +180,14 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 (function(){
 const by=id=>document.getElementById(id),p=by('pt-p'),q=by('pt-q'),X=n=>210+27*n,Y=n=>210-27*n;
 const fmt=n=>String(n).replace('-', '−');
+function renderMath(el,tex,fallback){if(window.MathJax&&typeof MathJax.tex2chtml==='function'){try{el.replaceChildren(MathJax.tex2chtml(tex,{display:false}));return;}catch(e){}}el.textContent=fallback;}
 function place(el,x,y){el.style.left=(x/420*100)+'%';el.style.top=(y/420*100)+'%';}
 function update(){const u=Number(p.value),v=Number(q.value),a=1+u,b=2+v;
-by('pt-pv').textContent=fmt(u);by('pt-qv').textContent=fmt(v);
-const directions=[];if(u)directions.push((u>0?'右':'左')+'へ'+Math.abs(u));if(v)directions.push((v>0?'上':'下')+'へ'+Math.abs(v));
-by('pt-direction').textContent=directions.length?directions.join('、')+'移動':'移動なし';
-by('pt-result').textContent='P′('+fmt(a)+', '+fmt(b)+')';
+renderMath(by('pt-pv'),String(u),fmt(u));renderMath(by('pt-qv'),String(v),fmt(v));
+const directions=[];if(u)directions.push([u>0?'右':'左',Math.abs(u)]);if(v)directions.push([v>0?'上':'下',Math.abs(v)]);
+const dir=by('pt-direction');dir.replaceChildren();
+if(!directions.length)dir.textContent='移動なし';else{directions.forEach(([name,n],i)=>{if(i)dir.append('、');dir.append(name+'へ ');const number=document.createElement('span');number.className='pt-inline-math';renderMath(number,String(n),String(n));dir.append(number);});dir.append(' 移動');}
+renderMath(by('pt-result'),"P'("+a+","+b+")",'P′('+fmt(a)+', '+fmt(b)+')');
 const h=by('pt-horizontal'),w=by('pt-vertical'),dot=by('pt-moved');
 h.setAttribute('d','M'+X(1)+' '+Y(2)+'H'+X(a));h.style.display=u?'':'none';
 w.setAttribute('d','M'+X(a)+' '+Y(2)+'V'+Y(b));w.style.display=v?'':'none';
@@ -171,6 +195,6 @@ dot.setAttribute('cx',X(a));dot.setAttribute('cy',Y(b));
 place(by('pt-end-label'),X(a)+8,Y(b)+8);
 by('pt-svg').setAttribute('aria-label','点P(1,2)を平行移動した点Pダッシュ('+a+','+b+')');
 }
-p.addEventListener('input',update);q.addEventListener('input',update);by('pt-reset').addEventListener('click',()=>{p.value=3;q.value=-1;update();});update();
+p.addEventListener('input',update);q.addEventListener('input',update);by('pt-reset').addEventListener('click',()=>{p.value=3;q.value=-1;update();});update();window.addEventListener('load',()=>{if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(update).catch(()=>{});}else{update();}},{once:true});
 })();
 </script></body></html>
