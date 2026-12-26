@@ -244,6 +244,18 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .pairLab .pairSol table.caseValues{font-size:min(16px,4.8cqw)!important}
 #md-standard-main .pairLab .pairSol table.caseValues :is(th,td){font-size:inherit!important}
 }
+</style><style>
+#wordExt article{background:#ecf6ff;padding:16px;margin:16px 0;border-radius:12px}
+#md-standard-main #wordExt :is(h3,h4){margin:0 0 8px;padding:0;border:none;color:#145681}
+#wordExt .wgrid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:16px;align-items:start}
+#md-standard-main #wordExt p{margin:8px 0}
+#md-standard-main #wordExt aside{background:white;color:#203e58;position:static;width:auto;min-width:0;padding:12px;border:0;border-radius:9px;text-align:center}
+#md-standard-main #wordExt svg{display:block;width:100%!important;max-width:350px!important;height:auto!important;margin:auto;border:0}
+#wordExt input{display:block;width:100%;height:36px;accent-color:#176595}
+#wordExt button{font:inherit;padding:5px 14px;min-height:42px;border-radius:8px;border:1px solid #4788b3;color:#145681;background:white;cursor:pointer}
+#wordExt .wresult{padding:8px;background:#eff8ff;margin:4px 0 10px;border-radius:6px}
+#wordExt .wgrid>div{min-width:0}
+@media(max-width:700px){#wordExt .wgrid{grid-template-columns:1fr}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
@@ -453,7 +465,45 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>次に、右端を \(4\) に動かしてみましょう。今度は \(x=4\) で \(5\) をとるので、最大値があります。両端を含まない開区間にすると、どうなるでしょうか。</p>
 <details><summary>係数や頂点も動かして確かめる（閉区間）</summary><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></details></section>
 <section class="card"><details><summary>補足　長さが 2 の区間を動かす場合</summary><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></details></section>
-<section class="card"><h2 id="hs-practice">5．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
+<section class="card" id="wordExt"><h2>5．文章題</h2>
+<p>何を変えると、どの量が変わるでしょうか。変える量を \(x\) とおき、\(x\) のとり得る範囲を確かめてから式を作ります。</p>
+<article><h3>例題12　雨どいを流れる水の量</h3>
+<p>幅 \(40\,\mathrm{cm}\) の長い金属板の両端を同じ幅だけ直角に折り曲げ、断面が長方形の雨どいを作ります。水は雨どいの上端まで満たされ、平均の流速はどの形でも毎秒 \(50\,\mathrm{cm}\) とします。</p>
+<p>両端をそれぞれ何 \(\mathrm{cm}\) 折り曲げると、毎秒流れる水の量が最大になりますか。また、そのとき毎秒何 \(\mathrm{L}\) の水が流れますか。</p>
+<div class="wgrid"><div><div class="qans">解答</div>
+<p>折り曲げる幅を \(x\,\mathrm{cm}\) とすると、底の幅は \((40-2x)\,\mathrm{cm}\) です。高さも底の幅も正なので、\(0&lt;x&lt;20\) です。</p>
+<p>断面積を \(S\,\mathrm{cm}^2\) とすると、</p>
+\[\begin{aligned}S&=x(40-2x)\\&=-2x^2+40x\\&=-2(x-10)^2+200\end{aligned}\]
+<p>毎秒の流量は断面積と平均の流速の積です。流速が一定なので、断面積が最大になる \(x=10\) のときに流量も最大になります。</p>
+\[200\times50=10000\ (\mathrm{cm}^3/\mathrm{s})\]
+<p>したがって、両端をそれぞれ <strong>\(10\,\mathrm{cm}\)</strong> 折り曲げると、流量は最大で<strong>毎秒 \(10\,\mathrm{L}\)</strong> です。</p></div>
+<aside><h4>雨どいの断面</h4><svg viewBox="0 0 340 220" role="img" aria-label="左右を折り曲げた雨どいの高さと底の幅"></svg>
+<label>折り曲げる幅　<output></output><input type="range" min="0.5" max="19.5" step="0.5" value="6"></label><div class="wresult"></div><button type="button" value="10">最大のとき</button></aside></div></article>
+<article><h3>例題13　動く２点間の距離</h3>
+<p>点 \(B\) で直角に交わる２本の道 \(AB\)、\(BC\) があり、\(AB=BC=10\,\mathrm{m}\) です。点 \(P\) は \(A\) から \(B\) に向かって毎秒 \(1\,\mathrm{m}\)、点 \(Q\) は \(B\) から \(C\) に向かって毎秒 \(2\,\mathrm{m}\) の速さで同時に出発します。</p>
+<p>出発してから \(Q\) が \(C\) に着くまでに、２点間の距離 \(PQ\) が最小になるのは何秒後ですか。また、その最小値を求めなさい。</p>
+<div class="wgrid"><div><div class="qans">解答</div>
+<p>出発してから \(x\) 秒後を考えます。\(Q\) は \(10\div2=5\) 秒で \(C\) に着くので、\(0\leqq x\leqq5\) です。長さの単位を \(\mathrm{m}\) とすると、</p>
+\[PB=10-x,\qquad BQ=2x\]
+<p>三平方の定理より、</p>
+\[\begin{aligned}PQ^2&=(10-x)^2+(2x)^2\\&=5x^2-20x+100\\&=5(x-2)^2+80\end{aligned}\]
+<p>\(PQ\geqq0\) なので、\(PQ^2\) が最小になるとき、\(PQ\) も最小になります。</p>
+<p>したがって、<strong>出発してから \(2\) 秒後</strong>に、距離は最小値 <strong>\(4\sqrt5\,\mathrm{m}\)</strong> をとります。</p></div>
+<aside><h4>２点の位置と距離</h4><svg viewBox="0 0 340 274" role="img" aria-label="直角に交わる道を進む点Pと点Qを結んだ線分"></svg>
+<label>出発からの時間　<output></output><input type="range" min="0" max="5" step="0.1" value="3.5"></label><div class="wresult"></div><button type="button" value="2">最短のとき</button></aside></div></article>
+<article><h3>例題14　売上金額を最大にするには</h3>
+<p>文化祭で、ジュースを１杯 \(200\) 円で販売すると \(100\) 杯売れる見込みです。１杯の値段を \(10\) 円上げるごとに、売れる数は \(4\) 杯ずつ減ると予想しています。</p>
+<p>値段を \(200\) 円から \(450\) 円までの範囲で \(10\) 円刻みに決めます。売上金額が最大になる１杯の値段をすべて求めなさい。また、そのときの売上金額を求めなさい。</p>
+<div class="wgrid"><div><div class="qans">解答</div>
+<p>\(10\) 円ずつ \(x\) 回値上げすると、１杯の値段は \((200+10x)\) 円、売れる数は \((100-4x)\) 杯です。\(x\) は \(0\) 以上 \(25\) 以下の整数です。</p>
+<p>売上金額を \(y\) 円とすると、</p>
+\[\begin{aligned}y&=(200+10x)(100-4x)\\&=-40x^2+200x+20000\\&=-40\left(x-\frac52\right)^2+20250\end{aligned}\]
+<p>軸は \(x=2.5\) ですが、\(x\) は整数です。軸に最も近い整数 \(2\) と \(3\) を調べます。</p>
+\[\begin{aligned}x=2&:\quad220\times92=20240\\x=3&:\quad230\times88=20240\end{aligned}\]
+<p>したがって、１杯 <strong>\(220\) 円と \(230\) 円</strong> のどちらでも、売上金額は最大で <strong>\(20240\) 円</strong> です。</p></div>
+<aside><h4>売上金額の変化</h4><svg viewBox="0 0 340 230" role="img" aria-label="値上げ回数と売上金額の関係。頂点付近を拡大して整数の点を表示"></svg>
+<p>灰色の曲線は２次関数のグラフです。実際に選べるのは整数の点だけです。</p>
+<label>値上げの回数　<output></output><input type="range" min="0" max="25" step="1" value="0"></label><div class="wresult"></div><button type="button" value="2">220 円</button> <button type="button" value="3">230 円</button></aside></div></article></section><section class="card"><h2 id="hs-practice">6．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
 <p class="hs-exercise-question">問題1　\(y=-x^2+4x\)、\(0\leqq x\leqq5\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y=-(x-2)^2+4,\quad y(0)=0,\ y(2)=4,\ y(5)=-5\]</div>最大値 \(4\)（\(x=2\)）、最小値 \(-5\)（\(x=5\)）。</details>
 <p class="hs-exercise-question">問題2　\(y=(x+1)^2+2\)、\(1\leqq x\leqq3\)</p>
@@ -620,4 +670,32 @@ document.querySelectorAll('.pairLab').forEach(box=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeView()})
  window.addEventListener('resize',()=>{if(innerWidth<680)closeView()})
 })
-</script></body></html>
+</script><script>(function wordProblems(){
+document.querySelectorAll('#wordExt aside').forEach((box,i)=>{
+const slider=box.querySelector('input'),svg=box.querySelector('svg'),blue='#126699',red='#b93824',ink='#233e55',num=n=>String(+n.toFixed(3))
+const path=(d,c=ink,w=2)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`,dot=(x,y,c=blue,r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,txt=(x,y,t,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="15" fill="${c}">${t}</text>`
+function update(){
+let x=+slider.value,g='',v='',result=''
+if(i===0){
+let w=40-2*x,l=30+7*x,r=340-l,h=176-7*x
+g=path('M30 21H310',ink,3)+path(`M${l} 12v18 M${r} 12v18`,red)+txt(170,46,'板の幅 40 cm')+`<rect x="${l}" y="${h}" width="${7*w}" height="${7*x}" fill="#bce5fa"/>`+path(`M${l} ${h}V176H${r}V${h}`,blue,4)+txt(l-24,(h+176)/2+4,num(x),red)+txt(170,202,`底の幅 ${num(w)} cm`)
+v=num(x)+' cm';result=`断面積　${num(x*w)} cm²<br>毎秒の流量　${num(x*w/20)} L/s`
+}else if(i===1){
+let p=60+22*x,q=242-44*x
+g=`<path d="M${p} 242H280V${q}Z" fill="#e1f2fc"/>`+path('M60 242H280V22')+path(`M${p} 242L280 ${q}`,red,3)+dot(p,242)+dot(280,q)+txt(280,263,'B')+txt(44,247,'A')+txt(280,16,'C')+txt(p,225,'P',blue)+txt(300,q+5,'Q',blue)+txt(115,39,'PB = '+num(10-x)+' m')+txt(115,62,'BQ = '+num(2*x)+' m')
+if(x>=.3)g+=path('M267 242V229H280',ink,1)
+v=num(x)+' 秒';let d=(10-x)**2+4*x*x;result=`PQ² = ${num(d)} m²<br>PQ ${Number.isInteger(Math.sqrt(d))?'=':'≒'} ${num(Math.sqrt(d))} m`
+}else{
+const y=t=>(200+10*t)*(100-4*t),X=t=>40+t*10.8,Y=t=>99-y(t)*.0038,Z=t=>155+(20250-y(t))*.18
+g=txt(170,15,'全体（0 ～ 25 回）')+path('M40 21V99H316',ink,1)+path(`M40 ${Y(0)} Q175 ${99-22500*.0038} 310 99`,'#99b1c2')
+for(let j=0;j<=25;j++)g+=dot(X(j),Y(j),blue,2.2)
+g+=dot(X(x),Y(x),red,4.5)+txt(170,131,'頂点付近の拡大')+path('M170 139V206','#9e8abc',1)+path('M40 200Q170 110 300 200','#99b1c2')
+for(let j=0;j<=5;j++)g+=dot(40+52*j,Z(j),j===x?red:blue,j===x?5:3.8)+txt(40+52*j,222,j)
+v=x+' 回';result=`${200+10*x} 円 × ${100-4*x} 杯<br>売上金額　${y(x).toLocaleString('ja-JP')} 円`
+}
+svg.innerHTML=g;box.querySelector('output').textContent=v;box.querySelector('.wresult').innerHTML=result
+}
+slider.addEventListener('input',update)
+box.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.value;update()});update()
+})
+})();</script></body></html>
