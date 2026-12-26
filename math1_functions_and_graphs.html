@@ -96,6 +96,18 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .function-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 16px}
 #md-standard-main .function-value-grid>div{display:flex;gap:6px;align-items:flex-start;min-width:0;overflow-x:auto;padding:3px 0}
 @media(max-width:660px){#md-standard-main .function-value-grid{grid-template-columns:minmax(0,1fr)}}
+</style><style id="domain-range-style">
+#md-standard-main .domain-value-table-wrap{overflow-x:auto;margin:12px 0}
+#md-standard-main .domain-value-table{border-collapse:collapse;width:100%;max-width:680px;table-layout:fixed;background:#fff}
+#md-standard-main .domain-value-table th,#md-standard-main .domain-value-table td{border:1px solid #c5d6e3;padding:10px 6px;text-align:center!important;white-space:nowrap}
+#md-standard-main .domain-value-table th{width:24%;font-weight:400}
+#md-standard-main .domain-value-table .domain-values th{background:#e7f3ff;color:#245b86}
+#md-standard-main .domain-value-table .range-values th{background:#fff0dd;color:#86551c}
+#md-standard-main .domain-range-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:680px;margin:14px 0}
+#md-standard-main .domain-range-result>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 16px;padding:10px;border-radius:8px}
+#md-standard-main .domain-result{background:#e7f3ff;color:#245b86}
+#md-standard-main .range-result{background:#fff0dd;color:#86551c}
+@media(max-width:520px){#md-standard-main .domain-value-table th,#md-standard-main .domain-value-table td{padding:7px 3px}#md-standard-main .domain-range-result{gap:7px}#md-standard-main .domain-range-result>div{gap:4px 8px;padding:8px 5px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
@@ -125,7 +137,24 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="ex"><h3>例題2　高度と気温</h3><p>地上の気温が20℃で、高度が100m増すごとに0.6℃下がるとします。高度 \(x\) kmでの気温を \(y\) ℃とすると、</p><div class="eq">\[y=20-6x\qquad(0\leqq x\leqq10)\]</div><p>高度5kmでは \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p></div>
 </section>
 <section class="paper">
-<h2 id="range">2. 定義域・値域</h2><p>\(x\) が動く範囲を<strong>定義域</strong>、それに対応する \(y\) の値の範囲を<strong>値域</strong>といいます。</p><div class="ex"><h3>例題3　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
+<h2 id="range">2. 定義域・値域</h2>
+<p>関数 \(y=f(x)\) において、変数 \(x\) がとることのできる値全体の集合を<strong>定義域</strong>といいます。</p>
+<p>\(x\) が定義域内のすべての値をとるとき、それに対応して \(y=f(x)\) が実際にとる値全体の集合を<strong>値域</strong>といいます。</p>
+<h3>具体例</h3>
+<p>関数 \(y=2x+1\) について、\(x\) の範囲を \(0\leqq x\leqq3\) とします。</p>
+<p>このとき、\(x\) の値と、それに対応する \(y\) の値の一部を表にすると、次のようになります。</p>
+<div class="domain-value-table-wrap"><table class="domain-value-table" aria-label="関数 y=2x+1 の値の対応">
+<tbody>
+<tr class="domain-values"><th scope="row">\(x\)</th><td>\(0\)</td><td>\(\dfrac12\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td></tr>
+<tr class="range-values"><th scope="row">\(y=2x+1\)</th><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(7\)</td></tr>
+</tbody></table></div>
+<p>\(x\) が \(0\) から \(3\) までのすべての実数をとると、\(y\) は \(1\) から \(7\) までのすべての実数をとります。</p>
+<div class="domain-range-result">
+<div class="domain-result"><strong>定義域</strong><span>\(0\leqq x\leqq3\)</span></div>
+<div class="range-result"><strong>値域</strong><span>\(1\leqq y\leqq7\)</span></div>
+</div>
+<p>定義域は \(x\) のとりうる値の範囲であり、値域はその定義域に対応する \(y\) の値の範囲です。</p>
+<div class="ex"><h3>例題3　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
 <div class="ex"><h3>例題4　1次関数の値域</h3><p>\(y=2x-1\)、\(-1\leqq x\leqq3\) のとき、\(x\) が増えると \(y\) も増えます。</p><div class="eq">\[y(-1)=-3,\qquad y(3)=5\quad\Longrightarrow\quad-3\leqq y\leqq5\]</div></div>
 </section>
 <section class="paper">
