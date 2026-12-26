@@ -105,7 +105,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 @media(max-width:640px){#md-standard-main .qpair{grid-template-columns:1fr}}
 </style><style>
 #md-standard-main #hs-examples>div{display:flow-root}
-#md-standard-main svg.qmini{float:right;width:36%!important;max-width:156px!important;height:auto!important;margin:0 0 6px 6px;background:white;border:0;border-radius:6px}
+#md-standard-main svg.qmini{float:right;width:36%!important;max-width:156px!important;height:auto!important;margin:1cm 0 6px 6px;background:white;border:0;border-radius:6px}
 #md-standard-main .qrule .qdiagram{position:relative;padding:0;background:white;min-width:0;font-size:inherit}
 #md-standard-main .qdiagram>span{position:absolute;transform:translate(-50%,-50%);font-size:inherit!important;font-weight:400;line-height:1;white-space:nowrap}
 #md-standard-main .qdiagram mjx-container{margin:0!important}
@@ -123,7 +123,15 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .casefig span{position:absolute;transform:translate(-50%,-50%);line-height:1}
 @media(min-width:641px){#md-standard-main .qcases+.casebox .casefig{float:right;width:40%;margin:0 0 0 14px}}
 @media(max-width:640px){#md-standard-main .qcases{grid-template-columns:1fr}}
-</style><style>#md-standard-main .qsolution{display:flow-root}#md-standard-main .qsolution .qans{margin-top:0}#md-standard-main .qsolution p{margin-top:4px}</style></head><body>
+</style><style>#md-standard-main .qsolution{display:flow-root}#md-standard-main .qsolution .qans{margin-top:0}#md-standard-main .qsolution p{margin-top:4px}</style><style>
+#intervalLab{background:#eef7ff;border-radius:12px;padding:14px;color:#163c59}
+#intervalLab .itools{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#intervalLab :is(select,button){font:inherit;color:#154e79;border:1px solid #89acc8;border-radius:8px;padding:6px;background:white;max-width:100%}
+#intervalLab .iranges{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:10px 0}
+#intervalLab input{display:block;width:100%;margin:0;height:32px;accent-color:#176ba7}
+#intervalLab :is(output,b,#imax,#imin){font-family:"Times New Roman","Hiragino Sans",sans-serif;font-size:inherit}
+#md-standard-main #igraph{width:100%!important;height:auto!important;display:block;background:white;margin:8px auto;border-radius:8px;text-anchor:middle;font:20px "Times New Roman",serif;fill:#203951}
+</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
 <section class="card"><h2 id="hs-explanation">1．最大値・最小値の基本</h2>
@@ -150,32 +158,32 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
  <circle cx="205" cy="213" r="4" fill="#14293d"/>
  <rect x="8" y="12" width="60" height="29" fill="#e6f4ff" stroke="#5085a6"/>
  
- </svg><svg aria-hidden="true" class="qarrow" style="left:3mm" viewBox="0 0 360 280"><g transform="translate(121 177) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><svg aria-hidden="true" class="qarrow" style="left:-3mm" viewBox="0 0 360 280"><g transform="translate(289 177) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><span style="left:10.56%;top:9.64%;color:#172e43">\(a &gt; 0\)</span><span style="left:95.00%;top:55.71%;color:#172e43">\(x\)</span><span style="left:29.44%;top:5.36%;color:#172e43">\(y\)</span><span style="left:21.11%;top:55.71%;color:#172e43">\(O\)</span><span style="left:56.94%;top:43.93%;color:#172e43">\(p\)</span><span style="left:21.11%;top:76.07%;color:#172e43">\(q\)</span><span style="left:56.94%;top:84.64%;color:#145fa6">最小</span><span style="left:calc(32.78% + 3mm);top:75.36%;color:#145fa6">減少</span><span style="left:calc(87.50% - 3mm);top:75.36%;color:#b63920">増加</span></div><div class="qdiagram"><svg class="qplot" viewBox="0 0 360 280" role="img" aria-label="上に凸、増加から減少に変わる頂点で最大">
+ </svg><svg aria-hidden="true" class="qarrow" style="left:3mm" viewBox="0 0 360 280"><g transform="translate(121 177) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><svg aria-hidden="true" class="qarrow" style="left:-3mm" viewBox="0 0 360 280"><g transform="translate(289 177) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><span style="left:10.56%;top:calc(9.64% - 1mm);color:#172e43">\(a &gt; 0\)</span><span style="left:95.00%;top:55.71%;color:#172e43">\(x\)</span><span style="left:29.44%;top:5.36%;color:#172e43">\(y\)</span><span style="left:21.11%;top:55.71%;color:#172e43">\(O\)</span><span style="left:56.94%;top:43.93%;color:#172e43">\(p\)</span><span style="left:21.11%;top:76.07%;color:#172e43">\(q\)</span><span style="left:56.94%;top:84.64%;color:#145fa6">最小</span><span style="left:calc(32.78% + 3mm);top:75.36%;color:#145fa6">減少</span><span style="left:calc(87.50% - 3mm);top:75.36%;color:#b63920">増加</span></div><div class="qdiagram"><svg class="qplot" viewBox="0 0 360 280" role="img" aria-label="上に凸、増加から減少に変わる頂点で最大">
  <path d="M12 140H347M91 268V12" stroke="#263441" fill="none"/><path fill="#263441" d="M347 140l-10 -4v8Z M91 12l-4 10h8Z"/>
  <path d="M91 67H205V140" stroke="#556779" stroke-dasharray="5 4" fill="none"/>
  <path d="M80 13 Q205 413 330 13" transform="translate(0 280) scale(1 -1)" fill="none" stroke="#172e43" stroke-width="2.6"/>
  <circle cx="205" cy="67" r="4" fill="#14293d"/>
  <rect x="8" y="12" width="60" height="29" fill="#e6f4ff" stroke="#5085a6"/>
  
- </svg><svg aria-hidden="true" class="qarrow" style="left:3mm" viewBox="0 0 360 280"><g transform="translate(121 103) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><svg aria-hidden="true" class="qarrow" style="left:-3mm" viewBox="0 0 360 280"><g transform="translate(289 103) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><span style="left:10.56%;top:9.64%;color:#172e43">\(a &lt; 0\)</span><span style="left:95.00%;top:55.71%;color:#172e43">\(x\)</span><span style="left:29.44%;top:5.36%;color:#172e43">\(y\)</span><span style="left:21.11%;top:55.71%;color:#172e43">\(O\)</span><span style="left:56.94%;top:55.71%;color:#172e43">\(p\)</span><span style="left:21.11%;top:23.93%;color:#172e43">\(q\)</span><span style="left:56.94%;top:15.36%;color:#b63920">最大</span><span style="left:calc(32.78% + 3mm);top:25.00%;color:#b63920">増加</span><span style="left:calc(87.50% - 3mm);top:25.00%;color:#145fa6">減少</span></div></div></div></section>
+ </svg><svg aria-hidden="true" class="qarrow" style="left:3mm" viewBox="0 0 360 280"><g transform="translate(121 103) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><svg aria-hidden="true" class="qarrow" style="left:-3mm" viewBox="0 0 360 280"><g transform="translate(289 103) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g></svg><span style="left:10.56%;top:calc(9.64% - 1mm);color:#172e43">\(a &lt; 0\)</span><span style="left:95.00%;top:55.71%;color:#172e43">\(x\)</span><span style="left:29.44%;top:5.36%;color:#172e43">\(y\)</span><span style="left:21.11%;top:55.71%;color:#172e43">\(O\)</span><span style="left:56.94%;top:55.71%;color:#172e43">\(p\)</span><span style="left:21.11%;top:23.93%;color:#172e43">\(q\)</span><span style="left:56.94%;top:15.36%;color:#b63920">最大</span><span style="left:calc(32.78% + 3mm);top:25.00%;color:#b63920">増加</span><span style="left:calc(87.50% - 3mm);top:25.00%;color:#145fa6">減少</span></div></div></div></section>
 <section class="card"><h2>2．定義域に制限がある場合の最大・最小</h2>
 <p>２次関数 \(y=f(x)=(x-1)^2-4\) について、次の各定義域で最大値・最小値を求めなさい。</p>
-<p>青い太線は定義域に対応する部分です。軸 \(x=1\) に最も近い点で最小に、最も遠い点で最大になります。</p><div class="qcases"><div class="casebox"><h3>例題3　\(-2\leqq x\leqq 0\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="-2から0までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
+<p>青い太線は定義域に対応する部分です。軸 \(x=1\) に最も近い点で最小に、最も遠い点で最大になります。</p><div class="qcases"><div class="casebox"><h3>例題3　定義域　\(-2\leqq x\leqq 0\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="-2から0までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
 <path d="M145 13V178 M28 105V35 H106 M106 105V147 H106" fill="none" stroke="#8598ad" stroke-dasharray="4 4"/>
 <path d="M18.25 13.125 Q145 308.875 271.75 13.125" stroke="#a7b9ca" stroke-width="2" fill="none"/>
 <path d="M28 35 Q67 119 106 147" fill="none" stroke="#1966a4" stroke-width="4"/>
 <circle cx="28" cy="35" r="4.5" fill="#b63920"/><circle cx="106" cy="147" r="4.5" fill="#145fa6"/></svg>
-<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:9.655172413793103%;top:60%">\(-2\)</span></div><div class="qans">解答</div><div>\(f(-2)=5\)， \(f(0)=-3\)</div><div>\(x=0\) で <strong>最小値 \(-3\)</strong>（右端）</div><div>\(x=-2\) で <strong>最大値 \(5\)</strong>（左端）</div></div><div class="casebox"><h3>例題4　\(-2\leqq x\leqq 2\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="-2から2までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
+<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:9.655172413793103%;top:60%">\(-2\)</span></div><div class="qans">解答</div><div>\(f(-2)=5\)， \(f(0)=-3\)</div><div>\(x=0\) で <strong>最小値 \(-3\)</strong>（右端）</div><div>\(x=-2\) で <strong>最大値 \(5\)</strong>（左端）</div></div><div class="casebox"><h3>例題4　定義域　\(-2\leqq x\leqq 2\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="-2から2までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
 <path d="M145 13V178 M28 105V35 H106 M145 105V161 H106 M184 105V147 H106" fill="none" stroke="#8598ad" stroke-dasharray="4 4"/>
 <path d="M18.25 13.125 Q145 308.875 271.75 13.125" stroke="#a7b9ca" stroke-width="2" fill="none"/>
 <path d="M28 35 Q106 203 184 147" fill="none" stroke="#1966a4" stroke-width="4"/>
 <circle cx="28" cy="35" r="4.5" fill="#b63920"/><circle cx="145" cy="161" r="4.5" fill="#145fa6"/><circle cx="184" cy="147" r="4.5" fill="#243c55"/></svg>
-<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:9.655172413793103%;top:60%">\(-2\)</span><span style="left:63.44827586206897%;top:45%">\(2\)</span></div><div class="qans">解答</div><div>\(f(-2)=5\)， \(f(1)=-4\)， \(f(2)=-3\)</div><div>\(x=1\) で <strong>最小値 \(-4\)</strong>（頂点）</div><div>\(x=-2\) で <strong>最大値 \(5\)</strong>（左端）</div></div><div class="casebox"><h3>例題5　\(0\leqq x\leqq 4\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="0から4までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
+<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:9.655172413793103%;top:60%">\(-2\)</span><span style="left:63.44827586206897%;top:45%">\(2\)</span></div><div class="qans">解答</div><div>\(f(-2)=5\)， \(f(1)=-4\)， \(f(2)=-3\)</div><div>\(x=1\) で <strong>最小値 \(-4\)</strong>（頂点）</div><div>\(x=-2\) で <strong>最大値 \(5\)</strong>（左端）</div></div><div class="casebox"><h3>例題5　定義域　\(0\leqq x\leqq 4\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="0から4までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
 <path d="M145 13V178 M106 105V147 H106 M145 105V161 H106 M262 105V35 H106" fill="none" stroke="#8598ad" stroke-dasharray="4 4"/>
 <path d="M18.25 13.125 Q145 308.875 271.75 13.125" stroke="#a7b9ca" stroke-width="2" fill="none"/>
 <path d="M106 147 Q184 203 262 35" fill="none" stroke="#1966a4" stroke-width="4"/>
 <circle cx="106" cy="147" r="4.5" fill="#243c55"/><circle cx="145" cy="161" r="4.5" fill="#145fa6"/><circle cx="262" cy="35" r="4.5" fill="#b63920"/></svg>
-<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:90.3448275862069%;top:60%">\(4\)</span></div><div class="qans">解答</div><div>\(f(0)=-3\)， \(f(1)=-4\)， \(f(4)=5\)</div><div>\(x=1\) で <strong>最小値 \(-4\)</strong>（頂点）</div><div>\(x=4\) で <strong>最大値 \(5\)</strong>（右端）</div></div><div class="casebox"><h3>例題6　\(2\leqq x\leqq 4\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="2から4までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
+<span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:90.3448275862069%;top:60%">\(4\)</span></div><div class="qans">解答</div><div>\(f(0)=-3\)， \(f(1)=-4\)， \(f(4)=5\)</div><div>\(x=1\) で <strong>最小値 \(-4\)</strong>（頂点）</div><div>\(x=4\) で <strong>最大値 \(5\)</strong>（右端）</div></div><div class="casebox"><h3>例題6　定義域　\(2\leqq x\leqq 4\)</h3><div class="casefig"><svg viewBox="0 0 290 200" role="img" aria-label="2から4までの放物線"><path d="M6 105H283 M106 184V8" stroke="#394858"/><path fill="#394858" d="M283 105l-7 -3v6Z M106 8l-3 7h6Z"/>
 <path d="M145 13V178 M184 105V147 H106 M262 105V35 H106" fill="none" stroke="#8598ad" stroke-dasharray="4 4"/>
 <path d="M18.25 13.125 Q145 308.875 271.75 13.125" stroke="#a7b9ca" stroke-width="2" fill="none"/>
 <path d="M184 147 Q223 119 262 35" fill="none" stroke="#1966a4" stroke-width="4"/>
@@ -186,7 +194,21 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <path d="M67 105 Q145 217 223 105" fill="none" stroke="#1966a4" stroke-width="4"/>
 <circle cx="67" cy="105" r="4.5" fill="#b63920"/><circle cx="145" cy="161" r="4.5" fill="#145fa6"/><circle cx="223" cy="105" r="4.5" fill="#b63920"/></svg>
 <span style="left:95.86206896551724%;top:59.5%">\(x\)</span><span style="left:41.03448275862069%;top:7%">\(y\)</span><span style="left:32.41379310344828%;top:58.5%">\(O\)</span><span style="left:50%;top:46%">\(1\)</span><span style="left:23.10344827586207%;top:45%">\(-1\)</span><span style="left:76.89655172413794%;top:45%">\(3\)</span></div><div class="qans">解答</div><div>\(f(-1)=0\)， \(f(1)=-4\)， \(f(3)=0\)</div><div>\(x=1\) で <strong>最小値 \(-4\)</strong>（頂点）</div><div>\(x=-1,\ 3\) で <strong>最大値 \(0\)</strong>（両端）</div></div></section>
-<section class="card"><h2>3．動くグラフで確かめる</h2><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></section>
+<section class="card"><h2>3．動くグラフで確かめる</h2>
+<p>２次関数 \(y=(x-1)^2-4\) の定義域を変えて、最大値・最小値を調べます。青い太線が定義域に対応する部分です。</p>
+<div id="intervalLab">
+<div class="itools"><label>区間の種類　<select id="ik">
+<option value="11">閉区間（両端を含む）</option>
+<option value="01">半開区間（右端だけを含む）</option>
+<option value="10">半開区間（左端だけを含む）</option>
+<option value="00">開区間（両端を含まない）</option></select></label><button type="button" id="ireset">初期化</button></div>
+<div class="iranges"><label>左端　<output id="ilv"></output><input id="il" type="range" min="-2" max="3.5" step="0.5" value="-2"></label><label>右端　<output id="irv"></output><input id="ir" type="range" min="-1.5" max="4" step="0.5" value="2"></label></div>
+<div class="itools"><span>定義域　<b id="idomain"></b></span><span>● 端点を含む　○ 端点を含まない</span></div>
+<svg id="igraph" viewBox="0 0 698 296" role="img" aria-label="放物線とその下の定義域。白丸は含まない端点を表します。"></svg>
+<div aria-live="polite"><div>最大値　<span id="imax"></span></div><div>最小値　<span id="imin"></span></div></div></div>
+<p>まず、左端を \(-2\)、右端を \(2\) にしたまま、左端を含まない半開区間に変えてみましょう。\(x=-2\) での値 \(5\) はとれなくなり、最大値はありません。</p>
+<p>次に、右端を \(4\) に動かしてみましょう。今度は \(x=4\) で \(5\) をとるので、最大値があります。両端を含まない開区間にすると、どうなるでしょうか。</p>
+<details><summary>係数や頂点も動かして確かめる（閉区間）</summary><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></details></section>
 <section class="card"><h2>4．定義域が文字で動く場合</h2><h3>例題7</h3><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></section>
 <section class="card"><h2 id="hs-practice">5．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
 <p class="hs-exercise-question">問題1　\(y=-x^2+4x\)、\(0\leqq x\leqq5\)</p>
@@ -205,5 +227,32 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 function update(){let a=+$('a').value;if(a===0){a=.5;$('a').value='.5'}let p=+$('p').value,l=+$('l').value,r=+$('r').value;if(l>r){[l,r]=[r,l];$('l').value=l;$('r').value=r}for(let [id,val] of [['av',a],['pv',p],['lv',l],['rv',r]])$(id).textContent=fmt(val);let fn=x=>a*(x-p)**2,pts=[{x:l,y:fn(l)},{x:r,y:fn(r)}];if(p>=l&&p<=r)pts.push({x:p,y:0});let min=Math.min(...pts.map(v=>v.y)),max=Math.max(...pts.map(v=>v.y));draw($('drawing'),fn,l,r,p,14);$('result').textContent=`y = ${fmt(a)}(x − ${fmt(p)})²、${fmt(l)} ≦ x ≦ ${fmt(r)}。最大値 ${fmt(max)}（x = ${pts.filter(v=>Math.abs(v.y-max)<1e-8).map(v=>fmt(v.x)).join('、')}）、最小値 ${fmt(min)}（x = ${pts.filter(v=>Math.abs(v.y-min)<1e-8).map(v=>fmt(v.x)).join('、')}）`}
 function updateT(){let t=+$('t').value;$('tv').textContent=fmt(t);let fn=x=>(x-1)**2,l=t,r=t+2;draw($('moving'),fn,l,r,1,15);let vals=[{x:l,y:fn(l)},{x:r,y:fn(r)}];if(l<=1&&1<=r)vals.push({x:1,y:0});let min=Math.min(...vals.map(v=>v.y)),max=Math.max(...vals.map(v=>v.y));$('tresult').textContent=`定義域 ${fmt(l)} ≦ x ≦ ${fmt(r)}：最大値 ${fmt(max)}、最小値 ${fmt(min)}。`}
 for(let id of ['a','p','l','r'])$(id).addEventListener('input',update);$('t').addEventListener('input',updateT);update();updateT()})();
-</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script>(function interval(){
+const el=id=>document.getElementById(id),num=x=>String(x).replace('-','−'),f=x=>(x-1)**2-4,X=x=>270+79*x,Y=y=>151-21*y
+const left=el('il'),right=el('ir'),kind=el('ik')
+function render(e){
+if(+left.value>=+right.value){if(e&&e.target===left)left.value=+right.value-.5;else right.value=+left.value+.5}
+const l=+left.value,r=+right.value,A=kind.value[0]==='1',B=kind.value[1]==='1'
+el('ilv').textContent=num(l);el('irv').textContent=num(r)
+el('idomain').textContent=`${num(l)} ${A?'≦':'<'} x ${B?'≦':'<'} ${num(r)}`
+const pts=[[l,A],[r,B]]
+if(l<1&&1<r)pts.push([1,true])
+function answer(op){
+const value=op(...pts.map(([x])=>f(x))),xs=pts.filter(([x,included])=>included&&f(x)===value).map(([x])=>num(x))
+return xs.length?`${num(value)}（x = ${xs.join('，')}）`:`なし（${num(value)} に限りなく近づきますが、その値はとりません）`
+}
+el('imax').textContent=answer(Math.max);el('imin').textContent=answer(Math.min)
+const curve=(a,b)=>`M${X(a)} ${Y(f(a))} Q${(X(a)+X(b))/2} ${Y((a-1)*(b-1)-4)} ${X(b)} ${Y(f(b))}`
+let g=`<path d="M17 151H678M270 268V8" stroke="#405872"/><path fill="#405872" d="M678 151l-9 -4v8Z M270 8l-4 9h8Z"/><text x="681" y="174">x</text><text x="288" y="19">y</text><path d="${curve(-2.3,4.3)}" stroke="#bdccda" stroke-width="3" fill="none"/>`
+for(let x=-2;x<=4;x++)g+=`<path d="M${X(x)} 147v8" stroke="#405872"/><text x="${X(x)-(x===0?14:0)}" y="${x===-1||x===3?134:177}">${num(x)}</text>`
+for(let y of [-4,5])g+=`<text x="247" y="${Y(y)+5}">${num(y)}</text>`
+for(const x of [l,r])g+=`<path d="M${X(x)} 279V${Y(f(x))}" stroke="#7c94aa" stroke-dasharray="5 5"/>`
+g+=`<path d="${curve(l,r)} M${X(l)} 279H${X(r)}" stroke="#176ba7" stroke-width="5" fill="none"/>`
+for(const [x,on] of pts)for(const y of x===l||x===r?[Y(f(x)),279]:[Y(f(x))])g+=`<circle cx="${X(x)}" cy="${y}" r="6" stroke="#125887" stroke-width="3" fill="${on?'#142638':'white'}"/>`
+el('igraph').innerHTML=g
+}
+for(const input of [left,right,kind])input.addEventListener('input',render)
+el('ireset').onclick=()=>{left.value=-2;right.value=2;kind.value='11';render()}
+render()
+})();</script></body></html>
 
