@@ -292,6 +292,21 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .extMove :is(.extValue,output){font:inherit;color:#174a71}
 #md-standard-main .extMove .advNumbers{font-family:MJXZERO,MJXTEX,"Times New Roman",serif;font-weight:400;font-style:normal;margin-inline-start:.15em;white-space:nowrap}
 #md-standard-main .extMove mjx-container{font-size:100%!important;margin:0!important}
+</style><style>
+#md-standard-main .mathPlot{position:relative;max-width:340px;margin:auto;background:white;border-radius:8px}
+#md-standard-main .areaLab .mathPlot{max-width:300px}
+#md-standard-main .mathPos{position:absolute;line-height:1;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap}
+#md-standard-main .mathPos mjx-container{margin:0!important;font-size:100%!important}
+#md-standard-main .areaLab :is(output,.extValue){font:inherit}
+#md-standard-main .calcNum{font-family:MJXZERO,MJXTEX,"Times New Roman",serif;margin-left:.15em}
+.show18{align-items:center;margin-top:14px}
+.show18>.mathPlot{width:100%}
+.subLab{padding-top:12px;margin-top:12px;border-top:1px solid #aacbe2}
+.subLab .extCols>div{background:white;text-align:center;padding:8px;border-radius:9px}
+#md-standard-main .subLab .subPlay{min-width:7em;color:white;background:#145881}
+#md-standard-main .subPick[aria-pressed=true]{background:#cfebff;border-color:#18659d}
+.subRead{text-align:center;font-size:1.05em;padding:6px 0;color:#134a71}
+.subLab [hidden]{display:none!important}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
@@ -592,33 +607,39 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 \[PQ=2t+3-t^2\]
 <p>三角形 \(APQ,\ BPQ\) は底辺 \(PQ\) が共通で、高さの和は \((t+1)+(3-t)=4\) です。したがって、面積を \(S\) とすると、</p>
 \[\begin{aligned}S&amp;=\frac12\cdot PQ\cdot4\\&amp;=2(2t+3-t^2)\\&amp;=-2(t-1)^2+8\end{aligned}\]
-<p><strong>\(P(1,1)\) のとき、面積の最大値は \(8\)</strong> です。</p></div>
-<div class="areaLab"><svg viewBox="0 0 300 346" role="img" aria-label="三角形ABPを縦の線分PQで２つに分けた図"></svg><output></output><input type="range" aria-label="点Pのx座標" min="-0.95" max="2.95" step="0.05" value="2"><div class="extValue"></div><button type="button">面積が最大のとき</button></div></div></article>
+<p>\(P(1,1)\) のとき、面積の<strong>最大値</strong>は \(8\) です。</p></div>
+<div class="areaLab"><div class="mathPlot"><svg viewBox="0 0 300 346" role="img" aria-label="三角形ABPを縦の線分PQで２つに分けた図"></svg><span class="mathPos" style="left:93.66666666666667%;top:93.0635838150289%">\(x\)</span><span class="mathPos" style="left:30.333333333333332%;top:3.7572254335260116%">\(y\)</span><span class="mathPos" style="left:31%;top:92.48554913294798%">\(O\)</span><span class="mathPos" style="left:19.333333333333332%;top:79.76878612716763%">\(A\)</span><span class="mathPos" style="left:70.33333333333333%;top:10.693641618497109%">\(B\)</span><span class="mathPos" style="left:0%;top:0%">\(P\)</span><span class="mathPos" style="left:0%;top:0%">\(Q\)</span></div><output>\(t=\)<span class="calcNum"></span></output><input type="range" aria-label="点Pのx座標" min="-0.95" max="2.95" step="0.05" value="2"><div class="extValue">\(PQ=\)<span class="calcNum"></span>　面積 \(S=\)<span class="calcNum"></span></div><button type="button">面積が最大のとき</button></div></div></article>
 <article class="extArticle"><h3>例題17　２変数の式を１変数の式に直す</h3>
 <p>実数 \(x,\ y\) が \(x+2y=10\) を満たすとき、次の値と、そのときの \(x,\ y\) の値を求めなさい。</p>
 <p>（1）\(x^2+y^2\) の最小値　　（2）\(xy\) の最大値</p>
 <div class="qans">解答</div><p>\(x=10-2y\) を代入します。\(y\) のとり得る範囲は実数全体です。</p>
 <div class="extCols"><div><h4>（1）平方の和</h4>
 \[\begin{aligned}x^2+y^2&amp;=(10-2y)^2+y^2\\&amp;=5y^2-40y+100\\&amp;=5(y-4)^2+20\end{aligned}\]
-<p>\(y=4\) のとき \(x=2\) なので、<strong>最小値は \(20\)</strong> です。</p></div>
+<p>\(y=4\) のとき \(x=2\) なので、<strong>最小値</strong>は \(20\) です。</p></div>
 <div><h4>（2）積</h4>
 \[\begin{aligned}xy&amp;=(10-2y)y\\&amp;=-2y^2+10y\\&amp;=-2\left(y-\frac52\right)^2+\frac{25}{2}\end{aligned}\]
-<p>\(y=\dfrac52\) のとき \(x=5\) なので、<strong>最大値は \(\dfrac{25}{2}\)</strong> です。</p></div></div></article>
+<p>\(y=\dfrac52\) のとき \(x=5\) なので、<strong>最大値</strong>は \(\dfrac{25}{2}\) です。</p></div></div></article>
 <article class="extArticle"><h3>例題18　２変数に範囲の制限がある場合</h3>
 <p>\(x+2y=10,\ x\geqq0,\ y\geqq0\) のとき、（1）\(x^2+y^2\)　（2）\(xy\) の最大値・最小値と、そのときの \(x,\ y\) の値を求めなさい。</p>
 <div class="qans">解答</div><p>\(x=10-2y\geqq0\) より \(y\leqq5\) です。\(y\geqq0\) と合わせると、<strong>\(0\leqq y\leqq5\)</strong> です。</p>
-<p>例題17の２つの頂点はどちらもこの区間内にあります。両端でも値を調べます。</p>
-<div class="extTable"><table><thead><tr><th>\(y\)</th><th>\(x\)</th><th>\(x^2+y^2\)</th><th>\(xy\)</th></tr></thead><tbody>
-<tr><td>\(0\)</td><td>\(10\)</td><td>\(100\)</td><td>\(0\)</td></tr>
-<tr><td>\(5\)</td><td>\(0\)</td><td>\(25\)</td><td>\(0\)</td></tr></tbody></table></div>
-<div class="extCols"><div><h4>（1）平方の和</h4><p>最大値 \(100\)（\(x=10,\ y=0\) のとき）</p><p>最小値 \(20\)（\(x=2,\ y=4\) のとき）</p></div>
-<div><h4>（2）積</h4><p>最大値 \(\dfrac{25}{2}\)（\(x=5,\ y=\dfrac52\) のとき）</p><p>最小値 \(0\)（\((x,y)=(10,0),(0,5)\) のとき）</p></div></div></article>
+<p>横軸を \(y\) として、例題17で求めた２次関数の頂点と両端の値を比べます。</p><div class="extCols show18"><div><h4>（1）平方の和</h4>\(x^2+y^2=5(y-4)^2+20\)<p>最大値 \(100\)（\(x=10,\ y=0\) のとき）</p><p>最小値 \(20\)（\(x=2,\ y=4\) のとき）</p></div>
+<div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="平方の和はyが0のとき最大、4のとき最小"><rect x="60" y="15" width="240" height="193" fill="#dff3ff"/><path d="M12 208H330M60 228V9" stroke="#304d64"/><path d="M60 173H252V208 M300 208V164.25H60" stroke="#7794ac" fill="none" stroke-dasharray="4 4"/>
+<path d="M60 33Q180 208 300 164.25" stroke="#17659b" stroke-width="2.7" fill="none"/>
+<circle cx="60" cy="33" r="4" fill="#be381e"/><circle cx="252" cy="173" r="4" fill="#145d9a"/><circle cx="300" cy="164.25" r="4" fill="#145d9a"/></svg>
+<span class="mathPos" style="left:95.29411764705883%;top:91.73553719008264%">\(y\)</span><span class="mathPos" style="left:29.11764705882353%;top:5.785123966942149%">\(x^2+y^2\)</span><span class="mathPos" style="left:13.529411764705882%;top:91.73553719008264%">\(O\)</span><span class="mathPos" style="left:74.11764705882354%;top:92.97520661157024%">\(4\)</span><span class="mathPos" style="left:88.23529411764706%;top:92.14876033057851%">\(5\)</span><span class="mathPos" style="left:10.294117647058824%;top:13.636363636363637%">\(100\)</span><span class="mathPos" style="left:10.588235294117647%;top:73.14049586776859%">\(20\)</span><span class="mathPos" style="left:92.6470588235294%;top:64.0495867768595%">\(25\)</span></div></div><div class="extCols show18"><div><h4>（2）積</h4>\(xy=-2\left(y-\frac52\right)^2+\frac{25}2\)<p>最大値 \(\dfrac{25}{2}\)（\(x=5,\ y=\dfrac52\) のとき）</p><p>最小値 \(0\)（\((x,y)=(10,0),(0,5)\) のとき）</p></div><div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="積はyが2.5のとき最大、両端で最小"><rect x="60" y="15" width="240" height="193" fill="#dff3ff"/><path d="M12 208H330M60 228V9" stroke="#304d64"/><path d="M60 45.5H180V208 M300 208V208H60" stroke="#7794ac" fill="none" stroke-dasharray="4 4"/>
+<path d="M60 208Q180 -117 300 208" stroke="#17659b" stroke-width="2.7" fill="none"/>
+<circle cx="60" cy="208" r="4" fill="#145d9a"/><circle cx="180" cy="45.5" r="4" fill="#be381e"/><circle cx="300" cy="208" r="4" fill="#145d9a"/></svg>
+<span class="mathPos" style="left:95.29411764705883%;top:91.73553719008264%">\(y\)</span><span class="mathPos" style="left:29.11764705882353%;top:5.785123966942149%">\(xy\)</span><span class="mathPos" style="left:13.529411764705882%;top:91.73553719008264%">\(O\)</span><span class="mathPos" style="left:52.94117647058823%;top:92.97520661157024%">\(\frac52\)</span><span class="mathPos" style="left:88.23529411764706%;top:92.14876033057851%">\(5\)</span><span class="mathPos" style="left:10.882352941176471%;top:18.801652892561982%">\(\frac{25}2\)</span></div></div></article>
 <article class="extArticle"><h3>例題19　複２次式の最大・最小</h3>
 <p>\(x\) が実数全体を動くとき、\(y=x^4-6x^2+5\) の最大値・最小値を求めなさい。</p>
 <div class="qans">解答</div><div class="extCols"><div><h4>（1）\(x^2\) を置き換える</h4>
 <p>\(t=x^2\) とおくと、\(t\geqq0\) です。</p>
 \[y=t^2-6t+5=(t-3)^2-4\]</div>
-<div><h4>（2）\(x\) の値に戻す</h4><p>\(t=3\) は範囲内です。\(x^2=3\) より、<strong>\(x=\pm\sqrt3\) のとき最小値 \(-4\)</strong> をとります。\(t\) はいくらでも大きくできるので、最大値はありません。</p></div></div></article>
+<div><h4>（2）\(x\) の値に戻す</h4><p>\(t=3\) は範囲内です。\(x^2=3\) より、<strong>\(x=\pm\sqrt3\) のとき最小値 \(-4\)</strong> をとります。\(t\) はいくらでも大きくできるので、最大値はありません。</p></div></div><div class="subLab"><h4>左図の高さ \(t\) が、右図の横軸の値になります。</h4>
+<div class="exControls"><label for="sub0">\(x\)</label><input id="sub0" type="range" min="-2.5" max="2.5" step="0.01" value="-2.5"><button type="button" class="subPlay">▶ 再生</button></div>
+<div class="exKeys"><button class="subPick" type="button">\(x=-2.5\)</button><button class="subPick" type="button">\(x=-\sqrt3\)</button><button class="subPick" type="button">\(x=0\)</button><button class="subPick" type="button">\(x=\sqrt3\)</button><button class="subPick" type="button">\(x=2.5\)</button></div>
+<div class="subRead">\(x=\)<span class="calcNum"></span><span class="rootX" hidden>\(-\sqrt3\)</span><span class="rootX" hidden>\(\sqrt3\)</span>　\(\longrightarrow\)　\(t=\)<span class="calcNum"></span>　\(\longrightarrow\)　\(y=\)<span class="calcNum"></span></div>
+<div class="extCols"><div><h4>\(t=x^2\)</h4><div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="xに対応するtの値"></svg><span class="mathPos" style="left:95.58823529411765%;top:92.97520661157026%">\(x\)</span><span class="mathPos" style="left:45.588235294117645%;top:5.785123966942149%">\(t\)</span><span class="mathPos" style="left:45.88235294117647%;top:92.97520661157026%">\(O\)</span><span class="mathPos" style="left:21.764705882352942%;top:93.38842975206612%">\(-\sqrt3\)</span><span class="mathPos" style="left:77.94117647058823%;top:93.38842975206612%">\(\sqrt3\)</span><span class="mathPos" style="left:45.88235294117647%;top:50.82644628099174%">\(3\)</span></div></div><div><h4>\(y=(t-3)^2-4\)</h4><div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="tの範囲と対応するyの値"></svg><span class="mathPos" style="left:95.58823529411765%;top:67.76859504132231%">\(t\)</span><span class="mathPos" style="left:9.117647058823529%;top:5.785123966942149%">\(y\)</span><span class="mathPos" style="left:8.823529411764707%;top:66.94214876033058%">\(O\)</span><span class="mathPos" style="left:48.82352941176471%;top:66.94214876033058%">\(3\)</span><span class="mathPos" style="left:6.764705882352941%;top:87.1900826446281%">\(-4\)</span><span class="mathPos" style="left:9.117647058823529%;top:27.685950413223143%">\(5\)</span></div></div></div><p>右図の水色は \(t\geqq0\) の範囲です。\(x=-\sqrt3\) と \(x=\sqrt3\) のボタンを交互に押すと、左図の点が移動しても右図では同じ点 \((3,-4)\) に重なります。</p><p>スライダーは変化の一部を示しています。小数は必要に応じて小数第４位まで表示します。</p></div></article>
 <article class="extArticle"><h3>例題20　共通する２次式を置き換える場合</h3>
 <p>\(x\) が実数全体を動くとき、\(y=(x^2-2x)^2+4(x^2-2x)+1\) の最大値・最小値を求めなさい。</p>
 <div class="qans">解答</div><div class="extCols"><div><h4>（1）置き換えた文字の範囲</h4>
@@ -629,7 +650,11 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>を考えます。</p></div><div><h4>（2）頂点が範囲外の場合</h4>
 <p>頂点の \(t\) 座標は \(-2\) ですが、\(t=-2\) にはなりません。軸に最も近いのは左端の \(t=-1\) です。</p>
 \[y=(-1+2)^2-3=-2\]
-<p>\((x-1)^2-1=-1\) より、<strong>\(x=1\) のとき最小値 \(-2\)</strong> をとります。最大値はありません。</p></div></div></article></section><section class="card"><h2 id="hs-practice">6．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
+<p>\((x-1)^2-1=-1\) より、<strong>\(x=1\) のとき最小値 \(-2\)</strong> をとります。最大値はありません。</p></div></div><div class="subLab"><h4>左図の高さ \(t\) が、右図の横軸の値になります。</h4>
+<div class="exControls"><label for="sub1">\(x\)</label><input id="sub1" type="range" min="-1" max="3" step="0.01" value="-1"><button type="button" class="subPlay">▶ 再生</button></div>
+<div class="exKeys"><button class="subPick" type="button">\(x=-1\)</button><button class="subPick" type="button">\(x=0\)</button><button class="subPick" type="button">\(x=1\)</button><button class="subPick" type="button">\(x=2\)</button><button class="subPick" type="button">\(x=3\)</button></div>
+<div class="subRead">\(x=\)<span class="calcNum"></span><span class="rootX" hidden>\(-\sqrt3\)</span><span class="rootX" hidden>\(\sqrt3\)</span>　\(\longrightarrow\)　\(t=\)<span class="calcNum"></span>　\(\longrightarrow\)　\(y=\)<span class="calcNum"></span></div>
+<div class="extCols"><div><h4>\(t=(x-1)^2-1\)</h4><div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="xに対応するtの値"></svg><span class="mathPos" style="left:95.58823529411765%;top:73.55371900826447%">\(x\)</span><span class="mathPos" style="left:29.705882352941178%;top:6.198347107438017%">\(t\)</span><span class="mathPos" style="left:29.705882352941178%;top:73.55371900826447%">\(O\)</span><span class="mathPos" style="left:51.1764705882353%;top:73.14049586776859%">\(1\)</span><span class="mathPos" style="left:68.23529411764706%;top:73.55371900826447%">\(2\)</span><span class="mathPos" style="left:28.235294117647058%;top:83.88429752066116%">\(-1\)</span></div></div><div><h4>\(y=(t+2)^2-3\)</h4><div class="mathPlot"><svg viewBox="0 0 340 242" role="img" aria-label="tの範囲と対応するyの値"></svg><span class="mathPos" style="left:95.58823529411765%;top:85.12396694214877%">\(t\)</span><span class="mathPos" style="left:45.588235294117645%;top:6.6115702479338845%">\(y\)</span><span class="mathPos" style="left:55%;top:84.7107438016529%">\(O\)</span><span class="mathPos" style="left:25.88235294117647%;top:71.90082644628099%">\(-2\)</span><span class="mathPos" style="left:37.94117647058824%;top:71.90082644628099%">\(-1\)</span><span class="mathPos" style="left:21.764705882352942%;top:94.21487603305785%">\(-3\)</span></div></div></div><p>右図の水色は \(t\geqq-1\) の範囲です。灰色の頂点は範囲外です。左図で \(x=1\) を通過すると、右図の点は \(t=-1\) で折り返します。</p><p>スライダーは変化の一部を示しています。小数は必要に応じて小数第４位まで表示します。</p></div></article></section><section class="card"><h2 id="hs-practice">6．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
 <p class="hs-exercise-question">問題1　\(y=-x^2+4x\)、\(0\leqq x\leqq5\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y=-(x-2)^2+4,\quad y(0)=0,\ y(2)=4,\ y(5)=-5\]</div>最大値 \(4\)（\(x=2\)）、最小値 \(-5\)（\(x=5\)）。</details>
 <p class="hs-exercise-question">問題2　\(y=(x+1)^2+2\)、\(1\leqq x\leqq3\)</p>
@@ -871,9 +896,55 @@ render(true)
 const area=document.querySelector('.areaLab'),slider=area.querySelector('input')
 function drawArea(){
 const t=+slider.value,X=x=>105+30*x,Y=y=>307-29*y,A='75 278',B='195 46',P=X(t)+' '+Y(t*t),Q=X(t)+' '+Y(2*t+3)
-area.querySelector('svg').innerHTML=line('M12 307H288M105 333V9')+label(281,327,'x')+label(91,18,'y')+label(93,325,'O')+`<path d="M${A}L${P}L${Q}Z" fill="#d4edff"/><path d="M${B}L${P}L${Q}Z" fill="#ffe4ba"/>`+line(trace(x=>x*x,X,Y,-3.2,3.2),blue,2)+line(`M${A}L${B}L${P}Z`,ink,1.7)+line(`M${P}L${Q}`,red,2.5)+dot(75,278,ink)+dot(195,46,ink)+dot(X(t),Y(t*t))+dot(X(t),Y(2*t+3))+label(58,281,'A')+label(211,42,'B')+label(X(t)+14,Y(t*t)+14,'P',red)+label(X(t)-13,Y(2*t+3)-9,'Q',red)
-area.querySelector('output').textContent='t = '+fmt(t)
-area.querySelector('.extValue').textContent='PQ = '+fmt(2*t+3-t*t)+'　面積 S = '+fmt(8-2*(t-1)**2)
+area.querySelector('svg').innerHTML=line('M12 307H288M105 333V9')+`<path d="M${A}L${P}L${Q}Z" fill="#d4edff"/><path d="M${B}L${P}L${Q}Z" fill="#ffe4ba"/>`+line(trace(x=>x*x,X,Y,-3.2,3.2),blue,2)+line(`M${A}L${B}L${P}Z`,ink,1.7)+line(`M${P}L${Q}`,red,2.5)+dot(75,278,ink)+dot(195,46,ink)+dot(X(t),Y(t*t))+dot(X(t),Y(2*t+3))
+const letters=area.querySelectorAll('.mathPos')
+function move(letter,x,y){letter.style.left=x/3+'%';letter.style.top=y/3.46+'%';letter.style.color=red}
+move(letters[5],X(t)+15,Y(t*t)+10)
+move(letters[6],X(t)-15,Y(2*t+3)-14)
+area.querySelectorAll('.calcNum').forEach((item,j)=>item.textContent=fmt([t,2*t+3-t*t,8-2*(t-1)**2][j]))
 }
 slider.oninput=drawArea;area.querySelector('button').onclick=()=>{slider.value=1;drawArea()};drawArea()
+})();</script><script>(function substitutions(){
+document.querySelectorAll('.subLab').forEach((box,i)=>{
+const range=box.querySelector('input'),go=box.querySelector('.subPlay'),plots=box.querySelectorAll('svg'),read=box.querySelectorAll('.calcNum'),marks=i?[-1,0,1,2,3]:[-2.5,-Math.sqrt(3),0,Math.sqrt(3),2.5]
+let timer=null,paused=false,x=marks[0],last=0,wait=0
+function draw(){
+let t=i?x*x-2*x:x*x,y=i?t*t+4*t+1:t*t-6*t+5
+const num=n=>String(+n.toFixed(4)).replace('-','−')
+read.forEach((v,j)=>v.textContent=num([x,t,y][j]))
+box.querySelectorAll('.subPick').forEach((b,j)=>b.setAttribute('aria-pressed',String(x===marks[j])))
+box.querySelectorAll('.rootX').forEach((v,j)=>v.hidden=!(i===0&&x===marks[j?3:1]))
+read[0].hidden=!i&&(x===marks[1]||x===marks[3])
+plots.forEach((svg,j)=>{
+const X=u=>j?(i?170+41*u:46+40*u):i?116+58*u:170+55*u,Y=v=>j?(i?191-7*v:147-16*v):i?162-41*v:210-29*v
+const fun=u=>j?(i?u*u+4*u+1:u*u-6*u+5):i?u*u-2*u:u*u
+const path=(a,b)=>`M${X(a)} ${Y(fun(a))}Q${X((a+b)/2)} ${Y(2*fun((a+b)/2)-(fun(a)+fun(b))/2)} ${X(b)} ${Y(fun(b))}`
+const l=j?(i?-3.8:-.8):i?-1.1:-2.58,r=j?(i?3.3:6.45):i?3.1:2.58
+const u=j?t:x,v=j?y:t,h=i?-1:0
+let g=j?`<rect x="${X(h)}" y="10" width="${329-X(h)}" height="215" fill="#d9efff"/>`:''
+g+=`<path d="M9 ${Y(0)}H330M${X(0)} 226V9" stroke="#45647e"/><path d="${path(l,r)}" stroke="#b4bec8" fill="none" stroke-width="2"/><path d="${path(j?h:l,r)}" stroke="#17669e" fill="none" stroke-width="2.6"/>`
+if(i&&j)g+=`<path d="M${X(-1)} 10V225" stroke="#4585ac" stroke-dasharray="4 4"/><circle cx="${X(-2)}" cy="${Y(-3)}" r="3" fill="#929da8"/>`
+g+=`<path d="M${X(u)} ${Y(0)}V${Y(v)}H${X(0)}" stroke="#b93d23" stroke-dasharray="4 3" fill="none"/><circle cx="${X(u)}" cy="${Y(v)}" r="5" stroke="white" stroke-width="1.5" fill="#bd3d22"/>`
+svg.innerHTML=g
+})
+}
+function stop(hold=false){cancelAnimationFrame(timer);timer=null;paused=hold;go.textContent=hold?'▶ 再開':'▶ 再生'}
+function tick(time){
+const dt=last?Math.min(60,time-last):0;last=time
+if(wait>0)wait-=dt
+else{
+const end=marks.find(v=>v>x)
+x=Math.min(end,x+dt/1650)
+range.value=x
+draw()
+if(x===marks[4]){stop();return}
+if(x===end)wait=1500
+}
+timer=requestAnimationFrame(tick)
+}
+range.oninput=()=>{stop();x=+range.value;draw()}
+go.onclick=()=>{if(timer!==null){stop(true);return}if(!paused){x=marks[0];wait=0;range.value=x;draw()}last=0;go.textContent='Ⅱ 一時停止';timer=requestAnimationFrame(tick)}
+box.querySelectorAll('.subPick').forEach((b,j)=>b.onclick=()=>{stop();x=marks[j];range.value=x;draw()})
+draw()
+})
 })();</script></body></html>
