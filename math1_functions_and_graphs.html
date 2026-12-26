@@ -93,8 +93,10 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </style><style id="function-definition-style">
 #md-standard-main .function-basic-example{background:#eef7ff!important;border:1px solid #d5e5ef!important}
 #md-standard-main .function-basic-example h3{margin:0 0 8px!important}
-#md-standard-main .function-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 16px}
-#md-standard-main .function-value-grid>div{display:flex;gap:6px;align-items:flex-start;min-width:0;overflow-x:auto;padding:3px 0}
+#md-standard-main .function-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 16px;align-items:start}
+#md-standard-main .function-value-grid>.function-value-item{display:block;min-width:0;overflow-x:auto;padding:3px 0;line-height:1.8}
+#md-standard-main .function-value-number,#md-standard-main .function-value-math{display:inline;vertical-align:baseline}
+#md-standard-main .function-value-number{margin-right:.2em;white-space:nowrap}
 @media(max-width:660px){#md-standard-main .function-value-grid{grid-template-columns:minmax(0,1fr)}}
 </style><style id="domain-range-style">
 #md-standard-main .domain-value-table-wrap{overflow-x:auto;margin:12px 0}
@@ -121,7 +123,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .compare-domain-range td{white-space:nowrap!important;vertical-align:middle!important;line-height:1.5!important;padding:6px 8px!important}
 #md-standard-main .compare-domain-range td:first-child{text-align:left!important;padding-left:12px!important}
 #md-standard-main .compare-domain-range .domain-table-note{display:inline!important;font-size:.94em;color:#526a80;margin:0 0 0 .5em;white-space:nowrap!important}
-</style></head><body>
+</style><style id="function-kind-spacing">#md-standard-main .compare-domain-range .function-kind{white-space:nowrap!important;text-align:center!important}#md-standard-main .compare-domain-range .function-kind span{margin-left:.16em}</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
 <h2 id="function">1．関数とは</h2>
@@ -135,16 +137,16 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="ex function-basic-example"><h3 id="hs-examples">例題1</h3>
 <p>関数 \(f(x)=2x+3\) について、次の値を求めなさい。ただし、\(a\) は実数とします。</p>
 <div class="function-value-grid">
-<div>（1）\(f(0)\)</div><div>（2）\(f(1)\)</div>
-<div>（3）\(f(-1)\)</div><div>（4）\(f(a)\)</div>
-<div>（5）\(f(a-1)\)</div><div>（6）\(f(a)-1\)</div>
+<div class="function-value-item"><span class="function-value-number">（1）</span><span class="function-value-math">\(f(0)\)</span></div><div class="function-value-item"><span class="function-value-number">（2）</span><span class="function-value-math">\(f(1)\)</span></div>
+<div class="function-value-item"><span class="function-value-number">（3）</span><span class="function-value-math">\(f(-1)\)</span></div><div class="function-value-item"><span class="function-value-number">（4）</span><span class="function-value-math">\(f(a)\)</span></div>
+<div class="function-value-item"><span class="function-value-number">（5）</span><span class="function-value-math">\(f(a-1)\)</span></div><div class="function-value-item"><span class="function-value-number">（6）</span><span class="function-value-math">\(f(a)-1\)</span></div>
 </div>
 <p><strong>解答</strong></p>
 <div class="function-value-grid">
-<div>（1）\(f(0)=2\times0+3=3\)</div><div>（2）\(f(1)=2\times1+3=5\)</div>
-<div>（3）\(f(-1)=2(-1)+3=1\)</div><div>（4）\(f(a)=2a+3\)</div>
-<div>（5）\(\begin{aligned}f(a-1)&amp;=2(a-1)+3\\&amp;=2a+1\end{aligned}\)</div>
-<div>（6）\(\begin{aligned}f(a)-1&amp;=(2a+3)-1\\&amp;=2a+2\end{aligned}\)</div>
+<div class="function-value-item"><span class="function-value-number">（1）</span><span class="function-value-math">\(f(0)=2\times0+3=3\)</span></div><div class="function-value-item"><span class="function-value-number">（2）</span><span class="function-value-math">\(f(1)=2\times1+3=5\)</span></div>
+<div class="function-value-item"><span class="function-value-number">（3）</span><span class="function-value-math">\(f(-1)=2(-1)+3=1\)</span></div><div class="function-value-item"><span class="function-value-number">（4）</span><span class="function-value-math">\(f(a)=2a+3\)</span></div>
+<div class="function-value-item"><span class="function-value-number">（5）</span><span class="function-value-math">\(\begin{aligned}[t]f(a-1)&amp;=2(a-1)+3\\&amp;=2a+1\end{aligned}\)</span></div>
+<div class="function-value-item"><span class="function-value-number">（6）</span><span class="function-value-math">\(\begin{aligned}[t]f(a)-1&amp;=(2a+3)-1\\&amp;=2a+2\end{aligned}\)</span></div>
 </div>
 <p>\(f(a-1)\) は \(x\) に \(a-1\) を代入した値ですが、\(f(a)-1\) は \(f(a)\) から \(1\) を引いた値です。</p>
 </div>
@@ -156,29 +158,27 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <colgroup><col class="function-col"/><col class="kind-col"/><col class="bound-col"/><col class="bound-col"/></colgroup>
 <thead><tr><th scope="col">関数</th><th scope="col">関数の種類</th><th scope="col" class="domain-col">定義域</th><th scope="col" class="range-col">値域</th></tr></thead>
 <tbody>
-<tr><td>\(y=2x\)</td><td>1次関数</td><td>実数全体</td><td>実数全体</td></tr>
-<tr><td>\(y=2x+1\) <span class="domain-table-note">ただし \(0\leqq x\leqq3\)</span></td><td>1次関数</td><td>\(0\leqq x\leqq3\)</td><td>\(1\leqq y\leqq7\)</td></tr>
-<tr><td>\(y=x^2\)</td><td>2次関数</td><td>実数全体</td><td>\(y\geqq0\)</td></tr>
-<tr><td>\(y=\pi x^2\) <span class="domain-table-note">半径 \(x\) の円の面積 \(y\)</span></td><td>2次関数</td><td>\(x&gt;0\)</td><td>\(y&gt;0\)</td></tr>
+<tr><td>\(y=2x\)</td><td class="function-kind">\(1\)<span>次関数</span></td><td>実数全体</td><td>実数全体</td></tr>
+<tr><td>\(y=2x+1\) <span class="domain-table-note">ただし \(0\leqq x\leqq3\)</span></td><td class="function-kind">\(1\)<span>次関数</span></td><td>\(0\leqq x\leqq3\)</td><td>\(1\leqq y\leqq7\)</td></tr>
+<tr><td>\(y=x^2\)</td><td class="function-kind">\(2\)<span>次関数</span></td><td>実数全体</td><td>\(y\geqq0\)</td></tr>
+<tr><td>\(y=\pi x^2\) <span class="domain-table-note">半径 \(x\) の円の面積 \(y\)</span></td><td class="function-kind">\(2\)<span>次関数</span></td><td>\(x&gt;0\)</td><td>\(y&gt;0\)</td></tr>
 <tr><td>\(y=\dfrac{2}{x}\)</td><td>反比例</td><td>\(x\ne0\)</td><td>\(y\ne0\)</td></tr>
 </tbody></table></div>
 <p>特に \(y=\dfrac{2}{x}\) では、分母が \(0\) になる \(x=0\) は定義域に含まれず、\(y=0\) になることもありません。</p>
 <div class="ex"><h3>例題2　高度と気温</h3>
-<p>地上の気温を \(20\) ℃とし、高度が \(100\) m 増すごとに \(0.6\) ℃下がるとします。高度は \(0\) km から \(10\) km までとします。</p>
-<p>高度 \(x\) km での気温を \(y\) ℃とするとき、\(y\) を \(x\) の式で表し、定義域・値域を求めなさい。また、高度 \(5\) km での気温を求めなさい。</p>
+<p>地上の気温を \(20\,{}^\circ\mathrm{C}\)とし、高度が \(100\,\mathrm{m}\) 増すごとに \(0.6\,{}^\circ\mathrm{C}\)下がるとします。高度は \(0\,\mathrm{km}\) から \(10\,\mathrm{km}\) までとします。</p>
+<p>高度 \(x\,\mathrm{km}\) での気温を \(y\,{}^\circ\mathrm{C}\)とするとき、\(y\) を \(x\) の式で表し、定義域・値域を求めなさい。また、高度 \(5\,\mathrm{km}\) での気温を求めなさい。</p>
 <p><strong>解答</strong></p>
-<p>高度が \(1\) km 増すごとに気温が \(6\) ℃下がるので、</p>
+<p>高度が \(1\,\mathrm{km}\) 増すごとに気温が \(6\,{}^\circ\mathrm{C}\)下がるので、</p>
 <div class="eq">\[y=20-6x\]</div>
-<p>高度は \(0\) km から \(10\) km までなので、定義域は \(0\leqq x\leqq10\) です。</p>
+<p>高度は \(0\,\mathrm{km}\) から \(10\,\mathrm{km}\) までなので、定義域は \(0\leqq x\leqq10\) です。</p>
 <p>\(x=0\) のとき \(y=20\)、\(x=10\) のとき \(y=-40\) です。\(x\) が増えると \(y\) は減少するので、</p>
 <div class="domain-range-result">
 <div class="domain-result"><strong>定義域</strong><span>\(0\leqq x\leqq10\)</span></div>
 <div class="range-result"><strong>値域</strong><span>\(-40\leqq y\leqq20\)</span></div>
 </div>
-<p>高度 \(5\) km では \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p>
+<p>高度 \(5\,\mathrm{km}\) では \(y=20-6\times5=-10\) より、気温は \(-10\,{}^\circ\mathrm{C}\)です。</p>
 </div>
-<div class="ex"><h3>例題3　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
-<div class="ex"><h3>例題4　1次関数の値域</h3><p>\(y=2x-1\)、\(-1\leqq x\leqq3\) のとき、\(x\) が増えると \(y\) も増えます。</p><div class="eq">\[y(-1)=-3,\qquad y(3)=5\quad\Longrightarrow\quad-3\leqq y\leqq5\]</div></div>
 </section>
 <section class="paper">
 <h2 id="points">2．座標と関数のグラフ</h2><p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
