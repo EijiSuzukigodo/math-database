@@ -286,6 +286,12 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .extTable th{background:#d9ecfa;color:#16496c}
 #md-standard-main .extTable .active td{background:#fff1b7}
 @media(max-width:700px){.extCols{grid-template-columns:1fr}}
+</style><style>
+#md-standard-main .advAxes{position:relative;max-width:360px;margin:0 auto}
+#md-standard-main .advAxes>span{position:absolute;transform:translate(-50%,-50%);font:inherit;line-height:1;white-space:nowrap;color:#25435d;pointer-events:none}
+#md-standard-main .extMove :is(.extValue,output){font:inherit;color:#174a71}
+#md-standard-main .extMove .advNumbers{font-family:MJXZERO,MJXTEX,"Times New Roman",serif;font-weight:400;font-style:normal;margin-inline-start:.15em;white-space:nowrap}
+#md-standard-main .extMove mjx-container{font-size:100%!important;margin:0!important}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
@@ -515,22 +521,22 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>\(a\) を実数とします。\(x\) が実数全体を動くとき、２次関数 \(y=x^2-2ax+2a\) の最小値を \(m\) とします。</p>
 <p>（1）\(m\) を \(a\) を用いて表しなさい。<br>（2）\(m\) の最大値と、そのときの \(a\) の値を求めなさい。</p>
 <p>まず \(a\) を固定して、左図の頂点の高さを読み取ります。次に \(a\) を動かして、右図に点 \((a,m)\) が描く軌跡を調べましょう。</p>
-<div class="extMove" data-pair="0"><div class="exControls"><output></output><input type="range" aria-label="発展例題1の定数a" min="-1" max="3" step="0.01" value="-1"><button type="button" class="exPlay">▶ 再生</button></div><div class="exKeys"><button type="button" value="-1">\(a=-1\)</button><button type="button" value="0">\(a=0\)</button><button type="button" value="1">\(a=1\)</button><button type="button" value="2">\(a=2\)</button><button type="button" value="3">\(a=3\)</button><button type="button" class="exFull">全体を表示</button></div>
-<div class="extCols"><div><h4>放物線と頂点</h4><svg viewBox="0 0 340 270" role="img" aria-label="放物線上で最小値をとる点"></svg><div class="extValue"></div></div>
-<div><h4>最小値 \(m\) のグラフ</h4><svg viewBox="0 0 340 270" role="img" aria-label="横軸a、縦軸mの平面に点の軌跡を描く"></svg><div class="extValue"></div></div></div></div>
+<div class="extMove" data-pair="0"><div class="exControls"><output>\(a=\)<span class="advNumbers"></span></output><input type="range" aria-label="発展例題1の定数a" min="-1" max="3" step="0.01" value="-1"><button type="button" class="exPlay">▶ 再生</button></div><div class="exKeys"><button type="button" value="-1">\(a=-1\)</button><button type="button" value="0">\(a=0\)</button><button type="button" value="1">\(a=1\)</button><button type="button" value="2">\(a=2\)</button><button type="button" value="3">\(a=3\)</button><button type="button" class="exFull">全体を表示</button></div>
+<div class="extCols"><div><h4>放物線と頂点</h4><div class="advAxes"><svg viewBox="0 0 340 270" role="img" aria-label="放物線上で最小値をとる点"></svg><span style="left:12.941%;top:57.407%">\(-2\)</span><span style="left:25.294%;top:57.407%">\(-1\)</span><span style="left:50.000%;top:57.407%">\(1\)</span><span style="left:62.353%;top:57.407%">\(2\)</span><span style="left:74.706%;top:57.407%">\(3\)</span><span style="left:87.059%;top:57.407%">\(4\)</span><span style="left:33.235%;top:86.296%">\(-3\)</span><span style="left:33.235%;top:75.185%">\(-2\)</span><span style="left:33.235%;top:64.074%">\(-1\)</span><span style="left:33.235%;top:41.852%">\(1\)</span><span style="left:33.235%;top:30.741%">\(2\)</span><span style="left:33.235%;top:19.630%">\(3\)</span><span style="left:33.235%;top:8.519%">\(4\)</span><span style="left:96.765%;top:47.778%">\(x\)</span><span style="left:42.059%;top:4.444%">\(y\)</span><span style="left:33.824%;top:57.407%">\(O\)</span></div><div class="extValue">\(x=\)<span class="advNumbers"></span> のとき　最小値 <span class="advNumbers"></span></div></div>
+<div><h4>最小値 \(m\) のグラフ</h4><div class="advAxes"><svg viewBox="0 0 340 270" role="img" aria-label="横軸a、縦軸mの平面に点の軌跡を描く"></svg><span style="left:7.941%;top:57.407%">\(-2\)</span><span style="left:22.059%;top:57.407%">\(-1\)</span><span style="left:50.294%;top:57.407%">\(1\)</span><span style="left:64.412%;top:57.407%">\(2\)</span><span style="left:78.529%;top:57.407%">\(3\)</span><span style="left:92.647%;top:57.407%">\(4\)</span><span style="left:31.765%;top:86.296%">\(-3\)</span><span style="left:31.765%;top:75.185%">\(-2\)</span><span style="left:31.765%;top:64.074%">\(-1\)</span><span style="left:31.765%;top:41.852%">\(1\)</span><span style="left:31.765%;top:30.741%">\(2\)</span><span style="left:31.765%;top:19.630%">\(3\)</span><span style="left:31.765%;top:8.519%">\(4\)</span><span style="left:96.765%;top:47.778%">\(a\)</span><span style="left:40.588%;top:4.444%">\(m\)</span><span style="left:32.353%;top:57.407%">\(O\)</span></div><div class="extValue">\((a,m)=\)<span class="advNumbers"></span></div></div></div></div>
 <div class="qans">解答</div><div class="extCols"><div><h4>（1）\(x\) について平方完成する</h4>
 \[y=(x-a)^2-a^2+2a\]
 <p>\((x-a)^2\geqq0\) で、\(x=a\) のとき等号が成り立ちます。したがって、</p>
 \[m=-a^2+2a\]</div><div><h4>（2）\(a\) について平方完成する</h4>
 \[m=-(a-1)^2+1\]
-<p>上に凸の放物線なので、<strong>\(a=1\) のとき、\(m\) の最大値は \(1\)</strong> です。このとき、もとの関数は \(x=1\) で最小になります。</p></div></div></article>
+<p>上に凸の放物線なので、\(a=1\) のとき、\(m\) の<strong>最大値</strong>は \(1\) です。このとき、もとの関数は \(x=1\) で最小になります。</p></div></div></article>
 <article class="extArticle"><h3>発展例題2　動く区間と最小値のグラフ</h3>
 <p>\(a\) を実数とします。２次関数 \(y=x^2-2x+3\) の定義域が \(a\leqq x\leqq a+1\) のとき、最小値を \(m\) とします。</p>
 <p>（1）\(m\) を \(a\) を用いて表しなさい。<br>（2）横軸を \(a\)、縦軸を \(m\) としてグラフをかきなさい。<br>（3）\(m\) の最小値と、そのときの \(a\) の範囲を求めなさい。</p>
 <p>水色の帯が動いても、左図の最小点が動かないのはどの範囲でしょうか。右図の水平な部分と見比べましょう。</p>
-<div class="extMove" data-pair="1"><div class="exControls"><output></output><input type="range" aria-label="発展例題2の定数a" min="-2" max="3" step="0.01" value="-2"><button type="button" class="exPlay">▶ 再生</button></div><div class="exKeys"><button type="button" value="-2">\(a=-2\)</button><button type="button" value="-1">\(a=-1\)</button><button type="button" value="0">\(a=0\)</button><button type="button" value="1">\(a=1\)</button><button type="button" value="2">\(a=2\)</button><button type="button" value="3">\(a=3\)</button><button type="button" class="exFull">全体を表示</button></div>
-<div class="extCols"><div><h4>定義域と最小点</h4><svg viewBox="0 0 340 270" role="img" aria-label="放物線上で最小値をとる点"></svg><div class="extValue"></div></div>
-<div><h4>最小値 \(m\) のグラフ</h4><svg viewBox="0 0 340 270" role="img" aria-label="横軸a、縦軸mの平面に点の軌跡を描く"></svg><div class="extValue"></div></div></div></div>
+<div class="extMove" data-pair="1"><div class="exControls"><output>\(a=\)<span class="advNumbers"></span></output><input type="range" aria-label="発展例題2の定数a" min="-2" max="3" step="0.01" value="-2"><button type="button" class="exPlay">▶ 再生</button></div><div class="exKeys"><button type="button" value="-2">\(a=-2\)</button><button type="button" value="-1">\(a=-1\)</button><button type="button" value="0">\(a=0\)</button><button type="button" value="1">\(a=1\)</button><button type="button" value="2">\(a=2\)</button><button type="button" value="3">\(a=3\)</button><button type="button" class="exFull">全体を表示</button></div>
+<div class="extCols"><div><h4>定義域と最小点</h4><div class="advAxes"><svg viewBox="0 0 340 270" role="img" aria-label="放物線上で最小値をとる点"></svg><span style="left:12.941%;top:92.963%">\(-2\)</span><span style="left:25.294%;top:92.963%">\(-1\)</span><span style="left:50.000%;top:92.963%">\(1\)</span><span style="left:62.353%;top:92.963%">\(2\)</span><span style="left:74.706%;top:92.963%">\(3\)</span><span style="left:87.059%;top:92.963%">\(4\)</span><span style="left:33.235%;top:74.444%">\(2\)</span><span style="left:33.235%;top:60.370%">\(4\)</span><span style="left:33.235%;top:46.296%">\(6\)</span><span style="left:33.235%;top:32.222%">\(8\)</span><span style="left:33.235%;top:18.148%">\(10\)</span><span style="left:33.235%;top:4.074%">\(12\)</span><span style="left:96.765%;top:83.333%">\(x\)</span><span style="left:42.059%;top:4.444%">\(y\)</span><span style="left:33.824%;top:92.963%">\(O\)</span></div><div class="extValue">\(x=\)<span class="advNumbers"></span> のとき　最小値 <span class="advNumbers"></span></div></div>
+<div><h4>最小値 \(m\) のグラフ</h4><div class="advAxes"><svg viewBox="0 0 340 270" role="img" aria-label="横軸a、縦軸mの平面に点の軌跡を描く"></svg><span style="left:16.471%;top:92.963%">\(-2\)</span><span style="left:29.706%;top:92.963%">\(-1\)</span><span style="left:56.176%;top:92.963%">\(1\)</span><span style="left:69.412%;top:92.963%">\(2\)</span><span style="left:82.647%;top:92.963%">\(3\)</span><span style="left:38.529%;top:76.667%">\(1\)</span><span style="left:38.529%;top:64.815%">\(2\)</span><span style="left:38.529%;top:52.963%">\(3\)</span><span style="left:38.529%;top:41.111%">\(4\)</span><span style="left:38.529%;top:29.259%">\(5\)</span><span style="left:38.529%;top:17.407%">\(6\)</span><span style="left:38.529%;top:5.556%">\(7\)</span><span style="left:96.765%;top:83.333%">\(a\)</span><span style="left:47.353%;top:4.444%">\(m\)</span><span style="left:39.118%;top:92.963%">\(O\)</span></div><div class="extValue">\((a,m)=\)<span class="advNumbers"></span></div></div></div></div>
 <div class="qans">解答</div>
 <p>（1）\(y=(x-1)^2+2\) より、軸は \(x=1\) です。区間内で軸に最も近い点を考えます。</p>
 <div class="extTable"><table><thead><tr><th>\(a\) の範囲</th><th>最小となる位置</th><th>最小値 \(m\)</th></tr></thead>
@@ -538,7 +544,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <tr><td>\(0\leqq a\leqq1\)</td><td>頂点 \(x=1\)</td><td>\(2\)</td></tr>
 <tr><td>\(1&lt;a\)</td><td>左端 \(x=a\)</td><td>\(a^2-2a+3\)</td></tr></tbody></table></div>
 <p>（2）右図のように、\(a&lt;0\) と \(a&gt;1\) では放物線の一部をかき、点 \((0,2)\) と点 \((1,2)\) を水平な線分で結びます。左右の曲線は図の外にも続きます。</p>
-<p>（3）頂点が区間に入る条件は \(a\leqq1\leqq a+1\) です。したがって、<strong>\(0\leqq a\leqq1\) のとき、\(m\) の最小値は \(2\)</strong> です。</p></article></section><section class="card" id="wordExt"><h2>4．文章題</h2>
+<p>（3）頂点が区間に入る条件は \(a\leqq1\leqq a+1\) です。したがって、\(0\leqq a\leqq1\) のとき、\(m\) の<strong>最小値</strong>は \(2\) です。</p></article></section><section class="card" id="wordExt"><h2>4．文章題</h2>
 <p>何を変えると、どの量が変わるでしょうか。変える量を \(x\) とおき、\(x\) のとり得る範囲を確かめてから式を作ります。</p>
 <article><h3>例題13　雨どいを流れる水の量</h3>
 <p>幅 \(40\,\mathrm{cm}\) の長い金属板の両端を同じ幅だけ直角に折り曲げ、断面が長方形の雨どいを作ります。水は雨どいの上端まで満たされ、平均の流速はどの形でも毎秒 \(50\,\mathrm{cm}\) とします。</p>
@@ -811,11 +817,11 @@ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{slider.value=b.value;up
 })();</script><script>(function advancedPlots(){
 const fmt=x=>String(+x.toFixed(4)).replace('-','−'),blue='#14639c',red='#b93726',ink='#25435d'
 const line=(d,c=ink,w=1)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`,dot=(x,y,c=red)=>`<circle cx="${x}" cy="${y}" r="4.3" fill="${c}" stroke="white"/>`,label=(x,y,s,c=ink)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="16" font-family="MJXTEX,Times New Roman,serif" fill="${c}">${s}</text>`
-function plot(X,Y,h,v){
-let d='',t=''
-for(let x=-4;x<=6;x++)if(X(x)>12&&X(x)<319){d+=`M${X(x)} 10V254`;if(x!==0)t+=label(X(x),Y(0)+17,fmt(x))}
-for(let y=-4;y<=12;y++)if(Y(y)>10&&Y(y)<250){d+=`M10 ${Y(y)}H328`;if(y!==0&&(Y(0)-Y(1)>22||y%2===0))t+=label(X(0)-15,Y(y)+5,fmt(y))}
-return line(d,'#e1eaf1')+line(`M10 ${Y(0)}H328M${X(0)} 253V8`)+t+label(330,Y(0)-7,h)+label(X(0)+13,15,v)+label(X(0)-12,Y(0)+17,'O')
+function plot(X,Y){
+let d=''
+for(let x=-4;x<=6;x++)if(X(x)>12&&X(x)<319)d+='M'+X(x)+' 10V254'
+for(let y=-4;y<=12;y++)if(Y(y)>10&&Y(y)<250)d+='M10 '+Y(y)+'H328'
+return line(d,'#e1eaf1')+line('M10 '+Y(0)+'H328M'+X(0)+' 253V8')
 }
 function trace(f,X,Y,l,r){
 let d=''
@@ -835,9 +841,8 @@ if(k)left+=line(trace(f,X,Y,a,a+1),blue,3)+dot(X(a),Y(f(a)),blue)+dot(X(a+1),Y(f
 left+=line(`M${X(p)} ${Y(0)}V${Y(m(a))}H${X(0)}`,'#b86b55')+dot(X(p),Y(m(a)))
 right+=line(trace(m,U,V,full?lo-.6:lo,full?hi+.6:a),blue,3)+line(`M${U(a)} ${V(0)}V${V(m(a))}H${U(0)}`,'#b86b55')+dot(U(a),V(m(a)))
 graphs[0].innerHTML=left;graphs[1].innerHTML=right
-box.querySelector('output').textContent='a = '+fmt(a)
-vals[0].textContent='x = '+fmt(p)+' のとき　最小値 '+fmt(m(a))
-vals[1].textContent='(a, m) = ('+fmt(a)+', '+fmt(m(a))+')'
+const strings=[fmt(a),fmt(p),fmt(m(a)),'('+fmt(a)+', '+fmt(m(a))+')']
+box.querySelectorAll('.advNumbers').forEach((v,j)=>{v.textContent=strings[j]})
 if(k)box.closest('article').querySelectorAll('tbody tr').forEach((tr,j)=>tr.classList.toggle('active',j===(a<0?0:a<=1?1:2)))
 }
 function stop(pause=false){cancelAnimationFrame(timer);timer=null;paused=pause;go.textContent=pause?'▶ 再開':'▶ 再生'}
