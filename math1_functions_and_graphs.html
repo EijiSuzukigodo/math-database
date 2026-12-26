@@ -90,15 +90,43 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main math{font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif}
 #md-standard-main mjx-container[display="true"]{margin:.4em 0!important}
 #md-standard-main .eq{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:8px 0!important;overflow-x:auto}
+</style><style id="function-definition-style">
+#md-standard-main .function-basic-example{background:#eef7ff!important;border:1px solid #d5e5ef!important}
+#md-standard-main .function-basic-example h3{margin:0 0 8px!important}
+#md-standard-main .function-value-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 20px;margin:10px 0 16px}
+#md-standard-main .function-value-grid>div{display:flex;gap:6px;align-items:flex-start;min-width:0;overflow-x:auto;padding:3px 0}
+@media(max-width:660px){#md-standard-main .function-value-grid{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
-<h2 id="function">1. 関数とは</h2><p>数値 \(x\) を一つ決めると、対応する数値 \(y\) がただ一つ決まるとき、\(y\) は \(x\) の<strong>関数</strong>であるといいます。</p><div class="eq">\[y=f(x)\]</div><p>例えば \(f(x)=3x-2\) なら、\(f(2)=3\times2-2=4\) です。</p>
-<div class="ex"><h3 id="hs-examples">例題1　高度と気温</h3><p>地上の気温が20℃で、高度が100m増すごとに0.6℃下がるとします。高度 \(x\) kmでの気温を \(y\) ℃とすると、</p><div class="eq">\[y=20-6x\qquad(0\leqq x\leqq10)\]</div><p>高度5kmでは \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p></div>
+<h2 id="function">1. 関数とは</h2>
+<p>変数 \(x,\ y\) について、\(x\) の値を一つ決めると、それに対応する \(y\) の値がただ一つ決まるとき、\(y\) は \(x\) の<strong>関数</strong>であるといいます。</p>
+<p>この対応を表す関数を \(f\) とすると、</p>
+<div class="eq">\[y=f(x)\]</div>
+<p>と表します。</p>
+<p>\(x\) がとりうる値 \(a\) に対して、\(x=a\) のときの \(y\) の値を \(f(a)\) と表し、<strong>\(x=a\) における関数 \(f\) の値</strong>といいます。</p>
+<p>\(f(a)\) は、\(f(x)\) の \(x\) に \(a\) を代入して求めます。</p>
+<div class="ex function-basic-example"><h3 id="hs-examples">例題1</h3>
+<p>関数 \(f(x)=2x+3\) について、次の値を求めなさい。ただし、\(a\) は実数とします。</p>
+<div class="function-value-grid">
+<div>（1）\(f(0)\)</div><div>（2）\(f(1)\)</div>
+<div>（3）\(f(-1)\)</div><div>（4）\(f(a)\)</div>
+<div>（5）\(f(a-1)\)</div><div>（6）\(f(a)-1\)</div>
+</div>
+<p><strong>解答</strong></p>
+<div class="function-value-grid">
+<div>（1）\(f(0)=2\times0+3=3\)</div><div>（2）\(f(1)=2\times1+3=5\)</div>
+<div>（3）\(f(-1)=2(-1)+3=1\)</div><div>（4）\(f(a)=2a+3\)</div>
+<div>（5）\(\begin{aligned}f(a-1)&amp;=2(a-1)+3\\&amp;=2a+1\end{aligned}\)</div>
+<div>（6）\(\begin{aligned}f(a)-1&amp;=(2a+3)-1\\&amp;=2a+2\end{aligned}\)</div>
+</div>
+<p>\(f(a-1)\) は \(x\) に \(a-1\) を代入した値ですが、\(f(a)-1\) は \(f(a)\) から \(1\) を引いた値です。</p>
+</div>
+<div class="ex"><h3>例題2　高度と気温</h3><p>地上の気温が20℃で、高度が100m増すごとに0.6℃下がるとします。高度 \(x\) kmでの気温を \(y\) ℃とすると、</p><div class="eq">\[y=20-6x\qquad(0\leqq x\leqq10)\]</div><p>高度5kmでは \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p></div>
 </section>
 <section class="paper">
-<h2 id="range">2. 定義域・値域</h2><p>\(x\) が動く範囲を<strong>定義域</strong>、それに対応する \(y\) の値の範囲を<strong>値域</strong>といいます。</p><div class="ex"><h3>例題2　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
-<div class="ex"><h3>例題3　1次関数の値域</h3><p>\(y=2x-1\)、\(-1\leqq x\leqq3\) のとき、\(x\) が増えると \(y\) も増えます。</p><div class="eq">\[y(-1)=-3,\qquad y(3)=5\quad\Longrightarrow\quad-3\leqq y\leqq5\]</div></div>
+<h2 id="range">2. 定義域・値域</h2><p>\(x\) が動く範囲を<strong>定義域</strong>、それに対応する \(y\) の値の範囲を<strong>値域</strong>といいます。</p><div class="ex"><h3>例題3　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
+<div class="ex"><h3>例題4　1次関数の値域</h3><p>\(y=2x-1\)、\(-1\leqq x\leqq3\) のとき、\(x\) が増えると \(y\) も増えます。</p><div class="eq">\[y(-1)=-3,\qquad y(3)=5\quad\Longrightarrow\quad-3\leqq y\leqq5\]</div></div>
 </section>
 <section class="paper">
 <h2 id="points">3. 座標と関数のグラフ</h2><p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
