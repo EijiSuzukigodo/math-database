@@ -108,10 +108,22 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .domain-result{background:#e7f3ff;color:#245b86}
 #md-standard-main .range-result{background:#fff0dd;color:#86551c}
 @media(max-width:520px){#md-standard-main .domain-value-table th,#md-standard-main .domain-value-table td{padding:7px 3px}#md-standard-main .domain-range-result{gap:7px}#md-standard-main .domain-range-result>div{gap:4px 8px;padding:8px 5px}}
+</style><style id="function-domain-table-revision">
+#md-standard-main .function-subheading{margin:18px 0 9px!important}
+#md-standard-main .compare-domain-range{max-width:none;table-layout:fixed}
+#md-standard-main .compare-domain-range thead th{background:#f5f8fb;color:#19334e;font-weight:700;width:auto}
+#md-standard-main .compare-domain-range thead th:first-child{width:42%}
+#md-standard-main .compare-domain-range thead .domain-col{background:#e7f3ff;color:#245b86}
+#md-standard-main .compare-domain-range thead .range-col{background:#fff0dd;color:#86551c}
+#md-standard-main .compare-domain-range td{white-space:normal!important;vertical-align:middle}
+#md-standard-main .compare-domain-range td:first-child{text-align:left!important;padding-left:12px}
+#md-standard-main .domain-table-note{font-size:.94em;color:#526a80;margin-top:4px}
+@media(max-width:540px){#md-standard-main .compare-domain-range{min-width:360px}#md-standard-main .compare-domain-range td:first-child{padding-left:5px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
-<h2 id="function">1. 関数とは</h2>
+<h2 id="function">1．関数とは</h2>
+<h3 class="function-subheading">（1）関数と関数値</h3>
 <p>変数 \(x,\ y\) について、\(x\) の値を一つ決めると、それに対応する \(y\) の値がただ一つ決まるとき、\(y\) は \(x\) の<strong>関数</strong>であるといいます。</p>
 <p>この対応を表す関数を \(f\) とすると、</p>
 <div class="eq">\[y=f(x)\]</div>
@@ -134,41 +146,49 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </div>
 <p>\(f(a-1)\) は \(x\) に \(a-1\) を代入した値ですが、\(f(a)-1\) は \(f(a)\) から \(1\) を引いた値です。</p>
 </div>
-<div class="ex"><h3>例題2　高度と気温</h3><p>地上の気温が20℃で、高度が100m増すごとに0.6℃下がるとします。高度 \(x\) kmでの気温を \(y\) ℃とすると、</p><div class="eq">\[y=20-6x\qquad(0\leqq x\leqq10)\]</div><p>高度5kmでは \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p></div>
-</section>
-<section class="paper">
-<h2 id="range">2. 定義域・値域</h2>
+<h3 id="range" class="function-subheading">（2）定義域・値域</h3>
 <p>関数 \(y=f(x)\) において、変数 \(x\) がとることのできる値全体の集合を<strong>定義域</strong>といいます。</p>
 <p>\(x\) が定義域内のすべての値をとるとき、それに対応して \(y=f(x)\) が実際にとる値全体の集合を<strong>値域</strong>といいます。</p>
-<h3>具体例</h3>
-<p>関数 \(y=2x+1\) について、\(x\) の範囲を \(0\leqq x\leqq3\) とします。</p>
-<p>このとき、\(x\) の値と、それに対応する \(y\) の値の一部を表にすると、次のようになります。</p>
-<div class="domain-value-table-wrap"><table class="domain-value-table" aria-label="関数 y=2x+1 の値の対応">
+<p>関数によって定義域と値域は異なります。例えば、次のようになります。</p>
+<div class="domain-value-table-wrap"><table class="domain-value-table compare-domain-range" aria-label="関数ごとの定義域と値域">
+<thead><tr><th scope="col">関数</th><th scope="col" class="domain-col">定義域</th><th scope="col" class="range-col">値域</th></tr></thead>
 <tbody>
-<tr class="domain-values"><th scope="row">\(x\)</th><td>\(0\)</td><td>\(\dfrac12\)</td><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td></tr>
-<tr class="range-values"><th scope="row">\(y=2x+1\)</th><td>\(1\)</td><td>\(2\)</td><td>\(3\)</td><td>\(5\)</td><td>\(7\)</td></tr>
+<tr><td>\(y=2x\)</td><td>実数全体</td><td>実数全体</td></tr>
+<tr><td>\(y=2x+1\)<div class="domain-table-note">ただし \(0\leqq x\leqq3\)</div></td><td>\(0\leqq x\leqq3\)</td><td>\(1\leqq y\leqq7\)</td></tr>
+<tr><td>\(y=\pi x^2\)<div class="domain-table-note">半径 \(x\) の円の面積 \(y\)</div></td><td>\(x&gt;0\)</td><td>\(y&gt;0\)</td></tr>
+<tr><td>\(y=\dfrac{2}{x}\)<div class="domain-table-note">反比例</div></td><td>\(x\ne0\)</td><td>\(y\ne0\)</td></tr>
+<tr><td>\(y=x^2\)</td><td>実数全体</td><td>\(y\geqq0\)</td></tr>
 </tbody></table></div>
-<p>\(x\) が \(0\) から \(3\) までのすべての実数をとると、\(y\) は \(1\) から \(7\) までのすべての実数をとります。</p>
+<p>特に \(y=\dfrac{2}{x}\) では、分母が \(0\) になる \(x=0\) は定義域に含まれず、\(y=0\) になることもありません。</p>
+<div class="ex"><h3>例題2　高度と気温</h3>
+<p>地上の気温を \(20\) ℃とし、高度が \(100\) m 増すごとに \(0.6\) ℃下がるとします。高度は \(0\) km から \(10\) km までとします。</p>
+<p>高度 \(x\) km での気温を \(y\) ℃とするとき、\(y\) を \(x\) の式で表し、定義域・値域を求めなさい。また、高度 \(5\) km での気温を求めなさい。</p>
+<p><strong>解答</strong></p>
+<p>高度が \(1\) km 増すごとに気温が \(6\) ℃下がるので、</p>
+<div class="eq">\[y=20-6x\]</div>
+<p>高度は \(0\) km から \(10\) km までなので、定義域は \(0\leqq x\leqq10\) です。</p>
+<p>\(x=0\) のとき \(y=20\)、\(x=10\) のとき \(y=-40\) です。\(x\) が増えると \(y\) は減少するので、</p>
 <div class="domain-range-result">
-<div class="domain-result"><strong>定義域</strong><span>\(0\leqq x\leqq3\)</span></div>
-<div class="range-result"><strong>値域</strong><span>\(1\leqq y\leqq7\)</span></div>
+<div class="domain-result"><strong>定義域</strong><span>\(0\leqq x\leqq10\)</span></div>
+<div class="range-result"><strong>値域</strong><span>\(-40\leqq y\leqq20\)</span></div>
 </div>
-<p>定義域は \(x\) のとりうる値の範囲であり、値域はその定義域に対応する \(y\) の値の範囲です。</p>
+<p>高度 \(5\) km では \(y=20-6\times5=-10\) より、気温は \(-10\) ℃です。</p>
+</div>
 <div class="ex"><h3>例題3　2次関数の値域</h3><p>\(y=x^2\)、\(-2\leqq x\leqq3\) のとき、最小値は \(x=0\) で0、最大値は \(x=3\) で9です。</p><div class="eq">\[0\leqq y\leqq9\]</div><p>定義域の端だけでなく、<strong>区間の内側</strong>の値も調べることが大切です。</p></div>
 <div class="ex"><h3>例題4　1次関数の値域</h3><p>\(y=2x-1\)、\(-1\leqq x\leqq3\) のとき、\(x\) が増えると \(y\) も増えます。</p><div class="eq">\[y(-1)=-3,\qquad y(3)=5\quad\Longrightarrow\quad-3\leqq y\leqq5\]</div></div>
 </section>
 <section class="paper">
-<h2 id="points">3. 座標と関数のグラフ</h2><p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
+<h2 id="points">2．座標と関数のグラフ</h2><p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
 </section>
 <section class="paper">
-<h2 id="interactive">4. 動くグラフで確かめよう</h2><p>\(y=x^2\) のグラフ上の点を動かし、\(x\) と \(y\) の対応を観察します。青い部分が定義域に対応するグラフ、オレンジ色がその点です。</p><div class="ex"><div class="grid2"><div><label for="left">定義域の左端：<output id="lv">-2</output></label><input id="left" max="3" min="-4" step="0.5" type="range" value="-2"/><label for="right">定義域の右端：<output id="rv">3</output></label><input id="right" max="4" min="-3" step="0.5" type="range" value="3"/><label for="point">動かす点の \(x\) 座標：<output id="xv">1</output></label><input id="point" max="3" min="-2" step="0.1" type="range" value="1"/><div aria-live="polite" class="output" id="result"></div></div><div><svg aria-label="定義域と動く点を示す二次関数のグラフ" id="plot" role="img" viewbox="0 0 440 340"></svg></div></div></div>
+<h2 id="interactive">3．動くグラフで確かめよう</h2><p>\(y=x^2\) のグラフ上の点を動かし、\(x\) と \(y\) の対応を観察します。青い部分が定義域に対応するグラフ、オレンジ色がその点です。</p><div class="ex"><div class="grid2"><div><label for="left">定義域の左端：<output id="lv">-2</output></label><input id="left" max="3" min="-4" step="0.5" type="range" value="-2"/><label for="right">定義域の右端：<output id="rv">3</output></label><input id="right" max="4" min="-3" step="0.5" type="range" value="3"/><label for="point">動かす点の \(x\) 座標：<output id="xv">1</output></label><input id="point" max="3" min="-2" step="0.1" type="range" value="1"/><div aria-live="polite" class="output" id="result"></div></div><div><svg aria-label="定義域と動く点を示す二次関数のグラフ" id="plot" role="img" viewbox="0 0 440 340"></svg></div></div></div>
 <div class="note"><strong>観察のポイント：</strong> 左端・右端を動かすと値域が変わります。特に \(x=0\) が定義域に含まれるかどうかに注目しましょう。</div>
 </section>
 <section class="paper">
-<h2>5. 放物線の形を変えてみよう</h2><p>次の授業「2次関数とグラフ」につながる発展観察です。</p><div class="ex"><div class="grid2"><div><label for="a">\(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/><label for="p">\(p\)：<output id="pv">0</output></label><input id="p" max="3" min="-3" step="0.5" type="range" value="0"/><label for="q">\(q\)：<output id="qv">0</output></label><input id="q" max="3" min="-3" step="0.5" type="range" value="0"/><p class="output" id="quadstatus"></p></div><svg aria-label="係数と頂点を変える放物線" id="plot2" role="img" viewbox="0 0 440 340"></svg></div></div>
+<h2>4．放物線の形を変えてみよう</h2><p>次の授業「2次関数とグラフ」につながる発展観察です。</p><div class="ex"><div class="grid2"><div><label for="a">\(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/><label for="p">\(p\)：<output id="pv">0</output></label><input id="p" max="3" min="-3" step="0.5" type="range" value="0"/><label for="q">\(q\)：<output id="qv">0</output></label><input id="q" max="3" min="-3" step="0.5" type="range" value="0"/><p class="output" id="quadstatus"></p></div><svg aria-label="係数と頂点を変える放物線" id="plot2" role="img" viewbox="0 0 440 340"></svg></div></div>
 </section>
 <section class="paper">
-<h2 id="practice">6. 練習問題</h2>
+<h2 id="practice">5．練習問題</h2>
 <div class="ex"><strong>問題1</strong>　\(f(x)=3x-2\) のとき、\(f(0),f(2),f(-1)\) を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="eq">\[f(0)=-2,\quad f(2)=4,\quad f(-1)=-5\]</div></details></div>
 <div class="ex"><strong>問題2</strong>　正方形の一辺を \(x\) cm、面積を \(y\) cm²とするとき、関係式と定義域を答えなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="eq">\[y=x^2,\qquad x&gt;0\]</div><p>辺の長さは正です。</p></details></div>
 <div class="ex"><strong>問題3</strong>　点 \((2,6)\) は \(y=x^2+2\) のグラフ上にありますか。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(2^2+2=6\) なので、あります。</p></details></div>
@@ -177,7 +197,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="ex"><strong>問題6（発展）</strong>　\(y=(x-1)^2+2\)、\(-1\leqq x\leqq2\) の値域を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>頂点 \((1,2)\) は定義域内にあるので最小値は2です。端では \(y(-1)=6\)、\(y(2)=3\) なので最大値は6です。</p><div class="eq">\[2\leqq y\leqq6\]</div></details></div>
 </section>
 <section class="paper" id="hs-summary">
-<h2>7. 学習のまとめ</h2>
+<h2>6．学習のまとめ</h2>
 <p>定義域は入力の範囲、値域は実際にとる出力の範囲です。グラフを使うと定義域の端点を含むかどうかも確認できます。</p>
 </section>
 <nav aria-label="授業一覧に戻る" class="lesson-standard-return"></nav>
