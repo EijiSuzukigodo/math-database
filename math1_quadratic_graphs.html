@@ -290,8 +290,24 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .sq-graph-label mjx-container{margin:0!important;font-size:100%!important}
 .sq-vertex-label{background:rgba(255,255,255,.88);padding:1px 2px}
 @media(max-width:690px){.sq-graph-examples{grid-template-columns:1fr}}
+</style><style>
+#pointshift .move-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#pointshift .move-pair>div{min-width:0}
+#pointshift p{margin:7px 0}
+#pointshift .move-rule,#pointshift .move-ex{background:#eaf5ff;border:1px solid #c7dff0;border-radius:10px;padding:14px 16px;margin:16px 0}
+#pointshift .move-ex h3{margin:0 0 8px}
+#pointshift .move-pair h4{margin:4px 0;color:#174b78}
+#pointshift .move-chart{position:relative;width:100%;max-width:410px;margin:auto;aspect-ratio:400/290}
+#pointshift .move-chart svg{border:none;display:block;height:100%}
+#pointshift .move-chart span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(12px,1.65vw,16px)}
+#pointshift .move-scroll{overflow:auto}
+#pointshift table{width:100%;min-width:525px;border-collapse:collapse}
+#pointshift th,#pointshift td{border:1px solid #cbdce8;text-align:center;padding:9px 6px;white-space:nowrap}
+#pointshift th{background:#eaf5ff;color:#174b78}
+#pointshift .move-pair>div+div.move-method{border-left:1px solid #bdd6e9;padding-left:16px}
+@media(max-width:760px){#pointshift .move-pair{grid-template-columns:1fr;gap:8px}#pointshift .move-pair>div+div.move-method{border-left:none;border-top:1px solid #bdd6e9;padding:10px 0 0}}
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>放物線の形・平行移動と平方完成の理解</h2><p>2次関数のグラフの開き方、頂点と軸、平行移動の規則を学びます。<br>平方完成で式を変形し、係数や頂点を動かしながら式とグラフの関係を確かめます。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>放物線の形・平行移動と平方完成の理解</h2><p>2次関数のグラフの開き方、頂点と軸、平行移動の規則を学びます。<br>平方完成で軸と頂点を求め、点の座標の変化からグラフの平行移動の原則を導きます。</p></section>
 <section class="paper" id="basic"><h2 id="hs-explanation">1．2次関数のグラフ</h2><p>中学校で学んだ、頂点が原点にある放物線のグラフを確認しましょう。</p>
 <div id="origin-parabola-demo"><div class="origin-parabola-layout">
 <div class="origin-parabola-plot"><svg viewBox="0 0 460 460" role="img" aria-label="原点を頂点とする6つの放物線の比較"><g class="origin-parabola-grid"><path d="M32 32V428 M32 428H428"/><path d="M65 32V428 M32 395H428"/><path d="M98 32V428 M32 362H428"/><path d="M131 32V428 M32 329H428"/><path d="M164 32V428 M32 296H428"/><path d="M197 32V428 M32 263H428"/><path d="M263 32V428 M32 197H428"/><path d="M296 32V428 M32 164H428"/><path d="M329 32V428 M32 131H428"/><path d="M362 32V428 M32 98H428"/><path d="M395 32V428 M32 65H428"/><path d="M428 32V428 M32 32H428"/></g><path class="origin-parabola-axis" d="M20 230H440 M230 440V20"/><path class="origin-parabola-arrow" d="M440 230L433 226.5V233.5Z M230 20L226.5 27H233.5Z"/><g><path class="origin-parabola-curve" data-parabola="one" stroke="#c32e43" d="M149.167 32 Q230 428 310.833 32"/><path class="origin-parabola-curve" data-parabola="two" stroke="#b96a05" d="M172.842 32 Q230 428 287.158 32"/><path class="origin-parabola-curve" data-parabola="negative" stroke="#185fbb" d="M149.167 428 Q230 32 310.833 428"/><path class="origin-parabola-curve" data-parabola="negative-two" stroke="#007a83" d="M172.842 428 Q230 32 287.158 428"/><path class="origin-parabola-curve" data-parabola="half" stroke="#b02979" d="M115.685 32 Q230 428 344.315 32"/><path class="origin-parabola-curve" data-parabola="negative-half" stroke="#7950a5" d="M115.685 428 Q230 32 344.315 428"/></g></svg><span class="origin-parabola-label" style="left:21.304347826086957%;top:53.04347826086957%">\(-4\)</span><span class="origin-parabola-label" style="left:35.652173913043484%;top:53.04347826086957%">\(-2\)</span><span class="origin-parabola-label" style="left:64.34782608695653%;top:53.04347826086957%">\(2\)</span><span class="origin-parabola-label" style="left:78.69565217391305%;top:53.04347826086957%">\(4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:93.04347826086958%">\(-6\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:78.69565217391305%">\(-4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:64.34782608695653%">\(-2\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:35.652173913043484%">\(2\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:21.304347826086957%">\(4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:6.9565217391304355%">\(6\)</span><span class="origin-parabola-label" style="left:96.5%;top:53.5%">\(x\)</span><span class="origin-parabola-label" style="left:53.6%;top:4%">\(y\)</span><span class="origin-parabola-label" style="left:47%;top:53.6%">\(O\)</span></div>
@@ -353,12 +369,54 @@ y&=a(x-p)^2+q\end{aligned}\]</div>
 </section>
 <script id="square-equal-rows">(function(){var table=document.querySelector('#complete .sq-table');if(!table)return;function syncRows(){table.style.removeProperty('--sq-row-height');var rows=Array.from(table.querySelectorAll('tbody tr'));var h=Math.ceil(Math.max.apply(null,rows.map(function(row){return row.getBoundingClientRect().height;})));if(h>0)table.style.setProperty('--sq-row-height',h+'px');}function schedule(){requestAnimationFrame(syncRows);}window.addEventListener('resize',schedule);window.addEventListener('load',function(){if(window.MathJax&&MathJax.startup&&MathJax.startup.promise){MathJax.startup.promise.then(schedule,schedule);}else{schedule();}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(schedule);},{once:true});schedule();})();</script>
 
-<section class="paper" id="pointshift"><h2>4．点の平行移動とグラフの関係</h2><p>グラフ上の点 \( (x,y) \) を右へ \(p\)、上へ \(q\) 平行移動すると、移動後の点は \((x+p,y+q)\) です。</p><div class="example"><h3>例題5　点から式を考える</h3><p>もとの放物線 \(y=x^2\) 上の点 \((2,4)\) を右へ3、下へ1移動すると、点は \((5,3)\) になります。移動後の放物線は次の式です。</p><div class="math">\[y=(x-3)^2-1\]</div><p>実際に \(x=5\) を代入すると、\(y=(5-3)^2-1=3\) となり、移動後の点がグラフ上にあることを確認できます。</p></div></section>
+<section class="paper" id="pointshift"><h2>4．グラフの平行移動</h2>
+<h3>（１）点の移動とグラフの方程式</h3>
+<p>関数 \(y=f(x)\) のグラフ \(F\) を、\(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動したグラフを \(G\) とします。</p>
+<div class="move-pair"><div><p>移動後のグラフ \(G\) 上に任意の点 \(P(x,y)\) をとり、移動前の点を \(Q(X,Y)\) とします。</p>
+<div class="math">\[x=X+p,\qquad y=Y+q\]</div>
+<p>移動前の座標を求めると、</p><div class="math">\[X=x-p,\qquad Y=y-q\]</div>
+<p>点 \(Q\) は \(F\) 上にあるので、\(Y=f(X)\) です。この式に移動前の座標を代入すると、</p>
+<div class="math">\[y-q=f(x-p)\]</div></div>
+<div class="move-chart"><svg viewBox="0 0 400 290" role="img" aria-label="曲線F上の点Qを右にp、上にq移すと曲線G上の点Pに重なる図"><path d="M12 248H382 M58 279V15" stroke="#222" fill="none" stroke-width="1.2"/><path d="M385 248l-9 -3v6z M58 12l-3 9h6z" fill="#222"/><g fill="none" stroke-width="2.2"><path d="M17 222 C67 73 125 267 181 171 S240 104 256 134" stroke="#8095a8"/><path d="M17 222 C67 73 125 267 181 171 S240 104 256 134" transform="translate(110 -90)" stroke="#174b78"/></g><path d="M181 171L291 81" stroke="#96a3ae" stroke-dasharray="4 4"/><path d="M181 171H291" stroke="#1769ac" stroke-width="1.8"/><path d="M291 171l-9 -4v8z" fill="#1769ac"/><path d="M291 171V81" stroke="#bb422a" stroke-width="1.8"/><path d="M291 81l-4 10h8z" fill="#bb422a"/><circle cx="181" cy="171" r="3.2"/><circle cx="291" cy="81" r="3.2"/></svg><span style="left:95%;top:90.6896551724138%;color:#182e42">\(x\)</span><span style="left:11%;top:6.8965517241379315%;color:#182e42">\(y\)</span><span style="left:11%;top:91.0344827586207%;color:#182e42">\(O\)</span><span style="left:9.25%;top:64.48275862068965%;color:#182e42">\(F\)</span><span style="left:33%;top:19%;color:#182e42">\(G\)</span><span style="left:49.25%;top:65.51724137931035%;color:#182e42">\(Q(X,Y)\)</span><span style="left:83%;top:23.10344827586207%;color:#182e42">\(P(x,y)\)</span><span style="left:59%;top:53.44827586206897%;color:#1769ac">\(p\)</span><span style="left:76.75%;top:42.41379310344828%;color:#bb422a">\(q\)</span></div></div>
+<p>逆に、この式を満たす点 \((x,y)\) をもとに戻すと、点 \((x-p,y-q)\) は \(F\) 上にあります。したがって、これが \(G\) の方程式です。</p>
+<div class="move-rule"><strong>平行移動の原則</strong><p>もとの方程式の \(x\) を \(x-p\) に、\(y\) を \(y-q\) に置き換えると、移動後の方程式が得られます。</p>
+<div class="math">\[y=f(x)\quad\longrightarrow\quad y-q=f(x-p)\]</div>
+<p>\(y\) について解くと、\(y=f(x-p)+q\) です。</p></div>
+<p>例えば、右に \(3\) 移動したグラフで \(x=5\) の点を調べるには、移動前の \(x=5-3=2\) の点を見ます。右に移動しても式の中で \(3\) を引くのは、移動前の位置を求めるためです。</p>
+<h3>（２）いろいろなグラフの平行移動</h3>
+<p>２次関数では、式に現れるすべての \(x\) を置き換えます。円のように、１つの \(x\) に対して \(y\) が２つある図形にも、同じ原則が使えます。</p>
+<div class="move-scroll"><table><thead><tr><th>もとの方程式</th><th>平行移動後の方程式</th></tr></thead><tbody>
+<tr><td>\(y=ax^2\)</td><td>\(y-q=a(x-p)^2\)</td></tr>
+<tr><td>\(y=ax^2+bx+c\)</td><td>\(y-q=a(x-p)^2+b(x-p)+c\)</td></tr>
+<tr><td>\(y=f(x)\)</td><td>\(y-q=f(x-p)\)</td></tr>
+<tr><td>\(x^2+y^2=r^2\)</td><td>\((x-p)^2+(y-q)^2=r^2\)</td></tr></tbody></table></div>
+<p>円の場合、中心は原点から \((p,q)\) に移り、半径 \(r\) は変わりません。</p>
+<div class="move-ex"><h3>例題５　平行移動後の方程式を求める</h3>
+<p>放物線 \(y=2x^2-4x+1\) を \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(-2\) だけ平行移動した放物線の方程式を求めなさい。</p>
+<strong>解答</strong><p>\(x\) を \(x-3\) に、\(y\) を \(y-(-2)=y+2\) に置き換えます。</p>
+<div class="math">\[\begin{aligned}y+2&amp;=2(x-3)^2-4(x-3)+1\\&amp;=2(x^2-6x+9)-4x+12+1\\&amp;=2x^2-16x+31\end{aligned}\]</div>
+<p>両辺から \(2\) を引くと、求める方程式は \(y=2x^2-16x+29\) です。</p></div>
+<div class="move-ex"><h3>例題６　平行移動の量を求める</h3>
+<p>放物線 \(y=2x^2-4x+1\) を平行移動すると、放物線 \(y=2x^2-16x+29\) になりました。どのように平行移動したか求めなさい。</p>
+<div class="move-pair"><div class="move-method"><h4>解法１　頂点の移動を利用する</h4><p>移動前の式を平方完成します。</p>
+<div class="math">\[\begin{aligned}y&amp;=2(x^2-2x)+1\\&amp;=2(x-1)^2-1\end{aligned}\]</div>
+<p>移動後の式も平方完成します。</p>
+<div class="math">\[\begin{aligned}y&amp;=2(x^2-8x)+29\\&amp;=2(x-4)^2-3\end{aligned}\]</div>
+<p>頂点は \((1,-1)\) から \((4,-3)\) に移ります。</p>
+<div class="math">\[\begin{aligned}p&amp;=4-1=3\\q&amp;=-3-(-1)=-2\end{aligned}\]</div></div>
+<div class="move-method"><h4>解法２　係数を比較する</h4><p>移動量を \(p,\ q\) とすると、</p>
+<div class="math">\[y-q=2(x-p)^2-4(x-p)+1\]</div><p>展開して整理すると、</p>
+<div class="math">\[\begin{aligned}y&amp;=2x^2-(4p+4)x\\&amp;\quad+2p^2+4p+1+q\end{aligned}\]</div>
+<p>移動後の式と \(x\) の係数を比較すると、</p>
+<div class="math">\[-(4p+4)=-16,\quad p=3\]</div>
+<p>定数項を比較し、\(p=3\) を代入すると、</p>
+<div class="math">\[\begin{aligned}2p^2+4p+1+q&amp;=29\\18+12+1+q&amp;=29\\q&amp;=-2\end{aligned}\]</div></div></div>
+<p><strong>答え</strong>　\(x\) 軸方向に \(3\)、\(y\) 軸方向に \(-2\) だけ、すなわち右に \(3\)、下に \(2\) だけ平行移動しました。</p></div></section>
 <section class="paper" id="practice"><h2 id="hs-practice">5．練習問題</h2><div class="example"><strong>練習1</strong><p>\(y=-(x+2)^2+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(p=-2,q=1\) より、頂点は \((-2,1)\)、軸は \(x=-2\) です。</p></details></div><div class="example"><strong>練習2</strong><p>\(y=3x^2\) を右へ1、下へ2平行移動した式を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=3(x-1)^2-2\]</div></details></div><div class="example"><strong>練習3</strong><p>\(y=x^2+6x+2\) を平方完成し、頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=(x^2+6x+9)-9+2\\&amp;=(x+3)^2-7\end{aligned}\]</div><p>頂点は \((-3,-7)\)、軸は \(x=-3\) です。</p></details></div><div class="example"><strong>練習4</strong><p>\(y=-x^2+4x+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=-(x^2-4x)+1\\&amp;=-\{(x-2)^2-4\}+1\\&amp;=-(x-2)^2+5\end{aligned}\]</div><p>頂点は \((2,5)\)、軸は \(x=2\) です。</p></details></div><div class="example"><strong>発展問題</strong><p>\(y=2x^2-4x+7\) の頂点と軸を求め、グラフが下に凸か上に凸か答えなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=2(x-1)^2+5\]</div><p>頂点は \((1,5)\)、軸は \(x=1\)。\(a=2&gt;0\) なので下に凸です。</p></details></div></section>
 
 <section class="paper" id="hs-summary">
 <h2>学習のまとめ</h2>
-<p>平方完成して頂点と軸を読み取ります。2次の係数の符号で開く向き、絶対値で開き具合が決まります。</p>
+<p>平方完成して頂点と軸を読み取ります。2次の係数の符号で開く向き、絶対値で開き具合が決まります。</p><p>グラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動するときは、もとの方程式の \(x,\ y\) をそれぞれ \(x-p,\ y-q\) に置き換えます。</p>
 </section>
 </main>
 <footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script>(function(){const root=document.getElementById('origin-parabola-demo');const buttons=Array.from(root.querySelectorAll('[data-parabola-toggle]'));const paths=new Map(Array.from(root.querySelectorAll('[data-parabola]'),p=>[p.dataset.parabola,p]));function set(button,show){button.setAttribute('aria-pressed',String(show));const path=paths.get(button.dataset.parabolaToggle);if(show)path.removeAttribute('hidden');else path.setAttribute('hidden','');}buttons.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-pressed')!=='true')));root.querySelectorAll('[data-parabola-action]').forEach(b=>b.addEventListener('click',()=>buttons.forEach(t=>set(t,b.dataset.parabolaAction==='all'))));})();</script><script>(function(){
