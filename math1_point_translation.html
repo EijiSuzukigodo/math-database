@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>点の平行移動｜数学Ⅰ｜みんなの数学データベース</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6fa;color:#20364b;font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN',Meiryo,sans-serif;line-height:1.8}header{background:#174a70;color:white;padding:22px max(18px,calc((100vw - 920px)/2))}header a{color:white}.wrap{max-width:920px;margin:22px auto;padding:0 14px}.paper{background:white;border:1px solid #d8e4ed;border-radius:14px;padding:clamp(16px,3vw,32px)}h1{margin:5px 0;font-size:clamp(25px,4vw,34px)}h2{color:#15577e;border-bottom:2px solid #d9e9f3;padding-bottom:5px;margin-top:35px}h3{color:#1a5b81}nav{display:flex;gap:10px;flex-wrap:wrap}nav a{background:#e2eff9;border-radius:8px;padding:6px 10px;text-decoration:none;color:#145478}.math{background:#f0f8fe;padding:12px 5px;border-left:4px solid #3986b5;overflow-x:auto;text-align:center;margin:14px 0}.example{background:#f9fcff;border:1px solid #d4e4ef;border-radius:9px;padding:15px;margin:14px 0}.note{background:#fff8e8;border-left:4px solid #e3b24d;padding:12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.control{background:#f5f9fc;border-radius:9px;padding:10px}input[type=range]{width:100%;accent-color:#1971a5}svg{width:100%;height:auto;background:white;border:1px solid #d6e5ee;border-radius:9px}details{border:1px solid #cfe1d4;background:#f5faf5;border-radius:9px;padding:9px 13px;margin:9px 0}summary{font-weight:bold;cursor:pointer;color:#21613c}footer{text-align:center;color:#63788b;padding:25px} .small{font-size:14px;color:#5b6e80}button{background:#1b6c9e;color:white;border:0;border-radius:8px;padding:9px 14px;font-size:15px;cursor:pointer}
+
+.lesson-goal{background:#fff;border:1px solid #d9e5ef;border-radius:16px;padding:24px;margin:20px 0 28px;box-shadow:0 1px 3px rgba(20,55,80,.04)}
+.goal-pill{display:inline-block;background:#e8f2fc;color:#19567f;border-radius:30px;padding:4px 13px;font-size:14px;font-weight:700}
+.lesson-goal .goal-title{font-size:clamp(20px,3.5vw,25px);font-weight:750;border:0;margin:12px 0;padding:0;color:#174f73}
+.lesson-goal p{margin:0;line-height:1.95}
+@media(max-width:600px){.lesson-goal{padding:18px}.math{font-size:.94em}}
+</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script><style>
+/* 数学Ⅰ教材共通：ページ最下部のナビゲーション */
+.math1-bottom-nav{max-width:1120px;margin:34px auto 22px;padding:0 16px;text-align:center;clear:both}
+.math1-bottom-nav a{display:inline-block;background:#e5f2ff;color:#175b91;border:1px solid #c9e2f4;border-radius:10px;padding:12px 20px;text-decoration:none;font-size:16px;font-weight:700;line-height:1.5}
+.math1-bottom-nav a:hover,.math1-bottom-nav a:focus-visible{background:#d1e9fc;outline-offset:3px}
+.math1-bottom-footer{background:#17365d!important;color:#fff!important;padding:18px 12px!important;text-align:center!important;font-size:13px!important;line-height:1.7!important;margin:0!important;width:100%!important;max-width:none!important;border:0!important;border-radius:0!important}
+.math1-bottom-footer *{color:#fff!important}
+</style><style id="six-subjects-unified">
+/* 共通デザイン（数学 I/A/II/B/III/C）: 教材のプログラムや数式には非干渉 */
+:root{--course-navy:#17365d;--course-blue:#24689c;--course-paper:#ffffff;--course-muted:#526a80}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.75}
+body>header{background:linear-gradient(110deg,var(--course-navy),var(--course-blue))!important;color:#fff!important;padding:24px 0 28px!important}
+body>header a{color:#fff!important}
+body>header h1{font-size:clamp(26px,4.2vw,36px)!important;line-height:1.35!important;margin:10px 0 5px!important;font-weight:750!important}
+body>header p,body>header span{font-size:14px!important;line-height:1.6!important;color:#e3effc!important}
+body>footer{background:#142f4d!important;color:#e9f2fc!important;padding:20px 0!important;font-size:13px!important;text-align:center!important}
+body>footer a{color:#e9f2fc!important}
+.course-unified-goal{background:#eaf4ff;border-left:5px solid #2585bd;border-radius:10px;padding:15px 18px;margin:18px 0 22px;color:#18314c}
+.course-unified-goal .course-goal-label{display:block;font-size:13px;font-weight:700;color:#215f91;margin:0 0 5px}
+.course-unified-goal .course-goal-title{font-size:clamp(21px,3.2vw,27px);font-weight:750;line-height:1.4;margin:0 0 5px;color:#17365d}
+.course-unified-goal .course-goal-subtitle{font-size:14px!important;color:#526a80!important;margin:0;line-height:1.65}
+/* 既存の「授業のねらい」も見出しとサブタイトルの強弱を統一 */
+.matha-unified-goal,.lesson-goal,section.goal,section.aim,section.objective{background:#eaf4ff;border-left:5px solid #2585bd;border-radius:10px;padding:15px 18px;margin:18px 0 22px}
+.matha-unified-goal .goal-title,.lesson-goal .goal-title,section.goal h2,section.aim h2,section.objective h2{font-size:clamp(21px,3.2vw,27px)!important;line-height:1.4!important;margin:5px 0!important;color:#17365d!important}
+.matha-unified-goal p,.lesson-goal p,section.goal p,section.aim p,section.objective p{font-size:14px!important;color:#526a80!important}
+.goal-pill,section.goal .pill,section.aim small{font-size:13px!important}
+@media(max-width:550px){.course-unified-goal{padding:12px 14px}body>header{padding:18px 0 22px!important}}
+</style><style id="md-unification-css">
+/* 数学Ⅲと共通の授業レイアウト：他の図・数式へのCSS干渉を避ける */
+html{scroll-behavior:smooth}
+body{margin:0!important;background:#f2f7fc!important;color:#19334e!important;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif!important;line-height:1.8!important}
+#md-standard-header{background:linear-gradient(110deg,#17365d,#215f99)!important;color:#fff!important;padding:24px 0 29px!important;box-sizing:border-box!important;min-height:0!important}
+#md-standard-header .md-inner{max-width:970px;margin:auto;padding:0 17px;box-sizing:border-box}
+#md-standard-header .md-kicker{color:#e4effc;font-size:14px!important;font-weight:400!important;letter-spacing:0!important}
+#md-standard-header h1{color:#fff!important;font-size:clamp(25px,4.5vw,35px)!important;line-height:1.4!important;margin:8px 0 5px!important;padding:0!important;border:0!important;text-align:left!important}
+#md-standard-header .md-subtitle{color:#e4effc!important;font-size:14px!important;line-height:1.6!important;margin:0!important}
+#md-standard-main{max-width:970px!important;width:auto!important;box-sizing:border-box!important;margin:0 auto!important;padding:22px 17px 46px!important;background:transparent!important;min-height:0!important}
+#md-standard-goal{display:block!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #dbe6f1!important;border-radius:14px!important;margin:0 0 22px!important;padding:22px 25px!important;box-shadow:0 3px 13px #193a5b0a!important;color:#19334e!important;max-width:100%!important}
+#md-standard-goal .md-goal-tag{display:inline-block!important;color:#145888!important;background:#e6f3ff!important;border-radius:20px!important;font-size:13px!important;font-weight:700!important;padding:2px 12px!important;line-height:1.7!important}
+#md-standard-goal .md-goal-title{color:#174b78!important;font-size:23px!important;line-height:1.5!important;font-weight:700!important;border:none!important;margin:10px 0 7px!important;padding:0!important}
+#md-standard-goal p{color:#445d72!important;margin:0!important;font-size:16px!important;line-height:1.8!important}
+#md-standard-footer-nav{display:flex!important;flex-wrap:wrap!important;gap:10px!important;justify-content:flex-start!important;align-items:center!important;margin:25px 0 0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#md-standard-footer-nav a{display:inline-block!important;padding:10px 15px!important;border-radius:9px!important;background:#e5f1fd!important;color:#175988!important;text-decoration:none!important;font-weight:700!important;font-size:15px!important;line-height:1.7!important;border:0!important}
+#md-standard-footer{background:#112e4c!important;color:#ecf5fc!important;padding:20px 0!important;margin:0!important;font-size:13px!important;text-align:left!important;border:0!important}
+#md-standard-footer .md-inner{max-width:970px;margin:auto;padding:0 17px}
+/* SVGの幅を全指定する規則を数学用の数式に適用させない */
+mjx-container svg{max-width:none!important;width:auto!important;height:auto!important}
+mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}
+@media(max-width:640px){#md-standard-goal{padding:17px 15px!important}#md-standard-goal .md-goal-title{font-size:20px!important}}
+</style><style>
+/* 2026年11月 共通ページ構造：数学I/II/A/B/C */
+html{scroll-padding-top:10px}
+body .lesson-standard-header{background:linear-gradient(110deg,#17365d,#215f99)!important;color:#fff!important;padding:24px 0 29px!important;margin:0!important;border:0!important;border-radius:0!important;text-align:left!important}
+body .lesson-standard-header .lesson-standard-width{max-width:970px!important;margin:0 auto!important;padding:0 17px!important}
+body .lesson-standard-header .lesson-standard-top,body .lesson-standard-header .lesson-standard-bottom{font-family:inherit!important;font-size:14px!important;line-height:1.65!important;color:#e4effc!important;font-weight:400!important;margin:0!important;padding:0!important;letter-spacing:normal!important}
+body .lesson-standard-header h1{font-family:inherit!important;color:#fff!important;font-size:clamp(25px,4.5vw,35px)!important;line-height:1.4!important;margin:8px 0 5px!important;padding:0!important;max-width:none!important;font-weight:700!important;border:0!important;text-align:left!important}
+/* Main and goal gap: exactly 22px measured from the header's lower edge */
+body>main.lesson-standard-main{display:block!important;box-sizing:border-box!important;max-width:970px!important;width:100%!important;margin:0 auto!important;padding:22px 17px 40px!important;position:relative!important;top:auto!important;transform:none!important}
+body>main.lesson-standard-main>.lesson-standard-goal{display:block!important;background:#fff!important;border:1px solid #dbe6f1!important;border-radius:14px!important;padding:22px 25px!important;margin:0 0 22px!important;box-shadow:0 3px 13px #193a5b0a!important;position:static!important;transform:none!important}
+body>main.lesson-standard-main>.lesson-standard-goal>.lesson-standard-goal-label{display:inline-block!important;font-size:13px!important;color:#145888!important;background:#e6f3ff!important;border-radius:20px!important;font-weight:700!important;padding:2px 12px!important;margin:0!important;line-height:1.6!important}
+body>main.lesson-standard-main>.lesson-standard-goal>h2{color:#174b78!important;font-size:23px!important;line-height:1.5!important;margin:10px 0 7px!important;padding:0!important;border:0!important;text-align:left!important}
+body>main.lesson-standard-main>.lesson-standard-goal>p{margin:0!important;color:#445d72!important;font-size:16px!important;line-height:1.8!important}
+body>main.lesson-standard-main>.lesson-standard-return{display:block!important;clear:both!important;margin:28px 0 0!important;padding:0!important;text-align:left!important;background:transparent!important;border:0!important;position:static!important;transform:none!important}
+body>main.lesson-standard-main>.lesson-standard-return a{display:inline-block!important;background:#e5f1fd!important;color:#175988!important;text-decoration:none!important;border:0!important;border-radius:9px!important;padding:10px 15px!important;font-weight:700!important;font-size:15px!important;line-height:1.5!important}
+body>footer.lesson-standard-footer{display:block!important;background:#112e4c!important;color:#ecf5fc!important;padding:20px 0!important;font-size:13px!important;line-height:1.7!important;text-align:left!important;margin:0!important;border:0!important;border-radius:0!important;clear:both!important}
+body>footer.lesson-standard-footer>div{max-width:970px!important;margin:auto!important;padding:0 17px!important}
+/* MathJax SVG may not inherit broad responsive SVG sizing */
+mjx-container svg{width:auto!important;height:auto!important;max-width:none!important;max-height:none!important;display:inline-block!important}
+@media(max-width:640px){body>main.lesson-standard-main>.lesson-standard-goal{padding:17px 15px!important}}
+</style><link rel="stylesheet" href="lesson_common_style.css">
+<link rel="stylesheet" href="high_school_lesson_reading.css">
+<style id="point-translation-layout">
+#md-standard-main>.paper{margin:0 0 18px!important;padding:clamp(16px,3vw,30px)!important}
+#md-standard-main>.paper>h2:first-child{margin:0 0 18px!important;font-size:clamp(22px,3.5vw,29px)!important}
+body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5vw,25px)!important;font-weight:750!important;line-height:1.5!important}
+#md-standard-main math,#md-standard-main math[display="block"],#md-standard-main mjx-container{font-size:100%!important}
+#md-standard-main math{font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif}
+#md-standard-main mjx-container[display="true"]{margin:.4em 0!important}
+#md-standard-main .math{font-size:1rem!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:8px 0!important;overflow-x:auto}
+
+</style><style id="point-translation-style">
+#md-standard-main .example{background:#eef7ff;border:1px solid #d5e5ef;border-radius:10px;padding:15px;margin:14px 0}
+#md-standard-main .example h3{margin:0 0 8px}
+#md-standard-main .pt-demo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(14px,3vw,32px);align-items:center;margin:12px 0}
+.pt-graph{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:auto}
+.pt-graph svg{display:block;width:100%;height:100%;border:0;background:transparent}
+.pt-grid{stroke:#e2eaf0;stroke-width:.8;fill:none}
+.pt-axis{stroke:#222;stroke-width:1.2;fill:none}
+.pt-plot-label{position:absolute;transform:translate(-50%,-50%);font-size:clamp(11px,2vw,15px);line-height:1;color:#24384b;white-space:nowrap;pointer-events:none}
+.pt-plot-label.pt-y-tick{transform:translate(-100%,-50%)}
+.pt-plot-label.pt-start{color:#205eab;transform:translate(-100%,-100%);text-shadow:0 0 3px #fff,0 0 3px #fff}
+.pt-plot-label.pt-end{color:#bb3540;transform:translate(0,0);text-shadow:0 0 3px #fff,0 0 3px #fff}
+.pt-plot-label[hidden]{display:none}
+#md-standard-main .pt-plot-label mjx-container{font-size:100%!important;margin:0!important}
+.pt-controls{background:#f5f9fd;border-radius:10px;padding:14px;min-width:0}
+.pt-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:400;margin:10px 0 2px}
+.pt-controls input{display:block;min-height:36px;width:100%;margin:0;accent-color:#2166a4}
+.pt-controls output{font-size:1.1rem;color:#174f73;font-variant-numeric:tabular-nums;font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif}
+.pt-current{background:#fff;border-radius:7px;padding:10px;margin:12px 0;line-height:1.8}
+.pt-current .pt-coordinate{font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif;font-size:1.05rem;color:#24384b;display:block;text-align:center;white-space:nowrap}
+.pt-current .pt-coordinate output{color:#bb3540}
+.pt-reset{min-height:44px}
+.pt-example-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:8px 0}
+.pt-next{display:inline-block;padding:10px 15px;border-radius:8px;text-decoration:none;font-weight:700;background:#e5f1fd;color:#175988}
+@media(max-width:640px){#md-standard-main .pt-demo,.pt-example-grid{grid-template-columns:1fr}.pt-controls{padding:12px}}
+</style></head><body>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>点の平行移動</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header>
+<main class="lesson-standard-main" id="md-standard-main" data-hs-lesson="">
+<section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平行移動と座標の変化の理解</h2><p>点を平行移動したときの座標の変化を理解します。<br>点の平行移動をもとに、関数のグラフの平行移動の考え方を学びます。</p></section>
+<section class="paper" id="point-translation">
+<h2>1．点の平行移動</h2>
+<p>座標平面上の点を \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ移動することを<strong>平行移動</strong>といいます。</p>
+<p>点 \(P(a,b)\) を平行移動した点を \(P'\) とすると、その座標は</p>
+<div class="math">\[P(a,b)\longrightarrow P'(a+p,b+q)\]</div>
+<div class="pt-demo">
+<div class="pt-graph"><svg viewBox="0 0 420 420" role="img" id="pt-svg" aria-label="点Pを平行移動した点Pダッシュ"><defs><marker id="pt-arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#bb6731"/></marker></defs><g class="pt-grid"><path d="M21 21V399 M21 399H399"/><path d="M48 21V399 M21 372H399"/><path d="M75 21V399 M21 345H399"/><path d="M102 21V399 M21 318H399"/><path d="M129 21V399 M21 291H399"/><path d="M156 21V399 M21 264H399"/><path d="M183 21V399 M21 237H399"/><path d="M237 21V399 M21 183H399"/><path d="M264 21V399 M21 156H399"/><path d="M291 21V399 M21 129H399"/><path d="M318 21V399 M21 102H399"/><path d="M345 21V399 M21 75H399"/><path d="M372 21V399 M21 48H399"/><path d="M399 21V399 M21 21H399"/></g><path class="pt-axis" d="M13 210H409 M210 409V13"/><path d="M409 210l-7 -3.5v7Z M210 13l-3.5 7h7Z" fill="#222"/><path id="pt-horizontal" stroke="#bb6731" fill="none" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)" d="M237 156H318"/><path id="pt-vertical" stroke="#bb6731" fill="none" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#pt-arrow)" d="M318 156V183"/><circle id="pt-original" cx="237" cy="156" r="4" fill="#205eab"/><circle id="pt-moved" cx="318" cy="183" r="4" fill="#bb3540"/></svg><span class="pt-plot-label " style="left:11.428571428571429%;top:53.33333333333333%">\(-6\)</span><span class="pt-plot-label " style="left:24.285714285714285%;top:53.33333333333333%">\(-4\)</span><span class="pt-plot-label " style="left:37.14285714285714%;top:53.33333333333333%">\(-2\)</span><span class="pt-plot-label " style="left:62.857142857142854%;top:53.33333333333333%">\(2\)</span><span class="pt-plot-label " style="left:75.71428571428571%;top:53.33333333333333%">\(4\)</span><span class="pt-plot-label " style="left:88.57142857142857%;top:53.33333333333333%">\(6\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:88.57142857142857%">\(-6\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:75.71428571428571%">\(-4\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:62.857142857142854%">\(-2\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:37.14285714285714%">\(2\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:24.285714285714285%">\(4\)</span><span class="pt-plot-label pt-y-tick" style="left:48.33333333333333%;top:11.428571428571429%">\(6\)</span><span class="pt-plot-label " style="left:97.14285714285714%;top:53.33333333333333%">\(x\)</span><span class="pt-plot-label " style="left:53.57142857142857%;top:3.333333333333333%">\(y\)</span><span class="pt-plot-label " style="left:47.38095238095238%;top:53.33333333333333%">\(O\)</span><span class="pt-plot-label pt-start" id="pt-start-label" style="left:54.76190476190476%;top:35.476190476190474%">\(P\)</span><span class="pt-plot-label pt-end" id="pt-end-label" style="left:77.61904761904762%;top:45.476190476190474%">\(P'\)</span></div>
+<div class="pt-controls"><p>点 \(P(1,2)\) を平行移動します。<br>スライダーを動かして、移動後の点を確認しましょう。</p>
+<label for="pt-p"><span>\(x\) 軸方向（\(p\)）</span><output id="pt-pv" for="pt-p">3</output></label><input id="pt-p" type="range" min="-5" max="5" step="1" value="3"/>
+<label for="pt-q"><span>\(y\) 軸方向（\(q\)）</span><output id="pt-qv" for="pt-q">−1</output></label><input id="pt-q" type="range" min="-5" max="5" step="1" value="-1"/>
+<div class="pt-current" aria-live="polite"><span id="pt-direction">右へ3、下へ1移動</span><span class="pt-coordinate">\(P(1,2)\)　\(\longrightarrow\)　<output id="pt-result">P′(4, 1)</output></span></div>
+<button type="button" class="pt-reset" id="pt-reset">初期値に戻す</button></div>
+</div>
+<p>\(p>0\) のとき右へ、\(p<0\) のとき左へ移動します。\(q>0\) のとき上へ、\(q<0\) のとき下へ移動します。</p>
+<div class="example"><h3>例題1</h3><p>点 \(P(2,-1)\) を次のように平行移動した点の座標を求めなさい。</p>
+<div class="pt-example-grid"><div>（1）右へ \(3\)、上へ \(2\)</div><div>（2）左へ \(4\)、下へ \(1\)</div></div><p><strong>解答</strong></p><div class="pt-example-grid"><div>（1）\((2+3,-1+2)=(5,1)\)</div><div>（2）\((2-4,-1-1)=(-2,-2)\)</div></div></div>
+</section>
+<section class="paper" id="inverse-translation"><h2>2．平行移動の前の座標</h2>
+<p>点 \(P(a,b)\) を \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動した点の座標を \((A,B)\) とすると、</p>
+<div class="math">\[A=a+p,\qquad B=b+q\]</div><p>したがって、移動前の点の座標は</p><div class="math">\[a=A-p,\qquad b=B-q\]</div><p>となります。</p>
+<div class="example"><h3>例題2</h3><p>点 \(P\) を右へ \(2\)、下へ \(3\) 平行移動すると、点 \(P'(5,-1)\) になりました。点 \(P\) の座標を求めなさい。</p><p><strong>解答</strong></p><div class="math">\[P(5-2,-1+3)=P(3,2)\]</div></div>
+</section>
+<section class="paper" id="graph-translation"><h2>3．点の平行移動とグラフ</h2>
+<p>関数のグラフは、その関数の式を満たす点の集まりです。グラフ上のすべての点を同じ方向に同じ距離だけ移動すると、グラフ全体が平行移動します。</p>
+<p>例えば、放物線 \(y=x^2\) 上の点 \((2,4)\) を右へ \(3\)、下へ \(1\) 移動すると、</p>
+<div class="math">\[(2,4)\longrightarrow (5,3)\]</div>
+<p>となります。頂点 \((0,0)\) も同じように移動するので、移動後の頂点は</p><div class="math">\[(0,0)\longrightarrow (3,-1)\]</div>
+<p>となります。次の「2次関数とグラフ」では、この考え方を使って、平行移動した放物線の式を考えます。</p>
+<p><a class="pt-next" href="math1_quadratic_graphs.html">2次関数とグラフへ</a></p>
+</section>
+<section class="paper" id="hs-practice"><h2>4．練習問題</h2>
+<div class="example"><strong>（1）</strong><p>点 \((-2,3)\) を右へ \(4\)、下へ \(5\) 移動した点の座標を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\((-2+4,3-5)=(2,-2)\)</p></details></div>
+<div class="example"><strong>（2）</strong><p>点 \((4,-3)\) を \(x\) 軸方向に \(-2\)、\(y\) 軸方向に \(5\) だけ平行移動した点の座標を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\((4-2,-3+5)=(2,2)\)</p></details></div>
+<div class="example"><strong>（3）</strong><p>ある点を左へ \(3\)、上へ \(4\) 平行移動したら、点 \((1,6)\) になりました。移動前の点の座標を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\((1+3,6-4)=(4,2)\)</p></details></div>
+</section>
+<section class="paper" id="hs-summary"><h2>学習のまとめ</h2><ul><li>点 \((a,b)\) を \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動すると、\((a+p,b+q)\) になります。</li><li>移動後の座標から、移動量を引くと移動前の座標を求められます。</li><li>グラフの平行移動は、グラフ上のすべての点を同じように平行移動することです。</li></ul></section>
+</main>
+<footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer>
+<script>
+(function(){
+const by=id=>document.getElementById(id),p=by('pt-p'),q=by('pt-q'),X=n=>210+27*n,Y=n=>210-27*n;
+const fmt=n=>String(n).replace('-', '−');
+function place(el,x,y){el.style.left=(x/420*100)+'%';el.style.top=(y/420*100)+'%';}
+function update(){const u=Number(p.value),v=Number(q.value),a=1+u,b=2+v;
+by('pt-pv').textContent=fmt(u);by('pt-qv').textContent=fmt(v);
+const directions=[];if(u)directions.push((u>0?'右':'左')+'へ'+Math.abs(u));if(v)directions.push((v>0?'上':'下')+'へ'+Math.abs(v));
+by('pt-direction').textContent=directions.length?directions.join('、')+'移動':'移動なし';
+by('pt-result').textContent='P′('+fmt(a)+', '+fmt(b)+')';
+const h=by('pt-horizontal'),w=by('pt-vertical'),dot=by('pt-moved');
+h.setAttribute('d','M'+X(1)+' '+Y(2)+'H'+X(a));h.style.display=u?'':'none';
+w.setAttribute('d','M'+X(a)+' '+Y(2)+'V'+Y(b));w.style.display=v?'':'none';
+dot.setAttribute('cx',X(a));dot.setAttribute('cy',Y(b));
+place(by('pt-end-label'),X(a)+8,Y(b)+8);
+by('pt-svg').setAttribute('aria-label','点P(1,2)を平行移動した点Pダッシュ('+a+','+b+')');
+}
+p.addEventListener('input',update);q.addEventListener('input',update);by('pt-reset').addEventListener('click',()=>{p.value=3;q.value=-1;update();});update();
+})();
+</script></body></html>
