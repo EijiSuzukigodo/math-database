@@ -1,7 +1,20 @@
 <!DOCTYPE html>
-<!DOCTYPE html>
 
-<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2次関数の最大と最小｜数学Ⅰ</title><style>
+<html lang="ja"><head><meta charset="utf-8"/><style>html.math-pending body{visibility:hidden!important}</style><script>(() => {
+ const root = document.documentElement;
+ root.classList.add('math-pending');
+ const reveal = () => {
+   clearTimeout(timer);
+   root.classList.remove('math-pending');
+ };
+ const timer = setTimeout(reveal, 12000);
+ document.addEventListener('DOMContentLoaded', () => {
+   const startup = window.MathJax && window.MathJax.startup;
+   if (startup && startup.promise) {
+     startup.promise.then(() => requestAnimationFrame(reveal), reveal);
+   } else reveal();
+ }, {once:true});
+})();</script><meta content="width=device-width,initial-scale=1" name="viewport"/><title>2次関数の最大と最小｜数学Ⅰ</title><style>
 :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f2f7fb;color:#263849;font:16px/1.9 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}header{background:#174e78;color:white;padding:22px max(16px,calc((100vw - 900px)/2))}header a{color:white}main{max-width:900px;margin:auto;padding:20px 14px 65px}h1{font-size:clamp(25px,4vw,35px);margin:8px 0}h2{color:#174e78;font-size:23px;margin:0 0 14px}h3{font-size:19px;color:#215b81;margin:18px 0 8px}.card,.lesson-goal{background:white;border:1px solid #d9e5ef;border-radius:16px;padding:24px;margin-bottom:22px;box-shadow:0 1px 3px #1637500b}.goal-pill{display:inline-block;background:#e8f2fc;color:#19567f;border-radius:30px;padding:4px 13px;font-size:14px;font-weight:700}.lesson-goal h2{font-size:clamp(20px,3.5vw,25px);margin:12px 0;color:#174f73}.lesson-goal p{margin:0}.formula{overflow-x:auto;padding:4px 0}.note{background:#edf6fc;border-left:4px solid #3981b5;padding:12px 15px;border-radius:7px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.control label{display:block;font-weight:700}.control input{width:100%;accent-color:#236a9a}.control output{font-variant-numeric:tabular-nums;color:#174e78}#plot,#movingPlot{display:block;width:100%;height:auto;background:#fbfdff;border:1px solid #dce6ee;border-radius:12px;touch-action:pan-y}#result{font-weight:700;color:#174e78}details{margin:12px 0;border:1px solid #d9e5ef;border-radius:10px;padding:10px 14px}summary{cursor:pointer;font-weight:700;color:#1b5a82}footer{text-align:center;color:#687d8c;font-size:13px}a{color:#146298}@media(max-width:600px){.card,.lesson-goal{padding:17px}.controls{grid-template-columns:1fr}}
 mjx-container svg{width:auto;height:auto;max-width:none;border:0;background:transparent;border-radius:0;touch-action:auto}mjx-container[display="true"]{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'}};</script><script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script><style>
 /* 数学Ⅰ教材共通：ページ最下部のナビゲーション */
@@ -74,19 +87,63 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 @media(max-width:640px){body>main.lesson-standard-main>.lesson-standard-goal{padding:17px 15px!important}}
 </style><link rel="stylesheet" href="lesson_common_style.css">
 <link rel="stylesheet" href="high_school_lesson_reading.css">
-</head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>放物線の頂点と定義域から最大値・最小値を求める</h2><p>平方完成で頂点を求め、定義域の両端と比較して最大値・最小値を決定します。さらに、定義域が文字によって動く場合を、動くグラフと場合分けで理解しましょう。</p></section>
-<nav class="hs-study-nav" aria-label="授業の進め方">
-<a href="#hs-explanation">説明</a>
-<a href="#hs-examples">例題と解説</a>
-<a href="#hs-practice">練習問題</a>
-<a href="#hs-summary">まとめ</a></nav>
+<style id="quadratic-layout-adjustment">
+#md-standard-main>.card{margin:0 0 18px!important;padding:clamp(16px,3vw,30px)!important}
+#md-standard-main>.card>h2:first-child{margin:0 0 18px!important;font-size:clamp(22px,3.5vw,29px)!important}
+body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5vw,25px)!important;font-weight:750!important;line-height:1.5!important}
+#md-standard-main math,#md-standard-main math[display="block"],#md-standard-main mjx-container{font-size:100%!important}
+#md-standard-main math{font-family:math,"STIX Two Math","Cambria Math","Times New Roman",serif}
+#md-standard-main mjx-container[display="true"]{margin:.4em 0!important}
+#md-standard-main .formula{font-size:1rem!important}</style><style>
+#md-standard-main .qpair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#md-standard-main .qpair>div,#md-standard-main .qrule{background:#edf7ff;padding:16px;border-radius:10px}
+#md-standard-main .qrule{border:2px solid #4987b8}
+#md-standard-main :is(.qpair,.qrule) h3{margin:0 0 10px;padding:0;border:0;color:#155883}
+#md-standard-main .qpair p{margin:10px 0 0}
+#md-standard-main .qrule .qpair{margin-top:12px;background:white}
+#md-standard-main svg.qplot{width:100%!important;height:auto!important;display:block!important}
+@media(max-width:640px){#md-standard-main .qpair{grid-template-columns:1fr}}
+</style></head><body>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
-<section class="card"><h2 id="hs-explanation">1　最大値・最小値の基本</h2><p>2次関数を平方完成すると、</p><div class="formula">\[y=a(x-p)^2+q\qquad(a\ne0)\]</div><p>頂点は \((p,q)\) です。定義域が実数全体なら、\(a&gt;0\) のとき最小値 \(q\)、\(a&lt;0\) のとき最大値 \(q\) をとります。反対側の最大値または最小値はありません。</p><h3 id="hs-examples">例題1</h3><p>\(y=-2x^2+4x+3\) の最大値・最小値を求めなさい。</p><div class="formula">\[\begin{aligned}y&amp;=-2(x^2-2x)+3\\&amp;=-2(x-1)^2+5\end{aligned}\]</div><p>下に開く放物線なので、\(x=1\) で<strong>最大値 \(5\)</strong>。最小値はありません。</p></section>
-<section class="card"><h2>2　定義域が閉区間の場合</h2><p>\(l\leqq x\leqq r\) では、<strong>左右の端点</strong>と、区間内にある場合の<strong>頂点</strong>の関数値を比較します。</p><h3>例題2　頂点が区間内</h3><p>\(y=(x-1)^2-4\)、\(-1\leqq x\leqq3\)</p><div class="formula">\[y(-1)=0,\quad y(1)=-4,\quad y(3)=0\]</div><p>最大値 \(0\)（\(x=-1,3\)）、最小値 \(-4\)（\(x=1\)）。</p><h3>例題3　頂点が区間外</h3><p>\(y=(x-4)^2+2\)、\(0\leqq x\leqq2\)</p><div class="formula">\[y(0)=18,\qquad y(2)=6\]</div><p>最大値 \(18\)（\(x=0\)）、最小値 \(6\)（\(x=2\)）。</p></section>
-<section class="card"><h2>3　動くグラフで確かめる</h2><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></section>
-<section class="card"><h2>4　定義域が文字で動く場合</h2><h3>例題4</h3><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></section>
-<section class="card"><h2 id="hs-practice">5　練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
+<section class="card"><h2 id="hs-explanation">1. 最大値・最小値の基本</h2>
+<div class="qpair" id="hs-examples">
+<div><h3>例題1　下に凸の場合</h3>
+\(y=x^2-4x+1\) の最大値・最小値を求めなさい。
+<p>平方完成すると、<br>\(\quad y=(x-2)^2-3\)</p>
+\((x-2)^2\geqq 0\) なので、\(y\geqq -3\) です。
+<p>\(x=2\) で <strong>最小値 \(-3\)</strong> をとります。<br>最大値はありません。</p></div>
+<div><h3>例題2　上に凸の場合</h3>
+\(y=-2x^2+4x+3\) の最大値・最小値を求めなさい。
+<p>平方完成すると、<br>\(\quad y=-2(x-1)^2+5\)</p>
+\(-2(x-1)^2\leqq 0\) なので、\(y\leqq 5\) です。
+<p>\(x=1\) で <strong>最大値 \(5\)</strong> をとります。<br>最小値はありません。</p></div></div>
+<p>一般に、\(2\) 次関数 \(y=ax^2+bx+c\)（\(a\ne 0\)）は、平方完成すると \(y=a(x-p)^2+q\) の形に表せます。定義域が実数全体のとき、最大値・最小値について次のことがいえます。</p>
+<div class="qrule"><h3>2次関数の最大と最小</h3>
+\(2\) 次関数 \(y=a(x-p)^2+q\) は、
+<div>　\(a&gt;0\) のとき、\(x=p\) で <strong>最小値 \(q\)</strong> をとり、最大値はありません。</div>
+<div>　\(a&lt;0\) のとき、\(x=p\) で <strong>最大値 \(q\)</strong> をとり、最小値はありません。</div>
+<div class="qpair"><svg class="qplot" viewBox="0 0 360 280" role="img" aria-label="下に凸、減少から増加に変わる頂点で最小">
+ <path d="M12 140H347M91 268V12" stroke="#263441" fill="none"/><path fill="#263441" d="M347 140l-10 -4v8Z M91 12l-4 10h8Z"/>
+ <path d="M91 213H205V140" stroke="#556779" stroke-dasharray="5 4" fill="none"/>
+ <path d="M80 13 Q205 413 330 13" transform="translate(0 0)" fill="none" stroke="#172e43" stroke-width="2.6"/>
+ <circle cx="205" cy="213" r="4" fill="#14293d"/>
+ <rect x="8" y="12" width="60" height="29" fill="#e6f4ff" stroke="#5085a6"/>
+ <g font-family="Times New Roman,serif" font-style="italic" font-size="21" text-anchor="middle">
+ <text x="38" y="33">a &gt; 0</text><text x="342" y="162">x</text><text x="106" y="21">y</text><text x="76" y="162">O</text><text x="205" y="129">p</text><text x="76" y="219">q</text></g>
+ <text x="205" y="243" text-anchor="middle" font-size="19" font-weight="bold" fill="#145fa6">最小</text><g transform="translate(121 177) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g><text x="118" y="217" fill="#145fa6" font-size="16" text-anchor="middle">減少</text><g transform="translate(289 177) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g><text x="315" y="217" fill="#b63920" font-size="16" text-anchor="middle">増加</text></svg><svg class="qplot" viewBox="0 0 360 280" role="img" aria-label="上に凸、増加から減少に変わる頂点で最大">
+ <path d="M12 140H347M91 268V12" stroke="#263441" fill="none"/><path fill="#263441" d="M347 140l-10 -4v8Z M91 12l-4 10h8Z"/>
+ <path d="M91 67H205V140" stroke="#556779" stroke-dasharray="5 4" fill="none"/>
+ <path d="M80 13 Q205 413 330 13" transform="translate(0 280) scale(1 -1)" fill="none" stroke="#172e43" stroke-width="2.6"/>
+ <circle cx="205" cy="67" r="4" fill="#14293d"/>
+ <rect x="8" y="12" width="60" height="29" fill="#e6f4ff" stroke="#5085a6"/>
+ <g font-family="Times New Roman,serif" font-style="italic" font-size="21" text-anchor="middle">
+ <text x="38" y="33">a &lt; 0</text><text x="342" y="162">x</text><text x="106" y="21">y</text><text x="76" y="162">O</text><text x="205" y="162">p</text><text x="76" y="73">q</text></g>
+ <text x="205" y="49" text-anchor="middle" font-size="19" font-weight="bold" fill="#b63920">最大</text><g transform="translate(121 103) rotate(-58)" fill="#b63920"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g><text x="118" y="76" fill="#b63920" font-size="16" text-anchor="middle">増加</text><g transform="translate(289 103) rotate(58)" fill="#145fa6"><path d="M-20 -1.7H10V-5L23 0L10 5V1.7H-20Z"/></g><text x="315" y="76" fill="#145fa6" font-size="16" text-anchor="middle">減少</text></svg></div></div></section>
+<section class="card"><h2>2. 定義域が閉区間の場合</h2><p>\(l\leqq x\leqq r\) では、<strong>左右の端点</strong>と、区間内にある場合の<strong>頂点</strong>の関数値を比較します。</p><h3>例題3　頂点が区間内</h3><p>\(y=(x-1)^2-4\)、\(-1\leqq x\leqq3\)</p><div class="formula">\[y(-1)=0,\quad y(1)=-4,\quad y(3)=0\]</div><p>最大値 \(0\)（\(x=-1,3\)）、最小値 \(-4\)（\(x=1\)）。</p><h3>例題4　頂点が区間外</h3><p>\(y=(x-4)^2+2\)、\(0\leqq x\leqq2\)</p><div class="formula">\[y(0)=18,\qquad y(2)=6\]</div><p>最大値 \(18\)（\(x=0\)）、最小値 \(6\)（\(x=2\)）。</p></section>
+<section class="card"><h2>3. 動くグラフで確かめる</h2><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></section>
+<section class="card"><h2>4. 定義域が文字で動く場合</h2><h3>例題5</h3><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></section>
+<section class="card"><h2 id="hs-practice">5. 練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
 <p class="hs-exercise-question">問題1　\(y=-x^2+4x\)、\(0\leqq x\leqq5\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y=-(x-2)^2+4,\quad y(0)=0,\ y(2)=4,\ y(5)=-5\]</div>最大値 \(4\)（\(x=2\)）、最小値 \(-5\)（\(x=5\)）。</details>
 <p class="hs-exercise-question">問題2　\(y=(x+1)^2+2\)、\(1\leqq x\leqq3\)</p>
@@ -97,10 +154,11 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary>最大値 \(7\)（\(x=-1\)）、最小値はありません。</details>
 <p class="hs-exercise-question">問題5（発展）　\(y=(x-2)^2\)、\(0\leqq x\leqq t\)（\(t&gt;0\)）の最大値</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>端点の値は \(y(0)=4\)、\(y(t)=(t-2)^2\)。\(t&gt;0\) のもとで \((t-2)^2\geqq4\) は \(t\geqq4\) と同値です。</p><div class="formula">\[\max y=\begin{cases}4 &amp; (0&lt;t\leqq4)\\(t-2)^2 &amp; (t&gt;4)\end{cases}\]</div><p>\(t=4\) では両端で最大値 \(4\) をとります。</p></details>
-</section><section class="card"><h2 id="hs-summary">まとめ</h2><p>① 平方完成 → ② 頂点と開く向き → ③ 定義域 → ④ 頂点と端点の値を比較、の順で考えます。文字を含む場合は、頂点が区間に入るかどうかで場合分けします。</p></section><nav aria-label="授業一覧に戻る" class="lesson-standard-return"></nav></main>
+</section><section class="card"><h2 id="hs-summary">学習のまとめ</h2><p>① 平方完成 → ② 頂点と開く向き → ③ 定義域 → ④ 頂点と端点の値を比較、の順で考えます。文字を含む場合は、頂点が区間に入るかどうかで場合分けします。</p></section><nav aria-label="授業一覧に戻る" class="lesson-standard-return"></nav></main>
 <script>
 (()=>{const $=id=>document.getElementById(id),fmt=n=>Number(n.toFixed(3)).toString();function draw(g,fn,L,R,vertex,yscale=15){const W=680,H=g.id==='moving'?300:350,cx=W/2,cy=H/2,scale=43;let html='';for(let x=-7;x<=7;x++){let px=cx+x*scale;html+=`<path d="M${px} 0V${H}" stroke="#e8eef4"/>`;if(x%2===0)html+=`<text x="${px+3}" y="${cy+15}" font-size="11" fill="#7c8995">${x}</text>`}for(let y=-10;y<=10;y+=2){let py=cy-y*yscale;html+=`<path d="M0 ${py}H${W}" stroke="#e8eef4"/>`}html+=`<path d="M0 ${cy}H${W}M${cx} 0V${H}" stroke="#8da4b6" stroke-width="1.6"/>`;function path(from,to){let d='';for(let i=0;i<=300;i++){let x=from+(to-from)*i/300,y=fn(x),X=cx+x*scale,Y=cy-y*yscale;d+=(i?'L':'M')+X.toFixed(2)+' '+Y.toFixed(2)+' '}return d}html+=`<path d="${path(-7,7)}" fill="none" stroke="#aac9dc" stroke-width="2"/>`;html+=`<path d="${path(L,R)}" fill="none" stroke="#ec8d36" stroke-width="4" stroke-linecap="round"/>`;for(let x of [L,R]){html+=`<circle cx="${cx+x*scale}" cy="${cy-fn(x)*yscale}" r="5" fill="#ec8d36"/>`}if(vertex>=L&&vertex<=R){html+=`<circle cx="${cx+vertex*scale}" cy="${cy-fn(vertex)*yscale}" r="6" fill="#1369a0" stroke="white" stroke-width="2"/>`}g.innerHTML=html}
 function update(){let a=+$('a').value;if(a===0){a=.5;$('a').value='.5'}let p=+$('p').value,l=+$('l').value,r=+$('r').value;if(l>r){[l,r]=[r,l];$('l').value=l;$('r').value=r}for(let [id,val] of [['av',a],['pv',p],['lv',l],['rv',r]])$(id).textContent=fmt(val);let fn=x=>a*(x-p)**2,pts=[{x:l,y:fn(l)},{x:r,y:fn(r)}];if(p>=l&&p<=r)pts.push({x:p,y:0});let min=Math.min(...pts.map(v=>v.y)),max=Math.max(...pts.map(v=>v.y));draw($('drawing'),fn,l,r,p,14);$('result').textContent=`y = ${fmt(a)}(x − ${fmt(p)})²、${fmt(l)} ≦ x ≦ ${fmt(r)}。最大値 ${fmt(max)}（x = ${pts.filter(v=>Math.abs(v.y-max)<1e-8).map(v=>fmt(v.x)).join('、')}）、最小値 ${fmt(min)}（x = ${pts.filter(v=>Math.abs(v.y-min)<1e-8).map(v=>fmt(v.x)).join('、')}）`}
 function updateT(){let t=+$('t').value;$('tv').textContent=fmt(t);let fn=x=>(x-1)**2,l=t,r=t+2;draw($('moving'),fn,l,r,1,15);let vals=[{x:l,y:fn(l)},{x:r,y:fn(r)}];if(l<=1&&1<=r)vals.push({x:1,y:0});let min=Math.min(...vals.map(v=>v.y)),max=Math.max(...vals.map(v=>v.y));$('tresult').textContent=`定義域 ${fmt(l)} ≦ x ≦ ${fmt(r)}：最大値 ${fmt(max)}、最小値 ${fmt(min)}。`}
 for(let id of ['a','p','l','r'])$(id).addEventListener('input',update);$('t').addEventListener('input',updateT);update();updateT()})();
-</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース｜高校生のための授業</div></footer></body></html>
+</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+
