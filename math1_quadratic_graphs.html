@@ -306,8 +306,23 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #pointshift th{background:#eaf5ff;color:#174b78}
 #pointshift .move-pair>div+div.move-method{border-left:1px solid #bdd6e9;padding-left:16px}
 @media(max-width:760px){#pointshift .move-pair{grid-template-columns:1fr;gap:8px}#pointshift .move-pair>div+div.move-method{border-left:none;border-top:1px solid #bdd6e9;padding:10px 0 0}}
+</style><style>#reflection .move-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+#reflection .move-pair>div{min-width:0}
+#reflection p{margin:7px 0}
+#reflection .move-rule,#reflection .move-ex{background:#eaf5ff;border:1px solid #c7dff0;border-radius:10px;padding:14px 16px;margin:16px 0}
+#reflection .move-ex h3{margin:0 0 8px}
+#reflection .move-pair h4{margin:4px 0;color:#174b78}
+#reflection .move-chart{position:relative;width:100%;max-width:410px;margin:auto;aspect-ratio:400/290}
+#reflection .move-chart svg{border:none;display:block;height:100%}
+#reflection .move-chart span{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font-size:clamp(12px,1.65vw,16px)}
+#reflection .move-scroll{overflow:auto}
+#reflection table{width:100%;min-width:525px;border-collapse:collapse}
+#reflection th,#reflection td{border:1px solid #cbdce8;text-align:center;padding:9px 6px;white-space:nowrap}
+#reflection th{background:#eaf5ff;color:#174b78}
+#reflection .move-pair>div+div.move-method{border-left:1px solid #bdd6e9;padding-left:16px}
+@media(max-width:760px){#reflection .move-pair{grid-template-columns:1fr;gap:8px}#reflection .move-pair>div+div.move-method{border-left:none;border-top:1px solid #bdd6e9;padding:10px 0 0}}
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>放物線の形・平行移動と平方完成の理解</h2><p>2次関数のグラフの開き方、頂点と軸、平行移動の規則を学びます。<br>平方完成で軸と頂点を求め、点の座標の変化からグラフの平行移動の原則を導きます。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>平方完成とグラフの平行移動・対称移動の理解</h2><p>２次関数のグラフの開き方を調べ、平方完成で軸と頂点を求めます。<br>点の座標の変化から、平行移動と対称移動の前後で方程式がどう変わるかを学びます。</p></section>
 <section class="paper" id="basic"><h2 id="hs-explanation">1．2次関数のグラフ</h2><p>中学校で学んだ、頂点が原点にある放物線のグラフを確認しましょう。</p>
 <div id="origin-parabola-demo"><div class="origin-parabola-layout">
 <div class="origin-parabola-plot"><svg viewBox="0 0 460 460" role="img" aria-label="原点を頂点とする6つの放物線の比較"><g class="origin-parabola-grid"><path d="M32 32V428 M32 428H428"/><path d="M65 32V428 M32 395H428"/><path d="M98 32V428 M32 362H428"/><path d="M131 32V428 M32 329H428"/><path d="M164 32V428 M32 296H428"/><path d="M197 32V428 M32 263H428"/><path d="M263 32V428 M32 197H428"/><path d="M296 32V428 M32 164H428"/><path d="M329 32V428 M32 131H428"/><path d="M362 32V428 M32 98H428"/><path d="M395 32V428 M32 65H428"/><path d="M428 32V428 M32 32H428"/></g><path class="origin-parabola-axis" d="M20 230H440 M230 440V20"/><path class="origin-parabola-arrow" d="M440 230L433 226.5V233.5Z M230 20L226.5 27H233.5Z"/><g><path class="origin-parabola-curve" data-parabola="one" stroke="#c32e43" d="M149.167 32 Q230 428 310.833 32"/><path class="origin-parabola-curve" data-parabola="two" stroke="#b96a05" d="M172.842 32 Q230 428 287.158 32"/><path class="origin-parabola-curve" data-parabola="negative" stroke="#185fbb" d="M149.167 428 Q230 32 310.833 428"/><path class="origin-parabola-curve" data-parabola="negative-two" stroke="#007a83" d="M172.842 428 Q230 32 287.158 428"/><path class="origin-parabola-curve" data-parabola="half" stroke="#b02979" d="M115.685 32 Q230 428 344.315 32"/><path class="origin-parabola-curve" data-parabola="negative-half" stroke="#7950a5" d="M115.685 428 Q230 32 344.315 428"/></g></svg><span class="origin-parabola-label" style="left:21.304347826086957%;top:53.04347826086957%">\(-4\)</span><span class="origin-parabola-label" style="left:35.652173913043484%;top:53.04347826086957%">\(-2\)</span><span class="origin-parabola-label" style="left:64.34782608695653%;top:53.04347826086957%">\(2\)</span><span class="origin-parabola-label" style="left:78.69565217391305%;top:53.04347826086957%">\(4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:93.04347826086958%">\(-6\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:78.69565217391305%">\(-4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:64.34782608695653%">\(-2\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:35.652173913043484%">\(2\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:21.304347826086957%">\(4\)</span><span class="origin-parabola-label origin-parabola-y-label" style="left:48.04347826086957%;top:6.9565217391304355%">\(6\)</span><span class="origin-parabola-label" style="left:96.5%;top:53.5%">\(x\)</span><span class="origin-parabola-label" style="left:53.6%;top:4%">\(y\)</span><span class="origin-parabola-label" style="left:47%;top:53.6%">\(O\)</span></div>
@@ -423,11 +438,58 @@ y&=a(x-p)^2+q\end{aligned}\]</div>
 <p>定数項を比較し、\(p=3\) を代入すると、</p>
 <div class="math">\[\begin{aligned}2p^2+4p+1+q&amp;=29\\18+12+1+q&amp;=29\\q&amp;=-2\end{aligned}\]</div></div></div>
 <p><strong>答え</strong>　\(x\) 軸方向に \(3\)、\(y\) 軸方向に \(-2\) だけ、すなわち右に \(3\)、下に \(2\) だけ平行移動しました。</p></div></section>
-<section class="paper" id="practice"><h2 id="hs-practice">5．練習問題</h2><div class="example"><strong>練習1</strong><p>\(y=-(x+2)^2+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(p=-2,q=1\) より、頂点は \((-2,1)\)、軸は \(x=-2\) です。</p></details></div><div class="example"><strong>練習2</strong><p>\(y=3x^2\) を右へ1、下へ2平行移動した式を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=3(x-1)^2-2\]</div></details></div><div class="example"><strong>練習3</strong><p>\(y=x^2+6x+2\) を平方完成し、頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=(x^2+6x+9)-9+2\\&amp;=(x+3)^2-7\end{aligned}\]</div><p>頂点は \((-3,-7)\)、軸は \(x=-3\) です。</p></details></div><div class="example"><strong>練習4</strong><p>\(y=-x^2+4x+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=-(x^2-4x)+1\\&amp;=-\{(x-2)^2-4\}+1\\&amp;=-(x-2)^2+5\end{aligned}\]</div><p>頂点は \((2,5)\)、軸は \(x=2\) です。</p></details></div><div class="example"><strong>発展問題</strong><p>\(y=2x^2-4x+7\) の頂点と軸を求め、グラフが下に凸か上に凸か答えなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=2(x-1)^2+5\]</div><p>頂点は \((1,5)\)、軸は \(x=1\)。\(a=2&gt;0\) なので下に凸です。</p></details></div></section>
+<section class="paper" id="reflection"><h2>5．グラフの対称移動</h2>
+<h3>（１）対称移動の一般原則</h3>
+<div class="move-pair"><div><p>平行移動と同じように、移動後の点 \((x,y)\) から移動前の点 \((X,Y)\) を求めます。</p>
+<p>例えば、\(x\) 軸に関して対称移動すると、横の位置は変わらず、縦の座標の符号が変わります。</p>
+<div class="math">\[X=x,\qquad Y=-y\]</div>
+<p>移動前の点は \(Y=f(X)\) を満たすので、</p>
+<div class="math">\[-y=f(x)\]</div>
+<p>両辺に \(-1\) を掛けると、移動後の方程式は \(y=-f(x)\) です。</p></div>
+<div><div class="move-chart"><svg viewBox="0 0 400 290" role="img" aria-label="右上の青い放物線を、横軸に関して右下、縦軸に関して左上、原点に関して左下に移した図"><path d="M14 145H383 M200 277V10" stroke="#222" fill="none" stroke-width="1.2"/><path d="M387 145l-10 -3.5v7z M200 6l-3.5 10h7z" fill="#222"/><path d="M140 121H260V169H140Z" stroke="#99aab8" stroke-dasharray="4 4" fill="none"/><g transform="translate(200 145) scale(1 1)"><path d="M8 -120 Q60 72 112 -120" fill="none" stroke="#165b97" stroke-width="2.1"/><circle cx="60" cy="-24" r="3" fill="#165b97"/></g><g transform="translate(200 145) scale(-1 1)"><path d="M8 -120 Q60 72 112 -120" fill="none" stroke="#087766" stroke-width="2.1"/><circle cx="60" cy="-24" r="3" fill="#087766"/></g><g transform="translate(200 145) scale(1 -1)"><path d="M8 -120 Q60 72 112 -120" fill="none" stroke="#ac401d" stroke-width="2.1"/><circle cx="60" cy="-24" r="3" fill="#ac401d"/></g><g transform="translate(200 145) scale(-1 -1)"><path d="M8 -120 Q60 72 112 -120" fill="none" stroke="#76459b" stroke-width="2.1"/><circle cx="60" cy="-24" r="3" fill="#76459b"/></g></svg><span style="left:95.25%;top:55.51724137931035%;color:#222">\(x\)</span><span style="left:45.75%;top:5.172413793103448%;color:#222">\(y\)</span><span style="left:46.25%;top:55.17241379310345%;color:#222">\(O\)</span><span style="left:69.25%;top:44.48275862068966%;color:#165b97">\(y=f(x)\)</span><span style="left:29.25%;top:44.48275862068966%;color:#087766">\(y=f(-x)\)</span><span style="left:69.5%;top:55.51724137931035%;color:#ac401d">\(y=-f(x)\)</span><span style="left:28.5%;top:55.51724137931035%;color:#76459b">\(y=-f(-x)\)</span></div><p>右上の青い放物線がもとのグラフです。４つの頂点の位置を比べてみましょう。</p></div></div>
+<div class="move-rule"><strong>対称移動の原則</strong><p>もとの方程式の \(x,\ y\) に、移動前の座標 \(X,\ Y\) をそれぞれ代入します。符号を変える文字が式に何度も現れるときは、すべて置き換えます。</p></div>
+<div class="move-scroll"><table><thead><tr><th>対称移動の基準</th><th>移動前の座標</th><th>置き換えた式</th><th>移動後の方程式</th></tr></thead><tbody>
+<tr><td>\(x\) 軸</td><td>\(X=x,\ Y=-y\)</td><td>\(-y=f(x)\)</td><td>\(y=-f(x)\)</td></tr>
+<tr><td>\(y\) 軸</td><td>\(X=-x,\ Y=y\)</td><td>\(y=f(-x)\)</td><td>\(y=f(-x)\)</td></tr>
+<tr><td>原点</td><td>\(X=-x,\ Y=-y\)</td><td>\(-y=f(-x)\)</td><td>\(y=-f(-x)\)</td></tr></tbody></table></div>
+<p>原点に関する対称移動は、\(x\) 軸に関する対称移動と \(y\) 軸に関する対称移動を続けて行うことと同じです。</p>
+<div class="move-ex"><h3>例題７　対称移動後の方程式を求める</h3>
+<p>放物線 \(y=2x^2-4x+1\) を、次のそれぞれに関して対称移動した放物線の方程式を求めなさい。</p>
+<p>（１）\(x\) 軸　　（２）\(y\) 軸　　（３）原点</p>
+<div class="move-pair"><div class="move-method"><h4>解法１　頂点と開く向きを利用する</h4>
+<p>平方完成すると、\(y=2(x-1)^2-1\) です。頂点は \((1,-1)\) で、下に凸です。</p>
+<p><strong>（１）\(x\) 軸</strong>　頂点は \((1,1)\) となり、上に凸になります。</p>
+<div class="math">\[\begin{aligned}y&amp;=-2(x-1)^2+1\\&amp;=-2x^2+4x-1\end{aligned}\]</div>
+<p><strong>（２）\(y\) 軸</strong>　頂点は \((-1,-1)\) となり、下に凸のままです。</p>
+<div class="math">\[\begin{aligned}y&amp;=2(x+1)^2-1\\&amp;=2x^2+4x+1\end{aligned}\]</div>
+<p><strong>（３）原点</strong>　頂点は \((-1,1)\) となり、上に凸になります。</p>
+<div class="math">\[\begin{aligned}y&amp;=-2(x+1)^2+1\\&amp;=-2x^2-4x-1\end{aligned}\]</div></div>
+<div class="move-method"><h4>解法２　対称移動の原則を利用する</h4>
+<p>もとの方程式 \(y=2x^2-4x+1\) で、対称移動の基準に応じて文字を置き換えます。</p>
+<p><strong>（１）\(x\) 軸</strong>　\(y\) を \(-y\) に置き換えます。</p>
+<div class="math">\[\begin{aligned}-y&amp;=2x^2-4x+1\\y&amp;=-2x^2+4x-1\end{aligned}\]</div>
+<p><strong>（２）\(y\) 軸</strong>　\(x\) を \(-x\) に置き換えます。</p>
+<div class="math">\[\begin{aligned}y&amp;=2(-x)^2-4(-x)+1\\&amp;=2x^2+4x+1\end{aligned}\]</div>
+<p><strong>（３）原点</strong>　\(x\) を \(-x\) に、\(y\) を \(-y\) に置き換えます。</p>
+<div class="math">\[\begin{aligned}-y&amp;=2(-x)^2-4(-x)+1\\-y&amp;=2x^2+4x+1\\y&amp;=-2x^2-4x-1\end{aligned}\]</div></div></div></div>
+<div class="move-ex"><h3>例題８　対称移動と平行移動の組合せ</h3>
+<p>放物線 \(y=2x^2-4x+1\) を原点に関して対称移動し、さらに \(x\) 軸方向に \(3\)、\(y\) 軸方向に \(-2\) だけ平行移動します。移動後の放物線の方程式を求めなさい。</p>
+<strong>解答</strong><p>まず、例題７の（３）より、原点に関して対称移動した放物線の方程式は</p>
+<div class="math">\[y=-2x^2-4x-1\]</div>
+<p>次に、この式の \(x\) を \(x-3\) に、\(y\) を \(y+2\) に置き換えます。</p>
+<div class="math">\[\begin{aligned}y+2&amp;=-2(x-3)^2-4(x-3)-1\\&amp;=-2x^2+12x-18-4x+12-1\\&amp;=-2x^2+8x-7\end{aligned}\]</div>
+<p><strong>答え</strong>　\(y=-2x^2+8x-9\)</p>
+<p><strong>頂点で確認</strong>　頂点は \((1,-1)\) から、原点対称で \((-1,1)\) に、平行移動で \((2,-1)\) に移ります。答えを平方完成すると \(y=-2(x-2)^2-1\) となり、頂点が一致します。</p></div>
+<h3>補足　直線 \(y=x\) に関する対称移動</h3>
+<p>点 \((2,4)\) は \((4,2)\) に移ります。一般に、点の２つの座標が入れ替わるので、もとの方程式の \(x\) と \(y\) を入れ替えます。</p>
+<div class="math">\[y=x^2\quad\longrightarrow\quad x=y^2\]</div>
+<p>移動後は \(x=4\) のとき \(y=2\) と \(y=-2\) の２つの値があります。このように、移動後の図形が \(x\) の関数のグラフになるとは限りません。</p>
+<p>もとの定義域を \(x\geqq 0\) に限ると、移動後は \(y\geqq 0\) となり、\(y=\sqrt{x}\) が得られます。これは逆関数の考え方につながります。</p></section>
+<section class="paper" id="practice"><h2 id="hs-practice">6．練習問題</h2><div class="example"><strong>練習1</strong><p>\(y=-(x+2)^2+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(p=-2,q=1\) より、頂点は \((-2,1)\)、軸は \(x=-2\) です。</p></details></div><div class="example"><strong>練習2</strong><p>\(y=3x^2\) を右へ1、下へ2平行移動した式を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=3(x-1)^2-2\]</div></details></div><div class="example"><strong>練習3</strong><p>\(y=x^2+6x+2\) を平方完成し、頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=(x^2+6x+9)-9+2\\&amp;=(x+3)^2-7\end{aligned}\]</div><p>頂点は \((-3,-7)\)、軸は \(x=-3\) です。</p></details></div><div class="example"><strong>練習4</strong><p>\(y=-x^2+4x+1\) の頂点と軸を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[\begin{aligned}y&amp;=-(x^2-4x)+1\\&amp;=-\{(x-2)^2-4\}+1\\&amp;=-(x-2)^2+5\end{aligned}\]</div><p>頂点は \((2,5)\)、軸は \(x=2\) です。</p></details></div><div class="example"><strong>発展問題</strong><p>\(y=2x^2-4x+7\) の頂点と軸を求め、グラフが下に凸か上に凸か答えなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[y=2(x-1)^2+5\]</div><p>頂点は \((1,5)\)、軸は \(x=1\)。\(a=2&gt;0\) なので下に凸です。</p></details></div></section>
 
 <section class="paper" id="hs-summary">
 <h2>学習のまとめ</h2>
-<p>平方完成して頂点と軸を読み取ります。2次の係数の符号で開く向き、絶対値で開き具合が決まります。</p><p>グラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動するときは、もとの方程式の \(x,\ y\) をそれぞれ \(x-p,\ y-q\) に置き換えます。</p>
+<p>平方完成して頂点と軸を読み取ります。2次の係数の符号で開く向き、絶対値で開き具合が決まります。</p><p>グラフを \(x\) 軸方向に \(p\)、\(y\) 軸方向に \(q\) だけ平行移動するときは、もとの方程式の \(x,\ y\) をそれぞれ \(x-p,\ y-q\) に置き換えます。</p><p>\(x\) 軸に関する対称移動では \(y\) の符号を、\(y\) 軸に関する対称移動では \(x\) の符号を、原点に関する対称移動では両方の符号を変えます。</p>
 </section>
 </main>
 <footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script>(function(){const root=document.getElementById('origin-parabola-demo');const buttons=Array.from(root.querySelectorAll('[data-parabola-toggle]'));const paths=new Map(Array.from(root.querySelectorAll('[data-parabola]'),p=>[p.dataset.parabola,p]));function set(button,show){button.setAttribute('aria-pressed',String(show));const path=paths.get(button.dataset.parabolaToggle);if(show)path.removeAttribute('hidden');else path.setAttribute('hidden','');}buttons.forEach(b=>b.addEventListener('click',()=>set(b,b.getAttribute('aria-pressed')!=='true')));root.querySelectorAll('[data-parabola-action]').forEach(b=>b.addEventListener('click',()=>buttons.forEach(t=>set(t,b.dataset.parabolaAction==='all'))));})();</script><script>(function(){
