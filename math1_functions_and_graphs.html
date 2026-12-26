@@ -123,7 +123,20 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .compare-domain-range td{white-space:nowrap!important;vertical-align:middle!important;line-height:1.5!important;padding:6px 8px!important}
 #md-standard-main .compare-domain-range td:first-child{text-align:left!important;padding-left:12px!important}
 #md-standard-main .compare-domain-range .domain-table-note{display:inline!important;font-size:.94em;color:#526a80;margin:0 0 0 .5em;white-space:nowrap!important}
-</style><style id="function-kind-spacing">#md-standard-main .compare-domain-range .function-kind{white-space:nowrap!important;text-align:center!important}#md-standard-main .compare-domain-range .function-kind span{margin-left:.16em}</style></head><body>
+</style><style id="function-kind-spacing">#md-standard-main .compare-domain-range .function-kind{white-space:nowrap!important;text-align:center!important}#md-standard-main .compare-domain-range .function-kind span{margin-left:.16em}</style><style id="coordinate-introduction-style">
+#md-standard-main .coordinate-subheading{margin:18px 0 10px!important}
+#md-standard-main .coordinate-intro-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:20px;margin:10px 0 20px}
+#md-standard-main .coordinate-intro-text p{margin:0 0 10px}
+#md-standard-main .coordinate-quadrant-list{padding-left:1.4em;margin:8px 0 12px;list-style:none}
+#md-standard-main .coordinate-quadrant-list li{margin:4px 0}
+#md-standard-main .coordinate-figure{margin:0;min-width:0}
+#md-standard-main .coordinate-diagram{position:relative;width:100%;max-width:460px;aspect-ratio:400/260;margin:auto}
+#md-standard-main .coordinate-diagram>svg{position:absolute;display:block;inset:0;width:100%;height:100%;background:transparent!important;border:0!important;border-radius:0!important}
+#md-standard-main .coordinate-math-label,#md-standard-main .coordinate-quadrant-label{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-align:center;font-size:16px;line-height:1.55;color:#19334e}
+#md-standard-main .coordinate-quadrant-label>span{display:block}
+#md-standard-main .coordinate-diagram mjx-container{margin:0!important;font-size:100%!important}
+@media(max-width:700px){#md-standard-main .coordinate-intro-grid{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
 <h2 id="function">1．関数とは</h2>
@@ -181,7 +194,65 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </div>
 </section>
 <section class="paper">
-<h2 id="points">2．座標と関数のグラフ</h2><p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
+<h2 id="points">2．座標と関数のグラフ</h2>
+<h3 class="coordinate-subheading">（1）座標平面</h3>
+<div class="coordinate-intro-grid">
+<div class="coordinate-intro-text">
+<p>平面上に、同じ単位の長さを用い、原点を共有して互いに垂直に交わる \(2\) 本の数直線をとります。横の数直線を <strong>\(x\) 軸</strong>、縦の数直線を <strong>\(y\) 軸</strong> といい、\(2\) つの軸を合わせて<strong>座標軸</strong>といいます。</p>
+<p>\(x\) 軸は右向き、\(y\) 軸は上向きを正とし、\(2\) つの軸の交点を<strong>原点</strong> \(O\) といいます。このように座標軸を定めた平面を<strong>座標平面</strong>といいます。</p>
+<p>点 \(P\) から \(x\) 軸、\(y\) 軸に下ろした垂線の足の座標がそれぞれ \(a,\ b\) のとき、\(a\) を <strong>\(x\) 座標</strong>、\(b\) を <strong>\(y\) 座標</strong> といい、点 \(P\) を \(P(a,b)\) と表します。</p>
+<p>また、原点の座標は \(O(0,0)\) です。</p>
+</div>
+<figure class="coordinate-figure" aria-label="座標平面と点P(a,b)、x軸およびy軸への垂線">
+<div class="coordinate-diagram">
+<svg viewBox="0 0 400 260" aria-hidden="true">
+<g fill="none" stroke="#26394a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 180H374 M366 173L374 180L366 187 M116 238V22 M109 30L116 22L123 30"/>
+</g>
+<path d="M116 80H260V180" fill="none" stroke="#6484a0" stroke-width="1.4" stroke-dasharray="6 5"/>
+<path d="M116 68H128V80 M260 168H272V180" fill="none" stroke="#6484a0" stroke-width="1.2"/>
+<circle cx="260" cy="80" r="4.4" fill="#24689c"/>
+</svg>
+<span class="coordinate-math-label" style="left:96%;top:75%">\(x\)</span>
+<span class="coordinate-math-label" style="left:24.5%;top:7%">\(y\)</span>
+<span class="coordinate-math-label" style="left:25.5%;top:76%">\(O\)</span>
+<span class="coordinate-math-label" style="left:65%;top:76%">\(a\)</span>
+<span class="coordinate-math-label" style="left:25%;top:30.77%">\(b\)</span>
+<span class="coordinate-math-label" style="left:76.5%;top:23%">\(P(a,b)\)</span>
+</div>
+</figure>
+</div>
+<h3 class="coordinate-subheading">（2）象限</h3>
+<div class="coordinate-intro-grid">
+<div class="coordinate-intro-text">
+<p>座標平面は、\(2\) つの座標軸によって \(4\) つの部分に分けられます。右上の部分から反時計回りに<strong>第\(1\)象限、第\(2\)象限、第\(3\)象限、第\(4\)象限</strong>といいます。</p>
+<ul class="coordinate-quadrant-list">
+<li>第\(1\)象限：\(x&gt;0,\ y&gt;0\)</li>
+<li>第\(2\)象限：\(x&lt;0,\ y&gt;0\)</li>
+<li>第\(3\)象限：\(x&lt;0,\ y&lt;0\)</li>
+<li>第\(4\)象限：\(x&gt;0,\ y&lt;0\)</li>
+</ul>
+<p>座標軸上の点は、どの象限にも属しません。</p>
+</div>
+<figure class="coordinate-figure" aria-label="四つの象限と各象限の座標の符号">
+<div class="coordinate-diagram">
+<svg viewBox="0 0 400 260" aria-hidden="true">
+<g fill="none" stroke="#26394a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M24 130H374 M366 123L374 130L366 137 M200 238V22 M193 30L200 22L207 30"/>
+</g>
+</svg>
+<span class="coordinate-math-label" style="left:96%;top:57%">\(x\)</span>
+<span class="coordinate-math-label" style="left:46%;top:7%">\(y\)</span>
+<span class="coordinate-math-label" style="left:46.5%;top:57%">\(O\)</span>
+<div class="coordinate-quadrant-label" style="left:73%;top:26%"><span>第\(1\)象限</span><span>\((+,+)\)</span></div>
+<div class="coordinate-quadrant-label" style="left:27%;top:26%"><span>第\(2\)象限</span><span>\((-,+)\)</span></div>
+<div class="coordinate-quadrant-label" style="left:27%;top:74%"><span>第\(3\)象限</span><span>\((-,-)\)</span></div>
+<div class="coordinate-quadrant-label" style="left:73%;top:74%"><span>第\(4\)象限</span><span>\((+,-)\)</span></div>
+</div>
+</figure>
+</div>
+<h3 class="coordinate-subheading">（3）関数のグラフ</h3>
+<p>座標平面上で、点 \((x,f(x))\) を集めたものが関数 \(y=f(x)\) のグラフです。</p><div class="eq">\[(a,b)\text{ が }y=f(x)\text{ 上にある}\ \Longleftrightarrow\ b=f(a)\]</div><p>例えば点 \((2,5)\) は \(y=2x+1\) 上にあります。なぜなら、\(2\times2+1=5\) だからです。</p>
 </section>
 <section class="paper">
 <h2 id="interactive">3．動くグラフで確かめよう</h2><p>\(y=x^2\) のグラフ上の点を動かし、\(x\) と \(y\) の対応を観察します。青い部分が定義域に対応するグラフ、オレンジ色がその点です。</p><div class="ex"><div class="grid2"><div><label for="left">定義域の左端：<output id="lv">-2</output></label><input id="left" max="3" min="-4" step="0.5" type="range" value="-2"/><label for="right">定義域の右端：<output id="rv">3</output></label><input id="right" max="4" min="-3" step="0.5" type="range" value="3"/><label for="point">動かす点の \(x\) 座標：<output id="xv">1</output></label><input id="point" max="3" min="-2" step="0.1" type="range" value="1"/><div aria-live="polite" class="output" id="result"></div></div><div><svg aria-label="定義域と動く点を示す二次関数のグラフ" id="plot" role="img" viewbox="0 0 440 340"></svg></div></div></div>
