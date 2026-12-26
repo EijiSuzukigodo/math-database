@@ -164,6 +164,13 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 .extraex .exfigure{position:relative;width:100%;max-width:320px;margin:0 auto 12px;background:white;border-radius:8px}
 #md-standard-main .exfigure svg{display:block;width:100%!important;height:auto!important;border:0}
 .exfigure span{position:absolute;transform:translate(-50%,-50%);line-height:1;white-space:nowrap}
+</style><style>
+#md-standard-main .constant-example{margin-top:16px;background:#edf7ff;border-radius:10px;padding:16px}
+#md-standard-main .constant-example h3{margin:0 0 10px;padding:0;border:0;color:#155883}
+.constant-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+#md-standard-main .constant-columns h4{font-size:1em;margin:6px 0;color:#174e78}
+#md-standard-main .constant-example p{margin:6px 0}
+@media(max-width:640px){.constant-columns{grid-template-columns:1fr;gap:10px}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次関数の最大と最小</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>頂点と定義域に着目した最大値・最小値の求め方</h2><p>平方完成で頂点を求め、グラフから最大値・最小値を読み取ります。<br>定義域が動くときは、軸と区間の位置関係に注目して場合分けをします。</p></section>
 
@@ -312,7 +319,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <path d="M80.3 10.629999999999981Q133 337.37 185.7 10.630000000000038" stroke="#b8ccdb" stroke-width="1.6" fill="none"/>
 <path d="M116 157Q150 225 184 21" fill="none" stroke="#1269a5" stroke-width="2.5"/>
 <circle cx="116" cy="157" r="2.8" stroke="#162f44" stroke-width="1.2" fill="#162f44"/><circle cx="133" cy="174" r="2.8" stroke="#162f44" stroke-width="1.2" fill="#162f44"/><circle cx="184" cy="21" r="2.8" stroke="#162f44" stroke-width="1.2" fill="#162f44"/></svg>
-<span style="left:95.66666666666667%;top:62.272727272727266%">\(x\)</span><span style="left:37.333333333333336%;top:5.454545454545454%">\(y\)</span><span style="left:29%;top:62.272727272727266%">\(O\)</span><span style="left:38.666666666666664%;top:49.99999999999999%">\(1\)</span><span style="left:61.333333333333336%;top:62.72727272727272%">\(5\)</span><span style="left:44.333333333333336%;top:49.99999999999999%">\(2\)</span><span style="left:28.333333333333332%;top:79.09090909090908%">\(-3\)</span><span style="left:28.333333333333332%;top:9.545454545454545%">\(6\)</span></div>
+<span style="left:95.66666666666667%;top:62.272727272727266%">\(x\)</span><span style="left:37.333333333333336%;top:5.454545454545454%">\(y\)</span><span style="left:calc(29% + 1mm);top:calc(62.272727272727266% - 2mm)">\(O\)</span><span style="left:38.666666666666664%;top:49.99999999999999%">\(1\)</span><span style="left:61.333333333333336%;top:62.72727272727272%">\(5\)</span><span style="left:44.333333333333336%;top:49.99999999999999%">\(2\)</span><span style="left:28.333333333333332%;top:79.09090909090908%">\(-3\)</span><span style="left:28.333333333333332%;top:9.545454545454545%">\(6\)</span></div>
 <p>頂点の \(x\) 座標 \(2\) は定義域に含まれるので、\(x=2\) で最小になります。</p>
 <p>両端の値を比べると、<br>\(x=1\) のとき \(y=-2\)、<br>\(x=5\) のとき \(y=6\) です。</p>
 <div class="danswer"><div><strong>最大値</strong>　\(6\)（\(x=5\) のとき）</div><div><strong>最小値</strong>　\(-3\)（\(x=2\) のとき）</div></div></div>
@@ -326,10 +333,30 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <path d="M93.8 199.92000000000002Q138 -29.920000000000016 182.2 199.92000000000002" stroke="#b8ccdb" stroke-width="1.6" fill="none"/>
 <path d="M104 153Q138 17 172 153" fill="none" stroke="#1269a5" stroke-width="2.5"/>
 <circle cx="104" cy="153" r="2.8" stroke="#162f44" stroke-width="1.2" fill="white"/><circle cx="138" cy="85" r="2.8" stroke="#162f44" stroke-width="1.2" fill="#162f44"/><circle cx="172" cy="153" r="2.8" stroke="#162f44" stroke-width="1.2" fill="white"/></svg>
-<span style="left:95.66666666666667%;top:75.9090909090909%">\(x\)</span><span style="left:44.666666666666664%;top:5.454545454545454%">\(y\)</span><span style="left:44.3333%;top:63.1818%">\(O\)</span><span style="left:34.666666666666664%;top:76.36363636363636%">\(-1\)</span><span style="left:57.333333333333336%;top:76.36363636363636%">\(3\)</span><span style="left:46%;top:76.36363636363636%">\(1\)</span><span style="left:35.666666666666664%;top:38.63636363636363%">\(4\)</span></div>
+<span style="left:95.66666666666667%;top:75.9090909090909%">\(x\)</span><span style="left:44.666666666666664%;top:5.454545454545454%">\(y\)</span><span style="left:calc(44.3333% - 1mm);top:calc(63.1818% + 2mm)">\(O\)</span><span style="left:34.666666666666664%;top:76.36363636363636%">\(-1\)</span><span style="left:57.333333333333336%;top:76.36363636363636%">\(3\)</span><span style="left:46%;top:76.36363636363636%">\(1\)</span><span style="left:35.666666666666664%;top:38.63636363636363%">\(4\)</span></div>
 <p>頂点の \(x\) 座標 \(1\) は定義域に含まれるので、\(x=1\) で最大になります。</p>
 <p>\(x\) が \(-1\) または \(3\) に近づくと、\(y\) は \(0\) にいくらでも近づきます。両端は定義域に含まれず、\(y\) は常に正なので、最小値はありません。</p>
-<div class="danswer"><div><strong>最大値</strong>　\(4\)（\(x=1\) のとき）</div><div><strong>最小値</strong>　なし</div></div></div></div></section>
+<div class="danswer"><div><strong>最大値</strong>　\(4\)（\(x=1\) のとき）</div><div><strong>最小値</strong>　なし</div></div></div></div>
+<div class="constant-example">
+<h3>例題5　最大値から定数項を求める</h3>
+<p>２次関数 \(y=x^2-2x+c\) は、定義域 \(-2\leqq x\leqq 3\) で最大値 \(6\) をとります。<br>定数 \(c\) の値を求めなさい。また、このときの最小値を求めなさい。</p>
+<div class="qans">解答</div>
+<div class="constant-columns">
+<div><h4>（1）定数 \(c\) の値</h4>
+<p>平方完成すると、</p>
+\[y=(x-1)^2+c-1\]
+<p>下に凸の放物線で、軸 \(x=1\) から左端 \(-2\) までの距離は \(3\)、右端 \(3\) までの距離は \(2\) です。</p>
+<p>軸から遠い \(x=-2\) で最大値 \(6\) をとるので、</p>
+\[\begin{aligned}(-2)^2-2(-2)+c&=6\\8+c&=6\end{aligned}\]
+<p>したがって、<strong>\(c=-2\)</strong> です。</p></div>
+<div><h4>（2）最小値</h4>
+<p>\(c=-2\) をもとの式に代入すると、</p>
+\[\begin{aligned}y&=x^2-2x-2\\&=(x-1)^2-3\end{aligned}\]
+<p>頂点は \((1,-3)\) です。</p>
+<p>頂点の \(x\) 座標 \(1\) は定義域 \(-2\leqq x\leqq 3\) に含まれます。</p>
+<p>したがって、\(x=1\) のとき、<strong>最小値 \(-3\)</strong> をとります。</p></div>
+</div></div>
+</section>
 <section class="card"><h2>3．動くグラフで確かめる</h2>
 <p>２次関数 \(y=(x-1)^2-4\) の定義域を変えて、最大値・最小値を調べます。青い太線が定義域に対応する部分です。</p>
 <div id="intervalLab">
@@ -345,7 +372,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>まず、左端を \(-2\)、右端を \(2\) にしたまま、左端を含まない半開区間に変えてみましょう。\(x=-2\) での値 \(5\) はとれなくなり、最大値はありません。</p>
 <p>次に、右端を \(4\) に動かしてみましょう。今度は \(x=4\) で \(5\) をとるので、最大値があります。両端を含まない開区間にすると、どうなるでしょうか。</p>
 <details><summary>係数や頂点も動かして確かめる（閉区間）</summary><p>係数、頂点、定義域を動かすと、最大値・最小値を自動計算します。<strong>オレンジ色</strong>が定義域内のグラフです。</p><div class="controls"><div class="control"><label for="a">係数 \(a\)：<output id="av">1</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="1"/></div><div class="control"><label for="p">頂点の \(x\) 座標 \(p\)：<output id="pv">1</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="1"/></div><div class="control"><label for="l">定義域の左端 \(l\)：<output id="lv">-1</output></label><input id="l" max="5" min="-5" step="0.5" type="range" value="-1"/></div><div class="control"><label for="r">定義域の右端 \(r\)：<output id="rv">3</output></label><input id="r" max="5" min="-5" step="0.5" type="range" value="3"/></div></div><svg aria-label="最大値と最小値の動く放物線" id="plot" role="img" viewbox="0 0 680 350"><g id="drawing"></g></svg><p aria-live="polite" id="result"></p><p class="note">係数 \(a=0\) は2次関数ではないため、選べないように調整します。端点が逆転した場合は自動で並べ替えます。</p></details></section>
-<section class="card"><h2>4．定義域が文字で動く場合</h2><h3>例題5</h3><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></section>
+<section class="card"><h2>4．定義域が文字で動く場合</h2><h3>例題6</h3><p>\(y=(x-1)^2\)、\(t\leqq x\leqq t+2\) の最大値・最小値を求めなさい。</p><p>頂点 \(x=1\) が区間内にある条件は \(-1\leqq t\leqq1\) です。</p><div class="formula">\[\min y=\begin{cases}(t+1)^2&amp;(t&lt;-1)\\0&amp;(-1\leqq t\leqq1)\\(t-1)^2&amp;(t&gt;1)\end{cases}\]</div><p>最大値は頂点から遠い端点でとります。左右の距離が等しくなるのは \(t=0\) です。</p><div class="formula">\[\max y=\begin{cases}(t-1)^2&amp;(t\leqq0)\\(t+1)^2&amp;(t&gt;0)\end{cases}\]</div><p>\(t=0\) では \(x=0,2\) の両方で最大値 \(1\) をとります。</p><h3>定義域を動かして確認</h3><div class="control"><label for="t">\(t\) の値：<output id="tv">0</output></label><input id="t" max="3" min="-3" step="0.25" type="range" value="0"/></div><svg aria-label="定義域が動く場合の放物線" id="movingPlot" role="img" viewbox="0 0 680 300"><g id="moving"></g></svg><p aria-live="polite" id="tresult"></p></section>
 <section class="card"><h2 id="hs-practice">5．練習問題</h2><p>答えを見る前に、頂点と端点の関数値を書き出しましょう。</p>
 <p class="hs-exercise-question">問題1　\(y=-x^2+4x\)、\(0\leqq x\leqq5\)</p>
 <details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[y=-(x-2)^2+4,\quad y(0)=0,\ y(2)=4,\ y(5)=-5\]</div>最大値 \(4\)（\(x=2\)）、最小値 \(-5\)（\(x=5\)）。</details>
