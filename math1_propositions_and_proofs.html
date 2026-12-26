@@ -110,8 +110,20 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #contradiction-proof .proof-example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px 0}
 #md-standard-main #contradiction-proof .proof-example-pair>.ex{min-width:0;width:auto!important;max-width:none!important;margin:0!important}
 @media(max-width:680px){#contradiction-proof .proof-example-pair{grid-template-columns:minmax(0,1fr)}}
+</style><style id="proof-final-review">
+#proof-practice .proof-practice-table-wrap,#proof-summary .proof-practice-table-wrap{overflow-x:auto}
+#proof-practice .proof-review-table,#proof-summary .proof-review-table{width:100%;border-collapse:collapse;background:#fff;font-size:inherit}
+#proof-practice .proof-review-table th,#proof-practice .proof-review-table td,#proof-summary .proof-review-table th,#proof-summary .proof-review-table td{border:1px solid #aebfce;padding:8px 12px;text-align:center!important;vertical-align:middle}
+#proof-practice .proof-review-table th,#proof-summary .proof-review-table th{background:#e8f3fd;color:#174b78}
+#proof-practice .proof-review-table td:nth-child(2){white-space:nowrap}
+#proof-summary .proof-method-table td:last-child{text-align:left!important}
+#proof-summary .proof-method-table th:first-child,#proof-summary .proof-method-table td:first-child{width:36%}
+#proof-summary .review-identity{margin:8px 0;text-align:left}
+#proof-summary .review-identity mjx-container[display="true"]{text-align:left!important;padding-left:1em}
+#proof-summary h3{margin:20px 0 8px}
+@media(max-width:550px){#proof-practice .proof-review-table th,#proof-practice .proof-review-table td,#proof-summary .proof-review-table th,#proof-summary .proof-review-table td{padding:6px}}
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>命題と証明</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 集合と命題</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>命題の関係の理解と証明方法の使い分け</h2><p>命題の逆・裏・対偶の関係を整理し、対偶による証明と背理法の考え方を学びます。<br>具体例と関係図を通して、論理的に説明する力を身につけます。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>命題と証明</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 集合と命題</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>命題の関係を理解し、証明方法を使い分ける</h2><p>命題の逆・裏・対偶の関係と真偽を整理し、対偶を利用した証明と背理法の考え方を学びます。<br>整数や無理数の性質を用いて、根拠を明確にした証明ができるようにします。</p></section>
 
 <article class="paper">
 <h2 id="hs-explanation">1．命題の逆・裏・対偶</h2><div class="proof-rel-box"><p>命題「\(p\Rightarrow q\)」に対して、逆・裏・対偶を次のように定めます。</p>
@@ -279,18 +291,75 @@ a+b\sqrt{2}&amp;=4+4\sqrt{2}+2\\
 </div>
 </div>
 </article>
-<article class="paper"><h2>4．「すべて」と「ある」の否定</h2><p>「すべての \(x\) について成り立つ」の否定は「成り立たない \(x\) が少なくとも1つある」です。</p>
-<p>「すべての \(x\) で \(P(x)\) が成り立つ」の否定は、「\(P(x)\) が成り立たない \(x\) が少なくとも一つ存在する」です。</p><p>「\(P(x)\) が成り立つ \(x\) が少なくとも一つ存在する」の否定は、「すべての \(x\) で \(P(x)\) が成り立たない」です。</p>
-<div class="ex"><h3>例題9</h3><p>「すべての実数 \(x\) について \(x^2&gt;0\)」の否定は「\(x^2\leqq0\) を満たす実数 \(x\) がある」です。\(x=0\) が反例となります。</p></div>
+<article class="paper" id="proof-practice">
+<h2 id="hs-practice">4．練習問題</h2>
+<div class="ex"><strong>問題1</strong>
+<p>実数 \(x\) について、命題 \(x&gt;3\Rightarrow x&gt;1\) の逆・裏・対偶を述べ、もとの命題も含めて真偽を調べなさい。偽の場合は反例を挙げなさい。</p>
+<details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+<div class="proof-practice-table-wrap"><table class="proof-review-table"><thead><tr><th scope="col">名称</th><th scope="col">命題</th><th scope="col">真偽</th><th scope="col">反例</th></tr></thead>
+<tbody>
+<tr><td>命題</td><td>\(x&gt;3\Rightarrow x&gt;1\)</td><td>真</td><td>―</td></tr>
+<tr><td>逆</td><td>\(x&gt;1\Rightarrow x&gt;3\)</td><td>偽</td><td>\(x=2\)</td></tr>
+<tr><td>裏</td><td>\(x\leqq3\Rightarrow x\leqq1\)</td><td>偽</td><td>\(x=2\)</td></tr>
+<tr><td>対偶</td><td>\(x\leqq1\Rightarrow x\leqq3\)</td><td>真</td><td>―</td></tr>
+</tbody></table></div>
+<p>もとの命題と対偶は真、逆と裏は偽です。</p></details></div>
+<div class="ex"><strong>問題2</strong>
+<p>整数 \(n\) について、\(n^2\) が \(3\) の倍数ならば \(n\) は \(3\) の倍数であることを、対偶を利用して証明しなさい。</p>
+<details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+<p>対偶「\(n\) が \(3\) の倍数でないならば、\(n^2\) も \(3\) の倍数でない」を証明します。</p>
+<p>\(n\) が \(3\) の倍数でないとすると、整数 \(k\) を用いて \(n=3k+1\) または \(n=3k+2\) と表すことができます。</p>
+<div class="eq">\[\begin{aligned}(3k+1)^2&amp;=3(3k^2+2k)+1\\(3k+2)^2&amp;=3(3k^2+4k+1)+1\end{aligned}\]</div>
+<p>どちらの場合も \(3\) で割った余りは \(1\) なので、\(n^2\) は \(3\) の倍数ではありません。</p>
+<p>したがって、対偶が真であるから、もとの命題も真です。□</p>
+</details></div>
+<div class="ex"><strong>問題3</strong>
+<p>\(\sqrt 2\) が無理数であることを用いて、\(1+\sqrt 2\) が無理数であることを背理法を用いて証明しなさい。</p>
+<details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+<p>\(1+\sqrt 2\) が有理数であると仮定し、有理数 \(r\) を用いて \(1+\sqrt 2=r\) とおきます。</p>
+<div class="eq">\[\sqrt 2=r-1\]</div>
+<p>右辺は有理数なので、\(\sqrt 2\) も有理数になります。これは \(\sqrt 2\) が無理数であることに矛盾します。</p>
+<p>したがって、\(1+\sqrt 2\) は無理数です。□</p></details></div>
+<div class="ex"><strong>問題4</strong>
+<p>\(\sqrt 3\) が無理数であることを背理法で証明しなさい。</p>
+<details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+<p>\(\sqrt 3\) が有理数であると仮定します。互いに素な正の整数 \(a,\ b\) を用いて、</p>
+<div class="eq">\[\sqrt 3=\frac{a}{b}\]</div>
+<p>と表すことができます。両辺を2乗して整理すると、\(a^2=3b^2\) です。</p>
+<p>\(a^2\) は \(3\) の倍数なので、問題2より \(a\) も \(3\) の倍数です。整数 \(c\) を用いて \(a=3c\) とおくと、</p>
+<div class="eq">\[\begin{aligned}9c^2&amp;=3b^2\\b^2&amp;=3c^2\end{aligned}\]</div>
+<p>\(b^2\) は \(3\) の倍数なので、問題2より \(b\) も \(3\) の倍数です。</p>
+<p>\(a,\ b\) がともに \(3\) の倍数であることは、互いに素であることに矛盾します。</p>
+<p>したがって、\(\sqrt 3\) は無理数です。□</p></details></div>
+<div class="ex"><strong>問題5</strong>
+<p>有理数 \(a,\ b\) について、等式 \(a+b\sqrt 2=(3-\sqrt 2)^2\) を満たす \(a,\ b\) の値を求めなさい。</p>
+<details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+<p>右辺を展開すると、</p>
+<div class="eq">\[\begin{aligned}a+b\sqrt 2&amp;=9-6\sqrt 2+2\\&amp;=11-6\sqrt 2\end{aligned}\]</div>
+<p>すべての項を左辺に移項して整理すると、</p>
+<div class="eq">\[(a-11)+(b+6)\sqrt 2=0\]</div>
+<p>\(a-11,\ b+6\) は有理数で、\(\sqrt 2\) は無理数なので、例題7より</p>
+<div class="eq">\[a-11=0,\qquad b+6=0\]</div>
+<p>したがって、\(a=11,\ b=-6\) です。</p></details></div>
 </article>
-<article class="paper"><h2 id="hs-practice">5．練習問題</h2>
-<div class="ex"><strong>問題1</strong><p>「\(x&gt;3\) なら \(x&gt;1\)」の逆と対偶を述べ、それぞれの真偽を調べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>逆：「\(x&gt;1\) なら \(x&gt;3\)」は偽。反例 \(x=2\)。対偶：「\(x\leqq1\) なら \(x\leqq3\)」は真です。</p></details></div>
-<div class="ex"><strong>問題2</strong><p>整数 \(n\) について「\(n^2\) が3の倍数なら \(n\) は3の倍数」を対偶を使って証明しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>対偶は「\(n\) が3の倍数でなければ \(n^2\) も3の倍数でない」。\(n=3k+1\) または \(3k+2\) と書けます。</p><div class="eq">\[\begin{aligned}(3k+1)^2&amp;=3(3k^2+2k)+1\\(3k+2)^2&amp;=3(3k^2+4k+1)+1\end{aligned}\]</div><p>いずれも3で割ると余り1なので、対偶は真。したがってもとの命題も真です。</p></details></div>
-<div class="ex"><strong>問題3</strong><p>\(\sqrt3\) が無理数であることを背理法で証明しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>\(\sqrt3=a/b\)（\(a,b\) は互いに素な正整数）と仮定すると \(a^2=3b^2\)。問題2より \(a\) は3の倍数なので \(a=3c\) と書けます。代入して \(b^2=3c^2\)。よって \(b\) も3の倍数となり、互いに素という仮定に矛盾します。</p></details></div>
-<div class="ex"><strong>問題4</strong><p>「ある整数 \(n\) について \(n^2&lt;0\)」の否定を述べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>「すべての整数 \(n\) について \(n^2\geqq0\)」です。これは真です。</p></details></div>
-<div class="ex"><strong>問題5</strong><p>\(1+\sqrt2\) が無理数であることを証明しなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>有理数だと仮定すると、そこから有理数1を引いた \(\sqrt2\) も有理数となります。しかし \(\sqrt2\) は無理数なので矛盾します。</p></details></div>
-</article>
-<article class="paper"><h2 id="hs-summary">6．まとめ</h2><p><strong>直接証明：</strong>仮定から結論を導く。<strong>対偶による証明：</strong>対偶を示す。<strong>背理法：</strong>結論の否定から矛盾を導く。</p>
-
+<article class="paper" id="proof-summary">
+<h2 id="hs-summary">5．学習のまとめ</h2>
+<h3>命題の関係</h3>
+<div class="proof-practice-table-wrap"><table class="proof-review-table">
+<thead><tr><th scope="col">名称</th><th scope="col">命題</th></tr></thead>
+<tbody><tr><td>もとの命題</td><td>\(p\Rightarrow q\)</td></tr><tr><td>逆</td><td>\(q\Rightarrow p\)</td></tr><tr><td>裏</td><td>\(\overline p\Rightarrow\overline q\)</td></tr><tr><td>対偶</td><td>\(\overline q\Rightarrow\overline p\)</td></tr></tbody></table></div>
+<ul><li>もとの命題と対偶の真偽は必ず一致します。</li><li>逆と裏の真偽も必ず一致します。</li><li>命題が偽であることは、反例を一つ挙げることで示すことができます。</li></ul>
+<h3>証明方法の使い分け</h3>
+<div class="proof-practice-table-wrap"><table class="proof-review-table proof-method-table">
+<thead><tr><th scope="col">証明方法</th><th scope="col">証明の考え方</th></tr></thead>
+<tbody>
+<tr><td>直接証明</td><td>仮定から結論を導きます。</td></tr>
+<tr><td>対偶を利用した証明</td><td>もとの命題の対偶が真であることを示します。</td></tr>
+<tr><td>背理法</td><td>結論を否定して仮定し、矛盾を導きます。</td></tr>
+</tbody></table></div>
+<h3>有理数と無理数の性質</h3>
+<p>\(p,\ q\) が有理数、\(X\) が無理数のとき、</p>
+<div class="review-identity">\[p+qX=0\quad\Rightarrow\quad p=q=0\]</div>
+<p>この性質を用いると、有理数の係数を比較することができます。</p>
 </article><nav aria-label="授業一覧に戻る" class="lesson-standard-return"></nav></main>
 <footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
