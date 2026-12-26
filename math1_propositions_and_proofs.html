@@ -106,6 +106,10 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #contradiction-proof .ex p{margin-top:8px;margin-bottom:8px}
 #contradiction-proof .proof-calculation{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:8px 0!important;padding:3px 0!important;text-align:left!important;overflow-x:auto}
 #contradiction-proof .proof-calculation mjx-container[display="true"]{text-align:left!important;padding-left:1em}
+</style><style id="contradiction-pair-layout">
+#contradiction-proof .proof-example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px 0}
+#md-standard-main #contradiction-proof .proof-example-pair>.ex{min-width:0;width:auto!important;max-width:none!important;margin:0!important}
+@media(max-width:680px){#contradiction-proof .proof-example-pair{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>命題と証明</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 集合と命題</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>命題の関係の理解と証明方法の使い分け</h2><p>命題の逆・裏・対偶の関係を整理し、対偶による証明と背理法の考え方を学びます。<br>具体例と関係図を通して、論理的に説明する力を身につけます。</p></section>
 
@@ -207,6 +211,7 @@ n^2&amp;=(5k+4)^2\\
 <div class="contradiction-arrow" aria-hidden="true">↓</div>
 <div class="contradiction-node conclusion" role="listitem">したがって、もとの命題は真である</div>
 </div>
+<div class="proof-example-pair">
 <div class="ex" id="proof-example5">
 <h3>例題5</h3>
 <p>\(\sqrt{2}\) が無理数であることを用いて、\(3+2\sqrt{2}\) が無理数であることを証明しなさい。</p>
@@ -239,10 +244,44 @@ b^2&amp;=2c^2
 <p>\(a,\ b\) はともに偶数となり、\(2\) を共通の約数にもつため、互いに素であることに矛盾します。</p>
 <p>したがって、\(\sqrt{2}\) は無理数です。□</p>
 </div>
+</div>
+<div class="proof-example-pair">
+<div class="ex" id="proof-example7">
+<h3>例題7</h3>
+<p>\(p,\ q\) は有理数、\(X\) は無理数とします。次の命題を証明しなさい。</p>
+<div class="proof-calculation">\[p+qX=0\ \Rightarrow\ p=q=0\]</div>
+<p><strong>解答</strong></p>
+<p>\(p+qX=0\) が成り立つとします。</p>
+<p>\(q\ne 0\) と仮定すると、</p>
+<div class="proof-calculation">\[X=-\frac{p}{q}\]</div>
+<p>\(p,\ q\) は有理数で、\(q\ne 0\) なので、右辺は有理数です。</p>
+<p>これは \(X\) が無理数であることに矛盾します。</p>
+<p>したがって、\(q=0\) です。</p>
+<p>これをもとの式 \(p+qX=0\) に代入すると、\(p=0\) となります。</p>
+<p>よって、\(p=q=0\) です。□</p>
+</div>
+<div class="ex" id="proof-example8">
+<h3>例題8</h3>
+<p>有理数 \(a,\ b\) について、次の等式を満たす \(a,\ b\) の値を求めなさい。</p>
+<div class="proof-calculation">\[a+b\sqrt{2}=(2+\sqrt{2})^2\]</div>
+<p><strong>解答</strong></p>
+<p>右辺を展開すると、</p>
+<div class="proof-calculation">\[\begin{aligned}
+a+b\sqrt{2}&amp;=4+4\sqrt{2}+2\\
+&amp;=6+4\sqrt{2}
+\end{aligned}\]</div>
+<p>すべての項を左辺に移項して整理すると、</p>
+<div class="proof-calculation">\[(a-6)+(b-4)\sqrt{2}=0\]</div>
+<p>\(a-6,\ b-4\) は有理数であり、\(\sqrt{2}\) は無理数なので、例題7より</p>
+<div class="proof-calculation">\[a-6=0,\qquad b-4=0\]</div>
+<p>したがって、</p>
+<div class="proof-calculation">\[a=6,\qquad b=4\]</div>
+</div>
+</div>
 </article>
 <article class="paper"><h2>4．「すべて」と「ある」の否定</h2><p>「すべての \(x\) について成り立つ」の否定は「成り立たない \(x\) が少なくとも1つある」です。</p>
 <p>「すべての \(x\) で \(P(x)\) が成り立つ」の否定は、「\(P(x)\) が成り立たない \(x\) が少なくとも一つ存在する」です。</p><p>「\(P(x)\) が成り立つ \(x\) が少なくとも一つ存在する」の否定は、「すべての \(x\) で \(P(x)\) が成り立たない」です。</p>
-<div class="ex"><h3>例題7</h3><p>「すべての実数 \(x\) について \(x^2&gt;0\)」の否定は「\(x^2\leqq0\) を満たす実数 \(x\) がある」です。\(x=0\) が反例となります。</p></div>
+<div class="ex"><h3>例題9</h3><p>「すべての実数 \(x\) について \(x^2&gt;0\)」の否定は「\(x^2\leqq0\) を満たす実数 \(x\) がある」です。\(x=0\) が反例となります。</p></div>
 </article>
 <article class="paper"><h2 id="hs-practice">5．練習問題</h2>
 <div class="ex"><strong>問題1</strong><p>「\(x&gt;3\) なら \(x&gt;1\)」の逆と対偶を述べ、それぞれの真偽を調べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>逆：「\(x&gt;1\) なら \(x&gt;3\)」は偽。反例 \(x=2\)。対偶：「\(x\leqq1\) なら \(x\leqq3\)」は真です。</p></details></div>
