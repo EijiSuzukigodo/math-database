@@ -110,15 +110,17 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 @media(max-width:520px){#md-standard-main .domain-value-table th,#md-standard-main .domain-value-table td{padding:7px 3px}#md-standard-main .domain-range-result{gap:7px}#md-standard-main .domain-range-result>div{gap:4px 8px;padding:8px 5px}}
 </style><style id="function-domain-table-revision">
 #md-standard-main .function-subheading{margin:18px 0 9px!important}
-#md-standard-main .compare-domain-range{max-width:none;table-layout:fixed}
-#md-standard-main .compare-domain-range thead th{background:#f5f8fb;color:#19334e;font-weight:700;width:auto}
-#md-standard-main .compare-domain-range thead th:first-child{width:42%}
+#md-standard-main .compare-domain-range{max-width:none;table-layout:fixed;min-width:680px}
+#md-standard-main .compare-domain-range col.function-col{width:43%}
+#md-standard-main .compare-domain-range col.kind-col{width:17%}
+#md-standard-main .compare-domain-range col.bound-col{width:20%}
+#md-standard-main .compare-domain-range thead th{background:#f5f8fb;color:#19334e;font-weight:700;width:auto;white-space:nowrap!important}
 #md-standard-main .compare-domain-range thead .domain-col{background:#e7f3ff;color:#245b86}
 #md-standard-main .compare-domain-range thead .range-col{background:#fff0dd;color:#86551c}
-#md-standard-main .compare-domain-range td{white-space:normal!important;vertical-align:middle}
-#md-standard-main .compare-domain-range td:first-child{text-align:left!important;padding-left:12px}
-#md-standard-main .domain-table-note{font-size:.94em;color:#526a80;margin-top:4px}
-@media(max-width:540px){#md-standard-main .compare-domain-range{min-width:360px}#md-standard-main .compare-domain-range td:first-child{padding-left:5px}}
+#md-standard-main .compare-domain-range tbody tr{height:64px}
+#md-standard-main .compare-domain-range td{white-space:nowrap!important;vertical-align:middle!important;line-height:1.5!important;padding:6px 8px!important}
+#md-standard-main .compare-domain-range td:first-child{text-align:left!important;padding-left:12px!important}
+#md-standard-main .compare-domain-range .domain-table-note{display:inline!important;font-size:.94em;color:#526a80;margin:0 0 0 .5em;white-space:nowrap!important}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>関数とグラフ</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 2次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>関数のしくみをグラフで理解する</h2><p>関数の意味、定義域と値域、座標とグラフの関係を学びます。<br>点を動かして、入力した値と関数値がどのように対応するかを確かめます。</p></section>
 <section class="paper">
@@ -151,13 +153,14 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>\(x\) が定義域内のすべての値をとるとき、それに対応して \(y=f(x)\) が実際にとる値全体の集合を<strong>値域</strong>といいます。</p>
 <p>関数によって定義域と値域は異なります。例えば、次のようになります。</p>
 <div class="domain-value-table-wrap"><table class="domain-value-table compare-domain-range" aria-label="関数ごとの定義域と値域">
-<thead><tr><th scope="col">関数</th><th scope="col" class="domain-col">定義域</th><th scope="col" class="range-col">値域</th></tr></thead>
+<colgroup><col class="function-col"/><col class="kind-col"/><col class="bound-col"/><col class="bound-col"/></colgroup>
+<thead><tr><th scope="col">関数</th><th scope="col">関数の種類</th><th scope="col" class="domain-col">定義域</th><th scope="col" class="range-col">値域</th></tr></thead>
 <tbody>
-<tr><td>\(y=2x\)</td><td>実数全体</td><td>実数全体</td></tr>
-<tr><td>\(y=2x+1\)<div class="domain-table-note">ただし \(0\leqq x\leqq3\)</div></td><td>\(0\leqq x\leqq3\)</td><td>\(1\leqq y\leqq7\)</td></tr>
-<tr><td>\(y=\pi x^2\)<div class="domain-table-note">半径 \(x\) の円の面積 \(y\)</div></td><td>\(x&gt;0\)</td><td>\(y&gt;0\)</td></tr>
-<tr><td>\(y=\dfrac{2}{x}\)<div class="domain-table-note">反比例</div></td><td>\(x\ne0\)</td><td>\(y\ne0\)</td></tr>
-<tr><td>\(y=x^2\)</td><td>実数全体</td><td>\(y\geqq0\)</td></tr>
+<tr><td>\(y=2x\)</td><td>1次関数</td><td>実数全体</td><td>実数全体</td></tr>
+<tr><td>\(y=2x+1\) <span class="domain-table-note">ただし \(0\leqq x\leqq3\)</span></td><td>1次関数</td><td>\(0\leqq x\leqq3\)</td><td>\(1\leqq y\leqq7\)</td></tr>
+<tr><td>\(y=x^2\)</td><td>2次関数</td><td>実数全体</td><td>\(y\geqq0\)</td></tr>
+<tr><td>\(y=\pi x^2\) <span class="domain-table-note">半径 \(x\) の円の面積 \(y\)</span></td><td>2次関数</td><td>\(x&gt;0\)</td><td>\(y&gt;0\)</td></tr>
+<tr><td>\(y=\dfrac{2}{x}\)</td><td>反比例</td><td>\(x\ne0\)</td><td>\(y\ne0\)</td></tr>
 </tbody></table></div>
 <p>特に \(y=\dfrac{2}{x}\) では、分母が \(0\) になる \(x=0\) は定義域に含まれず、\(y=0\) になることもありません。</p>
 <div class="ex"><h3>例題2　高度と気温</h3>
