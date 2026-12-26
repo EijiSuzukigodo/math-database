@@ -89,6 +89,12 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #contrapositive-proof .proof-statement{margin:8px 0 12px 1em}
 #contrapositive-proof .ex h3{margin-top:0!important}
 #contrapositive-proof .ex p{margin-top:8px;margin-bottom:8px}
+</style><style id="proof-pair-layout">
+#contrapositive-proof .proof-example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch;margin:14px 0}
+#md-standard-main #contrapositive-proof .proof-example-pair>.ex{min-width:0;width:auto!important;max-width:none!important;margin:0!important}
+#contrapositive-proof .proof-remainder-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;margin:12px 0}
+#contrapositive-proof .proof-remainder-case{min-width:0;border-top:1px dashed #bdcede;padding-top:5px}
+@media(max-width:680px){#contrapositive-proof .proof-example-pair,#contrapositive-proof .proof-remainder-cases{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>命題と証明</h1><p class="lesson-standard-bottom">数学Ⅰ ／ 集合と命題</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>命題の関係の理解と証明方法の使い分け</h2><p>命題の逆・裏・対偶の関係を整理し、対偶による証明と背理法の考え方を学びます。<br>具体例と関係図を通して、論理的に説明する力を身につけます。</p></section>
 
@@ -106,6 +112,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 <article class="paper" id="contrapositive-proof">
 <h2>2．対偶を利用した証明</h2>
 <p>命題 \(p\Rightarrow q\) とその対偶 \(\overline q\Rightarrow\overline p\) の真偽は一致します。そこで、もとの命題を直接証明することが難しい場合には、対偶が真であることを示すことによって、もとの命題が真であることを証明できます。</p>
+<div class="proof-example-pair">
 <div class="ex" id="proof-example2">
 <h3>例題2</h3>
 <p>整数 \(n\) について、次の命題を対偶を利用して証明しなさい。</p>
@@ -137,13 +144,48 @@ x^2+y^2&=x^2+x^2\\
 \end{aligned}\]</div>
 <p>したがって、対偶が真であるから、もとの命題も真です。□</p>
 </div>
+</div>
+<div class="ex" id="proof-example4">
+<h3>例題4</h3>
+<p>整数 \(n\) について、次の命題を対偶を利用して証明しなさい。</p>
+<p class="proof-statement">\(n^2\) が \(5\) の倍数ならば、\(n\) は \(5\) の倍数である。</p>
+<p><strong>解答</strong></p>
+<p>対偶「\(n\) が \(5\) の倍数でないならば、\(n^2\) も \(5\) の倍数でない」を証明します。</p>
+<p>\(n\) が \(5\) の倍数でないとすると、整数 \(k\) を用いて</p>
+<p class="proof-statement">\(n=5k+1,\quad 5k+2,\quad 5k+3,\quad 5k+4\)</p>
+<p>のいずれかと表すことができます。それぞれの場合について調べます。</p>
+<div class="proof-remainder-cases">
+<div class="proof-remainder-case"><p>（1）\(n=5k+1\) のとき</p><div class="proof-calculation">\[\begin{aligned}
+n^2&amp;=(5k+1)^2\\
+&amp;=25k^2+10k+1\\
+&amp;=5(5k^2+2k)+1
+\end{aligned}\]</div><p>\(5\) で割った余りは \(1\) です。</p></div>
+<div class="proof-remainder-case"><p>（2）\(n=5k+2\) のとき</p><div class="proof-calculation">\[\begin{aligned}
+n^2&amp;=(5k+2)^2\\
+&amp;=25k^2+20k+4\\
+&amp;=5(5k^2+4k)+4
+\end{aligned}\]</div><p>\(5\) で割った余りは \(4\) です。</p></div>
+<div class="proof-remainder-case"><p>（3）\(n=5k+3\) のとき</p><div class="proof-calculation">\[\begin{aligned}
+n^2&amp;=(5k+3)^2\\
+&amp;=25k^2+30k+9\\
+&amp;=5(5k^2+6k+1)+4
+\end{aligned}\]</div><p>\(5\) で割った余りは \(4\) です。</p></div>
+<div class="proof-remainder-case"><p>（4）\(n=5k+4\) のとき</p><div class="proof-calculation">\[\begin{aligned}
+n^2&amp;=(5k+4)^2\\
+&amp;=25k^2+40k+16\\
+&amp;=5(5k^2+8k+3)+1
+\end{aligned}\]</div><p>\(5\) で割った余りは \(1\) です。</p></div>
+</div>
+<p>どの場合も \(n^2\) を \(5\) で割った余りは \(1\) または \(4\) なので、\(n^2\) は \(5\) の倍数ではありません。</p>
+<p>したがって、対偶が真であるから、もとの命題も真です。□</p>
+</div>
 </article>
 <article class="paper"><h2>3．背理法</h2><p>証明したいことを否定して仮定し、矛盾を導く方法を<strong>背理法</strong>といいます。</p>
-<div class="ex"><h3>例題4　\(\sqrt2\) は無理数である</h3><p><strong>証明：</strong>\(\sqrt2\) が有理数であると仮定します。互いに素な正整数 \(a,b\) を使って</p><div class="eq">\[\sqrt2=\frac ab\]</div><p>と表せます。両辺を2乗すると \(a^2=2b^2\) です。したがって \(a^2\) は偶数であり、例題2より \(a\) は偶数です。</p><p>\(a=2c\) とおくと、</p><div class="eq">\[4c^2=2b^2\quad\Rightarrow\quad b^2=2c^2\]</div><p>よって \(b\) も偶数です。しかし、\(a,b\) がともに偶数であることは「互いに素」に矛盾します。したがって \(\sqrt2\) は無理数です。□</p></div>
+<div class="ex"><h3>例題5　\(\sqrt2\) は無理数である</h3><p><strong>証明：</strong>\(\sqrt2\) が有理数であると仮定します。互いに素な正整数 \(a,b\) を使って</p><div class="eq">\[\sqrt2=\frac ab\]</div><p>と表せます。両辺を2乗すると \(a^2=2b^2\) です。したがって \(a^2\) は偶数であり、例題2より \(a\) は偶数です。</p><p>\(a=2c\) とおくと、</p><div class="eq">\[4c^2=2b^2\quad\Rightarrow\quad b^2=2c^2\]</div><p>よって \(b\) も偶数です。しかし、\(a,b\) がともに偶数であることは「互いに素」に矛盾します。したがって \(\sqrt2\) は無理数です。□</p></div>
 </article>
 <article class="paper"><h2>4．「すべて」と「ある」の否定</h2><p>「すべての \(x\) について成り立つ」の否定は「成り立たない \(x\) が少なくとも1つある」です。</p>
 <p>「すべての \(x\) で \(P(x)\) が成り立つ」の否定は、「\(P(x)\) が成り立たない \(x\) が少なくとも一つ存在する」です。</p><p>「\(P(x)\) が成り立つ \(x\) が少なくとも一つ存在する」の否定は、「すべての \(x\) で \(P(x)\) が成り立たない」です。</p>
-<div class="ex"><h3>例題5</h3><p>「すべての実数 \(x\) について \(x^2&gt;0\)」の否定は「\(x^2\leqq0\) を満たす実数 \(x\) がある」です。\(x=0\) が反例となります。</p></div>
+<div class="ex"><h3>例題6</h3><p>「すべての実数 \(x\) について \(x^2&gt;0\)」の否定は「\(x^2\leqq0\) を満たす実数 \(x\) がある」です。\(x=0\) が反例となります。</p></div>
 </article>
 <article class="paper"><h2 id="hs-practice">5．練習問題</h2>
 <div class="ex"><strong>問題1</strong><p>「\(x&gt;3\) なら \(x&gt;1\)」の逆と対偶を述べ、それぞれの真偽を調べなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>逆：「\(x&gt;1\) なら \(x&gt;3\)」は偽。反例 \(x=2\)。対偶：「\(x\leqq1\) なら \(x\leqq3\)」は真です。</p></details></div>
