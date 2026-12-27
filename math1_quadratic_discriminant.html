@@ -36,7 +36,7 @@ body>footer a{color:#e9f2fc!important}
 @media(max-width:550px){.course-unified-goal{padding:12px 14px}body>header{padding:18px 0 22px!important}}
 </style><style id="md-unification-css">
 /* 数学Ⅲと共通の授業レイアウト：他の図・数式へのCSS干渉を避ける */
-html{scroll-behavior:smooth}
+html{scroll-behavior:auto!important}
 body{margin:0!important;background:#f2f7fc!important;color:#19334e!important;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif!important;line-height:1.8!important}
 #md-standard-header{background:linear-gradient(110deg,#17365d,#215f99)!important;color:#fff!important;padding:24px 0 29px!important;box-sizing:border-box!important;min-height:0!important}
 #md-standard-header .md-inner{max-width:970px;margin:auto;padding:0 17px;box-sizing:border-box}
@@ -84,10 +84,44 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #md-standard-main math,#md-standard-main mjx-container{font-size:100%!important}
 #md-standard-main mjx-container[display="true"]{margin:.4em 0!important}
 </style><style>
+html.restoring-position body{opacity:0}
 .math-loading .lesson-formula{visibility:hidden}
 .math-loading .lesson-formula mjx-container{visibility:visible}
 </style><script>
 document.documentElement.classList.add('math-loading');
+(function(){
+ const root=document.documentElement, key='reading-position:'+location.pathname+location.search;
+ const blocks=()=>document.querySelectorAll('main>article,main>section,footer');
+ function save(){
+   const list=Array.from(blocks());
+   const i=list.findIndex(el=>el.getBoundingClientRect().bottom>0);
+   try{sessionStorage.setItem(key,JSON.stringify({y:window.scrollY,i,top:i<0?0:list[i].getBoundingClientRect().top}))}catch(e){}
+ }
+ addEventListener('pagehide',save);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden) save()});
+ const nav=performance.getEntriesByType('navigation')[0];
+ if(!(nav?nav.type==='reload':performance.navigation?.type===1))return;
+ let pos;
+ try{pos=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key)}catch(e){return}
+ if(!pos || !(pos.y>0))return;
+ root.classList.add('restoring-position');
+ let active=true;
+ function show(){active=false;root.classList.remove('restoring-position')}
+ for(const ev of ['pointerdown','touchstart','wheel','keydown'])addEventListener(ev,show,{once:true,passive:true});
+ setTimeout(show,2500);
+ addEventListener('pageshow',async function(){
+   try{
+     await window.MathJax?.startup?.promise;
+     await document.fonts.ready;
+   }catch(e){}
+   requestAnimationFrame(()=>{
+     if(!active)return;
+     const el=blocks()[pos.i];
+     window.scrollTo(0,el?window.scrollY+el.getBoundingClientRect().top-pos.top:pos.y);
+     show();
+   });
+ },{once:true});
+})();
 function revealLessonMath(){document.documentElement.classList.remove('math-loading')}
 document.addEventListener('DOMContentLoaded',function(){
  const startup=window.MathJax && window.MathJax.startup;
