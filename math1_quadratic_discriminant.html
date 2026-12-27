@@ -95,11 +95,37 @@ document.addEventListener('DOMContentLoaded',function(){
  else revealLessonMath();
 });
 setTimeout(revealLessonMath,15000);
-</script></head><body>
+</script><style>
+.root-intro{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:center}
+.root-intro>div{min-width:0}.root-intro svg{width:100%;height:auto;max-width:450px;margin:auto}
+.root-rule{background:#edf6ff;border:1px solid #87b6df;border-radius:10px;padding:14px 18px}
+@media(max-width:740px){.root-intro{grid-template-columns:1fr}}
+</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次方程式</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>2次方程式の解法と判別式の理解</h2><p>因数分解・平方完成・解の公式を使って2次方程式を解きます。判別式を使って、実数解の個数を判断します。</p></section>
 
 <article>
-<h2 id="hs-explanation">１．2次方程式の基本</h2><p>2次方程式は、<span class="lesson-formula">\(a\ne0\)</span> として、次の形に表せます。</p><div class="eq"><span class="lesson-formula">\[ax^2+bx+c=0\quad(a\ne0)\]</span></div><p>まず因数分解できるか調べ、難しければ解の公式を使います。</p><div class="ex"><h3 id="hs-examples">例題1　因数分解で解く</h3><p><span class="lesson-formula">\(x^2-2x-3=0\)</span> を解きなさい。</p><div class="eq"><span class="lesson-formula">\[\begin{aligned}x^2-2x-3&amp;=(x-3)(x+1)=0\\x-3=0&amp;\ \text{または}\ x+1=0\\\therefore\quad x&amp;=3,-1\end{aligned}\]</span></div><p>積が0となるとき、少なくとも一方の因数が0です。</p></div>
+<h2 id="hs-explanation">１．2次方程式の基本</h2><p><span class="lesson-formula">\(x\)</span> についての方程式を整理して、次の形に表せるとき、これを <span class="lesson-formula">\(x\)</span> についての<strong>２次方程式</strong>といいます。</p>
+<div class="eq"><span class="lesson-formula">\[ax^2+bx+c=0\quad(a\ne0)\]</span></div>
+<p>この方程式の <span class="lesson-formula">\(x\)</span> に代入すると等式が成り立つ数を、この方程式の<strong>解</strong>といいます。解をすべて求めることを、<strong>方程式を解く</strong>といいます。</p>
+<h3>２次方程式の解とグラフ</h3>
+<p>２次方程式 <span class="lesson-formula">\(x^2-2x-3=0\)</span> を例に考えます。</p>
+<div class="root-intro"><div>
+<p><strong>左辺に代入してみましょう。</strong></p>
+<p><span class="lesson-formula">\(x=-1\)</span> のとき</p><span class="lesson-formula">\[(-1)^2-2\cdot(-1)-3=1+2-3=0\]</span>
+<p><span class="lesson-formula">\(x=3\)</span> のとき</p><span class="lesson-formula">\[3^2-2\cdot3-3=9-6-3=0\]</span>
+<p>どちらも左辺が <span class="lesson-formula">\(0\)</span> になるので、<span class="lesson-formula">\(-1\)</span> と <span class="lesson-formula">\(3\)</span> はこの方程式の解です。</p>
+</div><div>
+<svg viewBox="0 0 400 310" role="img" aria-label="放物線 y＝x²−2x−3 は頂点が（1，−4）で、x軸と（−1，0）、（3，0）で交わります。">
+<path d="M16 128H383M145 300V10" stroke="#485a70" stroke-width="1.5"/><path d="M383 128l-9 -4v8zM145 10l-4 9h8z" fill="#485a70"/>
+<path d="M65 23.12Q195 536.88 325 23.12" fill="none" stroke="#1466bb" stroke-width="3"/>
+<g font-family="Times New Roman,serif" font-size="18" fill="#22384c"><g font-style="italic"><text x="378" y="149">x</text><text x="128" y="19">y</text><text x="125" y="149">O</text></g>
+<text x="162" y="43" fill="#1466bb"><tspan font-style="italic">y</tspan> = <tspan font-style="italic">x</tspan>² − 2<tspan font-style="italic">x</tspan> − 3</text>
+<g fill="#b63428" text-anchor="middle"><circle cx="95" cy="128" r="5"/><circle cx="295" cy="128" r="5"/><text x="50" y="114">(−1, 0)</text><text x="341" y="114">(3, 0)</text><text x="80" y="152">−1</text><text x="307" y="152">3</text></g></g></svg>
+</div></div>
+<p>グラフ <span class="lesson-formula">\(y=x^2-2x-3\)</span> 上で、<span class="lesson-formula">\(y=0\)</span> となる点はどこでしょうか。</p>
+<p><span class="lesson-formula">\(y\)</span> 座標が <span class="lesson-formula">\(0\)</span> の点は <span class="lesson-formula">\(x\)</span> 軸上にあるので、求める点は放物線と <span class="lesson-formula">\(x\)</span> 軸との交点 <span class="lesson-formula">\((-1,\,0)\)</span>、<span class="lesson-formula">\((3,\,0)\)</span> です。この２点の <span class="lesson-formula">\(x\)</span> 座標が、先ほどの解 <span class="lesson-formula">\(-1\)</span>、<span class="lesson-formula">\(3\)</span> です。</p>
+<div class="root-rule">２次方程式 <span class="lesson-formula">\(ax^2+bx+c=0\)</span> の<strong>実数解</strong>は、２次関数 <span class="lesson-formula">\(y=ax^2+bx+c\)</span> のグラフと <span class="lesson-formula">\(x\)</span> 軸との<strong>交点の <span class="lesson-formula">\(x\)</span> 座標</strong>です。</div>
+<p>では、解をあらかじめ知らないときは、どのように求めればよいでしょうか。まず、因数分解を使ってみましょう。</p><div class="ex"><h3 id="hs-examples">例題1　因数分解で解く</h3><p><span class="lesson-formula">\(x^2-2x-3=0\)</span> を解きなさい。</p><div class="eq"><span class="lesson-formula">\[\begin{aligned}x^2-2x-3&amp;=(x-3)(x+1)=0\\x-3=0&amp;\ \text{または}\ x+1=0\\\therefore\quad x&amp;=3,-1\end{aligned}\]</span></div><p>積が0となるとき、少なくとも一方の因数が0です。</p></div>
 </article>
 <article><h2>２．平方完成から解の公式へ</h2><p><span class="lesson-formula">\(ax^2+bx+c=0\)</span> の両辺を <span class="lesson-formula">\(a\)</span> で割り、平方完成します。</p><div class="eq"><span class="lesson-formula">\[\begin{aligned}x^2+\frac ba x&amp;=-\frac ca\\\left(x+\frac b{2a}\right)^2&amp;=\frac{b^2-4ac}{4a^2}\end{aligned}\]</span></div><p>右辺が0以上なら実数の平方根をとることができます。整理すると、</p><div class="eq"><span class="lesson-formula">\[x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\]</span></div><div class="note">実数解について考えるときは、根号の中の <span class="lesson-formula">\(b^2-4ac\)</span> の符号が重要です。</div><div class="ex"><h3>例題2　解の公式を使う</h3><p><span class="lesson-formula">\(3x^2-5x+1=0\)</span> を解きなさい。</p><div class="eq"><span class="lesson-formula">\[\begin{aligned}D&amp;=(-5)^2-4\cdot3\cdot1=13\\x&amp;=\frac{5\pm\sqrt{13}}6\end{aligned}\]</span></div></div>
 </article>
