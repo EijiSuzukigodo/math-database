@@ -148,7 +148,11 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 
 <circle cx="122" cy="174" r="4.5" fill="#be3928"/><circle cx="278" cy="54" r="4.5" fill="#be3928"/></svg><span aria-hidden="true" style="left:94.412%;top:89.764%;color:#203c55">\(x\)</span><span aria-hidden="true" style="left:40.294%;top:5.906%;color:#203c55">\(y\)</span><span aria-hidden="true" style="left:31.765%;top:89.764%;color:#203c55">\(O\)</span><span aria-hidden="true" style="left:51.176%;top:6.299%;color:#ac382e">\(x=1\)</span><span aria-hidden="true" style="left:24.706%;top:68.110%;color:#203c55">\((0,2)\)</span><span aria-hidden="true" style="left:90.294%;top:22.835%;color:#203c55">\((3,8)\)</span></div></div><p class="warn">軸が \(x=1\) で、\((0,2),(2,6)\) をともに通る放物線は存在しません。横座標 \(0\) と \(2\) は軸に関して対称なので、縦座標が一致する必要があります。</p></div>
 </section>
-<section class="card"><h2>３．条件に合わせて式の形を選ぶ</h2><p>２次関数の式は、分かっている条件によって次の3種類を使い分けます。</p><div class="math">\[\begin{aligned}\text{頂点 }(p,q)\text{ が分かる：}\quad&amp;y=a(x-p)^2+q\\\text{3点を通る：}\quad&amp;y=ax^2+bx+c\\\text{交点の横座標が }\alpha,\beta\text{：}\quad&amp;y=a(x-\alpha)(x-\beta)\end{aligned}\]</div><p>どの場合も、２次関数なので \(a\ne0\) です。</p>
+<section class="card"><h2>３．条件に合わせて式の形を選ぶ</h2>
+<p>同じ２次関数でも、式の形によって読み取りやすい情報が違います。式を決めるときには、与えられた条件をそのまま書き込める形を選ぶと、計算が簡単になります。</p>
+<p>ここでは、２次関数なので \(a\ne0\) とします。</p><p>例えば、標準形 \(y=a(x-p)^2+q\) では、頂点が分かれば \(p,\ q\) が決まり、軸が分かれば \(p\) が決まります。</p>
+<p>では、通る３点だけが分かっているときは、どうでしょうか。一般形 \(y=ax^2+bx+c\) に各点の座標を代入すると、\(a,\ b,\ c\) についての一次方程式が３つできます。まず、三元の連立一次方程式の解き方を確認しましょう。</p>
+<p>なお、３点のうち２点が \(x\) 軸上にあるときは、その２点の \(x\) 座標を直接使える形もあります。この形は第６節で取り上げます。</p>
 </section>
 <section class="card"><h2>４．三元の連立一次方程式の解き方</h2>
 <div class="systems">
@@ -183,7 +187,33 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="sysEq">④ − ② より　\(a=9-7=2\)<br>④ − ③ より　\(b=9-6=3\)<br>④ − ① より　\(c=9-5=4\)</div>
 <p>したがって、\(a=2,\ b=3,\ c=4\) です。</p></div></div></article>
 </div></section>
-<section class="card"><h2>５．３点を通る場合</h2><div class="example"><strong>例題3</strong>　\((0,1),(1,2),(2,7)\) を通る２次関数を求めなさい。<div class="math">\[\begin{aligned}y&amp;=ax^2+bx+c\\c&amp;=1\\a+b+c&amp;=2\\4a+2b+c&amp;=7\\a+b&amp;=1,\quad 2a+b=3\\a&amp;=2,\ b=-1,\ c=1\end{aligned}\]</div><p>よって、\(y=2x^2-x+1\)。</p></div>
+<section class="card"><h2>５．３点を通る場合</h2>
+<p>３点を通る場合にも、標準形を使えるでしょうか。同じ問題を２通りの方法で解いて、計算の違いを比べてみましょう。</p>
+<div class="systems"><article><strong class="methodLabel">例題3</strong>３点 \((0,1),\ (1,2),\ (2,7)\) を通る２次関数を求めなさい。
+<div class="pair"><div><strong class="methodLabel">解法1　一般形を用いる方法</strong>
+<p>\(y=ax^2+bx+c\) とおきます。</p>
+<p>３点の座標を順に代入すると、</p>
+<div class="sysEq">\(\displaystyle\left\{\begin{aligned}c&amp;=1\quad\cdots\text{①}\\a+b+c&amp;=2\quad\cdots\text{②}\\4a+2b+c&amp;=7\quad\cdots\text{③}\end{aligned}\right.\)</div>
+<p>②、③ に \(c=1\) を代入し、③ の両辺を２で割って整理します。</p>
+<div class="sysEq">\(a+b=1\)　④<br>\(2a+b=3\)　⑤</div>
+<p>⑤ から ④ を引くと、\(a=2\) です。</p>
+<p>④ に代入すると、\(2+b=1\) より \(b=-1\) です。</p>
+<p>したがって、\(a=2,\ b=-1,\ c=1\) より、</p>
+<div class="sysEq">\(y=2x^2-x+1\)</div></div>
+<div><strong class="methodLabel">解法2　標準形を用いる方法</strong>
+<p>\(y=a(x-p)^2+q\) とおきます。</p>
+<p>３点の座標を順に代入すると、</p>
+<div class="sysEq">\(\displaystyle\left\{\begin{aligned}ap^2+q&amp;=1\quad\cdots\text{①}\\a(1-p)^2+q&amp;=2\quad\cdots\text{②}\\a(2-p)^2+q&amp;=7\quad\cdots\text{③}\end{aligned}\right.\)</div>
+<p>展開して、① を引くと、\(ap^2\) と \(q\) が消えます。</p>
+<div class="sysEq">② − ① より　\(a-2ap=1\)　④<br>③ − ① より　\(4a-4ap=6\)<br>両辺を２で割ると　\(2a-2ap=3\)　⑤</div>
+<p>⑤ から ④ を引くと、\(a=2\) です。</p>
+<p>④ より \(2-4p=1\) なので、\(p=\dfrac14\) です。</p>
+<p>① より \(q=1-2\left(\dfrac14\right)^2=\dfrac78\) です。</p>
+<div class="sysEq">\(y=2\left(x-\dfrac14\right)^2+\dfrac78=2x^2-x+1\)</div></div></div></article></div>
+<h3>なぜ一般形を使うのでしょうか。</h3>
+<p>左右の ④、⑤ を比べると、左の \(b\) に当たるのが右の \(-2ap\) です。実際に標準形を展開すると、</p>
+<div class="math">\[y=a(x-p)^2+q=ax^2-2apx+ap^2+q\]</div>
+<p>となるので、\(b=-2ap,\ c=ap^2+q\) です。標準形でも解けますが、未知数の積 \(ap\) や \(ap^2\) が現れます。<strong>一般形なら、初めから \(a,\ b,\ c\) についての連立一次方程式として解けます。</strong></p>
 </section>
 <section class="card"><h2>６．\(x\) 軸との交点が与えられる場合</h2><div class="example"><strong>例題4</strong>　\(x\) 軸と \(x=-1,3\) で交わり、点 \((0,6)\) を通る２次関数を求めなさい。<div class="math">\[\begin{aligned}y&amp;=a(x+1)(x-3)\\6&amp;=a(1)(-3)\\a&amp;=-2\end{aligned}\]</div><p>よって、\(y=-2(x+1)(x-3)\)。</p></div></section>
 <section class="card"><h2>７．動くグラフで確認</h2><p>頂点の形 \(y=a(x-p)^2+q\) の係数と頂点を変えてみましょう。頂点と軸がグラフに連動します。</p><label for="a">係数 a：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/><label for="p">頂点の x 座標 p：<output id="pv">2</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="2"/><label for="q">頂点の y 座標 q：<output id="qv">-3</output></label><input id="q" max="6" min="-6" step="0.5" type="range" value="-3"/><svg aria-label="係数と頂点を変えられる放物線" id="plot" role="img" viewbox="0 0 640 400"></svg><p aria-live="polite" id="readout"></p><p class="warn">\(a=0\) の場合は２次関数ではないため、グラフを表示しません。</p></section>
