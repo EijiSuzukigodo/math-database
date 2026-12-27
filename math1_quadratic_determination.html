@@ -228,11 +228,12 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <div class="sysEq">\(6=a(0+1)(0-3)\)<br>\(6=-3a\)　より　\(a=-2\)</div>
 <p>したがって、求める２次関数は、</p>
 <div class="sysEq">\(y=-2(x+1)(x-3)\)<br>\(\phantom{y}=-2x^2+4x+6\)</div></div>
-<div style="align-self:center"><svg viewBox="0 0 360 300" style="width:100%;max-width:430px;display:block;margin:auto;background:white;border-radius:8px" role="img" aria-label="上に凸の放物線。横軸との交点はマイナス１と３、縦軸との交点は６。">
-<path d="M15 220H346l-8 -4m8 4-8 4M123 286V13l-4 8m4 -8 4 8" fill="none" stroke="#34495e" stroke-width="1.4"/>
+<div class="plotWrap" style="align-self:center;width:80%;max-width:340px;background:white;border-radius:8px"><svg class="givenPlot" viewBox="0 0 360 300" role="img" aria-label="上に凸の放物線。横軸との交点はマイナス１と３、縦軸との交点は６。">
+<path d="M15 220H346 M123 286V13" stroke="#36536a" fill="none"/>
+<path d="M346 220l-8 -4v8Z M123 13l-4 8h8Z" fill="#36536a"/>
 <path d="M48.75 286.99 Q178 -198.99 307.25 286.99" stroke="#1569b4" stroke-width="2.7" fill="none"/>
 <g fill="#1569b4"><circle cx="68" cy="220" r="4.4"/><circle cx="288" cy="220" r="4.4"/></g><circle cx="123" cy="88" r="4.4" fill="#c64032"/>
-<g font-family="STIX Two Text,Times New Roman,serif" font-size="17" fill="#21364a"><g font-style="italic"><text x="335" y="208">x</text><text x="134" y="21">y</text><text x="104" y="240">O</text></g><g fill="#1569b4"><text x="14" y="207">(−1, 0)</text><text x="294" y="207">(3, 0)</text></g><text x="74" y="82" fill="#b33227">(0, 6)</text></g></svg></div></div></article></div>
+</svg><span aria-hidden="true" style="left:94.16666666666667%;top:80.33333333333333%;color:#203c55">\(x\)</span><span aria-hidden="true" style="left:38.888888888888886%;top:5%;color:#203c55">\(y\)</span><span aria-hidden="true" style="left:29.166666666666664%;top:80.33333333333333%;color:#203c55">\(O\)</span><span aria-hidden="true" style="left:9.722222222222221%;top:64.33333333333333%;color:#1569b4">\((-1,0)\)</span><span aria-hidden="true" style="left:88.88888888888889%;top:64.33333333333333%;color:#1569b4">\((3,0)\)</span><span aria-hidden="true" style="left:22.77777777777778%;top:27.666666666666668%;color:#b33227">\((0,6)\)</span></div></div></article></div>
 <p>この問題も、３点を通る２次関数を求める問題です。一般形では３つの係数を求めますが、因数分解した形を使えば、２つの交点から２つの因数が分かり、求める係数は \(a\) だけになります。</p>
 </section>
 <section class="card"><h2>７．動くグラフで確認</h2><p>頂点の形 \(y=a(x-p)^2+q\) の係数と頂点を変えてみましょう。頂点と軸がグラフに連動します。</p><label for="a">係数 a：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/><label for="p">頂点の x 座標 p：<output id="pv">2</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="2"/><label for="q">頂点の y 座標 q：<output id="qv">-3</output></label><input id="q" max="6" min="-6" step="0.5" type="range" value="-3"/><svg aria-label="係数と頂点を変えられる放物線" id="plot" role="img" viewbox="0 0 640 400"></svg><p aria-live="polite" id="readout"></p><p class="warn">\(a=0\) の場合は２次関数ではないため、グラフを表示しません。</p></section>
