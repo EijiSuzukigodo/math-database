@@ -127,7 +127,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .systems p{margin:9px 0}
 #md-standard-main .sysEq{line-height:2.1;overflow-x:auto;padding:4px 0}
 @media(max-width:720px){#md-standard-main .systems{grid-template-columns:100%}}
-</style><style>#md-standard-main .systems{grid-template-columns:100%}#md-standard-main .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #c6dfef;padding-top:12px;margin-top:12px}#md-standard-main .pair>div{min-width:0}@media(max-width:700px){#md-standard-main .pair{grid-template-columns:100%}}</style><style>#md-standard-main .ptdemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;background:#edf7ff;border-radius:12px;margin:16px 0;align-items:center}.ptdemo button{font:inherit;background:white;color:#174f7e;border:1px solid #a6c5dc;border-radius:7px;padding:6px 9px;margin:3px;cursor:pointer}.ptdemo button[aria-pressed=true]{background:#175887;color:white}.ptdemo input{accent-color:#1266a5;display:block;height:28px}.ptdemo output,.ptform{font:inherit}.ptdemo output{display:inline-block;min-width:3em}.ptdemo label{font-weight:400}.ptdemo .plotWrap{background:white;border-radius:10px;overflow:hidden}.ptnote{min-height:4em}#why3 summary{cursor:pointer;color:#174f7e;font-weight:bold;margin:12px 0}@media(max-width:730px){#md-standard-main .ptdemo{grid-template-columns:100%}}</style></head><body>
+</style><style>#md-standard-main .systems{grid-template-columns:100%}#md-standard-main .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #c6dfef;padding-top:12px;margin-top:12px}#md-standard-main .pair>div{min-width:0}@media(max-width:700px){#md-standard-main .pair{grid-template-columns:100%}}</style><style>#md-standard-main .ptdemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;background:#edf7ff;border-radius:12px;margin:16px 0;align-items:center}.ptdemo button{font:inherit;background:white;color:#174f7e;border:1px solid #a6c5dc;border-radius:7px;padding:6px 9px;margin:3px;cursor:pointer}.ptdemo button[aria-pressed=true]{background:#175887;color:white}.ptdemo input{accent-color:#1266a5;display:block;height:28px}.ptdemo output,.ptform{font:inherit}.ptdemo output{display:inline-block;min-width:3em}.ptdemo label{font-weight:400}.ptdemo .plotWrap{background:white;border-radius:10px;overflow:hidden}.ptnote{min-height:4em}#why3 summary{cursor:pointer;color:#174f7e;font-weight:bold;margin:12px 0}@media(max-width:730px){#md-standard-main .ptdemo{grid-template-columns:100%}}</style><style>#md-standard-main #proof7{background:#eff9df;padding:16px 20px;border-radius:12px;margin-top:18px}#md-standard-main #proof7 :is(h3,h4,p,.math){background:transparent;border:0}#proof7 h4{color:#315b26;font-size:1.04em;margin:1.2em 0 .5em}#md-standard-main #shift8 .systems{grid-template-columns:minmax(0,1fr)}#shift8 article{min-width:0}</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>２次関数の決定</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>与えられた条件に応じた２次関数の式の決定</h2>
 <p>頂点や軸、通る点、\(x\) 軸との交点に応じて式の形を選び、係数を求めます。<br>動くグラフで、求めた２次関数が与えられた条件を満たすことを確かめます。</p></section>
 
@@ -279,21 +279,69 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <circle cx="90" cy="150" r="4.5"/><circle cx="250" cy="94" r="4.5"/><circle cx="170" cy="178" r="4.5"/></svg>
 <span aria-hidden="true" style="left:94.41176470588236%;top:55.333333333333336%;background:#ffffffdc">\(x\)</span><span aria-hidden="true" style="left:30.88235294117647%;top:4.666666666666667%;background:#ffffffdc">\(y\)</span><span aria-hidden="true" style="left:21.764705882352942%;top:55.333333333333336%;background:#ffffffdc">\(A\)</span><span aria-hidden="true" style="left:78.52941176470588%;top:29.333333333333332%;background:#ffffffdc">\(B\)</span><span aria-hidden="true" style="left:50%;top:66.66666666666667%;background:#ffffffdc">\(C\)</span></div></div>
 <p>\(k\ne0\) のときは３次関数です。<strong>３点を通る曲線は無数にあります。その中で、２次関数のグラフはただ１つです。</strong></p>
-<h3>（4）どんな３点なら、ただ１つに決まるのか</h3>
+<div id="proof7"><h3>（4）どんな３点なら、ただ１つに決まるのか</h3>
 <p><strong>３点の \(x\) 座標がすべて異なり、３点が同一直線上にないとき、３点を通る２次関数がただ１つ存在します。</strong></p>
 <p>異なる２点の \(x\) 座標が同じなら、１つの \(x\) に２つの \(y\) が対応するので、関数のグラフにはなりません。</p>
-<details open><summary>証明　２点を通る直線を利用します</summary>
+<h4>証明　２点を通る直線を利用します</h4>
 <p>３点を \(A(u,r),\ B(v,s),\ C(w,t)\) とし、\(u,v,w\) はすべて異なるとします。直線 \(AB\) の式を \(y=L(x)\) とします。</p>
 <p>２点 \(A,B\) を通る２次関数 \(f(x)\) から \(L(x)\) を引くと、\(x=u,v\) で値が \(0\) になる２次式です。６で使った形から、</p>
-<div class="math" style="border:0">\(f(x)-L(x)=a(x-u)(x-v)\)</div>
+<div class="math" style="border:0;background:transparent">\(f(x)-L(x)=a(x-u)(x-v)\)</div>
 <p>となります。点 \(C\) を通る条件を代入すると、</p>
-<div class="math" style="border:0">\(t=L(w)+a(w-u)(w-v)\)<br>\(\displaystyle a=\frac{t-L(w)}{(w-u)(w-v)}\)</div>
+<div class="math" style="border:0;background:transparent">\(t=L(w)+a(w-u)(w-v)\)<br>\(\displaystyle a=\frac{t-L(w)}{(w-u)(w-v)}\)</div>
 <p>分母は \(0\) ではありません。点 \(C\) が直線 \(AB\) 上になければ分子も \(0\) ではないので、\(a\) は \(0\) 以外の値にただ１つ決まります。この値で \(y=L(x)+a(x-u)(x-v)\) とすれば、確かに３点を通ります。</p>
-<p>一方、３点が同一直線上にあると \(a=0\) となり、直線しか得られません。</p></details>
-<details><summary>別の見方　異なる２つの２次関数のグラフが３点で交わるとしたら</summary>
-<p>２つの２次関数 \(f(x),g(x)\) が異なる３点で同じ値をとると、\(f(x)-g(x)=0\) は異なる３つの解をもちます。２次方程式の解は多くても２つ、１次方程式の解は１つです。定数が \(0\) でなければ解はありません。したがって差は常に \(0\) で、２つの関数は一致します。</p></details>
+<p>一方、３点が同一直線上にあると \(a=0\) となり、直線しか得られません。</p>
+<h4>別の見方　異なる２つの２次関数のグラフが３点で交わるとしたら</h4>
+<p>２つの２次関数 \(f(x),g(x)\) が異なる３点で同じ値をとると、\(f(x)-g(x)=0\) は異なる３つの解をもちます。２次方程式の解は多くても２つ、１次方程式の解は１つです。定数が \(0\) でなければ解はありません。したがって差は常に \(0\) で、２つの関数は一致します。</p>
+</div></section>
+<section class="card" id="shift8"><h2>８．平行移動と頂点の条件から放物線を決める</h2>
+<p>放物線を平行移動しても、開く向きや開き具合は変わりません。つまり、<strong>\(x^2\) の係数は変わりません。</strong> もとの放物線の \(x^2\) の係数を \(a\)、移動後の頂点を \((p,q)\) とすると、移動後の式は</p>
+<div class="sysEq">\(y=a(x-p)^2+q\)</div>
+<p>と表せます。ここでは \(a\) が分かっているので、残る条件から \(p,\ q\) を決めます。</p>
+<h3>（1）頂点や通る点が分かる場合</h3>
+<div class="systems">
+<article><strong class="methodLabel">例題5</strong>放物線 \(y=2x^2-4x+5\) を平行移動した放物線で、頂点が \((-2,3)\) であるものの方程式を求めなさい。
+<p><strong class="methodLabel">解答</strong>もとの式を平方完成すると、\(y=2(x-1)^2+3\) です。</p>
+<p>頂点を \((1,3)\) から \((-2,3)\) に移しても、\(x^2\) の係数は \(2\) のままです。したがって、</p>
+<div class="sysEq">\(y=2\{x-(-2)\}^2+3=2(x+2)^2+3\)</div></article>
+<article><strong class="methodLabel">例題6</strong>放物線 \(y=x^2\) を平行移動した放物線で、２点 \((0,5),\ (3,2)\) を通るものの方程式を求めなさい。
+<p><strong class="methodLabel">解答</strong>移動後の式を \(y=(x-p)^2+q\) とおきます。２点の座標を代入すると、</p>
+<div class="sysEq">\(\displaystyle\left\{\begin{aligned}p^2+q&amp;=5\quad\cdots\text{①}\\(3-p)^2+q&amp;=2\quad\cdots\text{②}\end{aligned}\right.\)</div>
+<p>② から ① を引くと、\((3-p)^2-p^2=2-5\) です。</p>
+<div class="sysEq">\(9-6p=-3\)　より　\(p=2\)<br>① より　\(q=5-2^2=1\)</div>
+<p>したがって、\(y=(x-2)^2+1\) です。</p>
+<p><strong>１点だけではどうでしょうか。</strong>　① だけなら、\(p\) を自由に選び、\(q=5-p^2\) とすればよいので、放物線は無数にあります。</p></article></div>
+<h3>（2）頂点が一致する場合</h3>
+<div class="systems">
+<article><strong class="methodLabel">例題7</strong>放物線 \(y=x^2+ax+b\) の頂点が、２直線 \(y=x+1\) と \(y=-2x+7\) の交点に一致するように、定数 \(a,\ b\) の値を定めなさい。
+<p><strong class="methodLabel">解答</strong>２直線の交点では、\(x+1=-2x+7\) より \(x=2\)、したがって \(y=3\) です。</p>
+<p>放物線の頂点は \((2,3)\) で、\(x^2\) の係数は \(1\) なので、</p>
+<div class="sysEq">\(y=(x-2)^2+3=x^2-4x+7\)</div>
+<p>\(y=x^2+ax+b\) と係数を比較すると、\(a=-4,\ b=7\) です。</p></article>
+<article><strong class="methodLabel">例題8</strong>２つの放物線 \(y=x^2-4x+7\) と \(y=-2x^2+ax+b\) の頂点が一致するように、定数 \(a,\ b\) の値を定めなさい。
+<p><strong class="methodLabel">解答</strong>１つ目の式は \(y=(x-2)^2+3\) なので、共通の頂点は \((2,3)\) です。</p>
+<p>２つ目の放物線は \(x^2\) の係数が \(-2\) なので、</p>
+<div class="sysEq">\(y=-2(x-2)^2+3=-2x^2+8x-5\)</div>
+<p>係数を比較すると、\(a=8,\ b=-5\) です。</p></article></div>
+<h3>（3）１点を通り、頂点が直線上または放物線上にある場合</h3>
+<p>例題6の２点目の条件を、頂点の位置についての条件に変えてみましょう。頂点がグラフ上にあるときは、そのグラフの式に \(x=p,\ y=q\) を代入します。</p>
+<div class="systems">
+<article><strong class="methodLabel">例題9</strong>放物線 \(y=x^2\) を平行移動した放物線で、点 \((0,5)\) を通り、頂点が直線 \(y=2x+2\) 上にあるものの方程式をすべて求めなさい。
+<p><strong class="methodLabel">解答</strong>移動後の式を \(y=(x-p)^2+q\) とおきます。</p>
+<div class="sysEq">点 \((0,5)\) を通るので　\(p^2+q=5\)　①<br>頂点 \((p,q)\) が直線上にあるので　\(q=2p+2\)　②</div>
+<p>② を ① に代入すると、\(p^2+2p+2=5\) より、</p>
+<div class="sysEq">\((p-1)(p+3)=0\)　よって　\(p=1,\ -3\)</div>
+<p>② より、頂点は \((1,4),\ (-3,-4)\) です。したがって、</p>
+<div class="sysEq">\(y=(x-1)^2+4,\qquad y=(x+3)^2-4\)</div></article>
+<article><strong class="methodLabel">例題10</strong>放物線 \(y=x^2\) を平行移動した放物線で、点 \((0,5)\) を通り、頂点が２次関数 \(y=(x-1)^2\) のグラフ上にあるものの方程式をすべて求めなさい。
+<p><strong class="methodLabel">解答</strong>移動後の式を \(y=(x-p)^2+q\) とおきます。</p>
+<div class="sysEq">点 \((0,5)\) を通るので　\(p^2+q=5\)　①<br>頂点 \((p,q)\) が放物線上にあるので　\(q=(p-1)^2\)　②</div>
+<p>② を ① に代入すると、\(p^2+(p-1)^2=5\) より、</p>
+<div class="sysEq">\(2p^2-2p-4=0\)<br>\((p-2)(p+1)=0\)　よって　\(p=2,\ -1\)</div>
+<p>② より、頂点は \((2,1),\ (-1,4)\) です。したがって、</p>
+<div class="sysEq">\(y=(x-2)^2+1,\qquad y=(x+1)^2+4\)</div></article></div>
+<p>例題9、10では、通る点は同じです。頂点が動ける範囲を表す \(q=5-p^2\) と、② のグラフとの交点が、それぞれ求める放物線の頂点になります。</p>
 </section>
-<section class="card"><h2 id="hs-practice">８．練習問題</h2><div class="example"><strong>問題1</strong>　頂点 \((-1,2)\)、点 \((1,10)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[10=a(1+1)^2+2\Rightarrow4a=8\Rightarrow a=2\]</div><p>\(y=2(x+1)^2+2\)</p></details></div>
+<section class="card"><h2 id="hs-practice">９．練習問題</h2><div class="example"><strong>問題1</strong>　頂点 \((-1,2)\)、点 \((1,10)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[10=a(1+1)^2+2\Rightarrow4a=8\Rightarrow a=2\]</div><p>\(y=2(x+1)^2+2\)</p></details></div>
 <div class="example"><strong>問題2</strong>　3点 \((0,2),(1,3),(2,8)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[c=2,\quad a+b=1,\quad 2a+b=3\Rightarrow a=2,\ b=-1\]</div><p>\(y=2x^2-x+2\)</p></details></div>
 <div class="example"><strong>問題3</strong>　頂点 \((1,4)\)、点 \((3,-4)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[-4=a(3-1)^2+4\Rightarrow a=-2\]</div><p>\(y=-2(x-1)^2+4\)</p></details></div>
 <div class="example"><strong>問題4</strong>　\(x\) 軸と \(x=-2,4\) で交わり、点 \((0,8)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[8=a(0+2)(0-4)=-8a\Rightarrow a=-1\]</div><p>\(y=-(x+2)(x-4)\)</p></details></div>
