@@ -150,18 +150,9 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </section>
 <section class="card"><h2>３．条件に合わせて式の形を選ぶ</h2><p>２次関数の式は、分かっている条件によって次の3種類を使い分けます。</p><div class="math">\[\begin{aligned}\text{頂点 }(p,q)\text{ が分かる：}\quad&amp;y=a(x-p)^2+q\\\text{3点を通る：}\quad&amp;y=ax^2+bx+c\\\text{交点の横座標が }\alpha,\beta\text{：}\quad&amp;y=a(x-\alpha)(x-\beta)\end{aligned}\]</div><p>どの場合も、２次関数なので \(a\ne0\) です。</p>
 </section>
-<section class="card"><h2>４．二元・三元の連立一次方程式の解き方</h2>
-<p>式を足したり引いたりして、同じ文字を消します。文字が１つになったら、その値を求め、前の式に順に代入します。</p>
+<section class="card"><h2>４．三元の連立一次方程式の解き方</h2>
 <div class="systems">
-<article><h3>（1）二元の連立一次方程式</h3>
-<p>例題2の式で、\(a\) と \(q\) を求めます。</p>
-<div class="sysEq">\(\displaystyle\left\{\begin{aligned}a+q&amp;=2\quad\cdots\text{①}\\4a+q&amp;=8\quad\cdots\text{②}\end{aligned}\right.\)</div>
-<p>① と ② では \(q\) の係数が同じです。② から ① を引くと、\(q\) が消えます。</p>
-<div class="sysEq">\((4a+q)-(a+q)=8-2\)<br>\(3a=6\)　より　\(a=2\)</div>
-<p>① に \(a=2\) を代入すると、</p>
-<div class="sysEq">\(2+q=2\)　より　\(q=0\)</div>
-<p>したがって、\(a=2,\ q=0\) です。</p></article>
-<article><h3>（2）三元の連立一次方程式</h3>
+<article><h3>（1）１文字ずつ消去する方法</h3>
 <p>次の式から \(a,\ b,\ c\) を求めます。</p>
 <div class="sysEq">\(\displaystyle\left\{\begin{aligned}a+b+c&amp;=6\quad\cdots\text{①}\\2a+3b+c&amp;=11\quad\cdots\text{②}\\3a+2b+c&amp;=10\quad\cdots\text{③}\end{aligned}\right.\)</div>
 <p>どの式でも \(c\) の係数が同じなので、２組の式からそれぞれ \(c\) を消します。</p>
@@ -169,6 +160,21 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>これで \(a,\ b\) の二元の連立一次方程式になりました。</p>
 <div class="sysEq">④ の２倍から ⑤ を引くと、<br>\(3b=6\)　より　\(b=2\)<br>④ に代入して、\(a+4=5\) より \(a=1\)<br>① に代入して、\(1+2+c=6\) より \(c=3\)</div>
 <p>したがって、\(a=1,\ b=2,\ c=3\) です。</p></article>
+<article><h3>（2）２つの文字の和が分かる場合</h3>
+<p>次の式から \(a,\ b,\ c\) を求めます。</p>
+<div class="sysEq">\(\displaystyle\left\{\begin{aligned}a+b&amp;=5\quad\cdots\text{①}\\b+c&amp;=7\quad\cdots\text{②}\\c+a&amp;=6\quad\cdots\text{③}\end{aligned}\right.\)</div>
+<strong class="methodLabel">解法1　１文字ずつ消去する方法</strong>
+<p>① から ② を引いて \(b\) を消すと、</p>
+<div class="sysEq">\(a-c=-2\)　④</div>
+<p>③ と ④ を辺々加えて \(c\) を消すと、</p>
+<div class="sysEq">\(2a=4\)　より　\(a=2\)<br>① より　\(b=5-2=3\)<br>③ より　\(c=6-2=4\)</div>
+<p>したがって、\(a=2,\ b=3,\ c=4\) です。</p>
+<strong class="methodLabel">解法2　３式を辺々加える方法</strong>
+<p>\(a,\ b,\ c\) がそれぞれ２回ずつ現れるので、①、②、③ を辺々加えます。</p>
+<div class="sysEq">\(2(a+b+c)=5+7+6=18\)<br>\(a+b+c=9\)　⑤</div>
+<p>⑤ から２つの文字の和を引くと、残りの１文字の値が求まります。</p>
+<div class="sysEq">⑤ − ② より　\(a=9-7=2\)<br>⑤ − ③ より　\(b=9-6=3\)<br>⑤ − ① より　\(c=9-5=4\)</div>
+<p>したがって、\(a=2,\ b=3,\ c=4\) です。</p></article>
 </div></section>
 <section class="card"><h2>５．３点を通る場合</h2><div class="example"><strong>例題3</strong>　\((0,1),(1,2),(2,7)\) を通る２次関数を求めなさい。<div class="math">\[\begin{aligned}y&amp;=ax^2+bx+c\\c&amp;=1\\a+b+c&amp;=2\\4a+2b+c&amp;=7\\a+b&amp;=1,\quad 2a+b=3\\a&amp;=2,\ b=-1,\ c=1\end{aligned}\]</div><p>よって、\(y=2x^2-x+1\)。</p></div>
 </section>
