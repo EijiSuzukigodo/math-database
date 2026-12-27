@@ -127,7 +127,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .systems p{margin:9px 0}
 #md-standard-main .sysEq{line-height:2.1;overflow-x:auto;padding:4px 0}
 @media(max-width:720px){#md-standard-main .systems{grid-template-columns:100%}}
-</style></head><body>
+</style><style>#md-standard-main .systems{grid-template-columns:100%}#md-standard-main .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #c6dfef;padding-top:12px;margin-top:12px}#md-standard-main .pair>div{min-width:0}@media(max-width:700px){#md-standard-main .pair{grid-template-columns:100%}}</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>２次関数の決定</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>与えられた条件に応じた２次関数の式の決定</h2>
 <p>頂点や軸、通る点、\(x\) 軸との交点に応じて式の形を選び、係数を求めます。<br>動くグラフで、求めた２次関数が与えられた条件を満たすことを確かめます。</p></section>
 
@@ -152,29 +152,36 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </section>
 <section class="card"><h2>４．三元の連立一次方程式の解き方</h2>
 <div class="systems">
-<article><h3>（1）１文字ずつ消去する方法</h3>
+<article><h3>（1）三元の連立一次方程式</h3>
 <p>次の式から \(a,\ b,\ c\) を求めます。</p>
 <div class="sysEq">\(\displaystyle\left\{\begin{aligned}a+b+c&amp;=6\quad\cdots\text{①}\\2a+3b+c&amp;=11\quad\cdots\text{②}\\3a+2b+c&amp;=10\quad\cdots\text{③}\end{aligned}\right.\)</div>
-<p>どの式でも \(c\) の係数が同じなので、２組の式からそれぞれ \(c\) を消します。</p>
+<div class="pair"><div><strong class="methodLabel">解法1　加減法</strong><p>どの式でも \(c\) の係数が同じなので、２組の式からそれぞれ \(c\) を消します。</p>
 <div class="sysEq">② − ① より　\(a+2b=5\)　④<br>③ − ① より　\(2a+b=4\)　⑤</div>
 <p>これで \(a,\ b\) の二元の連立一次方程式になりました。</p>
 <div class="sysEq">④ の２倍から ⑤ を引くと、<br>\(3b=6\)　より　\(b=2\)<br>④ に代入して、\(a+4=5\) より \(a=1\)<br>① に代入して、\(1+2+c=6\) より \(c=3\)</div>
-<p>したがって、\(a=1,\ b=2,\ c=3\) です。</p></article>
+<p>したがって、\(a=1,\ b=2,\ c=3\) です。</p></div><div><strong class="methodLabel">別解　代入法</strong>
+<p>① を \(c\) について解くと、\(c=6-a-b\) です。</p>
+<p>これを ②、③ にそれぞれ代入します。</p>
+<div class="sysEq">\(2a+3b+(6-a-b)=11\)<br>\(3a+2b+(6-a-b)=10\)</div>
+<p>整理すると、</p><div class="sysEq">\(a+2b=5\)　④<br>\(2a+b=4\)　⑤</div>
+<p>④ より \(a=5-2b\) として ⑤ に代入すると、</p>
+<div class="sysEq">\(2(5-2b)+b=4\)<br>\(-3b=-6\)　より　\(b=2\)<br>\(a=5-2\times2=1\)<br>\(c=6-1-2=3\)</div>
+<p>したがって、\(a=1,\ b=2,\ c=3\) です。</p></div></div></article>
 <article><h3>（2）２つの文字の和が分かる場合</h3>
 <p>次の式から \(a,\ b,\ c\) を求めます。</p>
 <div class="sysEq">\(\displaystyle\left\{\begin{aligned}a+b&amp;=5\quad\cdots\text{①}\\b+c&amp;=7\quad\cdots\text{②}\\c+a&amp;=6\quad\cdots\text{③}\end{aligned}\right.\)</div>
-<strong class="methodLabel">解法1　１文字ずつ消去する方法</strong>
+<div class="pair"><div><strong class="methodLabel">解法1　加減法</strong>
 <p>① から ② を引いて \(b\) を消すと、</p>
 <div class="sysEq">\(a-c=-2\)　④</div>
 <p>③ と ④ を辺々加えて \(c\) を消すと、</p>
 <div class="sysEq">\(2a=4\)　より　\(a=2\)<br>① より　\(b=5-2=3\)<br>③ より　\(c=6-2=4\)</div>
 <p>したがって、\(a=2,\ b=3,\ c=4\) です。</p>
-<strong class="methodLabel">解法2　３式を辺々加える方法</strong>
+</div><div><strong class="methodLabel">解法2　３式を辺々加える方法</strong>
 <p>\(a,\ b,\ c\) がそれぞれ２回ずつ現れるので、①、②、③ を辺々加えます。</p>
-<div class="sysEq">\(2(a+b+c)=5+7+6=18\)<br>\(a+b+c=9\)　⑤</div>
-<p>⑤ から２つの文字の和を引くと、残りの１文字の値が求まります。</p>
-<div class="sysEq">⑤ − ② より　\(a=9-7=2\)<br>⑤ − ③ より　\(b=9-6=3\)<br>⑤ − ① より　\(c=9-5=4\)</div>
-<p>したがって、\(a=2,\ b=3,\ c=4\) です。</p></article>
+<div class="sysEq">\(2(a+b+c)=5+7+6=18\)<br>\(a+b+c=9\)　④</div>
+<p>④ から２つの文字の和を引くと、残りの１文字の値が求まります。</p>
+<div class="sysEq">④ − ② より　\(a=9-7=2\)<br>④ − ③ より　\(b=9-6=3\)<br>④ − ① より　\(c=9-5=4\)</div>
+<p>したがって、\(a=2,\ b=3,\ c=4\) です。</p></div></div></article>
 </div></section>
 <section class="card"><h2>５．３点を通る場合</h2><div class="example"><strong>例題3</strong>　\((0,1),(1,2),(2,7)\) を通る２次関数を求めなさい。<div class="math">\[\begin{aligned}y&amp;=ax^2+bx+c\\c&amp;=1\\a+b+c&amp;=2\\4a+2b+c&amp;=7\\a+b&amp;=1,\quad 2a+b=3\\a&amp;=2,\ b=-1,\ c=1\end{aligned}\]</div><p>よって、\(y=2x^2-x+1\)。</p></div>
 </section>
