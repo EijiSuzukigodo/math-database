@@ -185,6 +185,12 @@ setTimeout(revealLessonMath,15000);
 .disc-math .disc-tex{display:none}
 .disc-math:has(mjx-container mjx-mn) .disc-tex{display:inline}
 .disc-math:has(mjx-container mjx-mn) .disc-wait{display:none}
+</style><style>
+#md-standard-main .disc-summary{display:grid;grid-template-columns:minmax(0,1fr) minmax(18rem,41%);align-items:center;gap:1rem}
+#md-standard-main .disc-summary .disc-center{text-align:left;padding:10px 0}
+#md-standard-main .disc-summary .disc-count{margin:0;width:100%}
+#md-standard-main .disc-summary .disc-count :is(th,td){padding:7px 4px}
+@media(max-width:720px){#md-standard-main .disc-summary{grid-template-columns:100%}}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次方程式</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>2次方程式の解法と判別式の理解</h2><p>因数分解・平方完成・解の公式を使って２次方程式を解きます。判別式を使って、実数解の個数を判断します。</p></section>
 
@@ -252,7 +258,7 @@ setTimeout(revealLessonMath,15000);
 <p>根号の中の数が正なら、プラスとマイナスで異なる２つの値が得られます。<math xmlns="http://www.w3.org/1998/Math/MathML" display="inline" class="disc-value"><mn>0</mn></math> なら、どちらを選んでも同じ値になります。負なら、実数の範囲では平方根をとれません。</p>
 <h3>判別式の定義</h3>
 <p>一般に、解の公式 <span class="lesson-formula">\(\displaystyle x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\)</span> では、根号の中の <span class="lesson-formula">\(b^2-4ac\)</span> の符号によって実数解の個数が決まります。</p>
-<div class="root-rule"><p>２次方程式 <span class="lesson-formula">\(ax^2+bx+c=0\quad(a\ne0)\)</span> において、</p><div class="disc-center"><span class="lesson-formula">\(\displaystyle D=b^2-4ac\)</span></div><p>を、この２次方程式の<strong>判別式</strong>といいます。</p><table class="disc-count"><thead><tr><th>判別式の符号</th><th>実数解の個数</th></tr></thead><tbody><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>&gt;</mo><mn>0</mn></math></th><td>異なる２つの実数解</td></tr><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>=</mo><mn>0</mn></math></th><td>重解（実数解１個）</td></tr><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>&lt;</mo><mn>0</mn></math></th><td>実数解なし</td></tr></tbody></table></div>
+<div class="root-rule disc-summary"><div><p>２次方程式 <span class="lesson-formula">\(ax^2+bx+c=0\quad(a\ne0)\)</span> において、</p><div class="disc-center"><span class="lesson-formula">\(\displaystyle D=b^2-4ac\)</span></div><p>を、この２次方程式の<strong>判別式</strong>といいます。</p></div><table class="disc-count"><thead><tr><th>判別式の符号</th><th>実数解の個数</th></tr></thead><tbody><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>&gt;</mo><mn>0</mn></math></th><td>異なる２つの実数解</td></tr><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>=</mo><mn>0</mn></math></th><td>重解（実数解１個）</td></tr><tr><th scope="row"><math xmlns="http://www.w3.org/1998/Math/MathML"><mi>D</mi><mo>&lt;</mo><mn>0</mn></math></th><td>実数解なし</td></tr></tbody></table></div>
 <h3><span class="lesson-formula">\(b'\)</span> を用いる場合</h3>
 <p><span class="lesson-formula">\(b=2b'\)</span> とおくと、<span class="lesson-formula">\(D=(2b')^2-4ac=4(b^{\prime 2}-ac)\)</span> となります。</p>
 <div class="root-rule disc-center"><span class="lesson-formula">\(\displaystyle \frac{D}{4}=b^{\prime 2}-ac\)</span></div>
