@@ -165,6 +165,15 @@ setTimeout(revealLessonMath,15000);
 .bp-number .bp-math{display:none}
 .bp-number:has(mjx-mn) .bp-math{display:inline}
 .bp-number:has(mjx-mn) .bp-digit{display:none}
+</style><style>
+#md-standard-main .disc-compare{width:100%;min-width:36em;table-layout:fixed;border-collapse:collapse;margin:10px 0}
+#md-standard-main .disc-compare :is(td,th){border:1px solid #d5e1eb;text-align:center;padding:13px 4px;vertical-align:middle;line-height:1.8}
+.disc-compare th,.disc-compare tbody tr:last-child{background:#eaf4ff;color:#174b78;font-weight:bold}
+.disc-compare :is(th,td):first-child{--ink:#12569c}
+.disc-compare :is(th,td):nth-child(2){--ink:#006d58}
+.disc-compare :is(th,td):last-child{--ink:#ac3423}
+.disc-compare strong,.disc-compare th .lesson-formula{color:var(--ink)}
+.disc-center{text-align:center;padding-block:12px}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>2次方程式</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>2次方程式の解法と判別式の理解</h2><p>因数分解・平方完成・解の公式を使って２次方程式を解きます。判別式を使って、実数解の個数を判断します。</p></section>
 
@@ -226,8 +235,20 @@ setTimeout(revealLessonMath,15000);
 <div style="text-align:left;padding:10px 0 10px 1em"><span class="lesson-formula">\(\displaystyle \phantom{x}=\frac{5\pm\sqrt{10}}{3}\)</span></div>
 </div></div>
 <p><span class="lesson-formula">\(x\)</span> の係数 <span class="lesson-formula">\(-10\)</span> の半分は <span class="lesson-formula">\(b'=-5\)</span> です。解法２では根号の中が初めから <span class="lesson-formula">\(10\)</span> になるので、<span class="lesson-formula">\(\sqrt{40}=2\sqrt{10}\)</span> と変形して約分する手間が省けます。</p></div></article>
-<article><h2>３．判別式と実数解の個数</h2><div class="eq"><span class="lesson-formula">\[D=b^2-4ac\]</span></div><p><span class="lesson-formula">\(D&gt;0\)</span>：異なる2つの実数解。<span class="lesson-formula">\(D=0\)</span>：重解（実数解1個）。<span class="lesson-formula">\(D&lt;0\)</span>：実数解なし。</p><p>これは放物線 <span class="lesson-formula">\(y=ax^2+bx+c\)</span> と <span class="lesson-formula">\(x\)</span> 軸の共有点の個数にも対応します。</p>
-</article>
+<article><h2>３．判別式と実数解の個数</h2>
+<p>定数項だけが異なる３つの２次方程式を、解の公式を使って解いてみましょう。根号の中の数に注目してください。</p>
+<div class="sq-scroll"><table class="disc-compare"><thead><tr><th>（1）</th><th>（2）</th><th>（3）</th></tr></thead><tbody><tr><td><span class="lesson-formula">\(x^2-4x+3=0\)</span></td><td><span class="lesson-formula">\(x^2-4x+4=0\)</span></td><td><span class="lesson-formula">\(x^2-4x+5=0\)</span></td></tr><tr><td><span class="lesson-formula">\(\displaystyle x=\frac{4\pm\sqrt{16-12}}{2}\)</span></td><td><span class="lesson-formula">\(\displaystyle x=\frac{4\pm\sqrt{16-16}}{2}\)</span></td><td><span class="lesson-formula">\(\displaystyle x=\frac{4\pm\sqrt{16-20}}{2}\)</span></td></tr><tr><td>根号の中は <strong><span class="lesson-formula">\(4\)</span></strong>（正）</td><td>根号の中は <strong><span class="lesson-formula">\(0\)</span></strong>（０）</td><td>根号の中は <strong><span class="lesson-formula">\(-4\)</span></strong>（負）</td></tr><tr><td><span class="lesson-formula">\(\displaystyle x=\frac{4\pm2}{2}=1,\ 3\)</span></td><td><span class="lesson-formula">\(\displaystyle x=\frac{4\pm0}{2}=2\)</span></td><td>２乗して <span class="lesson-formula">\(-4\)</span> になる<br>実数はありません。</td></tr><tr><td>異なる２つの実数解</td><td>重解（実数解１個）</td><td>実数解なし</td></tr></tbody></table></div>
+<p>根号の中の数が正なら、プラスとマイナスで異なる２つの値が得られます。０なら、どちらを選んでも同じ値になります。負なら、実数の範囲では平方根をとれません。</p>
+<h3>判別式の定義</h3>
+<p>一般に、解の公式 <span class="lesson-formula">\(\displaystyle x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}\)</span> では、根号の中の <span class="lesson-formula">\(b^2-4ac\)</span> の符号によって実数解の個数が決まります。</p>
+<div class="root-rule"><p>２次方程式 <span class="lesson-formula">\(ax^2+bx+c=0\quad(a\ne0)\)</span> において、</p><div class="disc-center"><span class="lesson-formula">\(\displaystyle D=b^2-4ac\)</span></div><p>を、この２次方程式の<strong>判別式</strong>といいます。</p></div>
+<h3>判別式と実数解の個数</h3>
+<div class="sq-scroll"><table class="disc-compare"><thead><tr><th><span class="lesson-formula">\(D&gt;0\)</span></th><th><span class="lesson-formula">\(D=0\)</span></th><th><span class="lesson-formula">\(D&lt;0\)</span></th></tr></thead><tbody><tr><td>異なる２つの実数解</td><td>重解（実数解１個）</td><td>実数解なし</td></tr></tbody></table></div>
+<h3><span class="lesson-formula">\(b'\)</span> を用いる場合</h3>
+<p><span class="lesson-formula">\(b=2b'\)</span> とおくと、<span class="lesson-formula">\(D=(2b')^2-4ac=4(b^{\prime 2}-ac)\)</span> となります。</p>
+<div class="root-rule disc-center"><span class="lesson-formula">\(\displaystyle \frac{D}{4}=b^{\prime 2}-ac\)</span></div>
+<p><span class="lesson-formula">\(D\)</span> を正の数 <span class="lesson-formula">\(4\)</span> で割っても符号は変わらないので、<span class="lesson-formula">\(\displaystyle \frac{D}{4}\)</span> の符号でも実数解の個数を判別できます。</p>
+<p>次に、実数解の個数と放物線 <span class="lesson-formula">\(y=ax^2+bx+c\)</span> と <span class="lesson-formula">\(x\)</span> 軸との共有点の個数が一致することを、グラフで確かめましょう。</p></article>
 <article><h2>４．動くグラフで判別式を確認</h2><p>次の放物線 <span class="lesson-formula">\(y=x^2-2x+c\)</span> の <span class="lesson-formula">\(c\)</span> を動かしてください。<span class="lesson-formula">\(D=4-4c\)</span> の符号と交点の数が同時に変わります。</p><div class="ex"><label for="cv"><span class="lesson-formula">\(c\)</span> の値：<output id="cval">0</output></label><input id="cv" max="5" min="-3" step="0.1" type="range" value="0"/><svg aria-label="判別式と放物線のx軸との交点を示すグラフ" id="graph" role="img" viewbox="0 0 700 350"></svg><p aria-live="polite" id="result"></p><p><span class="lesson-formula">\(c=1\)</span> のとき接し、<span class="lesson-formula">\(c&gt;1\)</span> では交わりません。</p></div>
 </article>
 <article><h2>５．文字を含む方程式</h2><div class="ex"><h3>例題4　異なる2つの実数解をもつ条件</h3><p><span class="lesson-formula">\(x^2-6x+m=0\)</span> が異なる2つの実数解をもつ <span class="lesson-formula">\(m\)</span> の範囲を求めなさい。</p><div class="eq"><span class="lesson-formula">\[D=(-6)^2-4m=36-4m&gt;0\]</span></div><p>よって <span class="lesson-formula">\(m&lt;9\)</span> です。</p></div>
