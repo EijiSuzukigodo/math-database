@@ -127,7 +127,7 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 #md-standard-main .systems p{margin:9px 0}
 #md-standard-main .sysEq{line-height:2.1;overflow-x:auto;padding:4px 0}
 @media(max-width:720px){#md-standard-main .systems{grid-template-columns:100%}}
-</style><style>#md-standard-main .systems{grid-template-columns:100%}#md-standard-main .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #c6dfef;padding-top:12px;margin-top:12px}#md-standard-main .pair>div{min-width:0}@media(max-width:700px){#md-standard-main .pair{grid-template-columns:100%}}</style></head><body>
+</style><style>#md-standard-main .systems{grid-template-columns:100%}#md-standard-main .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-top:1px solid #c6dfef;padding-top:12px;margin-top:12px}#md-standard-main .pair>div{min-width:0}@media(max-width:700px){#md-standard-main .pair{grid-template-columns:100%}}</style><style>#md-standard-main .ptdemo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px;background:#edf7ff;border-radius:12px;margin:16px 0;align-items:center}.ptdemo button{font:inherit;background:white;color:#174f7e;border:1px solid #a6c5dc;border-radius:7px;padding:6px 9px;margin:3px;cursor:pointer}.ptdemo button[aria-pressed=true]{background:#175887;color:white}.ptdemo input{accent-color:#1266a5;display:block;height:28px}.ptdemo output,.ptform{font:1.12em "STIX Two Math","Times New Roman",serif}.ptdemo .plotWrap{background:white;border-radius:10px;overflow:hidden}.ptnote{min-height:4em}#why3 summary{cursor:pointer;color:#174f7e;font-weight:bold;margin:12px 0}@media(max-width:730px){#md-standard-main .ptdemo{grid-template-columns:100%}}</style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>２次関数の決定</h1><p class="lesson-standard-bottom">数学Ⅰ ／ ２次関数</p></div></header><main class="lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>与えられた条件に応じた２次関数の式の決定</h2>
 <p>頂点や軸、通る点、\(x\) 軸との交点に応じて式の形を選び、係数を求めます。<br>動くグラフで、求めた２次関数が与えられた条件を満たすことを確かめます。</p></section>
 
@@ -236,7 +236,63 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 </svg><span aria-hidden="true" style="left:94.16666666666667%;top:80.33333333333333%;color:#203c55">\(x\)</span><span aria-hidden="true" style="left:38.888888888888886%;top:5%;color:#203c55">\(y\)</span><span aria-hidden="true" style="left:29.166666666666664%;top:80.33333333333333%;color:#203c55">\(O\)</span><span aria-hidden="true" style="left:9.722222222222221%;top:64.33333333333333%;color:#1569b4">\((-1,0)\)</span><span aria-hidden="true" style="left:88.88888888888889%;top:64.33333333333333%;color:#1569b4">\((3,0)\)</span><span aria-hidden="true" style="left:22.77777777777778%;top:27.666666666666668%;color:#b33227">\((0,6)\)</span></div></div></article></div>
 <p>この問題も、３点を通る２次関数を求める問題です。一般形では３つの係数を求めますが、因数分解した形を使えば、２つの交点から２つの因数が分かり、求める係数は \(a\) だけになります。</p>
 </section>
-<section class="card"><h2>７．動くグラフで確認</h2><p>頂点の形 \(y=a(x-p)^2+q\) の係数と頂点を変えてみましょう。頂点と軸がグラフに連動します。</p><label for="a">係数 a：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/><label for="p">頂点の x 座標 p：<output id="pv">2</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="2"/><label for="q">頂点の y 座標 q：<output id="qv">-3</output></label><input id="q" max="6" min="-6" step="0.5" type="range" value="-3"/><svg aria-label="係数と頂点を変えられる放物線" id="plot" role="img" viewbox="0 0 640 400"></svg><p aria-live="polite" id="readout"></p><p class="warn">\(a=0\) の場合は２次関数ではないため、グラフを表示しません。</p></section>
+<section class="card" id="why3"><h2>７．なぜ２次関数は３点で決まるのか</h2>
+<p>放物線の形は、どの点を通るかが分かるたびに、どこまで決まるのでしょうか。まず、直線で試してみましょう。</p>
+<h3>（1）１次関数はなぜ２点で決まるのか</h3>
+<p>原点 \(A(0,0)\) を通る直線 \(y=mx\) の傾き \(m\) を変えてみましょう。さらに \(B(2,2)\) を通るのは、どの直線でしょうか。</p>
+<div class="ptdemo" data-demo="0"><div>
+<div><button type="button">１点 A</button><button type="button">２点 A, B</button></div>
+<p class="ptform"></p>
+<label>\(m=\) <output></output><input type="range" min="-3" max="3" step="0.1" value="2"></label>
+<p class="ptnote" aria-live="polite"></p></div>
+<div class="plotWrap"><svg class="givenPlot" viewBox="0 0 340 300" role="img" aria-label="原点を通る直線">
+<path d="M9 150H330 M90 289V10" stroke="#36536a" fill="none"/><path d="M330 150l-8 -4v8Z M90 10l-4 8h8Z" fill="#36536a"/>
+<path class="ptref" stroke="#bd4436" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path class="ptline" fill="none" stroke="#1266a5" stroke-width="2.7"/>
+<circle cx="90" cy="150" r="4.5"/><circle cx="250" cy="94" r="4.5"/></svg>
+<span aria-hidden="true" style="left:94.41176470588236%;top:55.333333333333336%;background:#ffffffdc">\(x\)</span><span aria-hidden="true" style="left:30.88235294117647%;top:4.666666666666667%;background:#ffffffdc">\(y\)</span><span aria-hidden="true" style="left:21.764705882352942%;top:55.333333333333336%;background:#ffffffdc">\(A\)</span><span aria-hidden="true" style="left:78.52941176470588%;top:29.333333333333332%;background:#ffffffdc">\(B\)</span></div></div>
+<h3>（2）２次関数はなぜ３点で決まるのか</h3>
+<p>今度は同じ２点と、３点目の \(C(1,-1)\) を考えます。２次関数とは、\(y=ax^2+bx+c\)（\(a\ne0\)）と表される関数です。平方完成すると \(y=a(x-p)^2+q\) の形になるので、グラフは \(y=ax^2\) を平行移動した放物線です。</p>
+<p>まず \(A\) を通るので \(c=0\) です。さらに \(B\) を通ると、\(2=4a+2b\) より \(b=1-2a\) です。</p>
+<div class="math" style="border:0">\(y=ax^2+(1-2a)x=x+ax(x-2)\)</div>
+<p>直線 \(y=x\) に \(ax(x-2)\) を加えても、\(x=0,\ 2\) では加えた分が \(0\) になります。２点を通ったまま、放物線の形を変えられます。</p>
+<div class="ptdemo" data-demo="1"><div>
+<div><button type="button">１点 A</button><button type="button">２点 A, B</button><button type="button">３点 A, B, C</button></div>
+<p class="ptform"></p>
+<label>\(a=\) <output></output><input type="range" min="-3" max="3" step="0.1" value="1"></label><label>\(b=\) <output></output><input type="range" min="-5" max="7" step="0.1" value="1"></label>
+<p class="ptnote" aria-live="polite"></p></div>
+<div class="plotWrap"><svg class="givenPlot" viewBox="0 0 340 300" role="img" aria-label="指定した点を通る放物線">
+<path d="M9 150H330 M90 289V10" stroke="#36536a" fill="none"/><path d="M330 150l-8 -4v8Z M90 10l-4 8h8Z" fill="#36536a"/>
+<path class="ptref" stroke="#bd4436" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path class="ptline" fill="none" stroke="#1266a5" stroke-width="2.7"/>
+<circle cx="90" cy="150" r="4.5"/><circle cx="250" cy="94" r="4.5"/><circle cx="170" cy="178" r="4.5"/></svg>
+<span aria-hidden="true" style="left:94.41176470588236%;top:55.333333333333336%;background:#ffffffdc">\(x\)</span><span aria-hidden="true" style="left:30.88235294117647%;top:4.666666666666667%;background:#ffffffdc">\(y\)</span><span aria-hidden="true" style="left:21.764705882352942%;top:55.333333333333336%;background:#ffffffdc">\(A\)</span><span aria-hidden="true" style="left:78.52941176470588%;top:29.333333333333332%;background:#ffffffdc">\(B\)</span><span aria-hidden="true" style="left:50%;top:66.66666666666667%;background:#ffffffdc">\(C\)</span></div></div>
+<p>３点目 \(C(1,-1)\) を通るには、\(-1=1-a\) より \(a=2\) です。したがって、求める式は \(y=2x^2-3x\) です。</p>
+<h3>（3）３点を通る曲線は放物線だけなのか</h3>
+<p>３点 \(A(0,0), B(2,2), C(1,-1)\) を通る先ほどの式に \(kx(x-1)(x-2)\) を加えてみます。\(x=0,\ 1,\ 2\) のとき、加えた項はどれも \(0\) になります。</p>
+<div class="ptdemo" data-demo="2"><div>
+<p>\(y=2x^2-3x+kx(x-1)(x-2)\)</p>
+<p class="ptform"></p>
+<label>\(k=\) <output></output><input type="range" min="-3" max="3" step="0.1" value="0"></label>
+<p class="ptnote" aria-live="polite"></p></div>
+<div class="plotWrap"><svg class="givenPlot" viewBox="0 0 340 300" role="img" aria-label="３点を通る曲線と破線の放物線">
+<path d="M9 150H330 M90 289V10" stroke="#36536a" fill="none"/><path d="M330 150l-8 -4v8Z M90 10l-4 8h8Z" fill="#36536a"/>
+<path class="ptref" stroke="#bd4436" stroke-dasharray="5 4" fill="none" stroke-width="2"/><path class="ptline" fill="none" stroke="#1266a5" stroke-width="2.7"/>
+<circle cx="90" cy="150" r="4.5"/><circle cx="250" cy="94" r="4.5"/><circle cx="170" cy="178" r="4.5"/></svg>
+<span aria-hidden="true" style="left:94.41176470588236%;top:55.333333333333336%;background:#ffffffdc">\(x\)</span><span aria-hidden="true" style="left:30.88235294117647%;top:4.666666666666667%;background:#ffffffdc">\(y\)</span><span aria-hidden="true" style="left:21.764705882352942%;top:55.333333333333336%;background:#ffffffdc">\(A\)</span><span aria-hidden="true" style="left:78.52941176470588%;top:29.333333333333332%;background:#ffffffdc">\(B\)</span><span aria-hidden="true" style="left:50%;top:66.66666666666667%;background:#ffffffdc">\(C\)</span></div></div>
+<p>\(k\ne0\) のときは３次関数です。<strong>３点を通る曲線は無数にあります。その中で、２次関数のグラフはただ１つです。</strong></p>
+<h3>（4）どんな３点なら、ただ１つに決まるのか</h3>
+<p><strong>３点の \(x\) 座標がすべて異なり、３点が同一直線上にないとき、３点を通る２次関数がただ１つ存在します。</strong></p>
+<p>異なる２点の \(x\) 座標が同じなら、１つの \(x\) に２つの \(y\) が対応するので、関数のグラフにはなりません。</p>
+<details open><summary>証明　２点を通る直線を利用します</summary>
+<p>３点を \(A(u,r),\ B(v,s),\ C(w,t)\) とし、\(u,v,w\) はすべて異なるとします。直線 \(AB\) の式を \(y=L(x)\) とします。</p>
+<p>２点 \(A,B\) を通る２次関数 \(f(x)\) から \(L(x)\) を引くと、\(x=u,v\) で値が \(0\) になる２次式です。６で使った形から、</p>
+<div class="math" style="border:0">\(f(x)-L(x)=a(x-u)(x-v)\)</div>
+<p>となります。点 \(C\) を通る条件を代入すると、</p>
+<div class="math" style="border:0">\(t=L(w)+a(w-u)(w-v)\)<br>\(\displaystyle a=\frac{t-L(w)}{(w-u)(w-v)}\)</div>
+<p>分母は \(0\) ではありません。点 \(C\) が直線 \(AB\) 上になければ分子も \(0\) ではないので、\(a\) は \(0\) 以外の値にただ１つ決まります。この値で \(y=L(x)+a(x-u)(x-v)\) とすれば、確かに３点を通ります。</p>
+<p>一方、３点が同一直線上にあると \(a=0\) となり、直線しか得られません。</p></details>
+<details><summary>別の見方　異なる２つの２次関数のグラフが３点で交わるとしたら</summary>
+<p>２つの２次関数 \(f(x),g(x)\) が異なる３点で同じ値をとると、\(f(x)-g(x)=0\) は異なる３つの解をもちます。２次方程式の解は多くても２つ、１次方程式の解は１つです。定数が \(0\) でなければ解はありません。したがって差は常に \(0\) で、２つの関数は一致します。</p></details>
+<h3>復習　頂点と放物線の動き</h3><p>頂点の形 \(y=a(x-p)^2+q\) の係数と頂点を変えてみましょう。頂点と軸がグラフに連動します。</p><label for="a">係数 a：<output id="av">2</output></label><input id="a" max="3" min="-3" step="0.5" type="range" value="2"/><label for="p">頂点の x 座標 p：<output id="pv">2</output></label><input id="p" max="4" min="-4" step="0.5" type="range" value="2"/><label for="q">頂点の y 座標 q：<output id="qv">-3</output></label><input id="q" max="6" min="-6" step="0.5" type="range" value="-3"/><svg aria-label="係数と頂点を変えられる放物線" id="plot" role="img" viewbox="0 0 640 400"></svg><p aria-live="polite" id="readout"></p><p class="warn">\(a=0\) の場合は２次関数ではないため、グラフを表示しません。</p></section>
 <section class="card"><h2 id="hs-practice">８．練習問題</h2><div class="example"><strong>問題1</strong>　頂点 \((-1,2)\)、点 \((1,10)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[10=a(1+1)^2+2\Rightarrow4a=8\Rightarrow a=2\]</div><p>\(y=2(x+1)^2+2\)</p></details></div>
 <div class="example"><strong>問題2</strong>　3点 \((0,2),(1,3),(2,8)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[c=2,\quad a+b=1,\quad 2a+b=3\Rightarrow a=2,\ b=-1\]</div><p>\(y=2x^2-x+2\)</p></details></div>
 <div class="example"><strong>問題3</strong>　頂点 \((1,4)\)、点 \((3,-4)\) を通る２次関数を求めなさい。<details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="math">\[-4=a(3-1)^2+4\Rightarrow a=-2\]</div><p>\(y=-2(x-1)^2+4\)</p></details></div>
@@ -247,4 +303,28 @@ body>main.lesson-standard-main>.lesson-standard-goal>h2{font-size:clamp(22px,3.5
 <p>頂点や軸が分かるときは頂点の形、\(x\) 軸との交点が分かるときは因数分解した形が便利です。残る条件を代入して係数を決めます。</p>
 </section>
 </main>
-<script>(function(){const svg=document.getElementById('plot'),inputs=['a','p','q'].map(x=>document.getElementById(x));const ns='http://www.w3.org/2000/svg';function elt(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}function draw(){const [a,p,q]=inputs.map(x=>Number(x.value));['av','pv','qv'].forEach((x,i)=>document.getElementById(x).textContent=[a,p,q][i]);svg.replaceChildren();const X=x=>320+x*37,Y=y=>200-y*25;for(let i=-8;i<=8;i++){elt('line',{x1:X(i),y1:0,x2:X(i),y2:400,stroke:'#e8eef4'});}for(let j=-8;j<=8;j++){elt('line',{x1:0,y1:Y(j),x2:640,y2:Y(j),stroke:'#e8eef4'});}elt('line',{x1:0,y1:Y(0),x2:640,y2:Y(0),stroke:'#667d91','stroke-width':1.6});elt('line',{x1:X(0),y1:0,x2:X(0),y2:400,stroke:'#667d91','stroke-width':1.6});if(a===0){document.getElementById('readout').textContent='a = 0：２次関数ではありません。';return;}let d='';for(let x=-8.5;x<=8.5;x+=0.035){const px=X(x),py=Y(a*(x-p)**2+q);d+=(d?'L':'M')+px.toFixed(2)+','+py.toFixed(2)+' ';}elt('path',{d,fill:'none',stroke:'#207faf','stroke-width':3});elt('line',{x1:X(p),y1:0,x2:X(p),y2:400,stroke:'#df913a','stroke-dasharray':'5 5'});elt('circle',{cx:X(p),cy:Y(q),r:5,fill:'#d77429'});elt('text',{x:X(p)+8,y:Y(q)-10,fill:'#9b4f19','font-size':15},'頂点 ('+p+', '+q+')');document.getElementById('readout').textContent='y = '+a+'(x − ('+p+'))² + ('+q+') ／ 軸 x = '+p+' ／ 頂点 ('+p+', '+q+')';}inputs.forEach(x=>x.addEventListener('input',draw));draw();})();</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+<script>(function(){const svg=document.getElementById('plot'),inputs=['a','p','q'].map(x=>document.getElementById(x));const ns='http://www.w3.org/2000/svg';function elt(tag,attrs,txt){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e;}function draw(){const [a,p,q]=inputs.map(x=>Number(x.value));['av','pv','qv'].forEach((x,i)=>document.getElementById(x).textContent=[a,p,q][i]);svg.replaceChildren();const X=x=>320+x*37,Y=y=>200-y*25;for(let i=-8;i<=8;i++){elt('line',{x1:X(i),y1:0,x2:X(i),y2:400,stroke:'#e8eef4'});}for(let j=-8;j<=8;j++){elt('line',{x1:0,y1:Y(j),x2:640,y2:Y(j),stroke:'#e8eef4'});}elt('line',{x1:0,y1:Y(0),x2:640,y2:Y(0),stroke:'#667d91','stroke-width':1.6});elt('line',{x1:X(0),y1:0,x2:X(0),y2:400,stroke:'#667d91','stroke-width':1.6});if(a===0){document.getElementById('readout').textContent='a = 0：２次関数ではありません。';return;}let d='';for(let x=-8.5;x<=8.5;x+=0.035){const px=X(x),py=Y(a*(x-p)**2+q);d+=(d?'L':'M')+px.toFixed(2)+','+py.toFixed(2)+' ';}elt('path',{d,fill:'none',stroke:'#207faf','stroke-width':3});elt('line',{x1:X(p),y1:0,x2:X(p),y2:400,stroke:'#df913a','stroke-dasharray':'5 5'});elt('circle',{cx:X(p),cy:Y(q),r:5,fill:'#d77429'});elt('text',{x:X(p)+8,y:Y(q)-10,fill:'#9b4f19','font-size':15},'頂点 ('+p+', '+q+')');document.getElementById('readout').textContent='y = '+a+'(x − ('+p+'))² + ('+q+') ／ 軸 x = '+p+' ／ 頂点 ('+p+', '+q+')';}inputs.forEach(x=>x.addEventListener('input',draw));draw();})();</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer><script>
+document.querySelectorAll('.ptdemo').forEach(box=>{
+const j=+box.dataset.demo,all=t=>[...box.querySelectorAll(t)], [a,b]=all('input'),buttons=all('button'),out=all('output');
+let stage=j+1;
+const num=x=>String(+x.toFixed(2)).replace('-','−');
+function draw(){
+let u=+a.value,v=b?+b.value:0;
+a.disabled=j<2&&stage===j+2;
+if(a.disabled)u=j?2:1;
+if(b){b.disabled=stage>=2;if(b.disabled)v=1-2*u;b.value=v;out[1].textContent=num(v)}
+a.value=u;out[0].textContent=num(u);
+buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k+1===stage)));
+all('circle').forEach((el,k)=>{el.setAttribute('fill',k<stage?'#1266a5':'white');el.setAttribute('stroke',k<stage?'white':'#be3928');el.setAttribute('stroke-width',2)});
+const path=f=>Array.from({length:341},(_,i)=>(i?'L':'M')+i+' '+(150-28*f((i-90)/80)).toFixed(2)).join(' ');
+const F=x=>2*x*x-3*x;
+box.querySelector('.ptref').setAttribute('d',j===2?path(F):j===1&&stage>1?path(x=>x):'');
+box.querySelector('.ptline').setAttribute('d',path(x=>j===0?u*x:j===1?u*x*x+v*x:F(x)+u*x*(x-1)*(x-2)));
+const term=(c,t,second=false)=>!c?'':(c<0?'−':second?'+':'')+(Math.abs(c)===1?'':num(Math.abs(c)))+t;
+box.querySelector('.ptform').textContent=j===2?'': 'y = '+((j?term(u,'𝑥²')+term(v,'𝑥',!!u):term(u,'𝑥'))||'0');
+box.querySelector('.ptnote').textContent=j===0?(stage===2?'２点を指定すると、2 = 2m より m = 1 に決まります。':(u===1?'点 B も通りました。':'傾きを変えて、赤い輪の点 B を通してみましょう。')+(!u?' 今は定数関数です。':'')):j===1?(!u?'a = 0 では２次関数になりません。':stage===1?'a と b を変えても、原点 A を通ります。':stage===2?'赤い破線は直線 AB です。'+(u===2?'点 C も通りました。':'a を変えて、点 C (1, −1) を通してみましょう。'):'３点を指定すると、a も b も決まり、放物線は動かせません。'):(u?'青い３次関数も赤い破線の放物線も、同じ３点を通ります。':'今は放物線です。k を動かして３点に注目しましょう。');
+}
+buttons.forEach((el,k)=>el.onclick=()=>{stage=k+1;a.value=j?1:2;if(b)b.value=1;draw()});
+all('input').forEach(el=>el.oninput=draw);draw();
+});
+</script></body></html>
