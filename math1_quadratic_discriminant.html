@@ -192,8 +192,9 @@ setTimeout(revealLessonMath,15000);
 #md-standard-main .disc-summary .disc-count :is(th,td){padding:7px 4px}
 @media(max-width:720px){#md-standard-main .disc-summary{grid-template-columns:100%}}
 </style><style>
-#md-standard-main .eq56,#md-standard-main .eq56 *{font-family:"STIX Two Math","Cambria Math","Times New Roman",serif!important;visibility:visible!important;opacity:1!important;color:inherit!important}
-#md-standard-main .eq56{display:inline-block;white-space:nowrap;font-size:1.06em;line-height:1.55;vertical-align:baseline}
+@font-face{font-family:DiscriminantDigits;src:url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff");unicode-range:U+0030-0039;font-style:normal;font-weight:400;font-display:swap}
+#md-standard-main .root-count-digit,#md-standard-main .eq56,#md-standard-main .eq56 *{font-family:DiscriminantDigits,"STIX Two Math","Cambria Math","Times New Roman",serif!important;visibility:visible!important;opacity:1!important;color:inherit!important}
+#md-standard-main .eq56{display:inline-block;white-space:nowrap;font-size:1em;line-height:1.55;vertical-align:baseline}
 #md-standard-main .eq56 i{font-style:italic!important}
 #md-standard-main .eq56 sup{font-size:.74em;vertical-align:super;line-height:0}
 #md-standard-main .eq56-fr{display:inline-grid;grid-template-columns:auto;vertical-align:middle;text-align:center;line-height:1.18;margin:.15em .09em}
@@ -274,14 +275,14 @@ setTimeout(revealLessonMath,15000);
 <p>次の２次方程式の実数解の個数を求めよ。</p>
 <div class="factor-cols"><div><h4><i style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;font-weight:400;visibility:visible!important;color:#19334e">D</i> を用いる場合</h4><p>（1）<span class="lesson-formula">\(x^2-3x+1=0\)</span></p>
 <p>（2）<span class="lesson-formula">\(x^2+6x+9=0\)</span></p>
-<p>（3）<span class="lesson-formula">\(2x^2+x+3=0\)</span></p><h4>解答</h4><div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（1）<span class="lesson-formula">\(D=(-3)^2-4\cdot 1\cdot 1=5&gt;0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">2</span> 個。</div></div>
-<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（2）<span class="lesson-formula">\(D=6^2-4\cdot 1\cdot 9=0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">1</span> 個（重解）。</div></div>
-<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（3）<span class="lesson-formula">\(D=1^2-4\cdot 2\cdot 3=-23&lt;0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">0</span> 個。</div></div></div>
+<p>（3）<span class="lesson-formula">\(2x^2+x+3=0\)</span></p><h4>解答</h4><div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（1）<span class="lesson-formula">\(D=(-3)^2-4\cdot 1\cdot 1=5&gt;0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">2</span> 個。</div></div>
+<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（2）<span class="lesson-formula">\(D=6^2-4\cdot 1\cdot 9=0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">1</span> 個（重解）。</div></div>
+<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（3）<span class="lesson-formula">\(D=1^2-4\cdot 2\cdot 3=-23&lt;0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">0</span> 個。</div></div></div>
 <div><h4><span class="lesson-formula">\(\displaystyle \frac{D}{4}\)</span> を用いる場合</h4><p>（4）<span class="lesson-formula">\(3x^2-10x+5=0\)</span></p>
 <p>（5）<span class="lesson-formula">\(4x^2-12x+9=0\)</span></p>
-<p>（6）<span class="lesson-formula">\(2x^2+4x+5=0\)</span></p><h4>解答</h4><div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（4）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=(-5)^2-3\cdot 5=10&gt;0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">2</span> 個。</div></div>
-<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（5）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=(-6)^2-4\cdot 9=0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">1</span> 個（重解）。</div></div>
-<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（6）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=2^2-2\cdot 5=-6&lt;0\)</span></div><div style="padding-left:3em">実数解は <span style="font-family:'STIX Two Math','Cambria Math','Times New Roman',serif!important;visibility:visible!important;color:#19334e">0</span> 個。</div></div></div></div></div>
+<p>（6）<span class="lesson-formula">\(2x^2+4x+5=0\)</span></p><h4>解答</h4><div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（4）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=(-5)^2-3\cdot 5=10&gt;0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">2</span> 個。</div></div>
+<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（5）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=(-6)^2-4\cdot 9=0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">1</span> 個（重解）。</div></div>
+<div style="padding:8px 0"><div style="min-height:3.2em;display:flex;align-items:center">（6）<span class="lesson-formula">\(\displaystyle \frac{D}{4}=2^2-2\cdot 5=-6&lt;0\)</span></div><div style="padding-left:3em">実数解は <span class="root-count-digit">0</span> 個。</div></div></div></div></div>
 </article>
 <article><h2>４．文字を含む方程式</h2>
 <div class="ex factor-pair"><h3>例題5　実数解をもつ条件</h3>
