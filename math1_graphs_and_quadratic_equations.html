@@ -769,14 +769,14 @@ function sync(){
   if(y>=10&&y<=340)return shape;
   return '<path transform="translate('+x+' '+(y<10?2:348)+') scale(1 '+(y<10?1:-1)+')" d="M0 0L-7 10H-2V18H2V10H7Z" fill="'+color+'"/>';
  }
- g+=marker(190,Y(c),'#08805e','<circle cx="190" cy="'+Y(c)+'" r="4" fill="#08805e"/>');
- g+=marker(224,Y(u),'#bf7100','<path d="M224 '+(Y(u)-5)+'l5 5 -5 5 -5 -5Z" fill="#bf7100"/>');
+ g+=marker(190,Y(c),'#08805e','<circle cx="190" cy="'+Y(c)+'" r="5.5" fill="#08805e"/>');
+ g+=marker(224,Y(u),'#bf7100','<path d="M224 '+(Y(u)-7)+'l7 7 -7 7 -7 -7Z" fill="#bf7100"/>');
  if(count===2){
   const r=Math.sqrt(-q/a);
   if(X(p-r)<5)g+='<path d="M1 175l12 -6v12Z" fill="#1666b1"/>';
   if(X(p+r)>375)g+='<path d="M379 175l-12 -6v12Z" fill="#1666b1"/>';
  }
- g+='<circle cx="'+X(p)+'" cy="'+Y(q)+'" r="4" fill="#ba2e36"/>';
+ g+='<circle cx="'+X(p)+'" cy="'+Y(q)+'" r="5.5" fill="#ba2e36"/>';
  svg.innerHTML=g;
  svg.setAttribute('aria-label','放物線。オレンジの破線は x＝1。頂点はつまみでも移動できます。');
  refresh();
