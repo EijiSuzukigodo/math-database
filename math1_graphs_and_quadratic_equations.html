@@ -394,10 +394,10 @@ cale(1,-1)"><g><path d="M52 289Q59 331 106 386T222 442Q257 442 286 424T329 379Q3
 </div></div>
 <style>
 #dist9 .dist10layout{container-type:inline-size}
-#dist9 .dist10row{display:grid;grid-template-columns:minmax(0,1fr) 18em;gap:1em;align-items:center}
+#dist9 .dist10row{display:grid;grid-template-columns:minmax(0,1fr) calc(18em + 1cm);gap:1em;align-items:center}
 #md-standard-main #dist9 .dist10row .lengthrule{margin:0;padding:.8em;box-sizing:border-box;width:100%}
 #dist9 .dist10row .lengthrule p{text-align:center}
-@container(max-width:35em){#dist9 .dist10row{grid-template-columns:100%;gap:.5em}}
+@container(max-width:calc(35em + 1cm)){#dist9 .dist10row{grid-template-columns:100%;gap:.5em}}
 @media(max-width:660px){#dist9 .dist10row{grid-template-columns:100%}}
 </style>
 </section>
