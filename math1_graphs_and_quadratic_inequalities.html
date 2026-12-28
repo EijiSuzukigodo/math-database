@@ -416,6 +416,7 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #qCompare td>svg:not(.qmath){display:block;margin:auto;width:95%;max-width:205px;height:auto}
 
 #qCompare p{margin:9px 0}
+#md-standard-main #quadraticIntro #qCompare>h3 svg.qmath path{stroke:currentColor!important;stroke-width:25!important;stroke-linejoin:round}
 #md-standard-main #quadraticIntro #qCompare :is(h3,p,table,th,td,svg.qmath){
  font-size:var(--example-body,16px)!important;
  font-family:var(--example-family,-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif)!important;
@@ -442,6 +443,12 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
  e.style.setProperty('font-size',style.fontSize,'important');
  e.style.setProperty('font-family',style.fontFamily,'important');
  e.style.setProperty('font-weight',style.fontWeight,'important');
+ }
+ const headingStyle=getComputedStyle(document.querySelector('#noRootSummary > h3'));
+ for(const e of box.querySelectorAll('h3,h3 svg.qmath')){
+ e.style.setProperty('font-size',headingStyle.fontSize,'important');
+ e.style.setProperty('font-family',headingStyle.fontFamily,'important');
+ e.style.setProperty('font-weight','700','important');
  }
  box.style.setProperty('--example-body',px+'px');
  for(const {g,el,w,h,x,y} of labels){
