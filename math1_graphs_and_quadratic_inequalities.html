@@ -279,6 +279,16 @@ mjx-container svg{width:auto!important;height:auto!important;max-width:none!impo
 #quadraticIntro .factmore .factwork>div:first-child>div{margin:10px 0;line-height:1.7;padding-left:0}
 #quadraticIntro .factmore .factresult{display:flex;align-items:center;flex-wrap:wrap;gap:3px}
 @container(max-width:790px){#quadraticIntro .facttwo .factwork{gap:clamp(8px,calc(50cqi - 290px),44px)}}
+#quadraticIntro .facttwo .factfig{left:1cm}
+#quadraticIntro .factmore .factfig{left:-1cm}
+@container(max-width:880px){
+ #quadraticIntro .facttwo .factfig{left:clamp(0px,calc(50cqi - 367px),1cm)}
+ #quadraticIntro .factmore .factfig{left:clamp(-1cm,calc(353px - 50cqi),0px)}
+}
+@media(max-width:760px){
+ #quadraticIntro .facttwo .factfig{left:clamp(0px,calc(100cqi - 340px),1cm)}
+ #quadraticIntro .factmore .factfig{left:clamp(-1cm,calc(348px - 100cqi),0px)}
+}
 #realPair{margin:24px 0}
 #realPair .realwrap{overflow:auto}
 #realPair table{width:100%;min-width:660px;table-layout:fixed;border-collapse:collapse}
