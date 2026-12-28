@@ -506,7 +506,7 @@ function number(id,value){
  target.replaceChildren(...nodes);
 }
 function draw(){
- const m=Number(slider.value),v=150-30*(9-m),r=30*Math.sqrt(Math.max(0,9-m)),i=m<9?0:m===9?1:2;
+ const m=Number(slider.value),v=150-30*(m-9),r=30*Math.sqrt(Math.max(0,9-m)),i=m<9?0:m===9?1:2;
  const fmt=x=>String(Math.round(x*10)/10).replace('-','−');
  number('val',fmt(m));
  el('curve').setAttribute('d','M50 '+(v-480)+' Q170 '+(v+480)+' 290 '+(v-480));
