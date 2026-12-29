@@ -727,11 +727,17 @@ let answer=strict?(eq?M('x≠'+b):M('x<'+symLo)+'　または　'+M(symHi+'<x'))
 $('#advLiveAnswer').innerHTML=answer;$('#advLiveNote').textContent=eq?(strict?'２つの交点が一致します。重解となる点だけを除いたすべての実数が解です。':'２つの交点が一致します。放物線が横軸に接する点だけが解です。'):(strict?'２つの交点の外側で放物線は横軸より上にあります。端点は含みません。':'２つの交点の間で放物線は横軸より下にあります。端点も含みます。');
 buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.advMode)===mode)));
 const W=390,H=235,xmin=-3,xmax=6,ymin=-6,ymax=13,X=x=>25+(x-xmin)*340/(xmax-xmin),Y=y=>H-23-(y-ymin)*(H-43)/(ymax-ymin),F=x=>(x-a)*(x-b),oy=Y(0),ox=X(0);
+// Draw the visible arc directly: no dynamic SVG clip reference is needed.
 function curve(l,r){let c=F(l)+(2*l-a-b)*(r-l)/2;return 'M'+X(l)+' '+Y(F(l))+'Q'+X((l+r)/2)+' '+Y(c)+' '+X(r)+' '+Y(F(r))}
-let graph='<defs><clipPath id="advLiveClip"><rect x="13" y="7" width="364" height="210"/></clipPath></defs>'+path('M13 '+oy+'H378')+arrow(383,oy)+path('M'+ox+' 222V10')+'<path fill="'+ink+'" d="M'+ox+' 4l-3.2 7h6.4Z"/>'+L('x',383,oy+18,16,'end')+L('y',ox+12,18)+L('O',ox-7,oy+18,15,'end');
-graph+='<g clip-path="url(#advLiveClip)">'+path(curve(xmin,xmax),blue,2.1);if(strict){graph+=path(curve(xmin,lo),red,2.3)+path(curve(hi,xmax),red,2.3)}else if(!eq){graph+=path(curve(lo,hi),red,2.3)}graph+='</g>';
+const center=(a+b)/2,half=Math.sqrt((a-b)*(a-b)/4+ymax),visL=Math.max(xmin,center-half),visR=Math.min(xmax,center+half);
+function visibleArc(l,r,color,width){l=Math.max(visL,l);r=Math.min(visR,r);return r>l?path(curve(l,r),color,width):''}
+// Keep the two root labels on a single baseline, even at the closest slider step.
+function rootLabels(pos,y){if(eq)return L('a='+b,pos(b),y,16);let pa=pos(a),pb=pos(b);const gap=22;if(Math.abs(pa-pb)<gap){const mid=(pa+pb)/2;pa=mid+(a<b?-1:1)*gap/2;pb=mid+(b<a?-1:1)*gap/2;}return L('a',pa,y,16,'middle',red)+L(String(b),pb,y,16);}
+let graph=path('M13 '+oy+'H378')+arrow(383,oy)+path('M'+ox+' 222V10')+'<path fill="'+ink+'" d="M'+ox+' 4l-3.2 7h6.4Z"/>'+L('x',383,oy+20,16,'end')+L('y',ox+12,18)+L('O',ox-8,oy+20,15,'end');
+graph+=visibleArc(xmin,xmax,blue,2.1);
+if(strict){graph+=visibleArc(xmin,lo,red,2.3)+visibleArc(hi,xmax,red,2.3)}else if(!eq){graph+=visibleArc(lo,hi,red,2.3)}
 graph+=dot(X(a),oy,!strict,red);if(!eq)graph+=dot(X(b),oy,!strict,red);
-if(eq){graph+=L('a='+b,X(b),oy+20,16)}else{graph+=L('a',X(a),oy+20,16,'middle',red)+L(String(b),X(b),oy+(Math.abs(a-b)<0.8?38:20),16)}
+graph+=rootLabels(X,oy+20);
 $('#advLiveGraph').innerHTML=graph;$('#advLiveGraph').setAttribute('aria-label','放物線。'+(eq?'横軸に接する':strict?'交点の外側が解':'交点の間が解'));
 const ny=43, upper=16,nx=x=>25+(x-xmin)*340/(xmax-xmin),l=17,r=373;
 function shape(lo,hi,lc,hc){
@@ -745,7 +751,7 @@ for(let t=-ny;t<390;t+=6)line+=path('M'+t+' '+ny+'L'+(t+ny)+' 0',red,1.15);
 line+='</g>';for(let z of shapes)line+=path(z.d);
 line+=path('M10 '+ny+'H377')+arrow(383,ny)+L('x',383,ny+20,16,'end');
 line+=dot(nx(a),ny,!strict,ink,2.9);if(!eq)line+=dot(nx(b),ny,!strict,ink,2.9);
-if(eq)line+=L('a='+b,nx(a),ny+19);else{line+=L('a',nx(a),ny+19,16,'middle',red)+L(String(b),nx(b),ny+19,16)}
+line+=rootLabels(nx,ny+19);
 $('#advLiveNumber').innerHTML=line;$('#advLiveNumber').setAttribute('aria-label','数直線。'+(eq?strict?'一致する点以外が解':'一致する点のみが解':strict?'２つの端点の外側が解':'２つの端点を含む内側が解'));
 }
 slider.addEventListener('input',render);buttons.forEach(b=>b.addEventListener('click',()=>{mode=Number(b.dataset.advMode);render()}));root.querySelectorAll('[data-adv-value]').forEach(b=>b.addEventListener('click',()=>{const fixed=mode===31?2:1;slider.value=String(fixed+Number(b.dataset.advValue));render()}));render()
