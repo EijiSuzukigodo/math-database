@@ -190,11 +190,37 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
  .hypothesis-intro .hypothesis-set-explanation{grid-template-columns:minmax(0,1fr);gap:10px}
  .hypothesis-set-figure{max-width:440px;width:100%;margin:auto!important}
 }
+</style><style>
+/* 例題は問題から結論まで淡い水色で統一。集合の説明は独立した補足枠。 */
+body main[data-hs-lesson] .hypothesis-sequence>.hypothesis-example-card{
+ display:block!important;background:#edf6ff!important;border:1px solid #c9dff1!important;
+ border-radius:11px!important;padding:16px!important;margin:14px 0!important;
+ box-shadow:none!important;
+}
+.hypothesis-sequence .hypothesis-example-card>.hypothesis-question{
+ background:transparent!important;border:0!important;padding:0!important;margin:0 0 12px!important;
+}
+.hypothesis-sequence .hypothesis-example-card .hypothesis-assumptions{
+ background:#dcecfb!important;border:1px solid #bdd7ee!important;
+}
+.hypothesis-sequence .hypothesis-example-card .hypothesis-final-conclusion{
+ margin:10px 0 0!important;
+}
+.hypothesis-sequence .hypothesis-set-supplement{
+ background:#fff!important;border:1px solid #a8c8e4!important;
+ border-radius:10px!important;padding:14px 16px!important;margin:12px 0 17px!important;
+}
+.hypothesis-sequence .hypothesis-set-supplement>h3{margin:0 0 10px!important}
+.hypothesis-sequence .hypothesis-set-supplement .hypothesis-set-explanation{margin:0!important}
+@media(max-width:550px){
+ body main[data-hs-lesson] .hypothesis-sequence>.hypothesis-example-card,
+ .hypothesis-sequence .hypothesis-set-supplement{padding:12px!important}
+}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。対立仮説・帰無仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1．仮説検定とは</h2>
 <div class="hypothesis-intro hypothesis-sequence">
- <div class="example hypothesis-question">
+ <article class="example hypothesis-example-card"><div class="hypothesis-question">
   <h3>例題1</h3>
   <p>あるコインを 30 回投げたところ、21 回表が出ました。このコインは、表が出やすいコインであるといえるでしょうか。</p>
  </div>
@@ -216,10 +242,10 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
    <p>表が 21 回以上出たのは 6 セットですから、相対度数は</p>
    <div class="formula hypothesis-relative-frequency">\[\frac{6}{200}=0.03\]</div>
    <p>となります。この値は有意水準 5％ と比べて小さく、偶然としては起こりにくい結果です。</p>
-   </div>
+   <p class="hypothesis-final-conclusion"><strong>結論：</strong>この実験結果から得られた相対度数を確率の目安とすると、有意水準 5％ で<strong>帰無仮説を棄却し、表の方が出やすいコインであると判断します。</strong></p></div>
  <div class="hypothesis-experiment-table"><div class="table-scroll"><table class="data-table" aria-label="公正なコインを30回ずつ200セット投げたシミュレーション度数表"><thead><tr><th>表が出た回数</th><th>その回数のセット数（度数）</th><th>その回数以上のセット数（累積度数）</th></tr></thead><tbody><tr><td>7</td><td>1</td><td>200</td></tr><tr><td>8</td><td>1</td><td>199</td></tr><tr><td>9</td><td>3</td><td>198</td></tr><tr><td>10</td><td>1</td><td>195</td></tr><tr><td>11</td><td>11</td><td>194</td></tr><tr><td>12</td><td>13</td><td>183</td></tr><tr><td>13</td><td>28</td><td>170</td></tr><tr><td>14</td><td>30</td><td>142</td></tr><tr><td>15</td><td>30</td><td>112</td></tr><tr><td>16</td><td>29</td><td>82</td></tr><tr><td>17</td><td>19</td><td>53</td></tr><tr><td>18</td><td>11</td><td>34</td></tr><tr class="hypothesis-focus"><td>19</td><td>7</td><td>23</td></tr><tr><td>20</td><td>10</td><td>16</td></tr><tr class="hypothesis-focus"><td>21</td><td>5</td><td>6</td></tr><tr><td>22</td><td>0</td><td>1</td></tr><tr><td>23</td><td>1</td><td>1</td></tr><tr class="total"><td>合計</td><td>200</td><td>—</td></tr></tbody></table></div>
 </div></div>
- <div class="hypothesis-set-explanation"><figure class="hypothesis-set-figure">
+ </article><aside class="hypothesis-set-supplement"><h3>集合で考える（例題1）</h3><div class="hypothesis-set-explanation"><figure class="hypothesis-set-figure">
  <svg class="hypothesis-set-diagram" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 344 170" role="img" aria-labelledby="set21-title set21-desc">
   <title id="set21-title">公正なコインの実験結果の集合（表が21回以上）</title>
   <desc id="set21-desc">全体集合Uは200セット、集合Aは表が21回以上の6セット、残りは194セット。集合Aの割合は3％。</desc>
@@ -239,14 +265,20 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
   </g>
  </svg>
  <figcaption>集合の包含関係を表す模式図（面積は割合に比例していません。）</figcaption>
-</figure><div class="hypothesis-set-description"><p>200 セットの実験結果全体を集合 \(U\)、表が 21 回以上出た結果の集合を \(A\) とします。</p><p>集合 \(A\) に属する結果の割合は \(3\%\) です。今回の観測結果（表が 21 回）は、集合 \(A\) と同じ条件を満たしています。</p><p>この割合は有意水準 5％ より小さいので、公正なコインでも起こり得るものの、まれな結果と考えます。</p><p class="hypothesis-final-conclusion"><strong>結論：</strong>この実験結果から得られた相対度数を確率の目安とすると、有意水準 5％ で<strong>帰無仮説を棄却し、表の方が出やすいコインであると判断します。</strong></p></div></div><div class="example hypothesis-question">
+</figure><div class="hypothesis-set-description"><p>200 セットの実験結果全体を集合 \(U\)、表が 21 回以上出た結果の集合を \(A\) とします。</p><p>集合 \(A\) に属する結果の割合は \(3\%\) です。今回の観測結果（表が 21 回）は、集合 \(A\) と同じ条件を満たしています。</p><p>この割合は有意水準 5％ より小さいので、公正なコインでも起こり得るものの、まれな結果と考えます。</p></div></div></aside><article class="example hypothesis-example-card"><div class="hypothesis-question">
   <h3>例題2</h3>
   <p>例題1で、コインを 30 回投げたところ、表が 19 回出た場合を考えます。このコインは表が出やすいといえるでしょうか。</p>
  </div>
  <p class="hypothesis-answer-label"><strong>解答</strong></p>
- <p>例題1と同様に対立仮説と帰無仮説を立て、有意水準を 5％ とします。公正なコインの実験では、表が 19 回以上出たのは 23 セットですから、相対度数は</p>
- <div class="formula hypothesis-relative-frequency">\[\frac{23}{200}=0.115\]</div>
- <div class="hypothesis-set-explanation"><figure class="hypothesis-set-figure">
+ <p>例題1と同様に、次の仮説を立て、有意水準を 5％ とします。</p>
+ <div class="hypothesis-assumptions">
+  <p><strong>対立仮説</strong>：表の方が出やすい（表が出る確率は \(\dfrac{1}{2}\) より大きい）。</p>
+ <p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(\dfrac{1}{2}\)）。</p>
+  </div>
+ <p>公正なコインの実験では、表が 19 回以上出たのは 23 セットですから、相対度数は</p><div class="formula hypothesis-relative-frequency">\[\frac{23}{200}=0.115\]</div>
+ <p>となります。この値は有意水準 5％ より大きく、公正なコインでも比較的起こり得る結果です。</p>
+ <p class="hypothesis-final-conclusion"><strong>結論：</strong>この実験結果から得られた相対度数を確率の目安とすると、有意水準 5％ で<strong>帰無仮説を棄却できないので、表の方が出やすいとは判断できません。</strong></p><p>ただし、表と裏の出る確率が等しいことが証明されたわけではありません。</p>
+</article><aside class="hypothesis-set-supplement"><h3>集合で考える（例題2）</h3><div class="hypothesis-set-explanation"><figure class="hypothesis-set-figure">
  <svg class="hypothesis-set-diagram" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 344 170" role="img" aria-labelledby="set19-title set19-desc">
   <title id="set19-title">公正なコインの実験結果の集合（表が19回以上）</title>
   <desc id="set19-desc">全体集合Uは200セット、集合Bは表が19回以上の23セット、残りは177セット。集合Bの割合は11.5％。</desc>
@@ -266,9 +298,7 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
   </g>
  </svg>
  <figcaption>集合の包含関係を表す模式図（面積は割合に比例していません。）</figcaption>
-</figure><div class="hypothesis-set-description"><p>表が 19 回以上出た結果の集合を \(B\) とします。先ほどの集合 \(A\) は集合 \(B\) に含まれます。</p><p>集合 \(B\) に属する結果の割合は \(11.5\%\) です。今回の観測結果（表が 19 回）は、集合 \(B\) と同じ条件を満たしています。</p><p>となります。この値は有意水準 5％ より大きいので、実験結果からは<strong>帰無仮説を棄却できない</strong>と判断します。表が出やすいといえるだけの根拠は得られません。</p>
- <p>ただし、表と裏の出る確率が等しいことが証明されたわけではありません。</p>
-</div></div></div><div class="hypothesis-intro hypothesis-conclusion">
+</figure><div class="hypothesis-set-description"><p>表が 19 回以上出た結果の集合を \(B\) とします。先ほどの集合 \(A\) は集合 \(B\) に含まれます。</p><p>集合 \(B\) に属する結果の割合は \(11.5\%\) です。今回の観測結果（表が 19 回）は、集合 \(B\) と同じ条件を満たしています。</p></div></div></aside></div><div class="hypothesis-intro hypothesis-conclusion">
  <h3>仮説検定の考え方</h3>
  <p>集合 \(A\)、\(B\) は、いずれも公正なコインのもとで起こる実験結果を分類したものです。帰無仮説そのものが集合 \(A\) や \(B\) であるわけではありません。</p><p>このように、帰無仮説のもとで観測結果と同じ程度以上に極端な結果がどのくらい起こりにくいかを調べ、帰無仮説を棄却するかどうかを判断する方法を<strong>仮説検定</strong>といいます。</p>
  <p>帰無仮説を棄却するとは、帰無仮説のもとでは観測結果が起こりにくいと判断して、帰無仮説を退けることです。</p>
