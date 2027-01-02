@@ -16,7 +16,7 @@ label{display:block;font-weight:700}input[type=range]{width:100%;accent-color:#1
 .math{overflow-x:auto}footer{text-align:center;padding:20px;background:#183a59;color:white}
 </style>
 <script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},chtml:{scale:1,matchFontHeight:false},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 <style>
@@ -142,6 +142,20 @@ body>main.lesson-standard-main>.hypothesis-block>h2{margin:0 0 14px!important;co
  .hypothesis-intro .hypothesis-experiment-grid{grid-template-columns:minmax(0,1fr);gap:12px}
  .hypothesis-intro .hypothesis-experiment-table{width:100%;max-width:540px;margin:0 auto}
 }
+</style><style>
+/* 数式：本文と同じ基準サイズ、TeX 数式書体を維持 */
+body main[data-hs-lesson] .formula{font-size:1rem!important}
+body main[data-hs-lesson] mjx-container[jax="CHTML"]{
+ font-size:100%!important;
+}
+body main[data-hs-lesson] .hypothesis-relative-frequency{
+ background:transparent!important;border:0!important;border-left:0!important;
+ box-shadow:none!important;border-radius:0!important;padding:2px 0!important;
+ margin:7px 0!important;font-size:1rem!important;
+}
+body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="true"]{
+ margin:0!important;
+}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。帰無仮説・対立仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1. 仮説検定とは</h2>
@@ -149,15 +163,15 @@ body>main.lesson-standard-main>.hypothesis-block>h2{margin:0 0 14px!important;co
 <p>表と裏が同じ確率で出ると考えられるコインを、<strong>1セットにつき30回</strong>投げます。この実験を<strong>200セット</strong>行い、各セットで表が出た回数を記録します。</p>
 <p>以下は、コンピューターで公正なコインを200セット投げた場合の<strong>シミュレーションによる度数表の一例</strong>です。実際の実験では表の値は毎回変わります。</p>
 <p>たとえば、表が<strong>21回以上</strong>出たセットは <strong>6セット</strong>です。実験結果から求めた相対度数は</p>
-<div class="formula">\[\frac{6}{200}=0.03\]</div>
+<div class="formula hypothesis-relative-frequency">\[\frac{6}{200}=0.03\]</div>
 <p>です。一方、<strong>19回以上</strong>出たセットは <strong>23セット</strong>なので、相対度数は</p>
-<div class="formula">\[\frac{23}{200}=0.115\]</div>
+<div class="formula hypothesis-relative-frequency">\[\frac{23}{200}=0.115\]</div>
 <p>です。</p>
 </div><div class="hypothesis-experiment-table"><div class="table-scroll"><table class="data-table" aria-label="公正なコインを30回ずつ200セット投げたシミュレーション度数表"><thead><tr><th>表が出た回数</th><th>その回数のセット数（度数）</th><th>その回数以上のセット数（累積度数）</th></tr></thead><tbody><tr><td>7</td><td>1</td><td>200</td></tr><tr><td>8</td><td>1</td><td>199</td></tr><tr><td>9</td><td>3</td><td>198</td></tr><tr><td>10</td><td>1</td><td>195</td></tr><tr><td>11</td><td>11</td><td>194</td></tr><tr><td>12</td><td>13</td><td>183</td></tr><tr><td>13</td><td>28</td><td>170</td></tr><tr><td>14</td><td>30</td><td>142</td></tr><tr><td>15</td><td>30</td><td>112</td></tr><tr><td>16</td><td>29</td><td>82</td></tr><tr><td>17</td><td>19</td><td>53</td></tr><tr><td>18</td><td>11</td><td>34</td></tr><tr class="hypothesis-focus"><td>19</td><td>7</td><td>23</td></tr><tr><td>20</td><td>10</td><td>16</td></tr><tr class="hypothesis-focus"><td>21</td><td>5</td><td>6</td></tr><tr><td>22</td><td>0</td><td>1</td></tr><tr><td>23</td><td>1</td><td>1</td></tr><tr class="total"><td>合計</td><td>200</td><td>—</td></tr></tbody></table></div>
 </div></div><div class="example"><h3>何を判断したいのか</h3><p><strong>あるコインについて、表と裏が同じ確率で出るのか、それとも表が出やすいのかを判断したい。</strong></p><p>このコインを30回投げたときに表が出た回数を、上の公正なコインの実験結果と比べます。表が多く出たという結果が、単なる偶然でも起こり得るのかを調べましょう。</p><p>今回は「表が出やすいか」に注目するため、表が出た回数が<strong>観測した回数以上</strong>となる割合を使います。</p></div>
 <h3>仮説を立てる</h3>
-<p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(1/2\)）。</p>
-<p><strong>対立仮説</strong>：表の方が出やすい（表が出る確率は \(1/2\) より大きい）。</p>
+<p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(\dfrac{1}{2}\)）。</p>
+<p><strong>対立仮説</strong>：表の方が出やすい（表が出る確率は \(\dfrac{1}{2}\) より大きい）。</p>
 <p>有意水準（判断の基準）を、実験結果を見る前に5％と決めます。ここでは公正なコインで観測した回数以上の表が出る相対度数を、確率の目安として使います。相対度数が5％以下なら、偶然としては起こりにくいと判断する考え方です。</p><div class="example"><h3>例題1　30回中21回表が出た場合</h3><p>度数表では21回以上のセットは6セットです。</p><div class="formula">\[\frac{6}{200}=0.03&lt;0.05\]</div><p>実験結果からは、<strong>帰無仮説を棄却する方向</strong>の判断になります。表が出やすいという主張を支持する結果です。</p><p><strong>対立仮説について：</strong> 21回以上表が出ることは、公正なコインでも起こり得ますが、この度数表ではまれです。したがって「表が出やすい」という対立仮説を支持する方向の結果と考えられます。ただし、偶然では絶対に起こらないという意味ではありません。</p></div>
 <div class="example"><h3>例題2　30回中19回表が出た場合</h3><p>度数表では19回以上のセットは23セットです。</p><div class="formula">\[\frac{23}{200}=0.115&gt;0.05\]</div><p>実験結果からは、<strong>帰無仮説を棄却できない</strong>と判断します。表が出やすいとまではいえません。</p><p><strong>対立仮説について：</strong> 19回以上表が出る結果は、公正なコインでも比較的起こり得ます。そのため「表が出やすい」という対立仮説を支持する十分な根拠はありません。表と裏が同じ確率だと証明されたわけでもありません。</p></div>
 <div class="status"><strong>帰無仮説の判断と、対立仮説についていえること</strong><div class="table-scroll"><table class="data-table"><thead><tr><th>帰無仮説について</th><th>対立仮説について</th></tr></thead><tbody><tr><td>棄却する</td><td>対立仮説を支持する統計的な根拠がある</td></tr><tr><td>棄却できない</td><td>対立仮説を支持する十分な根拠がない</td></tr></tbody></table></div><p>棄却できる場合も、対立仮説が絶対に正しいと証明されたわけではありません。</p></div><p class="note"><strong>注意：</strong>この段階では、度数表から求めた<strong>相対度数による判断</strong>です。相対度数は実験のたびに変わるため、数学Bでは理論的な確率や分布を用いて検定します。また、棄却できないことは帰無仮説が正しいと証明したことではありません。</p>
@@ -207,14 +221,27 @@ body>main.lesson-standard-main>.hypothesis-block>h2{margin:0 0 14px!important;co
 const svg=document.getElementById('bars'),slider=document.getElementById('observed'),count=document.getElementById('count'),tail=document.getElementById('tailFormula'),decision=document.getElementById('decision');
 const coeff=[1,10,45,120,210,252,210,120,45,10,1],ns='http://www.w3.org/2000/svg';
 function add(tag,attrs,text){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.appendChild(el);return el;}
+let renderVersion=0;
 function draw(){const n=Number(slider.value);count.textContent=n;svg.replaceChildren();
 add('line',{x1:42,y1:240,x2:652,y2:240,stroke:'#8296a8','stroke-width':1.5});
 for(let k=0;k<=10;k++){let h=coeff[k]/252*186,x=51+k*54;add('rect',{x,y:240-h,width:35,height:h,rx:3,fill:k>=n?'#e99442':'#398bc0'});add('text',{x:x+17.5,y:260,'text-anchor':'middle','font-size':14,fill:'#324b60'},String(k));}
 add('text',{x:345,y:283,'text-anchor':'middle','font-size':13,fill:'#49657a'},'表の回数');
 const numerator=coeff.slice(n).reduce((a,b)=>a+b,0),pct=100*numerator/1024;
-tail.textContent='P(X ≧ '+n+') = '+numerator+'/1024 ≈ '+pct.toFixed(2)+'％';
+const formulaVersion=++renderVersion;
+const tex='P(X\\geqq '+n+')=\\dfrac{'+numerator+'}{1024}\\approx '+pct.toFixed(2)+'\\%';
+if(window.MathJax && typeof window.MathJax.tex2chtmlPromise==='function'){
+ const mj=window.MathJax;
+ mj.tex2chtmlPromise(tex,{display:false}).then(node=>{
+  if(formulaVersion===renderVersion)tail.replaceChildren(node);
+ }).catch(()=>{
+  if(formulaVersion===renderVersion)tail.textContent='P(X ≧ '+n+') = '+numerator+'/1024 ≈ '+pct.toFixed(2)+'％';
+ });
+}else{
+ tail.textContent='P(X ≧ '+n+') = '+numerator+'/1024 ≈ '+pct.toFixed(2)+'％';
+}
 decision.textContent='片側検定・有意水準5％：'+(pct<=5?'帰無仮説を棄却します。':'帰無仮説を棄却しません。');
 }
 slider.addEventListener('input',draw);draw();
+window.addEventListener('load',()=>{const ready=window.MathJax?.startup?.promise;if(ready)ready.then(draw).catch(()=>{});},{once:true});
 })();
 </script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
