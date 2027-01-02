@@ -191,7 +191,7 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
  .hypothesis-set-figure{max-width:440px;width:100%;margin:auto!important}
 }
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。帰無仮説・対立仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。対立仮説・帰無仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1．仮説検定とは</h2>
 <div class="hypothesis-intro hypothesis-sequence">
  <div class="example hypothesis-question">
@@ -200,11 +200,11 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
  </div>
  <p class="hypothesis-answer-label"><strong>解答</strong></p>
  <h3>（1）仮説を立てる</h3>
- <p>まず、表が出やすいと考えてよいかを判断するため、次の2つの仮説を立てます。</p>
+ <p>まず、明らかにしたい主張を対立仮説とし、それを調べるための帰無仮説を立てます。</p>
  <div class="hypothesis-assumptions">
-  <p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(\dfrac{1}{2}\)）。</p>
   <p><strong>対立仮説</strong>：表の方が出やすい（表が出る確率は \(\dfrac{1}{2}\) より大きい）。</p>
- </div>
+ <p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(\dfrac{1}{2}\)）。</p>
+  </div>
  <p>判断の基準を<strong>有意水準</strong>といいます。有意水準は本来、データを見る前に決めます。ここでは、あらかじめ 5％ と定めたものとします。</p>
  <div class="hypothesis-experiment-grid">
   <div class="hypothesis-experiment-text">
@@ -244,7 +244,7 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
   <p>例題1で、コインを 30 回投げたところ、表が 19 回出た場合を考えます。このコインは表が出やすいといえるでしょうか。</p>
  </div>
  <p class="hypothesis-answer-label"><strong>解答</strong></p>
- <p>例題1と同様に帰無仮説と対立仮説を立て、有意水準を 5％ とします。公正なコインの実験では、表が 19 回以上出たのは 23 セットですから、相対度数は</p>
+ <p>例題1と同様に対立仮説と帰無仮説を立て、有意水準を 5％ とします。公正なコインの実験では、表が 19 回以上出たのは 23 セットですから、相対度数は</p>
  <div class="formula hypothesis-relative-frequency">\[\frac{23}{200}=0.115\]</div>
  <div class="hypothesis-set-explanation"><figure class="hypothesis-set-figure">
  <svg class="hypothesis-set-diagram" xmlns="http://www.w3.org/2000/svg" viewbox="0 0 344 170" role="img" aria-labelledby="set19-title set19-desc">
@@ -280,8 +280,8 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
 </div></section><section class="hypothesis-block"><h2 id="hs-examples">2．例題：新しいペンの書きやすさ（発展）</h2>
 <div class="example">
 <p><strong>例題3</strong>　30人がAとBのペンを比べたところ、21人がBを選びました。Bが選ばれる確率が本当に \(\dfrac12\) なら、この結果は珍しいでしょうか。</p>
-<p><strong>帰無仮説：</strong>各人がBを選ぶ確率は \(\dfrac12\) である。各人の選択は独立と仮定します。</p>
 <p><strong>対立仮説：</strong>Bを選ぶ確率は \(\dfrac12\) より大きい。</p>
+<p><strong>帰無仮説：</strong>各人がBを選ぶ確率は \(\dfrac12\) である。各人の選択は独立と仮定します。</p>
 <p>数学Aの反復試行の確率を利用します。Bを選んだ人数を \(X\) とすると、帰無仮説のもとで21人以上がBを選ぶ確率は次のようになります。</p>
 <div class="formula">\[P(X\geqq21)=\frac{{}_{30}\mathrm C_{21}+{}_{30}\mathrm C_{22}+\cdots+{}_{30}\mathrm C_{30}}{2^{30}}\fallingdotseq0.02139\]</div>
 <p>したがって、21人以上がBを選ぶ確率は<strong>約2.14％</strong>です。これは5％より小さいので、片側検定・有意水準5％では帰無仮説を棄却します。</p>
@@ -298,7 +298,7 @@ body main[data-hs-lesson] .hypothesis-relative-frequency mjx-container[display="
 <p aria-live="polite" id="decision"></p>
 </div>
 </section><section class="hypothesis-block"><h2>4．仮説検定の判断の流れ</h2>
-<ol><li>帰無仮説と対立仮説を決める。</li><li>有意水準を<strong>データを見る前に</strong>決める。</li><li>帰無仮説のもとで、観測結果と同じくらい極端な結果が出る確率（p値）を求める。</li><li>p値が有意水準以下なら帰無仮説を棄却する。そうでなければ棄却しない。</li></ol>
+<ol><li>対立仮説と帰無仮説を決める。</li><li>有意水準を<strong>データを見る前に</strong>決める。</li><li>帰無仮説のもとで、観測結果と同じくらい極端な結果が出る確率（p値）を求める。</li><li>p値が有意水準以下なら帰無仮説を棄却する。そうでなければ棄却しない。</li></ol>
 </section><section class="hypothesis-block"><h2>5．片側検定と両側検定</h2>
 <p>「Bが選ばれやすいか」のように一方向だけを調べるときは<strong>片側検定</strong>を使います。「AとBに違いがあるか」のように両方向を調べるときは<strong>両側検定</strong>を使います。どちらを使うかは、結果を見る前に決めます。</p>
 <div class="example"><h3>例題4　コインを10回投げて表が9回（発展）</h3>
