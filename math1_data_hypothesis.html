@@ -115,19 +115,46 @@ body>main.lesson-standard-main>.hypothesis-block>h2{margin:0 0 14px!important;co
 .hypothesis-intro .status{margin:16px 0;padding:14px;border:1px solid #c7dff1;border-radius:10px;background:#f5faff}
 .hypothesis-intro .status p:last-child{margin-bottom:0}
 @media(max-width:550px){.hypothesis-intro .data-table th,.hypothesis-intro .data-table td{padding:5px 3px;font-size:.91em}}
+</style><style>
+/* 200セットの実験：解説と度数表を横並びにする */
+.hypothesis-intro .hypothesis-experiment-grid{
+ display:grid!important;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+ align-items:start;gap:24px;margin:10px 0 16px;
+}
+.hypothesis-experiment-text,.hypothesis-experiment-table{min-width:0}
+.hypothesis-experiment-text>h3:first-child{margin-top:0!important;margin-bottom:10px!important}
+.hypothesis-experiment-text>p{margin:10px 0!important}
+.hypothesis-experiment-text>.formula{padding:5px 8px!important;margin:7px 0!important}
+.hypothesis-experiment-text>.formula mjx-container[display="true"]{margin:0!important}
+.hypothesis-intro .hypothesis-experiment-table .data-table{
+ width:100%!important;min-width:0!important;table-layout:fixed!important;margin:0!important;
+}
+.hypothesis-intro .hypothesis-experiment-table .data-table th,
+.hypothesis-intro .hypothesis-experiment-table .data-table td{
+ text-align:center!important;vertical-align:middle!important;
+ padding:3px 5px!important;line-height:1.45!important;
+}
+.hypothesis-intro .hypothesis-experiment-table .data-table th{font-size:.95em!important;white-space:normal!important;overflow-wrap:anywhere}
+.hypothesis-intro .hypothesis-experiment-table .data-table th:nth-child(1){width:25%}
+.hypothesis-intro .hypothesis-experiment-table .data-table th:nth-child(2){width:35%}
+.hypothesis-intro .hypothesis-experiment-table .data-table th:nth-child(3){width:40%}
+@media(max-width:700px){
+ .hypothesis-intro .hypothesis-experiment-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .hypothesis-intro .hypothesis-experiment-table{width:100%;max-width:540px;margin:0 auto}
+}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。帰無仮説・対立仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1. 仮説検定とは</h2>
-<div class="hypothesis-intro"><h3>実験の表から判断する</h3><h3>公正なコインを使った200セットの実験</h3>
+<div class="hypothesis-intro"><h3>実験の表から判断する</h3><div class="hypothesis-experiment-grid"><div class="hypothesis-experiment-text"><h3>公正なコインを使った200セットの実験</h3>
 <p>表と裏が同じ確率で出ると考えられるコインを、<strong>1セットにつき30回</strong>投げます。この実験を<strong>200セット</strong>行い、各セットで表が出た回数を記録します。</p>
 <p>以下は、コンピューターで公正なコインを200セット投げた場合の<strong>シミュレーションによる度数表の一例</strong>です。実際の実験では表の値は毎回変わります。</p>
-<div class="table-scroll"><table class="data-table" aria-label="公正なコインを30回ずつ200セット投げたシミュレーション度数表"><thead><tr><th>表が出た回数</th><th>その回数のセット数（度数）</th><th>その回数以上のセット数（累積度数）</th></tr></thead><tbody><tr><td>7</td><td>1</td><td>200</td></tr><tr><td>8</td><td>1</td><td>199</td></tr><tr><td>9</td><td>3</td><td>198</td></tr><tr><td>10</td><td>1</td><td>195</td></tr><tr><td>11</td><td>11</td><td>194</td></tr><tr><td>12</td><td>13</td><td>183</td></tr><tr><td>13</td><td>28</td><td>170</td></tr><tr><td>14</td><td>30</td><td>142</td></tr><tr><td>15</td><td>30</td><td>112</td></tr><tr><td>16</td><td>29</td><td>82</td></tr><tr><td>17</td><td>19</td><td>53</td></tr><tr><td>18</td><td>11</td><td>34</td></tr><tr class="hypothesis-focus"><td>19</td><td>7</td><td>23</td></tr><tr><td>20</td><td>10</td><td>16</td></tr><tr class="hypothesis-focus"><td>21</td><td>5</td><td>6</td></tr><tr><td>22</td><td>0</td><td>1</td></tr><tr><td>23</td><td>1</td><td>1</td></tr><tr class="total"><td>合計</td><td>200</td><td>—</td></tr></tbody></table></div>
 <p>たとえば、表が<strong>21回以上</strong>出たセットは <strong>6セット</strong>です。実験結果から求めた相対度数は</p>
 <div class="formula">\[\frac{6}{200}=0.03\]</div>
 <p>です。一方、<strong>19回以上</strong>出たセットは <strong>23セット</strong>なので、相対度数は</p>
 <div class="formula">\[\frac{23}{200}=0.115\]</div>
 <p>です。</p>
-<div class="example"><h3>何を判断したいのか</h3><p><strong>あるコインについて、表と裏が同じ確率で出るのか、それとも表が出やすいのかを判断したい。</strong></p><p>このコインを30回投げたときに表が出た回数を、上の公正なコインの実験結果と比べます。表が多く出たという結果が、単なる偶然でも起こり得るのかを調べましょう。</p><p>今回は「表が出やすいか」に注目するため、表が出た回数が<strong>観測した回数以上</strong>となる割合を使います。</p></div>
+</div><div class="hypothesis-experiment-table"><div class="table-scroll"><table class="data-table" aria-label="公正なコインを30回ずつ200セット投げたシミュレーション度数表"><thead><tr><th>表が出た回数</th><th>その回数のセット数（度数）</th><th>その回数以上のセット数（累積度数）</th></tr></thead><tbody><tr><td>7</td><td>1</td><td>200</td></tr><tr><td>8</td><td>1</td><td>199</td></tr><tr><td>9</td><td>3</td><td>198</td></tr><tr><td>10</td><td>1</td><td>195</td></tr><tr><td>11</td><td>11</td><td>194</td></tr><tr><td>12</td><td>13</td><td>183</td></tr><tr><td>13</td><td>28</td><td>170</td></tr><tr><td>14</td><td>30</td><td>142</td></tr><tr><td>15</td><td>30</td><td>112</td></tr><tr><td>16</td><td>29</td><td>82</td></tr><tr><td>17</td><td>19</td><td>53</td></tr><tr><td>18</td><td>11</td><td>34</td></tr><tr class="hypothesis-focus"><td>19</td><td>7</td><td>23</td></tr><tr><td>20</td><td>10</td><td>16</td></tr><tr class="hypothesis-focus"><td>21</td><td>5</td><td>6</td></tr><tr><td>22</td><td>0</td><td>1</td></tr><tr><td>23</td><td>1</td><td>1</td></tr><tr class="total"><td>合計</td><td>200</td><td>—</td></tr></tbody></table></div>
+</div></div><div class="example"><h3>何を判断したいのか</h3><p><strong>あるコインについて、表と裏が同じ確率で出るのか、それとも表が出やすいのかを判断したい。</strong></p><p>このコインを30回投げたときに表が出た回数を、上の公正なコインの実験結果と比べます。表が多く出たという結果が、単なる偶然でも起こり得るのかを調べましょう。</p><p>今回は「表が出やすいか」に注目するため、表が出た回数が<strong>観測した回数以上</strong>となる割合を使います。</p></div>
 <h3>仮説を立てる</h3>
 <p><strong>帰無仮説</strong>：表と裏の出る確率は等しい（表が出る確率は \(1/2\)）。</p>
 <p><strong>対立仮説</strong>：表の方が出やすい（表が出る確率は \(1/2\) より大きい）。</p>
@@ -152,7 +179,7 @@ body>main.lesson-standard-main>.hypothesis-block>h2{margin:0 0 14px!important;co
 <div class="example">
 <label for="observed">観測した表の回数：<output id="count">8</output> 回</label>
 <input id="observed" max="10" min="0" step="1" type="range" value="8">
-<svg aria-label="公平なコイン10回の二項分布と片側確率を示す棒グラフ" id="bars" role="img" viewBox="0 0 680 290"></svg>
+<svg aria-label="公平なコイン10回の二項分布と片側確率を示す棒グラフ" id="bars" role="img" viewbox="0 0 680 290"></svg>
 <p class="legend">青：観測回数未満　／　オレンジ：観測回数以上</p>
 <div class="formula" id="tailFormula">\(P(X\geqq8)=\dfrac{56}{1024}\approx5.47\%\)</div>
 <p aria-live="polite" id="decision"></p>
