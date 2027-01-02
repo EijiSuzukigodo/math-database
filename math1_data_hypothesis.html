@@ -565,6 +565,46 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
   <p>例題5の方が表の出た割合は大きいのに、帰無仮説を棄却できません。試行回数が少ない場合には、偶然によって割合が大きく変動することがあるからです。</p>
   <p><strong>割合だけでなく、試行回数も判断するうえで重要です。</strong></p>
  </aside>
+</article><article class="example hypothesis-tail-example hypothesis-significance-example">
+ <h3>例題6</h3>
+ <p>あるコインを 30 回投げたところ、21 回表が出ました。このコインは表の方が出やすいといえるでしょうか。次のそれぞれの有意水準で判断しなさい。ただし、各試行は互いに独立であるとします。</p>
+ <p>（1）有意水準 5％<br>（2）有意水準 1％</p>
+ <p><strong>解答</strong></p>
+ <div class="hypothesis-tail-assumptions">
+  <p><strong>対立仮説：</strong>表の方が出やすい（表が出る確率は \(\dfrac12\) より大きい）。</p>
+  <p><strong>帰無仮説：</strong>表と裏の出る確率は等しい（表が出る確率は \(\dfrac12\)）。</p>
+ </div>
+ <p>表が出る回数を \(X\) とすると、帰無仮説のもとで表が 21 回以上出る確率は、反復試行の確率より</p>
+ <div class="formula hypothesis-plain-equation">\[P(X\geqq21)=\frac{{}_{30}\mathrm C_{21}+{}_{30}\mathrm C_{22}+\cdots+{}_{30}\mathrm C_{30}}{2^{30}}\fallingdotseq0.02139\]</div>
+ <p>となります。約 2.14％ です。どちらも片側検定なので、求めた確率は同じです。</p>
+ <div class="hypothesis-tail-pair hypothesis-tail-solutions">
+  <div class="hypothesis-tail-col">
+   <h4>（1）有意水準 5％</h4>
+   <div class="formula hypothesis-plain-equation">\[0.02139&lt;0.05\]</div>
+   <p>約 2.14％ は 5％ より小さいです。</p>
+   <p><strong>結論：帰無仮説を棄却し、表の方が出やすいと判断します。</strong></p>
+  </div>
+  <div class="hypothesis-tail-col">
+   <h4>（2）有意水準 1％</h4>
+   <div class="formula hypothesis-plain-equation">\[0.02139&gt;0.01\]</div>
+   <p>約 2.14％ は 1％ より大きいです。</p>
+   <p><strong>結論：帰無仮説を棄却できないので、表の方が出やすいとはいえません。</strong></p>
+  </div>
+ </div>
+ <aside class="hypothesis-sample-comparison">
+  <h3>有意水準による判断の違い</h3>
+  <table class="hypothesis-compare-table hypothesis-tail-compare">
+   <thead><tr><th>項目</th><th>有意水準 5％</th><th>有意水準 1％</th></tr></thead>
+   <tbody>
+    <tr><th>求めた確率</th><td>約 2.14％</td><td>約 2.14％</td></tr>
+    <tr><th>有意水準との比較</th><td>\(0.02139&lt;0.05\)</td><td>\(0.02139&gt;0.01\)</td></tr>
+    <tr class="hypothesis-sample-result"><th>帰無仮説</th><td>棄却する</td><td>棄却できない</td></tr>
+   </tbody>
+  </table>
+  <p>同じデータであっても、有意水準によって判断が異なることがあります。</p>
+  <p><strong>有意水準を小さくすると、帰無仮説を棄却するための基準が厳しくなります。</strong></p>
+  <p>有意水準は、観測結果を見る前に決めておきます。</p>
+ </aside>
 </article></div></section><section class="hypothesis-block"><h2 id="hs-practice">4．練習問題</h2>
 <div class="example"><p><strong>問題1</strong>　有意水準5％でp値が8％なら、帰無仮説を棄却できますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>棄却できません。8％は5％より大きいためです。帰無仮説が正しいと証明されたわけではありません。</p></details></div>
 <div class="example"><p><strong>問題2</strong>　公平なコインを10回投げて表が8回以上出る確率を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[P(X\geqq8)=\frac{{}_{10}C_8+{}_{10}C_9+{}_{10}C_{10}}{2^{10}}=\frac{56}{1024}=\frac7{128}\approx5.47\%\]</div><p>5％より大きいので、片側検定・有意水準5％では棄却しません。</p></details></div>
