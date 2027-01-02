@@ -245,6 +245,34 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
 .hypothesis-theory .hypothesis-question p{margin:0!important}
 .hypothesis-theory .hypothesis-assumptions{background:#dcecfb!important;border:1px solid #bdd7ee!important;border-radius:8px;padding:8px 12px}
 .hypothesis-theory .hypothesis-assumptions p{margin:5px 0!important}
+</style><style>
+/* 片側・両側検定：同一目盛の確率分布を比較 */
+.hypothesis-tail-content .hypothesis-compare-table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0}
+.hypothesis-tail-content .hypothesis-compare-table th,.hypothesis-tail-content .hypothesis-compare-table td{border:1px solid #cbdce9;padding:7px 9px;vertical-align:middle}
+.hypothesis-tail-content .hypothesis-compare-table thead th{background:#e6f1fb;text-align:center;color:#17365d}
+.hypothesis-tail-content .hypothesis-compare-table tbody th{background:#f0f6fb;text-align:left;font-weight:500}
+.hypothesis-tail-content .hypothesis-compare-table:not(.hypothesis-tail-compare) th:first-child{width:28%}
+.hypothesis-tail-content .hypothesis-compare-table:not(.hypothesis-tail-compare) td:first-child{text-align:center}
+.hypothesis-tail-content .hypothesis-tail-compare th:first-child{width:26%}
+.hypothesis-tail-content .hypothesis-tail-compare td{text-align:center}
+.hypothesis-tail-content .hypothesis-tail-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin:12px 0}
+.hypothesis-tail-content .hypothesis-tail-col{min-width:0}
+.hypothesis-tail-content h4{font-size:1rem;color:#17527c;margin:0 0 8px;text-align:center}
+.hypothesis-tail-content .hypothesis-tail-chart{margin:0!important;background:#fff;border:1px solid #d6e4f1;border-radius:7px;padding:5px}
+.hypothesis-tail-content .hypothesis-tail-chart svg{display:block;width:100%!important;height:auto!important;max-height:none!important;max-width:100%!important}
+.hypothesis-tail-content figcaption{text-align:center;font-size:.83rem;color:#49657a;padding:0 2px 4px}
+.hypothesis-tail-content .hypothesis-tail-legend{font-size:.9rem;color:#49657a;margin-top:0}
+.hypothesis-tail-content .hypothesis-tail-legend span{display:inline-block;width:13px;height:13px;background:#e6995b;margin-right:5px;vertical-align:-1px;border-radius:2px}
+.hypothesis-tail-content .hypothesis-plain-equation{background:transparent!important;border:0!important;border-left:0!important;box-shadow:none!important;padding:4px 0!important;margin:9px 0!important}
+.hypothesis-tail-content .hypothesis-tail-assumptions{background:#dcecfb;border:1px solid #bdd7ee;border-radius:8px;padding:6px 10px;margin:0 0 12px}
+.hypothesis-tail-content .hypothesis-tail-assumptions p{margin:5px 0!important}
+.hypothesis-tail-content .hypothesis-tail-solutions .hypothesis-tail-col{border-top:1px solid #bdd7ee;padding-top:10px}
+.hypothesis-tail-content .hypothesis-tail-example{background:#edf6ff!important;padding:16px!important}
+.hypothesis-tail-content .hypothesis-tail-example>h3{margin-top:0}
+@media(max-width:700px){
+ .hypothesis-tail-content .hypothesis-tail-pair{grid-template-columns:minmax(0,1fr);gap:18px}
+ .hypothesis-tail-content .hypothesis-compare-table th,.hypothesis-tail-content .hypothesis-compare-table td{padding:5px 3px;overflow-wrap:anywhere}
+}
 </style></head><body>
 <header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。対立仮説・帰無仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1．仮説検定とは</h2>
@@ -376,25 +404,131 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
   <p class="note"><strong>注意：</strong>約 2.14％ は、帰無仮説のもとで観測結果と同程度以上に極端な結果が起こる確率です。「帰無仮説が正しい確率」や「B が優れている確率が 97.86％」という意味ではありません。</p>
  </article>
  <p>例題1のコインの実験から得た相対度数は 3％ でしたが、反復試行の確率を用いると、同じ条件で表が 21 回以上出る理論的な確率は約 2.14％ になります。値は異なりますが、どちらも有意水準 5％ より小さく、同じ方向の判断になります。</p>
-</div></section><section class="hypothesis-block"><h2>3．コイン投げで体験（動く確率分布）</h2>
-<p>公平なコインを10回投げたときの表の回数 \(X\) を考えます。スライダーを動かし、「観測した回数以上」の確率を比較してみましょう。</p>
-<div class="example">
-<label for="observed">観測した表の回数：<output id="count">8</output> 回</label>
-<input id="observed" max="10" min="0" step="1" type="range" value="8">
-<svg aria-label="公平なコイン10回の二項分布と片側確率を示す棒グラフ" id="bars" role="img" viewbox="0 0 680 290"></svg>
-<p class="legend">青：観測回数未満　／　オレンジ：観測回数以上</p>
-<div class="formula" id="tailFormula">\(P(X\geqq8)=\dfrac{56}{1024}\approx5.47\%\)</div>
-<p aria-live="polite" id="decision"></p>
-</div>
-</section><section class="hypothesis-block"><h2>4．仮説検定の判断の流れ</h2>
-<ol><li>対立仮説と帰無仮説を決める。</li><li>有意水準を<strong>データを見る前に</strong>決める。</li><li>帰無仮説のもとで、観測結果と同じくらい極端な結果が出る確率（p値）を求める。</li><li>p値が有意水準以下なら帰無仮説を棄却する。そうでなければ棄却しない。</li></ol>
-</section><section class="hypothesis-block"><h2>5．片側検定と両側検定</h2>
-<p>「Bが選ばれやすいか」のように一方向だけを調べるときは<strong>片側検定</strong>を使います。「AとBに違いがあるか」のように両方向を調べるときは<strong>両側検定</strong>を使います。どちらを使うかは、結果を見る前に決めます。</p>
-<div class="example"><h3>例題4　コインを10回投げて表が9回（発展）</h3>
-<p>「表が出やすい」という片側検定では、帰無仮説のもとで</p>
-<div class="formula">\[P(X\geqq9)=\frac{{}_{10}C_9+{}_{10}C_{10}}{2^{10}}=\frac{11}{1024}\approx1.07\%\]</div>
-<p>5％より小さいため、有意水準5％では帰無仮説を棄却します。</p></div>
-</section><section class="hypothesis-block"><h2 id="hs-practice">6．練習問題</h2>
+</div></section><section class="hypothesis-block"><h2>3．片側検定と両側検定</h2>
+<div class="hypothesis-tail-content">
+ <h3>（1）なぜ観測した回数以上の確率を求めるのか</h3>
+ <p>例題1では、30 回投げたコインの表が 21 回出ました。なぜ、ちょうど 21 回表が出る確率だけではなく、21 回以上表が出る確率を求めるのでしょうか。</p>
+ <table class="hypothesis-compare-table">
+  <thead><tr><th>表が出た回数</th><th>「表の方が出やすい」という主張に対する根拠</th></tr></thead>
+  <tbody>
+   <tr><td>21 回</td><td>表が多く出た</td></tr>
+   <tr><td>22 回</td><td>さらに表が多く出た</td></tr>
+   <tr><td>23 回</td><td>さらに表が多く出た</td></tr>
+   <tr><td>⋮</td><td>⋮</td></tr>
+   <tr><td>30 回</td><td>すべて表が出た</td></tr>
+  </tbody>
+ </table>
+ <p>22 回、23 回、…、30 回表が出た場合は、21 回表が出た場合と同じか、それ以上に「表の方が出やすい」という対立仮説を支持する方向の結果です。</p>
+ <p>そこで、公正なコインのもとで観測結果と同程度以上に極端な結果が起こる確率を求めます。</p>
+ <div class="formula hypothesis-plain-equation">\[P(X\geqq21)=P(X=21)+P(X=22)+\cdots+P(X=30)\]</div>
+ <h3>（2）片側検定と両側検定の違い</h3>
+ <p>30 回中 9 回しか表が出ない場合も、公正なコインとしてはまれな結果です。しかし、「表の方が出やすい」という対立仮説を支持する方向の結果ではありません。何を調べたいのかによって、確率を求める範囲が変わります。</p>
+ <table class="hypothesis-compare-table hypothesis-tail-compare">
+  <thead><tr><th>項目</th><th>片側検定</th><th>両側検定</th></tr></thead>
+  <tbody>
+   <tr><th>調べたいこと</th><td>表の方が出やすいか</td><td>表と裏の出やすさに差があるか</td></tr>
+   <tr><th>対立仮説</th><td>\(p&gt;\dfrac12\)</td><td>\(p\ne\dfrac12\)</td></tr>
+   <tr><th>帰無仮説</th><td>\(p=\dfrac12\)</td><td>\(p=\dfrac12\)</td></tr>
+   <tr><th>表が21回出た場合に数える範囲</th><td>表が 21 回以上</td><td>表が 9 回以下、または 21 回以上</td></tr>
+  </tbody>
+ </table>
+ <div class="hypothesis-tail-pair">
+  <div class="hypothesis-tail-col">
+   <h4>片側検定</h4>
+   <figure class="hypothesis-tail-chart">
+ <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 198" role="img" aria-labelledby="chart-21-one-label">
+  <title id="chart-21-one-label">公正なコインを30回投げた場合の確率分布：表が21回以上をオレンジ色で表示</title>
+  <g fill="#21364b" font-size="12">
+   <text x="5" y="17">確率</text>
+   <text x="30" y="158.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0</text><line x1="35" y1="114.00" x2="367" y2="114.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="118.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.05</text><line x1="35" y1="74.00" x2="367" y2="74.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="78.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.1</text><line x1="35" y1="34.00" x2="367" y2="34.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="38.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.15</text><line x1="40.0" y1="154" x2="40.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="40.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">0</text><line x1="136.3" y1="154" x2="136.3" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="136.3" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">9</text><line x1="200.5" y1="154" x2="200.5" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="200.5" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">15</text><line x1="264.7" y1="154" x2="264.7" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="264.7" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">21</text><line x1="361.0" y1="154" x2="361.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="361.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">30</text>
+   <rect x="35.90" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="46.60" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="57.30" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="68.00" y="153.997" width="8.2" height="0.003" fill="#82b0d6"></rect><rect x="78.70" y="153.980" width="8.2" height="0.020" fill="#82b0d6"></rect><rect x="89.40" y="153.894" width="8.2" height="0.106" fill="#82b0d6"></rect><rect x="100.10" y="153.558" width="8.2" height="0.442" fill="#82b0d6"></rect><rect x="110.80" y="152.483" width="8.2" height="1.517" fill="#82b0d6"></rect><rect x="121.50" y="149.639" width="8.2" height="4.361" fill="#82b0d6"></rect><rect x="132.20" y="143.340" width="8.2" height="10.660" fill="#82b0d6"></rect><rect x="142.90" y="131.615" width="8.2" height="22.385" fill="#82b0d6"></rect><rect x="153.60" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="164.30" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="175.00" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="185.70" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="196.40" y="38.428" width="8.2" height="115.572" fill="#82b0d6"></rect><rect x="207.10" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="217.80" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="228.50" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="239.20" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="249.90" y="131.615" width="8.2" height="22.385" fill="#82b0d6"></rect><rect x="260.60" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="271.30" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="282.00" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="292.70" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="303.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="314.10" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="324.80" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="335.50" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="346.20" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="356.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect>
+   <line x1="35" y1="154" x2="374" y2="154" stroke="#283b4d" stroke-width="1"></line>
+   <line x1="35" y1="154" x2="35" y2="23" stroke="#283b4d" stroke-width="1"></line>
+   <text x="205" y="191" text-anchor="middle">表が出た回数</text>
+  </g>
+ </svg>
+ <figcaption>表が21回以上</figcaption>
+</figure><div class="formula hypothesis-plain-equation">\[P(X\geqq21)\]</div>
+  </div>
+  <div class="hypothesis-tail-col">
+   <h4>両側検定</h4>
+   <figure class="hypothesis-tail-chart">
+ <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 198" role="img" aria-labelledby="chart-21-both-label">
+  <title id="chart-21-both-label">公正なコインを30回投げた場合の確率分布：表が9回以下または21回以上をオレンジ色で表示</title>
+  <g fill="#21364b" font-size="12">
+   <text x="5" y="17">確率</text>
+   <text x="30" y="158.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0</text><line x1="35" y1="114.00" x2="367" y2="114.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="118.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.05</text><line x1="35" y1="74.00" x2="367" y2="74.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="78.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.1</text><line x1="35" y1="34.00" x2="367" y2="34.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="38.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.15</text><line x1="40.0" y1="154" x2="40.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="40.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">0</text><line x1="136.3" y1="154" x2="136.3" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="136.3" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">9</text><line x1="200.5" y1="154" x2="200.5" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="200.5" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">15</text><line x1="264.7" y1="154" x2="264.7" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="264.7" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">21</text><line x1="361.0" y1="154" x2="361.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="361.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">30</text>
+   <rect x="35.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="46.60" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="57.30" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="68.00" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="78.70" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="89.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="100.10" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="110.80" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="121.50" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="132.20" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="142.90" y="131.615" width="8.2" height="22.385" fill="#82b0d6"></rect><rect x="153.60" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="164.30" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="175.00" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="185.70" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="196.40" y="38.428" width="8.2" height="115.572" fill="#82b0d6"></rect><rect x="207.10" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="217.80" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="228.50" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="239.20" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="249.90" y="131.615" width="8.2" height="22.385" fill="#82b0d6"></rect><rect x="260.60" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="271.30" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="282.00" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="292.70" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="303.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="314.10" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="324.80" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="335.50" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="346.20" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="356.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect>
+   <line x1="35" y1="154" x2="374" y2="154" stroke="#283b4d" stroke-width="1"></line>
+   <line x1="35" y1="154" x2="35" y2="23" stroke="#283b4d" stroke-width="1"></line>
+   <text x="205" y="191" text-anchor="middle">表が出た回数</text>
+  </g>
+ </svg>
+ <figcaption>表が9回以下または21回以上</figcaption>
+</figure><div class="formula hypothesis-plain-equation">\[P(X\leqq9)+P(X\geqq21)\]</div>
+  </div>
+ </div>
+ <p class="hypothesis-tail-legend"><span></span>オレンジ色：確率を求める範囲</p>
+ <h3>（3）同じ実験結果で結論が異なる場合</h3>
+ <article class="example hypothesis-tail-example">
+  <h3>例題4</h3>
+  <p>あるコインを 30 回投げたところ、20 回表が出ました。有意水準 5％ で、次のそれぞれについて判断しなさい。ただし、コインを投げる試行は互いに独立であるとします。</p>
+  <p>（1）表の方が出やすいといえるか。<br>（2）表と裏の出やすさに差があるといえるか。</p>
+  <p><strong>解答</strong></p>
+  <p>いずれも帰無仮説のもとで、表が 20 回以上出る確率を反復試行の確率から求めると、</p><div class="formula hypothesis-plain-equation">\[P(X\geqq20)=\frac{{}_{30}\mathrm C_{20}+{}_{30}\mathrm C_{21}+\cdots+{}_{30}\mathrm C_{30}}{2^{30}}\fallingdotseq0.04937\]</div><div class="hypothesis-tail-pair hypothesis-tail-solutions">
+   <div class="hypothesis-tail-col">
+    <h4>（1）片側検定</h4>
+    <div class="hypothesis-tail-assumptions">
+     <p>対立仮説：\(p&gt;\dfrac12\)</p>
+     <p>帰無仮説：\(p=\dfrac12\)</p>
+    </div>
+    <figure class="hypothesis-tail-chart">
+ <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 198" role="img" aria-labelledby="chart-20-one-label">
+  <title id="chart-20-one-label">公正なコインを30回投げた場合の確率分布：表が20回以上をオレンジ色で表示</title>
+  <g fill="#21364b" font-size="12">
+   <text x="5" y="17">確率</text>
+   <text x="30" y="158.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0</text><line x1="35" y1="114.00" x2="367" y2="114.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="118.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.05</text><line x1="35" y1="74.00" x2="367" y2="74.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="78.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.1</text><line x1="35" y1="34.00" x2="367" y2="34.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="38.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.15</text><line x1="40.0" y1="154" x2="40.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="40.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">0</text><line x1="147.0" y1="154" x2="147.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="147.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">10</text><line x1="200.5" y1="154" x2="200.5" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="200.5" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">15</text><line x1="254.0" y1="154" x2="254.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="254.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">20</text><line x1="361.0" y1="154" x2="361.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="361.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">30</text>
+   <rect x="35.90" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="46.60" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="57.30" y="154.000" width="8.2" height="0.000" fill="#82b0d6"></rect><rect x="68.00" y="153.997" width="8.2" height="0.003" fill="#82b0d6"></rect><rect x="78.70" y="153.980" width="8.2" height="0.020" fill="#82b0d6"></rect><rect x="89.40" y="153.894" width="8.2" height="0.106" fill="#82b0d6"></rect><rect x="100.10" y="153.558" width="8.2" height="0.442" fill="#82b0d6"></rect><rect x="110.80" y="152.483" width="8.2" height="1.517" fill="#82b0d6"></rect><rect x="121.50" y="149.639" width="8.2" height="4.361" fill="#82b0d6"></rect><rect x="132.20" y="143.340" width="8.2" height="10.660" fill="#82b0d6"></rect><rect x="142.90" y="131.615" width="8.2" height="22.385" fill="#82b0d6"></rect><rect x="153.60" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="164.30" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="175.00" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="185.70" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="196.40" y="38.428" width="8.2" height="115.572" fill="#82b0d6"></rect><rect x="207.10" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="217.80" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="228.50" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="239.20" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="249.90" y="131.615" width="8.2" height="22.385" fill="#e6995b"></rect><rect x="260.60" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="271.30" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="282.00" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="292.70" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="303.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="314.10" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="324.80" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="335.50" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="346.20" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="356.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect>
+   <line x1="35" y1="154" x2="374" y2="154" stroke="#283b4d" stroke-width="1"></line>
+   <line x1="35" y1="154" x2="35" y2="23" stroke="#283b4d" stroke-width="1"></line>
+   <text x="205" y="191" text-anchor="middle">表が出た回数</text>
+  </g>
+ </svg>
+ <figcaption>表が20回以上</figcaption>
+</figure><p>表が 20 回以上出る確率は</p>
+    <div class="formula hypothesis-plain-equation">\[\begin{aligned}P(X\geqq20)&amp;\fallingdotseq0.04937\\&amp;&lt;0.05\end{aligned}\]</div>
+    <p>約 4.94％ で、有意水準 5％ より小さいです。</p>
+    <p><strong>結論：帰無仮説を棄却し、表の方が出やすいと判断します。</strong></p>
+   </div>
+   <div class="hypothesis-tail-col">
+    <h4>（2）両側検定</h4>
+    <div class="hypothesis-tail-assumptions">
+     <p>対立仮説：\(p\ne\dfrac12\)</p>
+     <p>帰無仮説：\(p=\dfrac12\)</p>
+    </div>
+    <figure class="hypothesis-tail-chart">
+ <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 380 198" role="img" aria-labelledby="chart-20-both-label">
+  <title id="chart-20-both-label">公正なコインを30回投げた場合の確率分布：表が10回以下または20回以上をオレンジ色で表示</title>
+  <g fill="#21364b" font-size="12">
+   <text x="5" y="17">確率</text>
+   <text x="30" y="158.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0</text><line x1="35" y1="114.00" x2="367" y2="114.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="118.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.05</text><line x1="35" y1="74.00" x2="367" y2="74.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="78.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.1</text><line x1="35" y1="34.00" x2="367" y2="34.00" stroke="#dfe7ef" stroke-width="0.8"></line><text x="30" y="38.00" text-anchor="end" font-family="Cambria, Times New Roman, serif" font-size="12">0.15</text><line x1="40.0" y1="154" x2="40.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="40.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">0</text><line x1="147.0" y1="154" x2="147.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="147.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">10</text><line x1="200.5" y1="154" x2="200.5" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="200.5" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">15</text><line x1="254.0" y1="154" x2="254.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="254.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">20</text><line x1="361.0" y1="154" x2="361.0" y2="158" stroke="#283b4d" stroke-width="1"></line><text x="361.0" y="173" text-anchor="middle" font-family="Cambria, Times New Roman, serif" font-size="13">30</text>
+   <rect x="35.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="46.60" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="57.30" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="68.00" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="78.70" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="89.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="100.10" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="110.80" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="121.50" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="132.20" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="142.90" y="131.615" width="8.2" height="22.385" fill="#e6995b"></rect><rect x="153.60" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="164.30" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="175.00" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="185.70" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="196.40" y="38.428" width="8.2" height="115.572" fill="#82b0d6"></rect><rect x="207.10" y="45.652" width="8.2" height="108.348" fill="#82b0d6"></rect><rect x="217.80" y="64.772" width="8.2" height="89.228" fill="#82b0d6"></rect><rect x="228.50" y="89.558" width="8.2" height="64.442" fill="#82b0d6"></rect><rect x="239.20" y="113.299" width="8.2" height="40.701" fill="#82b0d6"></rect><rect x="249.90" y="131.615" width="8.2" height="22.385" fill="#e6995b"></rect><rect x="260.60" y="143.340" width="8.2" height="10.660" fill="#e6995b"></rect><rect x="271.30" y="149.639" width="8.2" height="4.361" fill="#e6995b"></rect><rect x="282.00" y="152.483" width="8.2" height="1.517" fill="#e6995b"></rect><rect x="292.70" y="153.558" width="8.2" height="0.442" fill="#e6995b"></rect><rect x="303.40" y="153.894" width="8.2" height="0.106" fill="#e6995b"></rect><rect x="314.10" y="153.980" width="8.2" height="0.020" fill="#e6995b"></rect><rect x="324.80" y="153.997" width="8.2" height="0.003" fill="#e6995b"></rect><rect x="335.50" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="346.20" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect><rect x="356.90" y="154.000" width="8.2" height="0.000" fill="#e6995b"></rect>
+   <line x1="35" y1="154" x2="374" y2="154" stroke="#283b4d" stroke-width="1"></line>
+   <line x1="35" y1="154" x2="35" y2="23" stroke="#283b4d" stroke-width="1"></line>
+   <text x="205" y="191" text-anchor="middle">表が出た回数</text>
+  </g>
+ </svg>
+ <figcaption>表が10回以下または20回以上</figcaption>
+</figure><p>表が 10 回以下、または 20 回以上出る確率は</p>
+    <div class="formula hypothesis-plain-equation">\[\begin{aligned}P(X\leqq10)+P(X\geqq20)&amp;\fallingdotseq0.09874\\&amp;&gt;0.05\end{aligned}\]</div>
+    <p>約 9.87％ で、有意水準 5％ より大きいです。</p>
+    <p><strong>結論：帰無仮説を棄却できないので、表と裏の出やすさに差があるとはいえません。</strong></p>
+   </div>
+  </div>
+  <p>公正なコインでは、表の回数の確率分布が 15 回を中心に左右対称になります。したがって、\(P(X\leqq10)=P(X\geqq20)\) となり、この場合の両側の確率は右側の確率の 2 倍です。</p>
+  <p class="note"><strong>注意：</strong>片側検定にするか両側検定にするかは、観測結果を見る前に、何を明らかにしたいのかに基づいて決めておく必要があります。</p>
+ </article>
+</div></section><section class="hypothesis-block"><h2 id="hs-practice">4．練習問題</h2>
 <div class="example"><p><strong>問題1</strong>　有意水準5％でp値が8％なら、帰無仮説を棄却できますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>棄却できません。8％は5％より大きいためです。帰無仮説が正しいと証明されたわけではありません。</p></details></div>
 <div class="example"><p><strong>問題2</strong>　公平なコインを10回投げて表が8回以上出る確率を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[P(X\geqq8)=\frac{{}_{10}C_8+{}_{10}C_9+{}_{10}C_{10}}{2^{10}}=\frac{56}{1024}=\frac7{128}\approx5.47\%\]</div><p>5％より大きいので、片側検定・有意水準5％では棄却しません。</p></details></div>
 <div class="example"><p><strong>問題3</strong>　p値が2％だったとき、「帰無仮説が正しい確率は2％」と言えますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>言えません。p値は、帰無仮説が正しいと仮定したときに、観測結果と同程度以上に極端な結果が起こる確率です。</p></details></div>
@@ -404,32 +538,4 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
 <p>仮定のもとで観測結果と同じ程度か、それ以上に極端な結果がどのくらい起こるかを考え、仮定とデータの整合性を判断します。</p>
 </section>
 </main>
-<script>
-(function(){
-const svg=document.getElementById('bars'),slider=document.getElementById('observed'),count=document.getElementById('count'),tail=document.getElementById('tailFormula'),decision=document.getElementById('decision');
-const coeff=[1,10,45,120,210,252,210,120,45,10,1],ns='http://www.w3.org/2000/svg';
-function add(tag,attrs,text){const el=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.appendChild(el);return el;}
-let renderVersion=0;
-function draw(){const n=Number(slider.value);count.textContent=n;svg.replaceChildren();
-add('line',{x1:42,y1:240,x2:652,y2:240,stroke:'#8296a8','stroke-width':1.5});
-for(let k=0;k<=10;k++){let h=coeff[k]/252*186,x=51+k*54;add('rect',{x,y:240-h,width:35,height:h,rx:3,fill:k>=n?'#e99442':'#398bc0'});add('text',{x:x+17.5,y:260,'text-anchor':'middle','font-size':14,fill:'#324b60'},String(k));}
-add('text',{x:345,y:283,'text-anchor':'middle','font-size':13,fill:'#49657a'},'表の回数');
-const numerator=coeff.slice(n).reduce((a,b)=>a+b,0),pct=100*numerator/1024;
-const formulaVersion=++renderVersion;
-const tex='P(X\\geqq '+n+')=\\dfrac{'+numerator+'}{1024}\\approx '+pct.toFixed(2)+'\\%';
-if(window.MathJax && typeof window.MathJax.tex2chtmlPromise==='function'){
- const mj=window.MathJax;
- mj.tex2chtmlPromise(tex,{display:false}).then(node=>{
-  if(formulaVersion===renderVersion)tail.replaceChildren(node);
- }).catch(()=>{
-  if(formulaVersion===renderVersion)tail.textContent='P(X ≧ '+n+') = '+numerator+'/1024 ≈ '+pct.toFixed(2)+'％';
- });
-}else{
- tail.textContent='P(X ≧ '+n+') = '+numerator+'/1024 ≈ '+pct.toFixed(2)+'％';
-}
-decision.textContent='片側検定・有意水準5％：'+(pct<=5?'帰無仮説を棄却します。':'帰無仮説を棄却しません。');
-}
-slider.addEventListener('input',draw);draw();
-window.addEventListener('load',()=>{const ready=window.MathJax?.startup?.promise;if(ready)ready.then(draw).catch(()=>{});},{once:true});
-})();
-</script><footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
+<footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
