@@ -282,8 +282,21 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
 .hypothesis-sample-comparison .hypothesis-compare-table td{background:#fff}
 .hypothesis-sample-comparison .hypothesis-sample-emphasis td{background:#fff3dd}
 .hypothesis-sample-comparison .hypothesis-sample-result td{background:#e6f1fb;font-weight:700}
+</style><style>
+/* 練習問題と学習のまとめ */
+.hypothesis-practice-item{background:#edf6ff!important;border:1px solid #c9dff1!important; padding:14px!important;margin:12px 0!important}
+.hypothesis-practice-item>p:first-child{margin-top:0!important}
+.hypothesis-practice-item details{margin-bottom:0!important}
+.hypothesis-practice-item .hypothesis-plain-equation{background:transparent!important;border:0!important;border-left:0!important;box-shadow:none!important;padding:4px 0!important;margin:9px 0!important}
+.hypothesis-practice-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.hypothesis-practice-pair>div{min-width:0}
+.hypothesis-practice-pair>div+div{border-left:1px solid #c7dfcf;padding-left:14px}
+.hypothesis-summary-list{padding-left:1.3em;margin:6px 0 0}
+.hypothesis-summary-list li{margin:8px 0 12px}
+.hypothesis-summary-list li:last-child{margin-bottom:0}
+@media(max-width:700px){.hypothesis-practice-pair{grid-template-columns:1fr;gap:8px}.hypothesis-practice-pair>div+div{border-left:0;border-top:1px solid #c7dfcf;padding:8px 0 0}}
 </style></head><body>
-<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>実験結果から仮説検定の考え方を理解する</h2><p>公正なコインの実験結果をもとに、偶然として起こりにくい結果かどうかを調べます。対立仮説・帰無仮説・有意水準の意味を理解し、データに基づいて判断する方法を学びます。</p></section>
+<header class="lesson-standard-header"><div class="lesson-standard-width"><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div><div class="lesson-standard-top">みんなの数学データベース ／ 高校数学 ／ 数学Ⅰ</div><h1>仮説検定の考え方</h1><p class="lesson-standard-bottom">数学Ⅰ ／ データの分析</p></div></header><main class="wrap lesson-standard-main" id="md-standard-main" data-hs-lesson=""><section class="lesson-standard-goal"><span class="lesson-standard-goal-label">授業のねらい</span><h2>仮説検定の考え方を理解し、データに基づいて判断する</h2><p>実験結果から仮説検定の考え方を学び、反復試行の確率を用いて判断する方法を理解します。片側検定と両側検定の違い、試行回数や有意水準による結論の違いを調べ、仮説検定の結果を適切に解釈します。</p></section>
 <section class="hypothesis-block"><h2 id="hs-explanation">1．仮説検定とは</h2>
 <div class="hypothesis-intro hypothesis-sequence">
  <article class="example hypothesis-example-card"><div class="hypothesis-question">
@@ -606,13 +619,101 @@ body main[data-hs-lesson] .hypothesis-theory>.hypothesis-example-card{
   <p>有意水準は、観測結果を見る前に決めておきます。</p>
  </aside>
 </article></div></section><section class="hypothesis-block"><h2 id="hs-practice">4．練習問題</h2>
-<div class="example"><p><strong>問題1</strong>　有意水準5％でp値が8％なら、帰無仮説を棄却できますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>棄却できません。8％は5％より大きいためです。帰無仮説が正しいと証明されたわけではありません。</p></details></div>
-<div class="example"><p><strong>問題2</strong>　公平なコインを10回投げて表が8回以上出る確率を求めなさい。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><div class="formula">\[P(X\geqq8)=\frac{{}_{10}C_8+{}_{10}C_9+{}_{10}C_{10}}{2^{10}}=\frac{56}{1024}=\frac7{128}\approx5.47\%\]</div><p>5％より大きいので、片側検定・有意水準5％では棄却しません。</p></details></div>
-<div class="example"><p><strong>問題3</strong>　p値が2％だったとき、「帰無仮説が正しい確率は2％」と言えますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>言えません。p値は、帰無仮説が正しいと仮定したときに、観測結果と同程度以上に極端な結果が起こる確率です。</p></details></div>
-<div class="example"><p><strong>問題4</strong>　有意水準1％でp値が2％なら、帰無仮説を棄却できますか。</p><details><summary class="hs-answer-toggle">解答・解説を表示</summary><p>棄却できません。2％は1％より大きいためです。有意水準5％なら結論が異なることにも注意しましょう。</p></details></div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題1　実験結果を使った仮説検定</strong></p>
+ <p>あるコインを 30 回投げたところ、次の回数だけ表が出ました。例題1の公正なコインの 200 セットの実験結果を用いて、有意水準 5％ で表が出やすいといえるか判断しなさい。</p>
+ <p>（1）20 回　　（2）22 回</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <p>対立仮説：表の方が出やすい。帰無仮説：表と裏の出る確率は等しい。</p>
+ <p>（1）20 回以上は 16 セットです。</p>
+ <div class="formula hypothesis-plain-equation">\[\frac{16}{200}=0.08\]</div>
+ <p>8％ は 5％ より大きいため、この実験結果からは帰無仮説を棄却できず、表の方が出やすいとはいえません。</p>
+ <p>（2）22 回以上は 1 セットです。</p>
+ <div class="formula hypothesis-plain-equation">\[\frac{1}{200}=0.005\]</div>
+ <p>0.5％ は 5％ より小さいため、この実験結果を確率の目安とすると、帰無仮説を棄却し、表の方が出やすいと判断します。</p>
+ </details>
+</div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題2　観測した回数以上になる確率</strong></p>
+ <p>あるコインを 10 回投げたところ、8 回表が出ました。表の方が出やすいか調べるとき、なぜちょうど 8 回ではなく、8 回以上表が出る確率を求めるのでしょうか。また、有意水準 5％ で表の方が出やすいといえるか判断しなさい。</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <p>9 回、10 回表が出る場合も、8 回出る場合と同じか、それ以上に表が出やすいという主張を支持する方向の結果だからです。</p>
+ <p>帰無仮説（表が出る確率は \(\dfrac12\)）のもとで</p>
+ <div class="formula hypothesis-plain-equation">\[P(X\geqq8)=\frac{{}_{10}\mathrm C_8+{}_{10}\mathrm C_9+{}_{10}\mathrm C_{10}}{2^{10}}=\frac{7}{128}\fallingdotseq0.05469\]</div>
+ <p>約 5.47％ は 5％ より大きいので、帰無仮説を棄却できず、表の方が出やすいとはいえません。</p>
+ </details>
+</div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題3　片側検定と両側検定</strong></p>
+ <p>あるコインを 8 回投げたところ、7 回表が出ました。有意水準 5％ で次のそれぞれを判断しなさい。</p>
+ <p>（1）表の方が出やすいか。　（2）表と裏の出やすさに差があるか。</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <div class="hypothesis-practice-pair">
+  <div>
+   <p><strong>（1）片側検定</strong></p>
+   <p>対立仮説：\(p&gt;\dfrac12\)、帰無仮説：\(p=\dfrac12\)</p>
+   <div class="formula hypothesis-plain-equation">\[P(X\geqq7)=\frac{9}{256}\fallingdotseq0.03516\]</div>
+   <p>約 3.52％ は 5％ より小さいので帰無仮説を棄却し、表の方が出やすいと判断します。</p>
+  </div>
+  <div>
+   <p><strong>（2）両側検定</strong></p>
+   <p>対立仮説：\(p\ne\dfrac12\)、帰無仮説：\(p=\dfrac12\)</p>
+   <div class="formula hypothesis-plain-equation">\[P(X\leqq1)+P(X\geqq7)=\frac{18}{256}\fallingdotseq0.07031\]</div>
+   <p>約 7.03％ は 5％ より大きいので帰無仮説を棄却できず、表と裏の出やすさに差があるとはいえません。</p>
+  </div>
+ </div>
+ </details>
+</div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題4　試行回数と判断の違い</strong></p>
+ <p>あるコインを 6 回投げて 5 回表が出た場合と、別の実験で 12 回投げて 10 回表が出た場合を比較します。それぞれについて、有意水準 5％ で表の方が出やすいといえるか判断しなさい。</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <p>どちらも表が出た割合は約 83.3％ です。帰無仮説のもとで、観測した回数以上表が出る確率を求めます。</p>
+ <div class="hypothesis-practice-pair">
+  <div>
+   <p><strong>6 回中 5 回</strong></p>
+   <div class="formula hypothesis-plain-equation">\[\frac{{}_6\mathrm C_5+{}_6\mathrm C_6}{2^6}=\frac7{64}\fallingdotseq0.1094\]</div>
+   <p>約 10.94％ で、帰無仮説を棄却できません。</p>
+  </div>
+  <div>
+   <p><strong>12 回中 10 回</strong></p>
+   <div class="formula hypothesis-plain-equation">\[\frac{{}_{12}\mathrm C_{10}+{}_{12}\mathrm C_{11}+{}_{12}\mathrm C_{12}}{2^{12}}=\frac{79}{4096}\fallingdotseq0.01929\]</div>
+   <p>約 1.93％ で、帰無仮説を棄却し、表の方が出やすいと判断します。</p>
+  </div>
+ </div>
+ <p>同じ割合でも、試行回数によって判断が異なります。</p>
+ </details>
+</div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題5　有意水準の違い</strong></p>
+ <p>ある仮説検定で、帰無仮説のもとで観測結果と同程度以上に極端な結果が起こる確率（\(p\) 値）が 2％ でした。有意水準が 5％ の場合と 1％ の場合について、それぞれ帰無仮説を棄却できるか判断しなさい。</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <p>（1）有意水準 5％：\(0.02&lt;0.05\) より、帰無仮説を棄却します。</p>
+ <p>（2）有意水準 1％：\(0.02&gt;0.01\) より、帰無仮説を棄却できません。</p>
+ <p>有意水準を小さくすると、帰無仮説を棄却するための基準が厳しくなります。</p>
+ </details>
+</div>
+<div class="example hypothesis-practice-item">
+ <p><strong>問題6　仮説検定の結果の読み方</strong></p>
+ <p>次の記述が正しいかどうかを判断し、理由を述べなさい。</p>
+ <p>（1）\(p\) 値が 2％ なら、帰無仮説が正しい確率は 2％ である。<br>
+ （2）帰無仮説を棄却できないなら、帰無仮説が正しいと証明されたことになる。<br>
+ （3）片側検定か両側検定か、有意水準はいくらにするかは、データを見る前に決める必要がある。</p>
+ <details><summary class="hs-answer-toggle">解答・解説を表示</summary>
+ <p>（1）誤り。\(p\) 値は帰無仮説が正しいと仮定したもとで、観測結果と同程度以上に極端な結果が起こる確率です。</p>
+ <p>（2）誤り。帰無仮説を棄却する十分な根拠が得られなかっただけです。</p>
+ <p>（3）正しい。観測結果によって判断の基準を変えると、公正な判断ができなくなるためです。</p>
+ </details>
+</div>
 </section><section class="hs-study-panel hypothesis-block" id="hs-summary">
 <h2>学習のまとめ</h2>
-<p>仮定のもとで観測結果と同じ程度か、それ以上に極端な結果がどのくらい起こるかを考え、仮定とデータの整合性を判断します。</p>
+<ul class="hypothesis-summary-list">
+ <li><strong>対立仮説と帰無仮説</strong><br>明らかにしたい主張を対立仮説とし、帰無仮説のもとで観測結果がどのくらい起こりにくいかを考えます。</li>
+ <li><strong>仮説検定の判断</strong><br>実験による相対度数を確率の目安として利用できます。また、反復試行の確率を用いると理論的な確率を求められます。帰無仮説のもとで観測結果と同程度以上に極端な結果が起こる確率（\(p\) 値）が有意水準以下なら、帰無仮説を棄却します。</li>
+ <li><strong>片側検定と両側検定</strong><br>対立仮説に応じて、一方向または両方向の極端な結果を考えます。</li>
+ <li><strong>試行回数と有意水準</strong><br>同じ割合でも試行回数によって判断が異なることがあります。有意水準を小さくすると、帰無仮説を棄却する基準が厳しくなります。検定の方向と有意水準は、観測結果を見る前に決めます。</li>
+ <li><strong>結果の解釈</strong><br>帰無仮説を棄却しても対立仮説が絶対に正しいと証明されたわけではありません。また、帰無仮説を棄却できなくても、その仮説が正しいと証明されたわけではありません。</li>
+</ul>
 </section>
 </main>
 <footer class="lesson-standard-footer"><div><div class="site-parent-link"><a href="math_subject_1.html">数学Ⅰの授業一覧に戻る</a></div>みんなの数学データベース</div></footer></body></html>
